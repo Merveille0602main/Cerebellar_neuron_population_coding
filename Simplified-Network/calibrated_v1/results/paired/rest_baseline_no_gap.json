@@ -1,0 +1,567 @@
+{
+  "start": 4000,
+  "duration_ms": 4000,
+  "rate": {
+    "mossy_fibers": {
+      "mean": 4.066239316239316,
+      "SD": 0.963208426376279,
+      "n": 117,
+      "total": 1903,
+      "silent": 0,
+      "median": 4.0,
+      "p95": 5.75,
+      "stability_r": 0.0135009459098676,
+      "both_active": 117,
+      "rate_first": 4.02991452991453,
+      "rate_last": 4.102564102564102
+    },
+    "granule_cell": {
+      "mean": 2.102088065699808,
+      "SD": 1.1285527935969604,
+      "n": 28615,
+      "total": 240605,
+      "silent": 359,
+      "median": 2.0,
+      "p95": 4.0,
+      "stability_r": 0.4539784740416409,
+      "both_active": 26037,
+      "rate_first": 1.9307006814607723,
+      "rate_last": 2.2734754499388434
+    },
+    "golgi_cell": {
+      "mean": 7.35,
+      "SD": 7.6080784132957735,
+      "n": 70,
+      "total": 2058,
+      "silent": 13,
+      "median": 5.125,
+      "p95": 21.574999999999996,
+      "stability_r": 0.9636384758863435,
+      "both_active": 51,
+      "rate_first": 7.557142857142857,
+      "rate_last": 7.142857142857143
+    }
+  },
+  "initial500": {
+    "mossy_fibers": {
+      "mean": 4.3931623931623935,
+      "SD": 2.9841669511660838,
+      "n": 117,
+      "total": 257,
+      "silent": 13,
+      "median": 4.0,
+      "p95": 10.0
+    },
+    "granule_cell": {
+      "mean": 2.186335837847283,
+      "SD": 2.2507999029525405,
+      "n": 28615,
+      "total": 31281,
+      "silent": 10551,
+      "median": 2.0,
+      "p95": 6.0
+    },
+    "golgi_cell": {
+      "mean": 9.228571428571428,
+      "SD": 9.272342019717145,
+      "n": 70,
+      "total": 323,
+      "silent": 20,
+      "median": 6.0,
+      "p95": 25.099999999999994
+    }
+  },
+  "oscillations": {
+    "granule_cell": {
+      "author_bins": 1600,
+      "author_smooth_max_3_30": {
+        "Hz": 26.0,
+        "power": 54378.96119094068
+      },
+      "author_smooth_local_3_15_Hz_power": [
+        [
+          6.75,
+          44196.704731914215
+        ],
+        [
+          12.75,
+          52845.16044935968
+        ]
+      ],
+      "author_smooth_theta_local": {
+        "Hz": 6.75,
+        "power": 44196.704731914215
+      },
+      "author_smooth_local_peaks_Hz_power": [
+        [
+          26.0,
+          54378.96119094068
+        ],
+        [
+          12.75,
+          52845.16044935968
+        ],
+        [
+          27.0,
+          50724.366891063146
+        ],
+        [
+          6.75,
+          44196.704731914215
+        ],
+        [
+          33.0,
+          37660.44208638247
+        ],
+        [
+          16.0,
+          32612.843025114722
+        ],
+        [
+          20.25,
+          26501.403293641113
+        ],
+        [
+          17.25,
+          26429.818694853813
+        ]
+      ],
+      "fixed_bins": 1600,
+      "fixed_peak_3_30": {
+        "Hz": 25.5,
+        "power": 134126.77971591518
+      },
+      "fixed_peak_5_10": {
+        "Hz": 5.75,
+        "power": 97736.59152412099
+      },
+      "fixed_ratio_5_10_over_3_30": 0.2188390306243233,
+      "null": "independent circular shifts of binned cell trains",
+      "null_seed": 706,
+      "null_reps": 199,
+      "p_theta_max": 0.005,
+      "half_sec_rates_Hz": [
+        2.186335837847283,
+        1.7241307006814608,
+        1.9234667132622751,
+        1.8888694740520706,
+        2.0940066398741917,
+        2.1506901974488906,
+        2.1284640922593048,
+        2.7207408701729863
+      ]
+    },
+    "golgi_cell": {
+      "author_bins": 1600,
+      "author_smooth_max_3_30": {
+        "Hz": 12.75,
+        "power": 7.364286548235326
+      },
+      "author_smooth_local_3_15_Hz_power": [
+        [
+          7.75,
+          4.838991563367122
+        ],
+        [
+          11.75,
+          6.688570976431254
+        ],
+        [
+          12.75,
+          7.364286548235326
+        ],
+        [
+          13.75,
+          6.76068448055271
+        ],
+        [
+          14.5,
+          6.581935178978621
+        ]
+      ],
+      "author_smooth_theta_local": {
+        "Hz": 7.75,
+        "power": 4.838991563367122
+      },
+      "author_smooth_local_peaks_Hz_power": [
+        [
+          12.75,
+          7.364286548235326
+        ],
+        [
+          13.75,
+          6.76068448055271
+        ],
+        [
+          11.75,
+          6.688570976431254
+        ],
+        [
+          14.5,
+          6.581935178978621
+        ],
+        [
+          26.25,
+          6.136976066131934
+        ],
+        [
+          20.25,
+          5.289913856537705
+        ],
+        [
+          7.75,
+          4.838991563367122
+        ],
+        [
+          21.5,
+          3.8667072216897083
+        ]
+      ],
+      "fixed_bins": 1600,
+      "fixed_peak_3_30": {
+        "Hz": 13.25,
+        "power": 17.325781304355477
+      },
+      "fixed_peak_5_10": {
+        "Hz": 9.5,
+        "power": 11.755380598509847
+      },
+      "fixed_ratio_5_10_over_3_30": 0.19507782698167894,
+      "null": "independent circular shifts of binned cell trains",
+      "null_seed": 706,
+      "null_reps": 199,
+      "p_theta_max": 0.005,
+      "half_sec_rates_Hz": [
+        9.228571428571428,
+        7.0,
+        6.942857142857143,
+        7.057142857142857,
+        7.257142857142857,
+        6.942857142857143,
+        7.057142857142857,
+        7.314285714285714
+      ]
+    },
+    "mossy_fibers": {
+      "author_bins": 1600,
+      "author_smooth_max_3_30": {
+        "Hz": 12.5,
+        "power": 1.7554938851058584
+      },
+      "author_smooth_local_3_15_Hz_power": [
+        [
+          6.75,
+          0.7394785271255316
+        ],
+        [
+          12.5,
+          1.7554938851058584
+        ]
+      ],
+      "author_smooth_theta_local": {
+        "Hz": 6.75,
+        "power": 0.7394785271255316
+      },
+      "author_smooth_local_peaks_Hz_power": [
+        [
+          32.5,
+          1.7722584511208304
+        ],
+        [
+          12.5,
+          1.7554938851058584
+        ],
+        [
+          31.25,
+          1.5238321528777474
+        ],
+        [
+          26.0,
+          1.4779766629029947
+        ],
+        [
+          27.0,
+          1.406804967012559
+        ],
+        [
+          38.25,
+          1.0706217376303324
+        ],
+        [
+          20.0,
+          0.8757954678805503
+        ],
+        [
+          6.75,
+          0.7394785271255316
+        ]
+      ],
+      "fixed_bins": 1600,
+      "fixed_peak_3_30": {
+        "Hz": 12.0,
+        "power": 4.224789910068433
+      },
+      "fixed_peak_5_10": {
+        "Hz": 5.75,
+        "power": 2.0242326036338376
+      },
+      "fixed_ratio_5_10_over_3_30": 0.16077633092608615,
+      "null": "independent circular shifts of binned cell trains",
+      "null_seed": 706,
+      "null_reps": 199,
+      "p_theta_max": 0.59,
+      "half_sec_rates_Hz": [
+        4.3931623931623935,
+        3.7264957264957266,
+        3.8803418803418803,
+        4.119658119658119,
+        3.8803418803418803,
+        4.085470085470085,
+        3.8119658119658117,
+        4.632478632478633
+      ]
+    }
+  },
+  "GrC_GoC_coherence": {
+    "bin_width_Hz": 1.0,
+    "segments": 7,
+    "overlap_fraction": 0.5,
+    "estimate": "descriptive magnitude-squared coherence, CSD = conj(GrC)*GoC",
+    "theta_max_Hz": 9.0,
+    "theta_max": 0.9437800791993756,
+    "at_10_Hz": 0.9026116363950198,
+    "theta_mean": 0.8327215309705833,
+    "phase_at_max_rad": 0.18034754195079522
+  },
+  "observed": {
+    "coincidence5": {
+      "ordered_pairs": 1006,
+      "nonfiring_sources": 13,
+      "mean_fraction": 0.2827055415042819,
+      "weighted_fraction": 0.2611302872520915,
+      "weighted_denominator": 34186,
+      "weighted_numerator": 8927,
+      "all_pairs_per_source": 0.28269888677554167,
+      "all_pairs_weighted": 0.2610425320306558,
+      "sem_descriptive": 0.009066729264005239
+    },
+    "spearman_electrotonic_vs_central_peak": -0.3612039308644788,
+    "all_pairs_mean_fraction": 0.15292215101241086,
+    "valid_distance_pairs": 3034,
+    "direct": {
+      "n_used": 220,
+      "n_available": 384,
+      "negative_ms_z": [
+        -0.8,
+        0.5408953853619903
+      ],
+      "positive_ms_z": [
+        0.4,
+        0.47197657069778676
+      ],
+      "zero_z": 0.6201992119582286
+    },
+    "indirect": {
+      "n_used": 528,
+      "n_available": 842,
+      "negative_ms_z": [
+        -0.5,
+        0.4691694028837302
+      ],
+      "positive_ms_z": [
+        0.4,
+        0.4755881634541353
+      ],
+      "zero_z": 0.40925868732614723
+    },
+    "all_near": {
+      "n_used": 748,
+      "n_available": 1226,
+      "negative_ms_z": [
+        -0.5,
+        0.46143533218959004
+      ],
+      "positive_ms_z": [
+        0.4,
+        0.4745259302905035
+      ],
+      "zero_z": 0.4713000181002891
+    }
+  },
+  "uniform": {
+    "coincidence5": {
+      "ordered_pairs": 1006,
+      "nonfiring_sources": 13,
+      "mean_fraction": 0.07242449849262465,
+      "weighted_fraction": 0.08126133504943545,
+      "weighted_denominator": 34186,
+      "weighted_numerator": 2778,
+      "all_pairs_per_source": 0.07846901309998411,
+      "all_pairs_weighted": 0.08787222839758965,
+      "sem_descriptive": 0.0034689340467014282
+    },
+    "spearman_electrotonic_vs_central_peak": -0.022947256361877114,
+    "all_pairs_mean_fraction": 0.06754985835409748,
+    "valid_distance_pairs": 2974,
+    "direct": {
+      "n_used": 166,
+      "n_available": 384,
+      "negative_ms_z": [
+        -0.7,
+        0.18711371200420973
+      ],
+      "positive_ms_z": [
+        0.4,
+        0.13245383139987094
+      ],
+      "zero_z": 0.05075990368155004
+    },
+    "indirect": {
+      "n_used": 398,
+      "n_available": 842,
+      "negative_ms_z": [
+        -0.5,
+        0.03751725685405929
+      ],
+      "positive_ms_z": [
+        0.7,
+        0.09542666007275183
+      ],
+      "zero_z": 0.11936098414407192
+    },
+    "all_near": {
+      "n_used": 564,
+      "n_available": 1226,
+      "negative_ms_z": [
+        -0.7,
+        0.06344154741234369
+      ],
+      "positive_ms_z": [
+        0.4,
+        0.08436307486674134
+      ],
+      "zero_z": 0.09916988599375531
+    }
+  },
+  "coincidence": {
+    "radius_ms": 5.0,
+    "spans_ms": [
+      [
+        4000,
+        8000
+      ]
+    ],
+    "source_spikes": 2058,
+    "width_ms": {
+      "100": {
+        "near": {
+          "opportunities": 34186,
+          "hits": 8927,
+          "expected_hits": 3363.6704999999993,
+          "observed": 0.2611302872520915,
+          "expected": 0.098393216521383,
+          "excess": 0.1627370707307085
+        },
+        "direct": {
+          "opportunities": 10497,
+          "hits": 2717,
+          "expected_hits": 963.3339999999996,
+          "observed": 0.25883585786415164,
+          "expected": 0.09177231589978085,
+          "excess": 0.16706354196437082
+        },
+        "indirect": {
+          "opportunities": 23689,
+          "hits": 6210,
+          "expected_hits": 2400.3364999999994,
+          "observed": 0.26214698805352693,
+          "expected": 0.10132705052978173,
+          "excess": 0.1608199375237452
+        },
+        "same_source_direct_minus_indirect": {
+          "n_sources": 56,
+          "excess_mean": 0.01841964123018289
+        }
+      },
+      "50": {
+        "near": {
+          "opportunities": 34186,
+          "hits": 8927,
+          "expected_hits": 3886.4500000000007,
+          "observed": 0.2611302872520915,
+          "expected": 0.1136854267828936,
+          "excess": 0.14744486046919789
+        },
+        "direct": {
+          "opportunities": 10497,
+          "hits": 2717,
+          "expected_hits": 1122.0234999999998,
+          "observed": 0.25883585786415164,
+          "expected": 0.10688992092978944,
+          "excess": 0.15194593693436223
+        },
+        "indirect": {
+          "opportunities": 23689,
+          "hits": 6210,
+          "expected_hits": 2764.4265000000005,
+          "observed": 0.26214698805352693,
+          "expected": 0.11669663134788301,
+          "excess": 0.14545035670564396
+        },
+        "same_source_direct_minus_indirect": {
+          "n_sources": 56,
+          "excess_mean": 0.017940652898222224
+        }
+      },
+      "25": {
+        "near": {
+          "opportunities": 34186,
+          "hits": 8927,
+          "expected_hits": 4964.222000000001,
+          "observed": 0.2611302872520915,
+          "expected": 0.1452121336219505,
+          "excess": 0.11591815363014098
+        },
+        "direct": {
+          "opportunities": 10497,
+          "hits": 2717,
+          "expected_hits": 1459.4540000000002,
+          "observed": 0.25883585786415164,
+          "expected": 0.13903534343145663,
+          "excess": 0.11980051443269504
+        },
+        "indirect": {
+          "opportunities": 23689,
+          "hits": 6210,
+          "expected_hits": 3504.7680000000005,
+          "observed": 0.26214698805352693,
+          "expected": 0.14794917472244504,
+          "excess": 0.11419781333108192
+        },
+        "same_source_direct_minus_indirect": {
+          "n_sources": 56,
+          "excess_mean": 0.014862010049742845
+        }
+      }
+    }
+  },
+  "source": "baseline/no_gap",
+  "mf_ticks": "e09504203ddf7fbeff232d1481ef0c5cb0668eec9eb506a964d39d9abfca90ea",
+  "origin": "main",
+  "jobs": [
+    "2006833",
+    "2007258",
+    "2007667",
+    "2008105"
+  ],
+  "source_hashes": {
+    "runtime": "3a838af0a2bda0e7736eaf381e6659aecf8540b2c4149a84dfb830fceb516ce6",
+    "spec": "f8c244f1ed22dd6070025f743c71d172dfb2d666e8dbfc77e6a4292eb8a67112",
+    "source": "6b815447c0d4597f7917257e7b4e08b6c955763fd4b2c474b33ce16f75bb851c",
+    "gate_support": "032b556480782385825021fd4dd75664f9c8e01d9b50931a7966080072baf5c0",
+    "accelerator": "9c979ccc43e864accd43ed044feb731954b7ee5ecf18cfd96d6eac069b812c14",
+    "startup": "baseline",
+    "kinetics": "compact"
+  },
+  "input_sha256": "cef3c37c3d7dcbb59e5b9c4c3f352d52e2ffb4dd7d9cae211df0f4c1f18ecce8"
+}

@@ -1,0 +1,69 @@
+{
+  "step_ms": 0.025,
+  "draws": 700,
+  "eligible_draws": 360,
+  "merged_same_tick_events": 44,
+  "GoCAMPAPF2020": {
+    "violations": 700,
+    "eligible_violations": 360,
+    "lowest_available": -0.15437936390632678,
+    "max_utilization": 1.212144401981041,
+    "min_probability": 0.0,
+    "max_probability_error": 5.311306949806749e-13,
+    "mean_eligible_fC": -440.792652568221,
+    "charge_fC": {
+      "single": -29.841389484122463,
+      "pair10": -76.70412717142484,
+      "triplet": -113.09570372280018,
+      "irregular": -268.0813423611433,
+      "20Hz": -156.49274285667943,
+      "50Hz": -324.01283076629323,
+      "100Hz": -538.4429759338432,
+      "200Hz": -820.0731052540855,
+      "250Hz": -915.1378351212734,
+      "500Hz": -1178.8503540949043
+    }
+  },
+  "CappedAMPAAA": {
+    "violations": 0,
+    "eligible_violations": 0,
+    "lowest_available": -1.1102230246251565e-16,
+    "max_utilization": 1.0,
+    "min_probability": 0.0,
+    "max_probability_error": 5.213607323639735e-13,
+    "mean_eligible_fC": -440.6636431679065,
+    "charge_fC": {
+      "single": -29.841389484122463,
+      "pair10": -75.1574340861537,
+      "triplet": -112.10096441770867,
+      "irregular": -262.5273647505545,
+      "20Hz": -154.15445320127688,
+      "50Hz": -323.5869317912395,
+      "100Hz": -538.2275669572142,
+      "200Hz": -819.936710661251,
+      "250Hz": -915.0163586639732,
+      "500Hz": -1178.7685998596553
+    }
+  },
+  "CappedAMPAPF": {
+    "violations": 0,
+    "eligible_violations": 0,
+    "lowest_available": -1.1102230246251565e-16,
+    "max_utilization": 1.0,
+    "min_probability": 0.0,
+    "max_probability_error": 5.213607323639735e-13,
+    "mean_eligible_fC": -440.6636431679065,
+    "charge_fC": {
+      "single": -29.841389484122463,
+      "pair10": -75.1574340861537,
+      "triplet": -112.10096441770867,
+      "irregular": -262.5273647505545,
+      "20Hz": -154.15445320127688,
+      "50Hz": -323.5869317912395,
+      "100Hz": -538.2275669572142,
+      "200Hz": -819.936710661251,
+      "250Hz": -915.0163586639732,
+      "500Hz": -1178.7685998596553
+    }
+  }
+}

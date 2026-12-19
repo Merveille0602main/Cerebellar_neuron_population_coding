@@ -1,0 +1,363 @@
+{
+  "arm": "no_grc_gaba",
+  "phase": "warm",
+  "until_ms": 1000,
+  "version": {
+    "runtime": "3a838af0a2bda0e7736eaf381e6659aecf8540b2c4149a84dfb830fceb516ce6",
+    "spec": "f8c244f1ed22dd6070025f743c71d172dfb2d666e8dbfc77e6a4292eb8a67112",
+    "source": "6b815447c0d4597f7917257e7b4e08b6c955763fd4b2c474b33ce16f75bb851c"
+  },
+  "candidate_version": {
+    "runtime": "3a838af0a2bda0e7736eaf381e6659aecf8540b2c4149a84dfb830fceb516ce6",
+    "spec": "f8c244f1ed22dd6070025f743c71d172dfb2d666e8dbfc77e6a4292eb8a67112",
+    "source": "6b815447c0d4597f7917257e7b4e08b6c955763fd4b2c474b33ce16f75bb851c",
+    "gate_support": "032b556480782385825021fd4dd75664f9c8e01d9b50931a7966080072baf5c0",
+    "accelerator": "9c979ccc43e864accd43ed044feb731954b7ee5ecf18cfd96d6eac069b812c14",
+    "startup": "baseline",
+    "kinetics": "compact"
+  },
+  "observer_sha256": "097320313226b9847f0fb6865d7c93b6e20d652b8e5380d6efeec66d80298654",
+  "jobs": [
+    [
+      "2006408"
+    ],
+    [
+      "2006834"
+    ]
+  ],
+  "device": "NVIDIA GeForce RTX 5090",
+  "all_events_exact": true,
+  "peak_GiB": [
+    11.324355840682983,
+    10.555778741836548
+  ],
+  "blocks": {
+    "0": {
+      "wall_s": [
+        366.9709411635995,
+        336.93492171400067
+      ],
+      "go": {
+        "all_threshold_events_exact": true,
+        "voltage_mV": {
+          "n": 7000,
+          "changed": 0,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "events_m20": [
+          71,
+          71
+        ]
+      },
+      "gr": {
+        "all_threshold_events_exact": true,
+        "voltage_mV": {
+          "n": 5500,
+          "changed": 0,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "events_m20": [
+          0,
+          0
+        ]
+      }
+    },
+    "100": {
+      "wall_s": [
+        346.21610840782523,
+        264.9026584230014
+      ],
+      "go": {
+        "all_threshold_events_exact": true,
+        "voltage_mV": {
+          "n": 7000,
+          "changed": 1,
+          "max_abs": 4.76837158203125e-07,
+          "rms": 5.699294134780853e-09
+        },
+        "events_m20": [
+          15,
+          15
+        ]
+      },
+      "gr": {
+        "all_threshold_events_exact": true,
+        "voltage_mV": {
+          "n": 5500,
+          "changed": 0,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "events_m20": [
+          0,
+          0
+        ]
+      }
+    },
+    "200": {
+      "wall_s": [
+        346.025598410517,
+        264.87394575299913
+      ],
+      "go": {
+        "all_threshold_events_exact": true,
+        "voltage_mV": {
+          "n": 7000,
+          "changed": 0,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "events_m20": [
+          12,
+          12
+        ]
+      },
+      "gr": {
+        "all_threshold_events_exact": true,
+        "voltage_mV": {
+          "n": 5500,
+          "changed": 0,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "events_m20": [
+          0,
+          0
+        ]
+      }
+    },
+    "300": {
+      "wall_s": [
+        346.1422323323786,
+        264.8903206489995
+      ],
+      "go": {
+        "all_threshold_events_exact": true,
+        "voltage_mV": {
+          "n": 7000,
+          "changed": 0,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "events_m20": [
+          12,
+          12
+        ]
+      },
+      "gr": {
+        "all_threshold_events_exact": true,
+        "voltage_mV": {
+          "n": 5500,
+          "changed": 0,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "events_m20": [
+          0,
+          0
+        ]
+      }
+    },
+    "400": {
+      "wall_s": [
+        346.2153604775667,
+        264.92213656999957
+      ],
+      "go": {
+        "all_threshold_events_exact": true,
+        "voltage_mV": {
+          "n": 7000,
+          "changed": 0,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "events_m20": [
+          12,
+          12
+        ]
+      },
+      "gr": {
+        "all_threshold_events_exact": true,
+        "voltage_mV": {
+          "n": 5500,
+          "changed": 0,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "events_m20": [
+          0,
+          0
+        ]
+      }
+    },
+    "500": {
+      "wall_s": [
+        346.14436811581254,
+        264.87682384800064
+      ],
+      "go": {
+        "all_threshold_events_exact": true,
+        "voltage_mV": {
+          "n": 7000,
+          "changed": 0,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "events_m20": [
+          12,
+          12
+        ]
+      },
+      "gr": {
+        "all_threshold_events_exact": true,
+        "voltage_mV": {
+          "n": 5500,
+          "changed": 0,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "events_m20": [
+          0,
+          0
+        ]
+      }
+    },
+    "600": {
+      "wall_s": [
+        345.9892362989485,
+        264.80042937100006
+      ],
+      "go": {
+        "all_threshold_events_exact": true,
+        "voltage_mV": {
+          "n": 7000,
+          "changed": 1,
+          "max_abs": 9.5367431640625e-07,
+          "rms": 1.1398588269561707e-08
+        },
+        "events_m20": [
+          9,
+          9
+        ]
+      },
+      "gr": {
+        "all_threshold_events_exact": true,
+        "voltage_mV": {
+          "n": 5500,
+          "changed": 0,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "events_m20": [
+          0,
+          0
+        ]
+      }
+    },
+    "700": {
+      "wall_s": [
+        346.0972036719322,
+        264.8480162199994
+      ],
+      "go": {
+        "all_threshold_events_exact": true,
+        "voltage_mV": {
+          "n": 7000,
+          "changed": 1,
+          "max_abs": 3.814697265625e-06,
+          "rms": 4.559435307824683e-08
+        },
+        "events_m20": [
+          11,
+          11
+        ]
+      },
+      "gr": {
+        "all_threshold_events_exact": true,
+        "voltage_mV": {
+          "n": 5500,
+          "changed": 0,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "events_m20": [
+          0,
+          0
+        ]
+      }
+    },
+    "800": {
+      "wall_s": [
+        346.22474928572774,
+        264.9211389310003
+      ],
+      "go": {
+        "all_threshold_events_exact": true,
+        "voltage_mV": {
+          "n": 7000,
+          "changed": 5,
+          "max_abs": 3.814697265625e-06,
+          "rms": 7.999340514095675e-08
+        },
+        "events_m20": [
+          14,
+          14
+        ]
+      },
+      "gr": {
+        "all_threshold_events_exact": true,
+        "voltage_mV": {
+          "n": 5500,
+          "changed": 0,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "events_m20": [
+          0,
+          0
+        ]
+      }
+    },
+    "900": {
+      "wall_s": [
+        346.14338731765747,
+        264.88752674600255
+      ],
+      "go": {
+        "all_threshold_events_exact": true,
+        "voltage_mV": {
+          "n": 7000,
+          "changed": 5,
+          "max_abs": 3.814697265625e-06,
+          "rms": 1.019520728730867e-07
+        },
+        "events_m20": [
+          13,
+          13
+        ]
+      },
+      "gr": {
+        "all_threshold_events_exact": true,
+        "voltage_mV": {
+          "n": 5500,
+          "changed": 0,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "events_m20": [
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "max_mV": 3.814697265625e-06,
+  "steady_s_per_100ms": [
+    346.1331382575962,
+    264.88033294566696
+  ],
+  "speed_ratio": 1.3067528812288078,
+  "short_prelude_check": true
+}

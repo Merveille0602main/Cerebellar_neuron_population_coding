@@ -1,0 +1,196 @@
+{
+  "scope": "No per-kernel profile. Local GrC timing excludes all synapses and GoCs. The 5090 timing includes output, not only the GPU scan. Counts are not GPU time.",
+  "states": {
+    "GrC": 28615,
+    "PF_cv": 1430750,
+    "all_cv": 1853550,
+    "GrC_Markov_columns": {
+      "pf": 600,
+      "total": 752
+    },
+    "GrC_HH_gates": {
+      "pf": 200,
+      "total": 262
+    },
+    "PF_GoC_contacts": 63552
+  },
+  "calibrated_control": {
+    "source": "runs\\paired-verification-1218\\calibrated-v1-1218a\\control\\summary.json",
+    "sha256": "d1995949827b8021e3da49bc4d77c1f6e222e05bd24d5024e5e8892836f0f70b",
+    "device": "NVIDIA GeForce RTX 5090",
+    "ms_per_block": 100,
+    "steps_per_block": 4000,
+    "dt_ms": 0.025,
+    "whole_run_seconds": 27081.72336509126,
+    "all_block_seconds": 25642.362636381877,
+    "block_s_after_first": {
+      "n": 259,
+      "p10": 97.9052933736064,
+      "median": 98.08320755400928,
+      "p90": 98.9704579718411
+    },
+    "sensory_trial_total_s": {
+      "n": 10,
+      "p10": 1275.0005475675366,
+      "median": 1275.298643981012,
+      "p90": 1286.6759406145661
+    },
+    "late_no_drive": {
+      "block_seconds": {
+        "n": 10,
+        "p10": 98.0555082797102,
+        "median": 98.07283032649866,
+        "p90": 98.09559238999354
+      },
+      "GrC_soma_events": {
+        "n": 10,
+        "p10": 0.0,
+        "median": 0.0,
+        "p90": 0.0
+      },
+      "GoC_soma_events": {
+        "n": 10,
+        "p10": 13.8,
+        "median": 20.0,
+        "p90": 24.799999999999997
+      }
+    },
+    "rest_4Hz": {
+      "block_seconds": {
+        "n": 40,
+        "p10": 98.06072975599236,
+        "median": 98.0775245705081,
+        "p90": 98.1043238516082
+      },
+      "GrC_soma_events": {
+        "n": 40,
+        "p10": 1343.8,
+        "median": 2445.0,
+        "p90": 3740.0000000000005
+      },
+      "GoC_soma_events": {
+        "n": 40,
+        "p10": 105.9,
+        "median": 133.0,
+        "p90": 163.3
+      }
+    },
+    "before_burst": {
+      "block_seconds": {
+        "n": 10,
+        "p10": 98.07432597120642,
+        "median": 98.08491330700053,
+        "p90": 98.96300739105791
+      },
+      "GrC_soma_events": {
+        "n": 10,
+        "p10": 1946.8,
+        "median": 2750.0,
+        "p90": 3338.5
+      },
+      "GoC_soma_events": {
+        "n": 10,
+        "p10": 131.3,
+        "median": 150.5,
+        "p90": 177.29999999999998
+      }
+    },
+    "burst": {
+      "block_seconds": {
+        "n": 10,
+        "p10": 98.05387372519472,
+        "median": 98.06674347449734,
+        "p90": 99.32041178848594
+      },
+      "GrC_soma_events": {
+        "n": 10,
+        "p10": 5704.5,
+        "median": 7185.5,
+        "p90": 8563.6
+      },
+      "GoC_soma_events": {
+        "n": 10,
+        "p10": 155.7,
+        "median": 183.5,
+        "p90": 207.8
+      }
+    },
+    "paired_change_pct": {
+      "n": 10,
+      "p10": -0.03163190356743173,
+      "median": -0.02068401693877675,
+      "p90": 0.45594769048429246
+    }
+  },
+  "isolated_GrC": {
+    "taper27x12R5490": {
+      "cv": 53,
+      "PF_cv": 39,
+      "source": "benchmark",
+      "device": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "equivalent": false,
+      "paired_saved_pct": {
+        "n": 12,
+        "p10": 7.927070898179325,
+        "median": 16.5500027577363,
+        "p90": 22.34214458543663
+      }
+    },
+    "taper35x9R5177": {
+      "cv": 58,
+      "PF_cv": 44,
+      "source": "benchmark",
+      "device": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "equivalent": false,
+      "paired_saved_pct": {
+        "n": 12,
+        "p10": 7.30935120814488,
+        "median": 8.71914324619098,
+        "p90": 17.45286337256742
+      }
+    },
+    "taper37x9R6169": {
+      "cv": 60,
+      "PF_cv": 46,
+      "source": "benchmark_second",
+      "device": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "equivalent": false,
+      "paired_saved_pct": {
+        "n": 16,
+        "p10": -1.5953058188286184,
+        "median": 1.9382102302206716,
+        "p90": 2.618471701625941
+      }
+    },
+    "taper41x6R5691": {
+      "cv": 61,
+      "PF_cv": 47,
+      "source": "benchmark_second",
+      "device": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "equivalent": true,
+      "paired_saved_pct": {
+        "n": 16,
+        "p10": 0.8838536064671776,
+        "median": 2.8853465541653467,
+        "p90": 3.2899279751838706
+      }
+    },
+    "taper45x4R7500": {
+      "cv": 63,
+      "PF_cv": 49,
+      "source": "benchmark_second",
+      "device": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "equivalent": true,
+      "paired_saved_pct": {
+        "n": 16,
+        "p10": -0.4724844869037237,
+        "median": -0.0604778975828002,
+        "p90": 0.4312490991126128
+      }
+    }
+  },
+  "earlier_full_v2_5090_s_per_100ms": [
+    342.45818652398884,
+    268.519968356999
+  ]
+}

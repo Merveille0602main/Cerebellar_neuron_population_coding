@@ -1,0 +1,128 @@
+{
+  "sha256": "b7c70b36033ef1c925741087b0934eebe63786e33d00ebf5f42fa10292279b9c",
+  "scope": "One row per transition, zero-based step index. Event flag at the end of the step for crossings and the start of the step for receptor delivery. Columns follow the paired run. Negative 20 and 0 mV soma thresholds stored separately. No continuous voltage inference.",
+  "shape": {
+    "grc": [
+      3063
+    ],
+    "core": [
+      128
+    ],
+    "out": [
+      2935
+    ],
+    "site_index": [
+      9160
+    ],
+    "site_go": [
+      2625
+    ],
+    "site_cv": [
+      2625
+    ],
+    "site_branch": [
+      2625
+    ],
+    "edge": [
+      9160
+    ],
+    "dt": [],
+    "ms": [],
+    "control_ascending_axon_to_golgi": [
+      1600,
+      119
+    ],
+    "control_parallel_fiber_to_golgi": [
+      1600,
+      288
+    ],
+    "control_terminal": [
+      1600,
+      2625
+    ],
+    "control_payload": [
+      1600,
+      9160
+    ],
+    "control_soma_-20": [
+      1600,
+      3063
+    ],
+    "control_soma_0": [
+      1600,
+      3063
+    ],
+    "control_golgi_-20": [
+      1600,
+      70
+    ],
+    "control_golgi_0": [
+      1600,
+      70
+    ],
+    "exact_ascending_axon_to_golgi": [
+      1600,
+      119
+    ],
+    "exact_parallel_fiber_to_golgi": [
+      1600,
+      288
+    ],
+    "exact_terminal": [
+      1600,
+      2625
+    ],
+    "exact_payload": [
+      1600,
+      9160
+    ],
+    "exact_soma_-20": [
+      1600,
+      3063
+    ],
+    "exact_soma_0": [
+      1600,
+      3063
+    ],
+    "exact_golgi_-20": [
+      1600,
+      70
+    ],
+    "exact_golgi_0": [
+      1600,
+      70
+    ],
+    "quad_ascending_axon_to_golgi": [
+      1600,
+      119
+    ],
+    "quad_parallel_fiber_to_golgi": [
+      1600,
+      288
+    ],
+    "quad_terminal": [
+      1600,
+      2625
+    ],
+    "quad_payload": [
+      1600,
+      9160
+    ],
+    "quad_soma_-20": [
+      1600,
+      3063
+    ],
+    "quad_soma_0": [
+      1600,
+      3063
+    ],
+    "quad_golgi_-20": [
+      1600,
+      70
+    ],
+    "quad_golgi_0": [
+      1600,
+      70
+    ]
+  }
+}

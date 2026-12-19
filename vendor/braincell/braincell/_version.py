@@ -14,6 +14,5 @@
 # ==============================================================================
 
 
-# Reproduction distribution built from the project's bundled runtime.
-__version__ = "0.1.0+reproduction.1"
+__version__ = "0.2.0+reproduction.1"
 __version_info__ = tuple(map(int, __version__.split("+", 1)[0].split(".")))

@@ -1,0 +1,296 @@
+{
+  "purpose": "Open-loop load calibration using dev, independent challenge replay only. These voltage-driven references do not validate closed-loop dynamics.",
+  "convention": "V_mV is the retained midpoint. I_pA is g_nS times proximal minus distal mV, positive into the discarded tail. It includes both symmetric arms. The shared half of the ascending axon is counted once.",
+  "sampling": "Arrays use [time, case, keep index]. Row 0 is initial. Subsequent rows use simultaneous post-step voltages. No lag, clipping or resampling. Storage conversion is applied only after current calculation in float64.",
+  "dt_ms": 0.025,
+  "threshold_mV": -20.0,
+  "keep": [
+    0,
+    3,
+    6,
+    9,
+    13
+  ],
+  "braincell_static_operator": {
+    "version": "0.2.0+reproduction.1",
+    "n_cv": 64,
+    "forward_nS": [
+      2.437442576061047,
+      1.7671458676442588,
+      1.7671458676442588,
+      1.7671458676442588,
+      1.7671458676442588,
+      1.7671458676442588,
+      1.7671458676442588,
+      1.7671458676442588,
+      1.7671458676442588,
+      1.7671458676442588,
+      1.7671458676442588,
+      1.7671458676442588,
+      1.7671458676442588,
+      1.7671458676442588
+    ],
+    "reverse_nS": [
+      2.437442576061047,
+      1.7671458676442588,
+      1.7671458676442588,
+      1.7671458676442588,
+      1.7671458676442588,
+      1.7671458676442588,
+      1.7671458676442588,
+      1.7671458676442588,
+      1.7671458676442588,
+      1.7671458676442588,
+      1.7671458676442588,
+      1.7671458676442588,
+      1.7671458676442588,
+      1.7671458676442588
+    ],
+    "max_abs_error_nS": 8.881784197001252e-16
+  },
+  "ports": [
+    {
+      "keep": 0,
+      "upstream": "aa117",
+      "downstream": "pf10",
+      "upstream_half_Mohm": 127.3239544735163,
+      "downstream_half_Mohm": 282.9421210522584,
+      "g_nS": 2.4374425760610463
+    },
+    {
+      "keep": 1,
+      "upstream": "pf10",
+      "downstream": "pf30",
+      "upstream_half_Mohm": 282.9421210522584,
+      "downstream_half_Mohm": 282.9421210522584,
+      "g_nS": 1.7671458676442584
+    },
+    {
+      "keep": 2,
+      "upstream": "pf30",
+      "downstream": "pf50",
+      "upstream_half_Mohm": 282.9421210522584,
+      "downstream_half_Mohm": 282.9421210522584,
+      "g_nS": 1.7671458676442584
+    },
+    {
+      "keep": 3,
+      "upstream": "pf50",
+      "downstream": "pf70",
+      "upstream_half_Mohm": 282.9421210522584,
+      "downstream_half_Mohm": 282.9421210522584,
+      "g_nS": 1.7671458676442584
+    },
+    {
+      "keep": 4,
+      "upstream": "pf70",
+      "downstream": "pf90",
+      "upstream_half_Mohm": 282.9421210522584,
+      "downstream_half_Mohm": 282.9421210522584,
+      "g_nS": 1.7671458676442584
+    },
+    {
+      "keep": 5,
+      "upstream": "pf90",
+      "downstream": "pf110",
+      "upstream_half_Mohm": 282.9421210522584,
+      "downstream_half_Mohm": 282.9421210522584,
+      "g_nS": 1.7671458676442584
+    },
+    {
+      "keep": 6,
+      "upstream": "pf110",
+      "downstream": "pf130",
+      "upstream_half_Mohm": 282.9421210522584,
+      "downstream_half_Mohm": 282.9421210522584,
+      "g_nS": 1.7671458676442584
+    },
+    {
+      "keep": 7,
+      "upstream": "pf130",
+      "downstream": "pf150",
+      "upstream_half_Mohm": 282.9421210522584,
+      "downstream_half_Mohm": 282.9421210522584,
+      "g_nS": 1.7671458676442584
+    },
+    {
+      "keep": 8,
+      "upstream": "pf150",
+      "downstream": "pf170",
+      "upstream_half_Mohm": 282.9421210522584,
+      "downstream_half_Mohm": 282.9421210522584,
+      "g_nS": 1.7671458676442584
+    },
+    {
+      "keep": 9,
+      "upstream": "pf170",
+      "downstream": "pf190",
+      "upstream_half_Mohm": 282.9421210522584,
+      "downstream_half_Mohm": 282.9421210522584,
+      "g_nS": 1.7671458676442584
+    },
+    {
+      "keep": 10,
+      "upstream": "pf190",
+      "downstream": "pf210",
+      "upstream_half_Mohm": 282.9421210522584,
+      "downstream_half_Mohm": 282.9421210522584,
+      "g_nS": 1.7671458676442584
+    },
+    {
+      "keep": 11,
+      "upstream": "pf210",
+      "downstream": "pf230",
+      "upstream_half_Mohm": 282.9421210522584,
+      "downstream_half_Mohm": 282.9421210522584,
+      "g_nS": 1.7671458676442584
+    },
+    {
+      "keep": 12,
+      "upstream": "pf230",
+      "downstream": "pf250",
+      "upstream_half_Mohm": 282.9421210522584,
+      "downstream_half_Mohm": 282.9421210522584,
+      "g_nS": 1.7671458676442584
+    },
+    {
+      "keep": 13,
+      "upstream": "pf250",
+      "downstream": "pf270",
+      "upstream_half_Mohm": 282.9421210522584,
+      "downstream_half_Mohm": 282.9421210522584,
+      "g_nS": 1.7671458676442584
+    }
+  ],
+  "script_sha256": "1759ff68f21c9cf61c1653f40ebc62005d3235df409045b82bc26a8aae1eb709",
+  "geometry_sha256": "df1783b88572917bb9dfffbc92b7c06a9aaba2687434ba58d5cc1536d9857518",
+  "event_archive_sha256": "f8a54e06213a0a325202273faf6c01f0b8a1ea683a16100a220a9b54c6cfb9f9",
+  "banks": {
+    "dev": {
+      "bank": "dev",
+      "dtype": "float32",
+      "shape": [
+        4801,
+        25,
+        5
+      ],
+      "bytes": 3440874,
+      "sha256": "c33d09ca862a9495a562662a8475343cc37d830adab7ce4df995c878494d5f5e",
+      "raw_sha256": "87bb66d6c8caa8692671ff31dd5475abd597857e01ceae77d30b873fd0fa3b46",
+      "input_sha256": "cc0ff4dff08efbcc9fe8564099be9399f6e83e4dc1d0d53c6b38c9bbe76dea64",
+      "device": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "source_sha256": {
+        "validate_gpu.py": "0edde123f224df525ace8c857ade1aebfdfd32167014b5aae21665cb017b2bbf",
+        "simulate_trial.py": "62ab4d14acf863d41187cf9415d5d2814cf86308fadf143d5011c5af0d41d5d3",
+        "reduced.py": "2e409a227537c2a27d626e4ff8ceb0e4d80ad367f207a38205b714ccd3ee7bd6",
+        "archive_cases.py": "c559c6317bb0e6ced34dab3f04e3116323a321d59d76f981144fcba9080d4c82",
+        "challenges.py": "57ddce29cefeed67831d6b9f7ad54a5f0c404fc999f2d8d6c3333eb32f17cb2a",
+        "dbbs_candidate.py": "7a8d4adf52c2b6bb88e6da13f7e10c4363c99bed7309d7e43d1c42ba67ffe201",
+        "model_v1.py": "23c3dfce06c55301497c3c0ced42609fb2c9dfb9c8e39d65b313af76ce34f8d6",
+        "tree_kernel.cu": "53d7423f61642c59b9e2bfbf0778489091f5f78b917185bd334c21585525dc15",
+        "paper_granule_cell.py": "a7589ab3a9ddefb46de7756f672fa884bad3556cead66c9c83f1ed200b37cdc0",
+        "paper_synapses.py": "d2304b1f22023a960d2ae58f0f35c4310a08c2ae1632af05807c81383eb9f00c"
+      },
+      "previous_reference": {
+        "cases_sites": 525,
+        "events": 1809,
+        "mismatched_ticks": 0
+      },
+      "max_half_current_residual_pA": 1.7319479184152442e-13,
+      "min_pA": [
+        0.0,
+        -22.568097490326146,
+        -24.541659027545496,
+        -24.732542266831523,
+        -24.87509739685614
+      ],
+      "max_pA": [
+        117.02824558601606,
+        83.2136674623132,
+        81.92630244909382,
+        82.23775481496962,
+        82.60534872887443
+      ],
+      "rms_pA": [
+        7.784821547611049,
+        5.669208959570732,
+        5.863717287479741,
+        5.955064309302846,
+        6.019963257819715
+      ],
+      "step10pA_first_upcrossing_pA": [
+        87.24598648383778,
+        52.59101084906542,
+        50.07806023822041,
+        58.52596508718493,
+        67.45401233378811
+      ],
+      "storage_max_error_mV": 3.814692277614995e-06,
+      "storage_max_error_pA": 3.8146385463733168e-06,
+      "storage_port_threshold_tick_changes": 0
+    },
+    "challenge": {
+      "bank": "challenge",
+      "dtype": "float32",
+      "shape": [
+        9601,
+        60,
+        5
+      ],
+      "bytes": 16870261,
+      "sha256": "5c265bd7ee8f16a5607e02dc59343865764353f7336a016b361a17574f7024d8",
+      "raw_sha256": "fb7cab394a98f6b8b5bc1e6b20b18b00037be25f22abaa01e6d7e8f000040f7a",
+      "input_sha256": "16e5ce6044abd566f810ccbde3574196ff27d579ff1c2c0e258e4597c7feec56",
+      "device": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "source_sha256": {
+        "validate_gpu.py": "0edde123f224df525ace8c857ade1aebfdfd32167014b5aae21665cb017b2bbf",
+        "simulate_trial.py": "62ab4d14acf863d41187cf9415d5d2814cf86308fadf143d5011c5af0d41d5d3",
+        "reduced.py": "2e409a227537c2a27d626e4ff8ceb0e4d80ad367f207a38205b714ccd3ee7bd6",
+        "archive_cases.py": "c559c6317bb0e6ced34dab3f04e3116323a321d59d76f981144fcba9080d4c82",
+        "challenges.py": "57ddce29cefeed67831d6b9f7ad54a5f0c404fc999f2d8d6c3333eb32f17cb2a",
+        "dbbs_candidate.py": "7a8d4adf52c2b6bb88e6da13f7e10c4363c99bed7309d7e43d1c42ba67ffe201",
+        "model_v1.py": "23c3dfce06c55301497c3c0ced42609fb2c9dfb9c8e39d65b313af76ce34f8d6",
+        "tree_kernel.cu": "53d7423f61642c59b9e2bfbf0778489091f5f78b917185bd334c21585525dc15",
+        "paper_granule_cell.py": "a7589ab3a9ddefb46de7756f672fa884bad3556cead66c9c83f1ed200b37cdc0",
+        "paper_synapses.py": "d2304b1f22023a960d2ae58f0f35c4310a08c2ae1632af05807c81383eb9f00c"
+      },
+      "previous_reference": {
+        "cases_sites": 1260,
+        "events": 7811,
+        "mismatched_ticks": 0
+      },
+      "max_half_current_residual_pA": 1.758593271006248e-13,
+      "min_pA": [
+        -2.9683707195545317,
+        -22.51433984186821,
+        -24.42971822937908,
+        -24.690197107475477,
+        -24.8562144746235
+      ],
+      "max_pA": [
+        113.582052104728,
+        82.5253929709478,
+        81.59559431141012,
+        82.10028461486289,
+        82.52968948414191
+      ],
+      "rms_pA": [
+        7.289286365446975,
+        5.30474956920206,
+        5.489064979486739,
+        5.580922370765196,
+        5.65301499061477
+      ],
+      "step10pA_first_upcrossing_pA": [
+        59.230197543136775,
+        53.81897024496883,
+        50.407673016086754,
+        57.56237641014992,
+        64.59371894419931
+      ],
+      "storage_max_error_mV": 3.8146971377273076e-06,
+      "storage_max_error_pA": 3.8143691654113354e-06,
+      "storage_port_threshold_tick_changes": 0
+    }
+  }
+}

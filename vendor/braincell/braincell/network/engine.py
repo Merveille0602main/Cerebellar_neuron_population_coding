@@ -17,6 +17,7 @@
 
 from __future__ import annotations
 
+import contextlib
 from dataclasses import dataclass
 
 import brainstate
@@ -24,13 +25,14 @@ import brainunit as u
 import jax
 import numpy as np
 
-from braincell._multi_compartment.run import _duration_steps, _recording_time_mask, _validate_time_quantity
+from braincell._misc import freeze_array, normalize_loop_outputs, scalar_decimal, validate_time_quantity
+from braincell._multi_compartment import probes as _probes
+from braincell._multi_compartment.run import _duration_steps, _recording_time_mask
 from braincell._multi_compartment.synapses import SynapseView
-from braincell.connection import NetworkConnections, PairingSpec, _UNSET, _connect_with_pairing_seed
-from braincell.recording import EventSeries, SampleBlock
+from .connection import NetworkConnections, PairingSpec, _UNSET, _connect_with_pairing_seed
+from .recording import EventSeries, SampleBlock
 
-from ._junctions import JunctionBatch, JunctionSolve
-from .core import NetworkRunResult, Population
+from .core import NetworkResult, Population
 from .delivery import (
     DeliveryBlock,
     advance_delivery_state,
@@ -44,7 +46,8 @@ from .delivery import (
     write_arrivals,
 )
 from .lowering import lower_direct_connections
-from braincell.mech import Junction, JunctionEndpoint, SynapseSpec
+from braincell.mech import Junction, JunctionEndpoint, Synapse
+from ._junctions import JunctionBatch, JunctionSolve
 
 
 @dataclass(frozen=True)
@@ -52,7 +55,6 @@ class _RunSetup:
     """Reusable topology/backend data for one ``Network.run`` configuration."""
 
     delivery_blocks: tuple[DeliveryBlock, ...]
-    delivery_backend: str
     delivery_ops: tuple
     ordered_population_names: tuple[str, ...]
     probe_names: dict[str, tuple[str, ...]]
@@ -73,20 +75,7 @@ class _CachedRunLoop:
 
 
 class Network:
-    """Named population network using existing Cell runtimes.
-
-    Parameters
-    ----------
-    name : str, optional
-        Name of the network.
-    seed : int, optional
-        Seed for sampled connection topologies.
-
-    Notes
-    -----
-    Active electrical contacts are solved implicitly with the cable voltages.
-    Participating cell populations must use the staggered solver.
-    """
+    """Named population network using existing ``Cell`` runtimes."""
 
     def __init__(self, name: str | None = None, *, seed: int = 0) -> None:
         if name is not None and (not isinstance(name, str) or not name):
@@ -96,8 +85,8 @@ class Network:
         self.name = name
         self.seed = int(seed)
         self.populations: dict[str, Population] = {}
-        self._topology_version = 0
         self._junctions: dict[str, JunctionBatch] = {}
+        self._topology_version = 0
         self._run_setup_cache: dict[tuple, _RunSetup] = {}
         self._network_run_loop_cache: dict[tuple, _CachedRunLoop] = {}
         self._delivery_state_cache: dict[tuple, object] = {}
@@ -106,10 +95,30 @@ class Network:
         self._cell_lifecycle_active = False
         self._initialized = False
         self._source_current_time = 0.0 * u.ms
+        from braincell.trainable._network import NetworkTrainables
+
+        self.trainables = NetworkTrainables(self)
+        self._prepared_run = None
 
     def _raise_if_initialized(self, action: str) -> None:
         if self._initialized:
             raise RuntimeError(f"Cannot {action} after Network initialization.")
+
+    @contextlib.contextmanager
+    def _cell_lifecycle(self):
+        """Mark the network as driving its cells' init/reset transitions.
+
+        ``Cell`` consults ``_cell_lifecycle_active`` to tell a network-driven
+        transition from a user calling ``cell.init_state()`` directly
+        (``_multi_compartment/cell.py:862``, ``:888``). Both
+        :meth:`init_state` and :meth:`reset_state` need the flag cleared even
+        when a cell raises, so the ``try``/``finally`` lives here once.
+        """
+        self._cell_lifecycle_active = True
+        try:
+            yield
+        finally:
+            self._cell_lifecycle_active = False
 
     def _mark_topology_changed(self) -> None:
         self._topology_version += 1
@@ -172,7 +181,7 @@ class Network:
             Resolved Network-owned population.
         """
         self._raise_if_initialized("add a population")
-        from braincell.event import EventSource
+        from .event import EventSource
 
         if callable(model) and not isinstance(model, EventSource) and not hasattr(model, "pop_size"):
             model = model()
@@ -182,10 +191,6 @@ class Network:
         if any(existing.model is model for existing in self.populations.values()):
             raise ValueError("The same model object cannot be registered as more than one Network population.")
         if population.kind == "cell":
-            if model.trainables.bindings():
-                raise NotImplementedError(
-                    "Network aggregation of trainable Cell parameters is deferred; add an unbound Cell."
-                )
             model._bind_network_owner(self)
         elif population.kind == "netstim":
             model._bind_network_seed(self.seed, population.name)
@@ -194,29 +199,14 @@ class Network:
         return population
 
     def connect_junction(self, name: str, *, endpoint: JunctionEndpoint, junction: Junction) -> None:
-        """Register a batch of bidirectional gap-junction contacts.
-
-        Parameters
-        ----------
-        name : str
-            Unique junction batch name in this network.
-        endpoint : JunctionEndpoint
-            First location and population member for each physical contact.
-        junction : Junction
-            Conductance and partner endpoint aligned with the first endpoint.
-
-        Notes
-        -----
-        Each row is one bidirectional contact. Multiple contacts between the
-        same two locations add their conductances.
-        """
+        """Register ordered pairs of endpoints with symmetric electrical conductance."""
         self._raise_if_initialized("add a junction")
         if not isinstance(name, str) or not name or name in self._junctions:
-            raise ValueError("Junction names must be non-empty and unique in the network.")
+            raise ValueError("Junction names must be unique non-empty strings.")
         if not isinstance(endpoint, JunctionEndpoint) or not isinstance(junction, Junction):
-            raise TypeError("A junction connection requires a JunctionEndpoint and Junction.")
+            raise TypeError("Expected a JunctionEndpoint and a Junction.")
         if junction.partner is None:
-            raise ValueError("A connected Junction requires a partner endpoint.")
+            raise ValueError("A network Junction requires a partner endpoint.")
         left = self._require_registered_cell(endpoint.cell, role="junction endpoint")
         right = self._require_registered_cell(junction.partner.cell, role="junction partner")
         self._junctions[name] = JunctionBatch.create(left, right, endpoint, junction)
@@ -242,14 +232,14 @@ class Network:
             Connection name, unique within the target Cell.
         source : Population, EventSource, or EventSourceView
             Registered event source or a selected source view.
-        synapse : SynapseView or SynapseSpec
+        synapse : SynapseView or Synapse
             Existing logical synapses, or one declaration to place before
             connecting.
         target : Population or CellView, optional
-            Registered Cell target. Required with a ``SynapseSpec`` and
+            Registered Cell target. Required with a ``Synapse`` and
             forbidden with an existing ``SynapseView``.
         locations : LocsetExpr, LocsetMask, LocsetBatch, or sequence, optional
-            Locations forwarded to ``target.place`` for a ``SynapseSpec``.
+            Locations forwarded to ``target.place`` for a ``Synapse``.
         pairing : PairingSpec, optional
             Endpoint sampling declaration. Supported only when ``synapse`` is
             an existing ``SynapseView``.
@@ -285,15 +275,15 @@ class Network:
             self._mark_topology_changed()
             return result
 
-        if not isinstance(synapse, SynapseSpec):
-            raise TypeError("Network.connect synapse must be a SynapseView or SynapseSpec.")
+        if not isinstance(synapse, Synapse):
+            raise TypeError("Network.connect synapse must be a SynapseView or Synapse.")
         if pairing is not None:
             raise TypeError("Network.connect pairing requires an existing SynapseView.")
         if target is None or locations is None:
-            raise TypeError("SynapseSpec connections require both target and locations.")
+            raise TypeError("Synapse connections require both target and locations.")
         target_scope, target_cell = self._resolve_registered_target(target)
         previous_rules = target_cell._place_rules
-        previous_origins = dict(target_cell._synapse_spec_origins)
+        previous_origins = dict(target_cell._synapse_origins)
         previous_ids = set(target_cell.synapses.id.tolist())
         try:
             target_scope.place(locations, synapse)
@@ -315,7 +305,7 @@ class Network:
             )
         except Exception:
             target_cell._place_rules = previous_rules
-            target_cell._synapse_spec_origins = previous_origins
+            target_cell._synapse_origins = previous_origins
             target_cell._invalidate_discretization_cache()
             raise
         self._commit_source_event_output_registration(source_population, pending_event_output)
@@ -342,20 +332,14 @@ class Network:
         cells are left unchanged because ``Cell.init_state`` itself is a
         one-shot declaration-to-runtime transition.
         """
-        if batch_size is not None:
-            raise NotImplementedError(
-                "Network batch execution is not implemented yet; use Cell batch execution for same-topology batches."
-            )
-        self._validate_direct_source_ownership()
+        _reject_batch_size(batch_size)
         if self._initialized:
             return self
-        self._cell_lifecycle_active = True
-        try:
+        self._validate_direct_source_ownership()
+        with self._cell_lifecycle():
             for population in self._cell_populations().values():
                 if not getattr(population.cell, "_initialized", False):
-                    population.cell.init_state(batch_size=batch_size)
-        finally:
-            self._cell_lifecycle_active = False
+                    population.cell.init_state()
         self._initialized = True
         return self
 
@@ -379,10 +363,7 @@ class Network:
         ``Cell.reset()``, which would tear down runtime objects and return the
         cell to the declaration phase.
         """
-        if batch_size is not None:
-            raise NotImplementedError(
-                "Network batch execution is not implemented yet; use Cell batch execution for same-topology batches."
-            )
+        _reject_batch_size(batch_size)
         uninitialized = [
             name
             for name, population in self._cell_populations().items()
@@ -393,12 +374,9 @@ class Network:
                 "Network.reset_state() requires initialized population Cells; "
                 f"call Network.init_state() or Network.run() first (uninitialized={uninitialized!r})."
             )
-        self._cell_lifecycle_active = True
-        try:
+        with self._cell_lifecycle():
             for population in self._cell_populations().values():
-                population.cell.reset_state(batch_size=batch_size)
-        finally:
-            self._cell_lifecycle_active = False
+                population.cell.reset_state()
         for state in self._delivery_state_cache.values():
             _reset_delivery_state(state)
         self._source_current_time = 0.0 * u.ms
@@ -412,16 +390,17 @@ class Network:
         delay_quantization: str = "nearest",
         event_backend: str = "auto",
         brainevent_backend: str | None = "jax_raw",
-    ) -> NetworkRunResult:
+    ) -> NetworkResult:
         """Run the network for ``duration`` at fixed step ``dt``."""
-        _validate_time_quantity(dt, name="dt")
-        _validate_time_quantity(duration, name="duration")
+        validate_time_quantity(dt, name="dt", prefix="Network.run(...)")
+        validate_time_quantity(duration, name="duration", prefix="Network.run(...)")
         event_backend = normalize_event_backend(event_backend)
         if not self.populations:
             raise ValueError("Network.run(...) requires at least one population.")
         self.init_state()
         if not self._cell_populations():
             return self._run_scheduled_sources_only(dt=dt, duration=duration)
+        self.trainables.materialize()
         setup_key = self._run_setup_cache_key(
             dt=dt,
             delay_quantization=delay_quantization,
@@ -442,13 +421,10 @@ class Network:
             event_backend=event_backend,
             brainevent_backend=brainevent_backend,
         )
-        if setup.junction_solve is not None:
-            setup.junction_solve.prepare_voltages(self.populations)
         ordered_population_names = setup.ordered_population_names
         start_t = self._common_start_time(ordered_population_names)
         n_steps = _duration_steps(duration, dt)
         relative_times = u.math.arange(n_steps) * dt
-        times = start_t + relative_times
         probe_names = setup.probe_names
         n_trace = setup.n_trace
         n_recording = setup.n_recording
@@ -461,9 +437,11 @@ class Network:
         )
         times, samples_over_time = cached_loop.runner(start_t, relative_times)
 
-        samples_tuple = _normalize_scan_samples(
+        samples_tuple = normalize_loop_outputs(
             samples_over_time,
-            n_samples=n_recording + n_trace + n_event,
+            count=n_recording + n_trace + n_event,
+            prefix="Network.run(...)",
+            noun="scan outputs",
         )
         recording_values = samples_tuple[:n_recording]
         trace_values = samples_tuple[n_recording : n_recording + n_trace]
@@ -503,7 +481,7 @@ class Network:
             event_values=event_values,
         )
         self._source_current_time = stop_t
-        return NetworkRunResult(
+        return NetworkResult(
             time=times,
             traces=traces,
             samples=samples,
@@ -512,6 +490,78 @@ class Network:
             stop_time=stop_t,
             dt=dt,
         )
+
+    def prepare_run(self, *, dt, delay_quantization="nearest", event_backend="auto", brainevent_backend="jax_raw"):
+        """Prepare static routing and queues outside a differentiated rollout.
+
+        Parameters
+        ----------
+        dt : brainunit.Quantity
+            Fixed integration step.
+        delay_quantization : str, optional
+            Existing delay quantization policy; delays are never trainable.
+        event_backend : str, optional
+            Event delivery backend, as in :meth:`run`.
+        brainevent_backend : str or None, optional
+            Backend for the sparse event operator.
+
+        Returns
+        -------
+        Network
+            This initialized and prepared network.
+        """
+        validate_time_quantity(dt, name="dt", prefix="Network.prepare_run")
+        event_backend = normalize_event_backend(event_backend)
+        self.init_state()
+        if not self._cell_populations():
+            raise ValueError("Network.prepare_run requires at least one Cell population.")
+        key = self._run_setup_cache_key(
+            dt=dt,
+            delay_quantization=delay_quantization,
+            event_backend=event_backend,
+            brainevent_backend=brainevent_backend,
+        )
+        if self._runtime_config is not None and self._runtime_config != key[2:]:
+            raise RuntimeError("Network runtime configuration is fixed after the first run.")
+        self._runtime_config = key[2:]
+        setup = self._run_setup(
+            dt=dt,
+            delay_quantization=delay_quantization,
+            event_backend=event_backend,
+            brainevent_backend=brainevent_backend,
+        )
+        self._common_start_time(setup.ordered_population_names)
+        cached = self._network_run_loop(setup=setup, setup_key=key, dt=dt, n_steps=1)
+        self.trainables.materialize()
+        self._prepared_run = (setup, cached, dt)
+        return self
+
+    def update(self):
+        """Advance a prepared network by one differentiable time step.
+
+        Returns
+        -------
+        dict
+            Floating spike arrays keyed by Cell population name. Continuous
+            observations remain available on each Cell's runtime states.
+
+        Raises
+        ------
+        RuntimeError
+            If :meth:`prepare_run` has not been called outside tracing.
+
+        Notes
+        -----
+        Compose with ``brainstate.transform.for_loop`` or ``scan``. No event
+        tables or host-side recording conversions are built here.
+        """
+        if self._prepared_run is None:
+            raise RuntimeError("Call Network.prepare_run() before update().")
+        setup, cached, dt = self._prepared_run
+        self.trainables.materialize()
+        first = self.populations[setup.ordered_population_names[0]].cell
+        cached.runner(first.current_time, u.math.zeros((1,)) * dt)
+        return {name: self.populations[name].cell.spike.value for name in setup.ordered_population_names}
 
     def _run_setup(
         self,
@@ -537,23 +587,34 @@ class Network:
             delay_quantization=delay_quantization,
         )
         delivery_backend = resolve_event_backend(event_backend)
-        delivery_blocks = build_delivery_blocks(
-            blocks,
-            group_by_delay=delivery_backend == "brainevent",
-        )
-        delivery_ops = tuple(
-            make_delivery_op(
-                block,
-                pre_size=self.populations[block.source.pre_population].size,
-                post_size=self.populations[block.source.post_population].size,
-                backend=delivery_backend,
-                brainevent_backend=brainevent_backend,
+        grouped_by_delay = delivery_backend == "brainevent"
+        delivery_blocks = build_delivery_blocks(blocks, group_by_delay=grouped_by_delay)
+        # A delivery op is only ever indexed for a block with a scalar delay,
+        # which is exactly what grouping by delay produces. Without grouping
+        # every block carries a per-contact delay vector and the vector path
+        # in enqueue_future_events/apply_immediate_events runs instead -- so
+        # building the ops there would materialize two device index arrays per
+        # block, and close over the block, for something never called. The two
+        # cannot disagree: both read grouped_by_delay.
+        delivery_ops = (
+            tuple(
+                make_delivery_op(
+                    block,
+                    pre_size=self.populations[block.source.pre_population].size,
+                    backend=delivery_backend,
+                    brainevent_backend=brainevent_backend,
+                )
+                for block in delivery_blocks
             )
-            for block in delivery_blocks
+            if grouped_by_delay
+            else (None,) * len(delivery_blocks)
         )
         ordered_population_names = tuple(self._cell_populations())
+        # Read the probe keys without evaluating the probes: sample_probes()
+        # runs real gathers outside jit just to discard everything but the
+        # names. probe_names() reads the same ordering off the layouts.
         probe_names = {
-            name: tuple(sorted(population.cell.sample_probes()))
+            name: (() if population.cell._uses_reduction else tuple(sorted(_probes.probe_names(population.cell))))
             for name, population in self._cell_populations().items()
         }
         compiled_recordings = {
@@ -567,7 +628,6 @@ class Network:
             junction_solve.validate_solver(self.populations)
         setup = _RunSetup(
             delivery_blocks=delivery_blocks,
-            delivery_backend=delivery_backend,
             delivery_ops=delivery_ops,
             ordered_population_names=ordered_population_names,
             probe_names=probe_names,
@@ -589,9 +649,9 @@ class Network:
         event_backend: str,
         brainevent_backend: str | None,
     ) -> tuple:
-        dt_ms = float(np.asarray(dt.to_decimal(u.ms), dtype=float).reshape(()))
+        dt_ms = scalar_decimal(dt, u.ms)
         runtime_ids = tuple(
-            (name, id(population.cell.runtime), population.size)
+            (name, id(population.cell._event_runtime()), population.size)
             for name, population in self._cell_populations().items()
         )
         return (
@@ -611,6 +671,8 @@ class Network:
         dt,
         n_steps: int,
     ) -> _CachedRunLoop:
+        if setup.junction_solve is not None:
+            setup.junction_solve.prepare_voltages(self.populations)
         key = (
             setup_key,
             int(n_steps),
@@ -622,7 +684,6 @@ class Network:
             if delivery_state is None:
                 delivery_state = create_delivery_state(
                     setup.delivery_blocks,
-                    populations=self.populations,
                     delivery_ops=setup.delivery_ops,
                 )
                 self._delivery_state_cache[setup_key] = delivery_state
@@ -650,7 +711,6 @@ class Network:
         probe_names = setup.probe_names
         compiled_recordings = setup.compiled_recordings
         event_sources = setup.event_sources
-        junction_solve = setup.junction_solve
 
         def _run_loop(start_t, relative_times):
             times = start_t + relative_times
@@ -658,35 +718,38 @@ class Network:
 
                 def _step(t):
                     with brainstate.environ.context(t=t):
+                        with jax.named_scope("braincell:network_run:prepare_clamps"):
+                            for name in ordered_population_names:
+                                self.populations[name].cell._prepare_step_clamps(t=t, dt=dt)
                         with jax.named_scope("braincell:network_run:sample_recordings"):
-                            recording_snapshots = tuple(
-                                compiled.sample()
-                                for name in ordered_population_names
-                                for compiled in compiled_recordings[name]
+                            flat_recordings = tuple(
+                                compiled for name in ordered_population_names for compiled in compiled_recordings[name]
                             )
+                            pre_recording_snapshots = {
+                                index: compiled.sample()
+                                for index, compiled in enumerate(flat_recordings)
+                                if compiled.phase == "pre"
+                            }
                         with jax.named_scope("braincell:network_run:write_arrivals"):
-                            write_arrivals(
-                                delivery_blocks,
-                                delivery_state,
-                                populations=self.populations,
-                            )
+                            write_arrivals(delivery_state, populations=self.populations)
                         with jax.named_scope("braincell:network_run:prepare_inputs"):
                             for name in ordered_population_names:
                                 self.populations[name].cell._prepare_next_synapse_inputs()
                         with jax.named_scope("braincell:network_run:begin_cells"):
                             for name in ordered_population_names:
                                 self.populations[name].cell._begin_step()
-                        with jax.named_scope("braincell:network_run:solve_junction_voltages"):
-                            coupled_voltages = {}
-                            if junction_solve is not None:
-                                coupled_voltages = junction_solve.advance(self.populations, t, dt)
                         with jax.named_scope("braincell:network_run:update_cells"):
-                            for name in ordered_population_names:
-                                cell = self.populations[name].cell
-                                if name in coupled_voltages:
-                                    cell._update_dynamics(coupled_voltage=coupled_voltages[name])
-                                else:
-                                    cell._update_dynamics()
+                            with brainstate.environ.context(_braincell_step_clamps_prepared=True):
+                                coupled = {}
+                                if setup.junction_solve is not None:
+                                    with jax.named_scope("braincell:network_run:solve_junction_voltages"):
+                                        coupled = setup.junction_solve.advance(self.populations, t, dt)
+                                for name in ordered_population_names:
+                                    cell = self.populations[name].cell
+                                    if name in coupled:
+                                        cell._update_dynamics(coupled_point_voltage=coupled[name])
+                                    else:
+                                        cell._update_dynamics()
                         with jax.named_scope("braincell:network_run:apply_zero_delay_events"):
                             apply_immediate_events(
                                 delivery_blocks,
@@ -697,6 +760,11 @@ class Network:
                             snapshots = {
                                 name: self.populations[name].cell.sample_probes() for name in ordered_population_names
                             }
+                        with jax.named_scope("braincell:network_run:sample_outputs"):
+                            recording_snapshots = tuple(
+                                pre_recording_snapshots[index] if compiled.phase == "pre" else compiled.sample()
+                                for index, compiled in enumerate(flat_recordings)
+                            )
                         with jax.named_scope("braincell:network_run:record_events"):
                             events = tuple(
                                 view.owner.current_event_count(view.source_id)
@@ -704,11 +772,7 @@ class Network:
                                 for _, view in event_sources[name]
                             )
                         with jax.named_scope("braincell:network_run:enqueue_events"):
-                            enqueue_future_events(
-                                delivery_blocks,
-                                delivery_state,
-                                populations=self.populations,
-                            )
+                            enqueue_future_events(delivery_blocks, delivery_state)
                         with jax.named_scope("braincell:network_run:advance_delivery"):
                             advance_delivery_state(delivery_state)
                         with jax.named_scope("braincell:network_run:pack_traces"):
@@ -742,12 +806,6 @@ class Network:
     def _cell_populations(self) -> dict[str, Population]:
         return {name: population for name, population in self.populations.items() if population.kind == "cell"}
 
-    def _require_cell_population(self, name: str, action: str) -> Population:
-        population = self.populations[name]
-        if population.kind != "cell":
-            raise TypeError(f"Cannot {action}: population {name!r} owns {population.kind}, not a Cell.")
-        return population
-
     def _require_registered_cell(self, cell, *, role: str) -> Population:
         for population in self.populations.values():
             if population.kind == "cell" and population.cell is cell:
@@ -755,7 +813,7 @@ class Network:
         raise RuntimeError(f"Network.connect {role} is not registered in this Network.")
 
     def _require_registered_source(self, source) -> Population:
-        from braincell.event import EventSource, EventSourceView
+        from .event import EventSource, EventSourceView
 
         if isinstance(source, Population):
             registered = self.populations.get(source.name)
@@ -775,7 +833,7 @@ class Network:
     @staticmethod
     def _prepare_source_event_output_registration(source_population: Population, source):
         """Validate automatic publication of a live Cell event source."""
-        from braincell.event import EventSource, EventSourceView
+        from .event import EventSource, EventSourceView
 
         if isinstance(source, Population) or source_population.kind != "cell":
             return None
@@ -831,8 +889,8 @@ class Network:
         event_values,
     ) -> dict:
         events = {}
-        start_ms = float(np.asarray(start_t.to_decimal(u.ms)).reshape(()))
-        stop_ms = float(np.asarray(stop_t.to_decimal(u.ms)).reshape(()))
+        start_ms = scalar_decimal(start_t, u.ms)
+        stop_ms = scalar_decimal(stop_t, u.ms)
         event_index = 0
         for name, population in self.populations.items():
             if population.kind != "cell":
@@ -868,8 +926,8 @@ class Network:
                 )
         return events
 
-    def _run_scheduled_sources_only(self, *, dt, duration) -> NetworkRunResult:
-        dt_ms = float(np.asarray(dt.to_decimal(u.ms), dtype=float).reshape(()))
+    def _run_scheduled_sources_only(self, *, dt, duration) -> NetworkResult:
+        dt_ms = scalar_decimal(dt, u.ms)
         if self._scheduled_dt_ms is None:
             self._scheduled_dt_ms = dt_ms
         elif not np.isclose(self._scheduled_dt_ms, dt_ms):
@@ -886,7 +944,7 @@ class Network:
             event_values=(),
         )
         self._source_current_time = stop_t
-        return NetworkRunResult(
+        return NetworkResult(
             time=times,
             traces={},
             samples={},
@@ -894,6 +952,14 @@ class Network:
             start_time=start_t,
             stop_time=stop_t,
             dt=dt,
+        )
+
+
+def _reject_batch_size(batch_size) -> None:
+    """Reject the batch argument both lifecycle entry points still accept."""
+    if batch_size is not None:
+        raise NotImplementedError(
+            "Network batch execution is not implemented yet; use Cell batch execution for same-topology batches."
         )
 
 
@@ -911,22 +977,8 @@ def _event_source_metadata(population: str, port: str, view) -> dict:
             array = np.broadcast_to(array, (owner.size,))
         if array.shape[0] != owner.size:
             continue
-        selected = np.array(array[source_ids], copy=True)
-        selected.flags.writeable = False
-        metadata[name] = selected
+        metadata[name] = freeze_array(array[source_ids])
     return metadata
-
-
-def _normalize_scan_samples(values, *, n_samples: int) -> tuple:
-    if n_samples == 0:
-        return ()
-    if n_samples == 1:
-        return values if isinstance(values, tuple) else (values,)
-    if not isinstance(values, tuple):
-        raise TypeError(f"Network.run(...) expected {n_samples} scan outputs, got {type(values).__name__!s}.")
-    if len(values) != n_samples:
-        raise ValueError(f"Network.run(...) expected {n_samples} scan outputs, got {len(values)!r}.")
-    return values
 
 
 def _reset_delivery_state(state) -> None:

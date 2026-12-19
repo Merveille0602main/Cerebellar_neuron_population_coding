@@ -1,0 +1,286 @@
+{
+  "protocol": "Contact-weighted detector crossings. Add 1 ms and retain [0,18) ms. Independent deterministic AMPA replay only, not direct observations of release.",
+  "dt_ms": 0.05,
+  "threshold_tolerance": 1e-10,
+  "control_columns": [
+    "arrival_ms",
+    "u",
+    "available_after",
+    "new_release",
+    "y"
+  ],
+  "triplet_controls_by_isi_ms": {
+    "3": [
+      [
+        0.0,
+        0.3973048212003658,
+        0.6026951787996342,
+        0.3973048212003658,
+        0.3973048212003658
+      ],
+      [
+        3.0,
+        1.0925911189273567,
+        -0.055952041189707945,
+        0.6602437036935987,
+        1.0197399722817764
+      ],
+      [
+        6.0,
+        1.0202260320986005,
+        0.0009888095575002476,
+        -0.04987677496168401,
+        0.8728221086258195
+      ]
+    ],
+    "10": [
+      [
+        0.0,
+        0.3973048212003658,
+        0.6026951787996342,
+        0.3973048212003658,
+        0.3973048212003658
+      ],
+      [
+        10.0,
+        1.1378247455989874,
+        -0.0851880037725422,
+        0.7032773272994207,
+        0.9879586715314038
+      ],
+      [
+        20.0,
+        0.9702791392997407,
+        -0.0006777524842859206,
+        -0.022126179444913564,
+        0.685777142260223
+      ]
+    ]
+  },
+  "runs": {
+    "original": {
+      "traces_sha256": "6e63d03314fa459633d8a1ceb8e833681a4a01bb29d254e1dce8481ad4d7cd7c",
+      "pf": "two_arms",
+      "routes": {
+        "ascending_axon_to_golgi": {
+          "contacts": 37,
+          "crossings": 102,
+          "outside_window": 10,
+          "ignored_during_pulse": 0,
+          "accepted_events": 92,
+          "at_least_two": 37,
+          "at_least_three": 18,
+          "u_over_one": {
+            "contacts": 37,
+            "events": 50
+          },
+          "negative_available_after": {
+            "contacts": 37,
+            "events": 42
+          },
+          "negative_increment": {
+            "contacts": 18,
+            "events": 18
+          },
+          "max_u": 1.1028752124955645,
+          "min_available_after": -0.06236079293715339,
+          "min_increment": -0.04394337685536196,
+          "min_y": 0.3973048212003658
+        },
+        "parallel_fiber_to_golgi": {
+          "contacts": 97,
+          "crossings": 266,
+          "outside_window": 39,
+          "ignored_during_pulse": 0,
+          "accepted_events": 227,
+          "at_least_two": 97,
+          "at_least_three": 33,
+          "u_over_one": {
+            "contacts": 97,
+            "events": 125
+          },
+          "negative_available_after": {
+            "contacts": 97,
+            "events": 102
+          },
+          "negative_increment": {
+            "contacts": 33,
+            "events": 33
+          },
+          "max_u": 1.1065763110254556,
+          "min_available_after": -0.06469542418919563,
+          "min_increment": -0.046402368054347345,
+          "min_y": 0.3973048212003658
+        }
+      }
+    },
+    "fold": {
+      "traces_sha256": "d2a8b6bcd1934dc79b6d87410516155d3080a2a6bdb1999b6b69f7e626d29082",
+      "pf": "symmetric_fold",
+      "routes": {
+        "ascending_axon_to_golgi": {
+          "contacts": 37,
+          "crossings": 102,
+          "outside_window": 10,
+          "ignored_during_pulse": 0,
+          "accepted_events": 92,
+          "at_least_two": 37,
+          "at_least_three": 18,
+          "u_over_one": {
+            "contacts": 37,
+            "events": 50
+          },
+          "negative_available_after": {
+            "contacts": 37,
+            "events": 42
+          },
+          "negative_increment": {
+            "contacts": 18,
+            "events": 18
+          },
+          "max_u": 1.1028752124955645,
+          "min_available_after": -0.06236079293715339,
+          "min_increment": -0.04394337685536196,
+          "min_y": 0.3973048212003658
+        },
+        "parallel_fiber_to_golgi": {
+          "contacts": 97,
+          "crossings": 266,
+          "outside_window": 39,
+          "ignored_during_pulse": 0,
+          "accepted_events": 227,
+          "at_least_two": 97,
+          "at_least_three": 33,
+          "u_over_one": {
+            "contacts": 97,
+            "events": 125
+          },
+          "negative_available_after": {
+            "contacts": 97,
+            "events": 102
+          },
+          "negative_increment": {
+            "contacts": 33,
+            "events": 33
+          },
+          "max_u": 1.1065763110254556,
+          "min_available_after": -0.06469542418919563,
+          "min_increment": -0.046402368054347345,
+          "min_y": 0.3973048212003658
+        }
+      }
+    },
+    "optimized-reference": {
+      "traces_sha256": "cae461121a7dffae0dd1803e8dc55a9cdbfc5c827b92cf39ef831c27c71cd60a",
+      "pf": "two_arms",
+      "routes": {
+        "ascending_axon_to_golgi": {
+          "contacts": 37,
+          "crossings": 102,
+          "outside_window": 10,
+          "ignored_during_pulse": 0,
+          "accepted_events": 92,
+          "at_least_two": 37,
+          "at_least_three": 18,
+          "u_over_one": {
+            "contacts": 37,
+            "events": 50
+          },
+          "negative_available_after": {
+            "contacts": 37,
+            "events": 42
+          },
+          "negative_increment": {
+            "contacts": 18,
+            "events": 18
+          },
+          "max_u": 1.1028752124955645,
+          "min_available_after": -0.06236079293715339,
+          "min_increment": -0.04394337685536196,
+          "min_y": 0.3973048212003658
+        },
+        "parallel_fiber_to_golgi": {
+          "contacts": 97,
+          "crossings": 266,
+          "outside_window": 39,
+          "ignored_during_pulse": 0,
+          "accepted_events": 227,
+          "at_least_two": 97,
+          "at_least_three": 33,
+          "u_over_one": {
+            "contacts": 97,
+            "events": 125
+          },
+          "negative_available_after": {
+            "contacts": 97,
+            "events": 102
+          },
+          "negative_increment": {
+            "contacts": 33,
+            "events": 33
+          },
+          "max_u": 1.1065763110254556,
+          "min_available_after": -0.06469542418919563,
+          "min_increment": -0.046402368054347345,
+          "min_y": 0.3973048212003658
+        }
+      }
+    },
+    "local": {
+      "traces_sha256": "5db4847b172f68ed52d53038fbdd1c14b096f18017bfa7c6de55ae568f849205",
+      "pf": "symmetric_fold",
+      "routes": {
+        "ascending_axon_to_golgi": {
+          "contacts": 2504,
+          "crossings": 5181,
+          "outside_window": 124,
+          "ignored_during_pulse": 0,
+          "accepted_events": 5057,
+          "at_least_two": 2504,
+          "at_least_three": 49,
+          "u_over_one": {
+            "contacts": 2504,
+            "events": 2518
+          },
+          "negative_available_after": {
+            "contacts": 2504,
+            "events": 2539
+          },
+          "negative_increment": {
+            "contacts": 49,
+            "events": 49
+          },
+          "max_u": 1.1065763110254556,
+          "min_available_after": -0.06469542418919563,
+          "min_increment": -0.04558543855998685,
+          "min_y": 0.3973048212003658
+        },
+        "parallel_fiber_to_golgi": {
+          "contacts": 7109,
+          "crossings": 14651,
+          "outside_window": 305,
+          "ignored_during_pulse": 0,
+          "accepted_events": 14346,
+          "at_least_two": 7109,
+          "at_least_three": 128,
+          "u_over_one": {
+            "contacts": 7109,
+            "events": 7141
+          },
+          "negative_available_after": {
+            "contacts": 7109,
+            "events": 7205
+          },
+          "negative_increment": {
+            "contacts": 128,
+            "events": 128
+          },
+          "max_u": 1.108245291814844,
+          "min_available_after": -0.06575357974283105,
+          "min_increment": -0.04745371819408086,
+          "min_y": 0.3973048212003658
+        }
+      }
+    }
+  }
+}

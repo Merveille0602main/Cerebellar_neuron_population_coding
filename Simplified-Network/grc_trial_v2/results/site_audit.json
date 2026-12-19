@@ -1,0 +1,251 @@
+{
+  "scope": "Open-loop GrC outputs. A common chemical delay cancels in differences. No presynaptic peak to release-amplitude transfer or GoC response inferred.",
+  "template": "taper41x6R5691",
+  "site_checks": {
+    "ascending_axon_to_golgi": {
+      "unique_pairs": 22431,
+      "multiple_GoC_targets": 5599,
+      "multiple_source_segments": 4977,
+      "multiple_detector_positions": 0
+    },
+    "parallel_fiber_to_golgi": {
+      "unique_pairs": 63552,
+      "multiple_GoC_targets": 17781,
+      "multiple_source_segments": 17050,
+      "multiple_detector_positions": 16626
+    },
+    "golgi_to_granule": {
+      "contacts": 96887,
+      "postsynaptic_segments": 4,
+      "cv_ids": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "targets_with_multiple_GoC": 24705,
+      "duplicated_postsynaptic_claws": 0
+    }
+  },
+  "baseline_midpoint_checks": {
+    "ascending_axon_to_golgi": {
+      "rows": 22431,
+      "same_cv": 4200,
+      "fraction": 0.18724087200748962,
+      "midpoint_detector_cvs_per_template": 1,
+      "segment_matched_cvs_per_template": 7
+    },
+    "parallel_fiber_to_golgi": {
+      "rows": 63552,
+      "same_cv": 63552,
+      "fraction": 1.0,
+      "midpoint_detector_cvs_per_template": 13,
+      "segment_matched_cvs_per_template": 13
+    },
+    "golgi_to_granule": {
+      "rows": 96887,
+      "same_cv": 65392,
+      "fraction": 0.6749305892431389,
+      "midpoint_detector_cvs_per_template": 75,
+      "segment_matched_cvs_per_template": 109,
+      "zero_length_bsb_rows": 43
+    },
+    "golgi_to_golgi": {
+      "rows": 181476,
+      "same_cv": 111238,
+      "fraction": 0.6129625956049285,
+      "midpoint_detector_cvs_per_template": 75,
+      "segment_matched_cvs_per_template": 109,
+      "zero_length_bsb_rows": 21
+    }
+  },
+  "quantiles": "minimum, median, maximum",
+  "examples": {
+    "0.025": {
+      "example_pairs": [
+        {
+          "GrC": 3083,
+          "GoC_near": 23,
+          "GoC_far": 66,
+          "PF_segment_ids": [
+            17,
+            18
+          ],
+          "arm_distances_um": [
+            90,
+            110
+          ],
+          "n_events": 20,
+          "reference_lag_ticks": [
+            3.0,
+            4.0,
+            5.0
+          ],
+          "reference_lag_ms": [
+            0.07500000000000001,
+            0.1,
+            0.125
+          ],
+          "reference_interpolated_ms": [
+            0.08907288209798025,
+            0.09137826149635941,
+            0.11052886315343358
+          ],
+          "trial_lag_ticks": [
+            3.0,
+            4.0,
+            5.0
+          ],
+          "trial_interpolated_ms": [
+            0.08908489597334324,
+            0.09137421299583082,
+            0.11052594099675161
+          ],
+          "max_abs_lag_change_ms": 0.00016448216763365053,
+          "number_of_changed_discrete_lags": 0
+        },
+        {
+          "GrC": 24861,
+          "GoC_near": 8,
+          "GoC_far": 6,
+          "PF_segment_ids": [
+            13,
+            19
+          ],
+          "arm_distances_um": [
+            10,
+            130
+          ],
+          "n_events": 53,
+          "reference_lag_ticks": [
+            21.0,
+            26.0,
+            30.0
+          ],
+          "reference_lag_ms": [
+            0.525,
+            0.65,
+            0.75
+          ],
+          "reference_interpolated_ms": [
+            0.5195486913308969,
+            0.6477147351572512,
+            0.7510861537351445
+          ],
+          "trial_lag_ticks": [
+            21.0,
+            26.0,
+            30.0
+          ],
+          "trial_interpolated_ms": [
+            0.5196716161390782,
+            0.647715530977166,
+            0.751087001889573
+          ],
+          "max_abs_lag_change_ms": 0.0001229248081813239,
+          "number_of_changed_discrete_lags": 0
+        }
+      ],
+      "all_distinct_distance_pairs": 28,
+      "pair_event_comparisons": 970,
+      "nonzero_reference_lags": 970,
+      "changed_lags": 16,
+      "worst_abs_change_ticks": 1,
+      "near_first_in_reference": 970,
+      "lost_or_reversed_order": 0
+    },
+    "0.0125": {
+      "example_pairs": [
+        {
+          "GrC": 3083,
+          "GoC_near": 23,
+          "GoC_far": 66,
+          "PF_segment_ids": [
+            17,
+            18
+          ],
+          "arm_distances_um": [
+            90,
+            110
+          ],
+          "n_events": 20,
+          "reference_lag_ticks": [
+            6.0,
+            7.0,
+            8.0
+          ],
+          "reference_lag_ms": [
+            0.07500000000000001,
+            0.08750000000000001,
+            0.1
+          ],
+          "reference_interpolated_ms": [
+            0.08379720623071307,
+            0.08548969222118785,
+            0.10459690221227902
+          ],
+          "trial_lag_ticks": [
+            6.0,
+            7.0,
+            8.0
+          ],
+          "trial_interpolated_ms": [
+            0.08380573450301654,
+            0.08549862340301218,
+            0.10460773063346096
+          ],
+          "max_abs_lag_change_ms": 3.585511933579255e-05,
+          "number_of_changed_discrete_lags": 1
+        },
+        {
+          "GrC": 24861,
+          "GoC_near": 8,
+          "GoC_far": 6,
+          "PF_segment_ids": [
+            13,
+            19
+          ],
+          "arm_distances_um": [
+            10,
+            130
+          ],
+          "n_events": 53,
+          "reference_lag_ticks": [
+            39.0,
+            48.0,
+            56.0
+          ],
+          "reference_lag_ms": [
+            0.48750000000000004,
+            0.6000000000000001,
+            0.7000000000000001
+          ],
+          "reference_interpolated_ms": [
+            0.489394191821674,
+            0.6044668020861934,
+            0.695562679486784
+          ],
+          "trial_lag_ticks": [
+            39.0,
+            48.0,
+            56.0
+          ],
+          "trial_interpolated_ms": [
+            0.4893082425427622,
+            0.604467263790184,
+            0.6955622742860896
+          ],
+          "max_abs_lag_change_ms": 8.594927891181214e-05,
+          "number_of_changed_discrete_lags": 1
+        }
+      ],
+      "all_distinct_distance_pairs": 28,
+      "pair_event_comparisons": 982,
+      "nonzero_reference_lags": 982,
+      "changed_lags": 13,
+      "worst_abs_change_ticks": 1,
+      "near_first_in_reference": 982,
+      "lost_or_reversed_order": 0
+    }
+  }
+}

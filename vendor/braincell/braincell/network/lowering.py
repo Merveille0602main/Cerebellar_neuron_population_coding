@@ -17,15 +17,15 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 import brainunit as u
 import numpy as np
 
-from braincell._discretization.base import locate_cv_on_branch
-from braincell.filter import LocsetExpr
+from braincell._misc import scalar_decimal, validate_time_quantity
 
 from .core import Population
+from .event import round_half_up_steps_host as _round_half_up_steps
 
 
 @dataclass(frozen=True)
@@ -42,10 +42,15 @@ class ConnectionBlock:
     synapse_index: np.ndarray
     weight: object
     delay_steps: np.ndarray
-    buffer_size: int
-    source_cv_id: int
-    packed: bool = False
-    event_source: object | None = None
+    event_source: object
+    weight_getter: object = field(default=None, repr=False, compare=False)
+
+    def __getattribute__(self, name):
+        if name == "weight":
+            getter = object.__getattribute__(self, "weight_getter")
+            if getter is not None:
+                return getter()
+        return object.__getattribute__(self, name)
 
 
 def lower_direct_connections(
@@ -55,7 +60,7 @@ def lower_direct_connections(
     delay_quantization: str = "nearest",
 ) -> tuple[ConnectionBlock, ...]:
     """Lower target-owned live ``connect()`` rows into network route blocks."""
-    _validate_time_quantity(dt, name="dt")
+    validate_time_quantity(dt, name="dt", prefix="Network")
     delay_quantization = _normalize_delay_quantization(delay_quantization)
     cell_populations = tuple(population for population in populations.values() if population.kind == "cell")
     population_by_cell = {id(population.cell): population for population in cell_populations}
@@ -76,7 +81,7 @@ def lower_direct_connections(
                 raise TypeError("One direct Connection block must target exactly one synapse type.")
             synapse_type = str(synapse_types[0])
             layout_id = post.cell._get_synapse_store().layout_id(synapse_type)
-            layout = post.cell.runtime.layouts[layout_id]
+            layout = post.cell._event_layout(layout_id)
             synapse_index = post.cell._get_synapse_store().runtime_rows(connection.synapse_id).astype(np.int32)
             delay_steps = _expand_delay_steps(
                 connection.delay,
@@ -96,34 +101,11 @@ def lower_direct_connections(
                     synapse_index=synapse_index,
                     weight=connection.weight,
                     delay_steps=delay_steps,
-                    buffer_size=int(np.max(delay_steps, initial=1)) + 1,
-                    # Live EventSource routes read their own endpoint mapping;
-                    # this legacy scalar is only used by raw Cell spike blocks.
-                    source_cv_id=0,
-                    packed=True,
                     event_source=source,
+                    weight_getter=lambda connection=connection: connection.weight,
                 )
             )
     return tuple(blocks)
-
-
-def resolve_source_cv(cell, source: LocsetExpr) -> int:
-    """Resolve a single continuous presynaptic location to its owning CV."""
-    if not isinstance(source, LocsetExpr):
-        raise TypeError(
-            f"Connection source must be a LocsetExpr resolving to one location, got {type(source).__name__!s}."
-        )
-    mask = source.evaluate(cell.morpho)
-    if len(mask) != 1:
-        raise ValueError(f"Connection source must resolve to exactly one presynaptic location; got {len(mask)!r}.")
-    branch_id = int(mask.branch_id[0])
-    branch_x = float(mask.branch_x[0])
-    ids = cell.cv_tree.branch_to_cv_ids[int(branch_id)]
-    return locate_cv_on_branch(
-        ids,
-        cell.cvs,
-        x=float(branch_x),
-    )
 
 
 def _expand_delay_steps(delay, *, dt, n_contact: int, quantization: str = "nearest") -> np.ndarray:
@@ -140,7 +122,15 @@ def _expand_delay_steps(delay, *, dt, n_contact: int, quantization: str = "neare
     quantization : {"nearest", "ceil", "floor", "strict"}
         Policy for delays that do not fall on the fixed-step grid.
     """
-    _validate_time_quantity(delay, name="delay")
+    validate_time_quantity(
+        delay,
+        name="delay",
+        prefix="Network",
+        # A delay may be a per-contact vector, and zero means immediate
+        # delivery, so neither the scalar nor the positivity rule applies.
+        require_scalar=False,
+        require_positive=False,
+    )
     quantization = _normalize_delay_quantization(quantization)
     delay_ms = np.asarray(delay.to_decimal(u.ms), dtype=float)
     if delay_ms.shape == ():
@@ -149,7 +139,7 @@ def _expand_delay_steps(delay, *, dt, n_contact: int, quantization: str = "neare
         raise ValueError(f"Connection delay must be scalar or shape {(n_contact,)!r}, got {delay_ms.shape!r}.")
     if np.any(delay_ms < 0.0):
         raise ValueError("Connection delay must be >= 0.")
-    dt_ms = float(np.asarray(dt.to_decimal(u.ms), dtype=float).reshape(()))
+    dt_ms = scalar_decimal(dt, u.ms)
     raw_steps = delay_ms / dt_ms
     rounded_raw_steps = np.rint(raw_steps)
     raw_steps = np.where(
@@ -173,26 +163,7 @@ def _expand_delay_steps(delay, *, dt, n_contact: int, quantization: str = "neare
     return np.maximum(steps, 0)
 
 
-def _round_half_up_steps(values: np.ndarray) -> np.ndarray:
-    """Round non-negative step ratios, snapping numerical half ties upward."""
-    half = np.floor(values) + 0.5
-    magnitude = np.abs(values)
-    ulp = np.nextafter(magnitude, np.inf) - magnitude
-    snapped = np.where(np.abs(values - half) <= 4.0 * ulp, half, values)
-    return np.floor(snapped + 0.5)
-
-
 def _normalize_delay_quantization(value: str) -> str:
     if value not in ("nearest", "ceil", "floor", "strict"):
         raise ValueError(f"Network delay_quantization must be 'nearest', 'ceil', 'floor', or 'strict', got {value!r}.")
     return value
-
-
-def _validate_time_quantity(value, *, name: str) -> None:
-    if not hasattr(value, "to_decimal"):
-        raise TypeError(f"Network {name} must be a time quantity, got {value!r}.")
-    decimal = np.asarray(value.to_decimal(u.ms), dtype=float)
-    if name == "dt" and decimal.shape not in ((), (1,)):
-        raise ValueError(f"Network dt must be scalar, got shape {decimal.shape!r}.")
-    if name == "dt" and float(decimal.reshape(())) <= 0.0:
-        raise ValueError(f"Network dt must be > 0, got {value!r}.")

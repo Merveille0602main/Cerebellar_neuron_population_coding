@@ -1,0 +1,56 @@
+{
+  "neuron": "8.0.2",
+  "dt_ms": 0.025,
+  "temperature_C": 32.0,
+  "voltage_ids": [
+    0,
+    14,
+    28,
+    42,
+    56,
+    69
+  ],
+  "nav_steady": [
+    0.6814099229120506,
+    0.20489167691796067,
+    0.023103163304502027,
+    0.00115780670645832,
+    2.1758649754771506e-05,
+    8.159493656978592e-05,
+    0.00035352029433091486,
+    0.006814099229121207,
+    0.022674991434221022,
+    0.02829548077011414,
+    0.01569294689623143,
+    0.0032637974632160646,
+    0.012239240485469094
+  ],
+  "first_ms": {
+    "oscillation_disabled": 29.025000000000002,
+    "fig4_disabled": 25.925,
+    "nav_original": 29.025000000000002,
+    "nav_steady": 25.925
+  },
+  "errors": {
+    "nav_original_vs_oscillation_disabled": {
+      "first20_mae_mV": 1.0810986429179436e-05,
+      "first20_max_mV": 2.302631808959177e-05,
+      "mae_to_author_crossing_mV": 0.0005865807024064404
+    },
+    "nav_original_vs_fig4_disabled": {
+      "first20_mae_mV": 0.25929093272287757,
+      "first20_max_mV": 0.3489217873227304,
+      "mae_to_author_crossing_mV": 0.5169805162576433
+    },
+    "nav_steady_vs_oscillation_disabled": {
+      "first20_mae_mV": 0.2593017446974665,
+      "first20_max_mV": 0.34894481511152264,
+      "mae_to_author_crossing_mV": 2.170757641323575
+    },
+    "nav_steady_vs_fig4_disabled": {
+      "first20_mae_mV": 9.881597673455644e-10,
+      "first20_max_mV": 1.4707026707583282e-09,
+      "mae_to_author_crossing_mV": 3.029968092477815e-08
+    }
+  }
+}

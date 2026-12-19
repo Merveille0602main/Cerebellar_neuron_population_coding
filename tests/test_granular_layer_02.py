@@ -18,7 +18,7 @@ from cerebellar_reproduction.paper_synapses import GoCAMPA_AA2020, GoCGABAAlpha1
 ROOT = Path(__file__).resolve().parents[1]
 SPEC = ROOT / "data/export/balanced"
 REFERENCE = ROOT / "data/reference/balanced.hdf5"
-ASSETS = ROOT / "assets/braincell"
+ASSETS = ROOT / "Simplified-Network/assets/braincell"
 
 pytestmark = pytest.mark.skipif(
     not REFERENCE.is_file() or not SPEC.is_dir() or not ASSETS.is_dir(),

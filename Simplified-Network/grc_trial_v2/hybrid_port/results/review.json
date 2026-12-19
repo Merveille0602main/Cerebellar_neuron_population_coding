@@ -1,0 +1,396 @@
+{
+  "banks": [
+    {
+      "bank": "archive",
+      "dt_ms": 0.0125,
+      "distinct_protocols": 150,
+      "n": 2100,
+      "n_passed": 2100,
+      "physical_pass": 2100,
+      "all_count": 2100,
+      "soma_same": 2100,
+      "unavailable": 0,
+      "matched": 111524,
+      "shifted": 0,
+      "max_tick": 0,
+      "max_event_ms": 6.93565144160857e-06,
+      "average_prediction_fraction": 0.3527166666666667,
+      "failures": [],
+      "all_sites_all_ticks_identical": true,
+      "paired_effects": {},
+      "equal_count_groups_shifted_sites": []
+    },
+    {
+      "bank": "archive",
+      "dt_ms": 0.025,
+      "distinct_protocols": 150,
+      "n": 2100,
+      "n_passed": 2100,
+      "physical_pass": 2100,
+      "all_count": 2100,
+      "soma_same": 2100,
+      "unavailable": 0,
+      "matched": 110348,
+      "shifted": 0,
+      "max_tick": 0,
+      "max_event_ms": 4.990117560055296e-06,
+      "average_prediction_fraction": 0.35264055555555557,
+      "failures": [],
+      "all_sites_all_ticks_identical": true,
+      "paired_effects": {},
+      "equal_count_groups_shifted_sites": []
+    },
+    {
+      "bank": "challenge",
+      "dt_ms": 0.0125,
+      "distinct_protocols": 60,
+      "n": 840,
+      "n_passed": 840,
+      "physical_pass": 840,
+      "all_count": 840,
+      "soma_same": 840,
+      "unavailable": 0,
+      "matched": 74480,
+      "shifted": 0,
+      "max_tick": 0,
+      "max_event_ms": 9.980613043580888e-06,
+      "average_prediction_fraction": 0.24356857638888887,
+      "failures": [],
+      "all_sites_all_ticks_identical": true,
+      "paired_effects": {
+        "all": {
+          "pairs": 280,
+          "effect_same": 280,
+          "soma_changed": 0,
+          "nonzero_reference": 266,
+          "sum_control_soma": -616,
+          "sum_trial_soma": -616
+        },
+        "105": {
+          "pairs": 280,
+          "effect_same": 280,
+          "soma_changed": 0,
+          "nonzero_reference": 252,
+          "sum_control_soma": -266,
+          "sum_trial_soma": -266
+        }
+      },
+      "equal_count_groups_shifted_sites": []
+    },
+    {
+      "bank": "challenge",
+      "dt_ms": 0.025,
+      "distinct_protocols": 60,
+      "n": 840,
+      "n_passed": 840,
+      "physical_pass": 840,
+      "all_count": 840,
+      "soma_same": 840,
+      "unavailable": 0,
+      "matched": 74676,
+      "shifted": 0,
+      "max_tick": 0,
+      "max_event_ms": 0.00011281693704745521,
+      "average_prediction_fraction": 0.24303298611111113,
+      "failures": [],
+      "all_sites_all_ticks_identical": true,
+      "paired_effects": {
+        "all": {
+          "pairs": 280,
+          "effect_same": 280,
+          "soma_changed": 0,
+          "nonzero_reference": 266,
+          "sum_control_soma": -630,
+          "sum_trial_soma": -630
+        },
+        "105": {
+          "pairs": 280,
+          "effect_same": 280,
+          "soma_changed": 0,
+          "nonzero_reference": 238,
+          "sum_control_soma": -294,
+          "sum_trial_soma": -294
+        }
+      },
+      "equal_count_groups_shifted_sites": []
+    },
+    {
+      "bank": "dev",
+      "dt_ms": 0.0125,
+      "distinct_protocols": 25,
+      "n": 350,
+      "n_passed": 350,
+      "physical_pass": 350,
+      "all_count": 350,
+      "soma_same": 350,
+      "unavailable": 0,
+      "matched": 17836,
+      "shifted": 0,
+      "max_tick": 0,
+      "max_event_ms": 2.5157857947988305e-06,
+      "average_prediction_fraction": 0.2943958333333333,
+      "failures": [],
+      "all_sites_all_ticks_identical": true,
+      "paired_effects": {},
+      "equal_count_groups_shifted_sites": []
+    },
+    {
+      "bank": "dev",
+      "dt_ms": 0.025,
+      "distinct_protocols": 25,
+      "n": 350,
+      "n_passed": 350,
+      "physical_pass": 350,
+      "all_count": 350,
+      "soma_same": 350,
+      "unavailable": 0,
+      "matched": 17836,
+      "shifted": 0,
+      "max_tick": 0,
+      "max_event_ms": 3.453999278235642e-05,
+      "average_prediction_fraction": 0.2926083333333333,
+      "failures": [],
+      "all_sites_all_ticks_identical": true,
+      "paired_effects": {},
+      "equal_count_groups_shifted_sites": []
+    },
+    {
+      "bank": "long",
+      "dt_ms": 0.025,
+      "distinct_protocols": 19,
+      "n": 266,
+      "n_passed": 266,
+      "physical_pass": 266,
+      "all_count": 266,
+      "soma_same": 266,
+      "unavailable": 0,
+      "matched": 94080,
+      "shifted": 0,
+      "max_tick": 0,
+      "max_event_ms": 5.278471508063376e-05,
+      "average_prediction_fraction": 0.2726611842105263,
+      "failures": [],
+      "all_sites_all_ticks_identical": true,
+      "paired_effects": {
+        "all": {
+          "pairs": 112,
+          "effect_same": 112,
+          "soma_changed": 0,
+          "nonzero_reference": 112,
+          "sum_control_soma": -1554,
+          "sum_trial_soma": -1554
+        },
+        "105": {
+          "pairs": 112,
+          "effect_same": 112,
+          "soma_changed": 0,
+          "nonzero_reference": 98,
+          "sum_control_soma": -112,
+          "sum_trial_soma": -112
+        },
+        "305": {
+          "pairs": 112,
+          "effect_same": 112,
+          "soma_changed": 0,
+          "nonzero_reference": 98,
+          "sum_control_soma": -126,
+          "sum_trial_soma": -126
+        },
+        "505": {
+          "pairs": 112,
+          "effect_same": 112,
+          "soma_changed": 0,
+          "nonzero_reference": 98,
+          "sum_control_soma": -112,
+          "sum_trial_soma": -112
+        },
+        "705": {
+          "pairs": 112,
+          "effect_same": 112,
+          "soma_changed": 0,
+          "nonzero_reference": 84,
+          "sum_control_soma": -126,
+          "sum_trial_soma": -126
+        },
+        "905": {
+          "pairs": 112,
+          "effect_same": 112,
+          "soma_changed": 0,
+          "nonzero_reference": 98,
+          "sum_control_soma": -98,
+          "sum_trial_soma": -98
+        },
+        "1105": {
+          "pairs": 112,
+          "effect_same": 112,
+          "soma_changed": 0,
+          "nonzero_reference": 98,
+          "sum_control_soma": -112,
+          "sum_trial_soma": -112
+        }
+      },
+      "equal_count_groups_shifted_sites": []
+    },
+    {
+      "bank": "novel",
+      "dt_ms": 0.0125,
+      "distinct_protocols": 73,
+      "n": 1022,
+      "n_passed": 1022,
+      "physical_pass": 1022,
+      "all_count": 1022,
+      "soma_same": 1022,
+      "unavailable": 0,
+      "matched": 78596,
+      "shifted": 0,
+      "max_tick": 0,
+      "max_event_ms": 1.3460903574014083e-05,
+      "average_prediction_fraction": 0.2746021689497717,
+      "failures": [],
+      "all_sites_all_ticks_identical": true,
+      "paired_effects": {
+        "all": {
+          "pairs": 448,
+          "effect_same": 448,
+          "soma_changed": 0,
+          "nonzero_reference": 420,
+          "sum_control_soma": -1022,
+          "sum_trial_soma": -1022
+        },
+        "105": {
+          "pairs": 448,
+          "effect_same": 448,
+          "soma_changed": 0,
+          "nonzero_reference": 364,
+          "sum_control_soma": -392,
+          "sum_trial_soma": -392
+        }
+      },
+      "equal_count_groups_shifted_sites": []
+    },
+    {
+      "bank": "novel",
+      "dt_ms": 0.025,
+      "distinct_protocols": 73,
+      "n": 1022,
+      "n_passed": 1022,
+      "physical_pass": 1022,
+      "all_count": 1022,
+      "soma_same": 1022,
+      "unavailable": 0,
+      "matched": 78008,
+      "shifted": 0,
+      "max_tick": 0,
+      "max_event_ms": 0.00048261888605338754,
+      "average_prediction_fraction": 0.275027397260274,
+      "failures": [],
+      "all_sites_all_ticks_identical": false,
+      "paired_effects": {
+        "all": {
+          "pairs": 448,
+          "effect_same": 448,
+          "soma_changed": 0,
+          "nonzero_reference": 420,
+          "sum_control_soma": -980,
+          "sum_trial_soma": -980
+        },
+        "105": {
+          "pairs": 448,
+          "effect_same": 448,
+          "soma_changed": 0,
+          "nonzero_reference": 378,
+          "sum_control_soma": -378,
+          "sum_trial_soma": -378
+        }
+      },
+      "equal_count_groups_shifted_sites": [
+        {
+          "case": "novel_pair27_0",
+          "cut": 0,
+          "site": "d1",
+          "reference_end_tick": 10870,
+          "candidate_end_tick": 10871
+        },
+        {
+          "case": "novel_pair27_0",
+          "cut": 0,
+          "site": "d2",
+          "reference_end_tick": 10870,
+          "candidate_end_tick": 10871
+        },
+        {
+          "case": "novel_pair27_0",
+          "cut": 0,
+          "site": "d3",
+          "reference_end_tick": 10870,
+          "candidate_end_tick": 10871
+        },
+        {
+          "case": "novel_pair27_0",
+          "cut": 1,
+          "site": "d2",
+          "reference_end_tick": 10870,
+          "candidate_end_tick": 10871
+        }
+      ]
+    }
+  ],
+  "historical": {
+    "comparisons": 6580,
+    "strict_pass": 6580,
+    "physical_pass": 6580,
+    "all_counts": 6580,
+    "shifted": 0,
+    "matched": 406700,
+    "max_event_ms": 0.00011281693704745521
+  },
+  "new": {
+    "comparisons": 2310,
+    "strict_pass": 2310,
+    "physical_pass": 2310,
+    "all_counts": 2310,
+    "shifted": 0,
+    "matched": 250684,
+    "max_event_ms": 0.00048261888605338754
+  },
+  "anatomy": {
+    "0.0125": {
+      "pairs": 150,
+      "all_ticks": 150,
+      "strict": 150,
+      "soma_totals": [
+        569,
+        569
+      ],
+      "mean_hz": [
+        12.644444444444446,
+        12.644444444444446
+      ],
+      "sd_hz_ddof0": [
+        5.60815103440442,
+        5.60815103440442
+      ],
+      "windows_equal": 150
+    },
+    "0.025": {
+      "pairs": 150,
+      "all_ticks": 150,
+      "strict": 150,
+      "soma_totals": [
+        563,
+        563
+      ],
+      "mean_hz": [
+        12.51111111111111,
+        12.51111111111111
+      ],
+      "sd_hz_ddof0": [
+        5.603394033205056,
+        5.603394033205056
+      ],
+      "windows_equal": 150
+    }
+  },
+  "gates": "71271cf9c61eba6138a76260a28af5a1047322739db87acdfff7987379098730",
+  "frozen": "aba5bc1e56c7701b7b8371eab8d855e0bb9418480597f815574da8b599d23638"
+}

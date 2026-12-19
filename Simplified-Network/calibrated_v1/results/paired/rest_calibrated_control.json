@@ -1,0 +1,571 @@
+{
+  "start": 4000,
+  "duration_ms": 4000,
+  "rate": {
+    "mossy_fibers": {
+      "mean": 4.066239316239316,
+      "SD": 0.963208426376279,
+      "n": 117,
+      "total": 1903,
+      "silent": 0,
+      "median": 4.0,
+      "p95": 5.75,
+      "stability_r": 0.0135009459098676,
+      "both_active": 117,
+      "rate_first": 4.02991452991453,
+      "rate_last": 4.102564102564102
+    },
+    "granule_cell": {
+      "mean": 0.8492486458151319,
+      "SD": 0.7180283409732889,
+      "n": 28615,
+      "total": 97205,
+      "silent": 3998,
+      "median": 0.75,
+      "p95": 2.25,
+      "stability_r": 0.43228438546116993,
+      "both_active": 16092,
+      "rate_first": 0.7886423204612966,
+      "rate_last": 0.9098549711689673
+    },
+    "golgi_cell": {
+      "mean": 19.053571428571427,
+      "SD": 13.387353631128818,
+      "n": 70,
+      "total": 5335,
+      "silent": 3,
+      "median": 20.625,
+      "p95": 37.1375,
+      "stability_r": 0.9639958664401471,
+      "both_active": 65,
+      "rate_first": 19.52857142857143,
+      "rate_last": 18.57857142857143
+    }
+  },
+  "initial500": {
+    "mossy_fibers": {
+      "mean": 4.3931623931623935,
+      "SD": 2.9841669511660838,
+      "n": 117,
+      "total": 257,
+      "silent": 13,
+      "median": 4.0,
+      "p95": 10.0
+    },
+    "granule_cell": {
+      "mean": 1.0291804997378997,
+      "SD": 1.5608193554598442,
+      "n": 28615,
+      "total": 14725,
+      "silent": 17831,
+      "median": 0.0,
+      "p95": 4.0
+    },
+    "golgi_cell": {
+      "mean": 21.6,
+      "SD": 16.05205816799115,
+      "n": 70,
+      "total": 756,
+      "silent": 8,
+      "median": 20.0,
+      "p95": 46.0
+    }
+  },
+  "oscillations": {
+    "granule_cell": {
+      "author_bins": 1600,
+      "author_smooth_max_3_30": {
+        "Hz": 14.75,
+        "power": 15764.176694120491
+      },
+      "author_smooth_local_3_15_Hz_power": [
+        [
+          7.0,
+          11900.927562087956
+        ],
+        [
+          14.75,
+          15764.176694120491
+        ]
+      ],
+      "author_smooth_theta_local": {
+        "Hz": 7.0,
+        "power": 11900.927562087956
+      },
+      "author_smooth_local_peaks_Hz_power": [
+        [
+          14.75,
+          15764.176694120491
+        ],
+        [
+          33.0,
+          14136.3054411023
+        ],
+        [
+          26.0,
+          12708.946819946292
+        ],
+        [
+          27.25,
+          11907.066732710928
+        ],
+        [
+          7.0,
+          11900.927562087956
+        ],
+        [
+          20.25,
+          10206.154325887892
+        ],
+        [
+          31.25,
+          9900.037389411278
+        ],
+        [
+          18.75,
+          6895.344372887539
+        ]
+      ],
+      "fixed_bins": 1600,
+      "fixed_peak_3_30": {
+        "Hz": 25.5,
+        "power": 34403.15718709089
+      },
+      "fixed_peak_5_10": {
+        "Hz": 6.0,
+        "power": 25403.044010626378
+      },
+      "fixed_ratio_5_10_over_3_30": 0.21652658016806203,
+      "null": "independent circular shifts of binned cell trains",
+      "null_seed": 706,
+      "null_reps": 199,
+      "p_theta_max": 0.005,
+      "half_sec_rates_Hz": [
+        1.0291804997378997,
+        0.647492573824917,
+        0.7853223833653679,
+        0.6925738249170016,
+        0.758273632710117,
+        0.9167918923641447,
+        0.842215621177704,
+        1.1221387384239034
+      ]
+    },
+    "golgi_cell": {
+      "author_bins": 1600,
+      "author_smooth_max_3_30": {
+        "Hz": 27.5,
+        "power": 20.04388378891845
+      },
+      "author_smooth_local_3_15_Hz_power": [
+        [
+          7.5,
+          9.963841952980339
+        ],
+        [
+          9.25,
+          7.665730393605118
+        ],
+        [
+          10.75,
+          7.8153129211060826
+        ],
+        [
+          11.5,
+          8.419298877868462
+        ],
+        [
+          12.75,
+          9.504226125211916
+        ],
+        [
+          14.75,
+          9.386332272738532
+        ]
+      ],
+      "author_smooth_theta_local": {
+        "Hz": 7.5,
+        "power": 9.963841952980339
+      },
+      "author_smooth_local_peaks_Hz_power": [
+        [
+          27.5,
+          20.04388378891845
+        ],
+        [
+          32.75,
+          18.737368114490664
+        ],
+        [
+          7.5,
+          9.963841952980339
+        ],
+        [
+          12.75,
+          9.504226125211916
+        ],
+        [
+          14.75,
+          9.386332272738532
+        ],
+        [
+          16.0,
+          9.348938567218559
+        ],
+        [
+          21.75,
+          9.162397206170102
+        ],
+        [
+          15.5,
+          8.992856917594558
+        ]
+      ],
+      "fixed_bins": 1600,
+      "fixed_peak_3_30": {
+        "Hz": 27.0,
+        "power": 39.90106018442864
+      },
+      "fixed_peak_5_10": {
+        "Hz": 9.5,
+        "power": 21.323956005896633
+      },
+      "fixed_ratio_5_10_over_3_30": 0.1771696822531466,
+      "null": "independent circular shifts of binned cell trains",
+      "null_seed": 706,
+      "null_reps": 199,
+      "p_theta_max": 0.005,
+      "half_sec_rates_Hz": [
+        21.6,
+        18.714285714285715,
+        19.17142857142857,
+        18.62857142857143,
+        17.97142857142857,
+        18.37142857142857,
+        18.285714285714285,
+        19.685714285714287
+      ]
+    },
+    "mossy_fibers": {
+      "author_bins": 1600,
+      "author_smooth_max_3_30": {
+        "Hz": 12.5,
+        "power": 1.7554938851058584
+      },
+      "author_smooth_local_3_15_Hz_power": [
+        [
+          6.75,
+          0.7394785271255316
+        ],
+        [
+          12.5,
+          1.7554938851058584
+        ]
+      ],
+      "author_smooth_theta_local": {
+        "Hz": 6.75,
+        "power": 0.7394785271255316
+      },
+      "author_smooth_local_peaks_Hz_power": [
+        [
+          32.5,
+          1.7722584511208304
+        ],
+        [
+          12.5,
+          1.7554938851058584
+        ],
+        [
+          31.25,
+          1.5238321528777474
+        ],
+        [
+          26.0,
+          1.4779766629029947
+        ],
+        [
+          27.0,
+          1.406804967012559
+        ],
+        [
+          38.25,
+          1.0706217376303324
+        ],
+        [
+          20.0,
+          0.8757954678805503
+        ],
+        [
+          6.75,
+          0.7394785271255316
+        ]
+      ],
+      "fixed_bins": 1600,
+      "fixed_peak_3_30": {
+        "Hz": 12.0,
+        "power": 4.224789910068433
+      },
+      "fixed_peak_5_10": {
+        "Hz": 5.75,
+        "power": 2.0242326036338376
+      },
+      "fixed_ratio_5_10_over_3_30": 0.16077633092608615,
+      "null": "independent circular shifts of binned cell trains",
+      "null_seed": 706,
+      "null_reps": 199,
+      "p_theta_max": 0.59,
+      "half_sec_rates_Hz": [
+        4.3931623931623935,
+        3.7264957264957266,
+        3.8803418803418803,
+        4.119658119658119,
+        3.8803418803418803,
+        4.085470085470085,
+        3.8119658119658117,
+        4.632478632478633
+      ]
+    }
+  },
+  "GrC_GoC_coherence": {
+    "bin_width_Hz": 1.0,
+    "segments": 7,
+    "overlap_fraction": 0.5,
+    "estimate": "descriptive magnitude-squared coherence, CSD = conj(GrC)*GoC",
+    "theta_max_Hz": 6.0,
+    "theta_max": 0.9385965114166286,
+    "at_10_Hz": 0.9219997072527444,
+    "theta_mean": 0.8754714840366592,
+    "phase_at_max_rad": 0.026258352460858163
+  },
+  "observed": {
+    "coincidence5": {
+      "ordered_pairs": 1179,
+      "nonfiring_sources": 3,
+      "mean_fraction": 0.3998026572333192,
+      "weighted_fraction": 0.3895149128686327,
+      "weighted_denominator": 95488,
+      "weighted_numerator": 37194,
+      "all_pairs_per_source": 0.40003798860969725,
+      "all_pairs_weighted": 0.3893682975871314,
+      "sem_descriptive": 0.007346954685994711
+    },
+    "spearman_electrotonic_vs_central_peak": -0.3876331213700243,
+    "all_pairs_mean_fraction": 0.28429820100402736,
+    "valid_distance_pairs": 4390,
+    "direct": {
+      "n_used": 346,
+      "n_available": 384,
+      "negative_ms_z": [
+        -1.9,
+        0.44254348202119054
+      ],
+      "positive_ms_z": [
+        1.8,
+        0.4177296467759185
+      ],
+      "zero_z": 0.15995527309547547
+    },
+    "indirect": {
+      "n_used": 723,
+      "n_available": 842,
+      "negative_ms_z": [
+        -0.5,
+        0.34909066554022605
+      ],
+      "positive_ms_z": [
+        0.5,
+        0.3483230357969205
+      ],
+      "zero_z": 0.30399795974199934
+    },
+    "all_near": {
+      "n_used": 1069,
+      "n_available": 1226,
+      "negative_ms_z": [
+        -1.0,
+        0.3201311229947201
+      ],
+      "positive_ms_z": [
+        0.7,
+        0.3232555246376824
+      ],
+      "zero_z": 0.2573760985823203
+    }
+  },
+  "uniform": {
+    "coincidence5": {
+      "ordered_pairs": 1179,
+      "nonfiring_sources": 3,
+      "mean_fraction": 0.16884374319581014,
+      "weighted_fraction": 0.19097687667560323,
+      "weighted_denominator": 95488,
+      "weighted_numerator": 18236,
+      "all_pairs_per_source": 0.19405591413765771,
+      "all_pairs_weighted": 0.22053032841823056,
+      "sem_descriptive": 0.0035989618155765272
+    },
+    "spearman_electrotonic_vs_central_peak": -0.03445052986828094,
+    "all_pairs_mean_fraction": 0.16313221824277477,
+    "valid_distance_pairs": 4364,
+    "direct": {
+      "n_used": 319,
+      "n_available": 384,
+      "negative_ms_z": [
+        -1.6,
+        0.05589615533709128
+      ],
+      "positive_ms_z": [
+        1.4,
+        0.06512742683724032
+      ],
+      "zero_z": -0.06157313072338135
+    },
+    "indirect": {
+      "n_used": 670,
+      "n_available": 842,
+      "negative_ms_z": [
+        -2.2,
+        0.07284660544456718
+      ],
+      "positive_ms_z": [
+        1.7,
+        0.0755570192966212
+      ],
+      "zero_z": 0.026090356431947757
+    },
+    "all_near": {
+      "n_used": 989,
+      "n_available": 1226,
+      "negative_ms_z": [
+        -1.6,
+        0.04029123412668398
+      ],
+      "positive_ms_z": [
+        1.7,
+        0.05283299609660963
+      ],
+      "zero_z": -0.002185328504907627
+    }
+  },
+  "coincidence": {
+    "radius_ms": 5.0,
+    "spans_ms": [
+      [
+        4000,
+        8000
+      ]
+    ],
+    "source_spikes": 5335,
+    "width_ms": {
+      "100": {
+        "near": {
+          "opportunities": 95488,
+          "hits": 37194,
+          "expected_hits": 22269.740500000004,
+          "observed": 0.3895149128686327,
+          "expected": 0.23322030516923598,
+          "excess": 0.15629460769939674
+        },
+        "direct": {
+          "opportunities": 29757,
+          "hits": 12448,
+          "expected_hits": 6704.374250000001,
+          "observed": 0.4183217394226569,
+          "expected": 0.22530410491649025,
+          "excess": 0.1930176345061666
+        },
+        "indirect": {
+          "opportunities": 65731,
+          "hits": 24746,
+          "expected_hits": 15565.366250000003,
+          "observed": 0.37647380992225893,
+          "expected": 0.23680403842935605,
+          "excess": 0.13966977149290286
+        },
+        "same_source_direct_minus_indirect": {
+          "n_sources": 66,
+          "excess_mean": 0.08143230308962862
+        }
+      },
+      "50": {
+        "near": {
+          "opportunities": 95488,
+          "hits": 37194,
+          "expected_hits": 23647.137499999997,
+          "observed": 0.3895149128686327,
+          "expected": 0.24764512294738603,
+          "excess": 0.1418697899212467
+        },
+        "direct": {
+          "opportunities": 29757,
+          "hits": 12448,
+          "expected_hits": 7144.9905,
+          "observed": 0.4183217394226569,
+          "expected": 0.2401112511341869,
+          "excess": 0.17821048828846994
+        },
+        "indirect": {
+          "opportunities": 65731,
+          "hits": 24746,
+          "expected_hits": 16502.146999999997,
+          "observed": 0.37647380992225893,
+          "expected": 0.2510557727708387,
+          "excess": 0.12541803715142022
+        },
+        "same_source_direct_minus_indirect": {
+          "n_sources": 66,
+          "excess_mean": 0.08020181565114538
+        }
+      },
+      "25": {
+        "near": {
+          "opportunities": 95488,
+          "hits": 37194,
+          "expected_hits": 25635.747999999996,
+          "observed": 0.3895149128686327,
+          "expected": 0.2684708863941018,
+          "excess": 0.12104402647453087
+        },
+        "direct": {
+          "opportunities": 29757,
+          "hits": 12448,
+          "expected_hits": 7859.926999999998,
+          "observed": 0.4183217394226569,
+          "expected": 0.26413707699028793,
+          "excess": 0.15418466243236892
+        },
+        "indirect": {
+          "opportunities": 65731,
+          "hits": 24746,
+          "expected_hits": 17775.820999999996,
+          "observed": 0.37647380992225893,
+          "expected": 0.2704328399081103,
+          "excess": 0.10604097001414863
+        },
+        "same_source_direct_minus_indirect": {
+          "n_sources": 66,
+          "excess_mean": 0.07092857995976422
+        }
+      }
+    }
+  },
+  "source": "calibrated/control",
+  "mf_ticks": "e09504203ddf7fbeff232d1481ef0c5cb0668eec9eb506a964d39d9abfca90ea",
+  "origin": "main",
+  "jobs": [
+    "2008343",
+    "2008888",
+    "2009732"
+  ],
+  "source_hashes": {
+    "runtime": "3a838af0a2bda0e7736eaf381e6659aecf8540b2c4149a84dfb830fceb516ce6",
+    "spec": "f8c244f1ed22dd6070025f743c71d172dfb2d666e8dbfc77e6a4292eb8a67112",
+    "source": "6b815447c0d4597f7917257e7b4e08b6c955763fd4b2c474b33ce16f75bb851c",
+    "accelerator": "9c979ccc43e864accd43ed044feb731954b7ee5ecf18cfd96d6eac069b812c14",
+    "gate_support": "032b556480782385825021fd4dd75664f9c8e01d9b50931a7966080072baf5c0",
+    "startup": "apical_receiver_mask",
+    "kinetics": "compact",
+    "calibration": "190a9c1c02d74dcae7b490faf168a1966be53fb72e29ec8bca8c9a0a94461773"
+  },
+  "input_sha256": "cef3c37c3d7dcbb59e5b9c4c3f352d52e2ffb4dd7d9cae211df0f4c1f18ecce8"
+}

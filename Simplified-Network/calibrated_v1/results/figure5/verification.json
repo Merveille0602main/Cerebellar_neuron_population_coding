@@ -1,0 +1,122 @@
+{
+  "ids": [
+    3074,
+    3114,
+    3851,
+    6002
+  ],
+  "n_cells": 3423,
+  "n_quartets": 1591,
+  "n_groups": [
+    0,
+    2361,
+    892,
+    164,
+    6
+  ],
+  "n_quartets_by_stimulated_dendrite_count": [
+    0,
+    1138,
+    393,
+    59,
+    1
+  ],
+  "repeated_cell_trials": 18320,
+  "no_grc_gaba_history": {
+    "count_differences": 0,
+    "latency_inclusion_differences": 0,
+    "latency_max_difference_ms": 0.0,
+    "ca_max_diff_uM": 4.2713088621582074e-10,
+    "ca_mean_abs_diff_uM": 5.903080828708235e-13
+  },
+  "paired_mf_hashes": {
+    "318": "f08f4b54ec5365af6749d59dcc146d3829d27fc6f8035bab5ad31ccb965b5d3f",
+    "319": "6c417d9d997b9894378cdfffcd10a6a86c6096b385d917683f55d5facf560478",
+    "321": "cedf30b0e8ff09f89a86b568cb953080f600d1a6db1ab83a7c665330b05714d0",
+    "322": "c0a74f775b6168c4a9d17fe959a91be7bd2dadb59d03525150cc73557817d8e9",
+    "323": "2e254a957617c67d4a8cc12e94698c8d5655ece77e0bd46be6b511b24beab65d",
+    "324": "5f13be675de67d533b723ea2ce5ca4839e822b6d3c2ef3782d3d0b14e05464bf",
+    "325": "6b0a0530e38415250e1d5cd947da6e5c1938e4f9dc9a2eb256dd19d59be41896",
+    "326": "8d9535a84b1c6b0ceefc9287a0360112dd26df610290e69b167f99c0fca45a52",
+    "327": "0210e1cd4d99e39ebf9444bff1285a0aa89702720a023894961445741604d4ed",
+    "328": "1a0e98d3c47a987f4a5a49fef4d75c2e142acebe5167e73328058d7436b6831a"
+  },
+  "archived_bsb_mf_background_events_1s": {
+    "control": 496,
+    "gabazine": 512
+  },
+  "replay_vs_partial_318": {
+    "cells": 127,
+    "count_unequal": 0,
+    "first_ms_error": 0.0,
+    "four_dendrites_ca_max_abs_error_uM": 2.719002800688486e-11,
+    "selected_somas_max_abs_error_mV": 3.814662733248042e-06
+  },
+  "off": {
+    "kind": "forward_ionic_fp64",
+    "dynamic_per_cell": 1910,
+    "n_cv": 64,
+    "graph_sha256": "d13622176867f8dcff3f9ce2945eba67df32a3df6e8cefb9fb2374fb4fdeea81",
+    "header_sha256": "2d86a72755f781a2f9c81663016b4b03eecf8f678bcb69299c687bcc581093a4",
+    "binary_sha256": "cfb56eb13575416c17a58bf2722e04c5f780eee88da6aee5163377369c0b6f4b",
+    "dt_ms": 0.025,
+    "history": {
+      "granule_cell/35/DBBS2GrCAMPA": {
+        "contacts": 8469,
+        "independent_histories": 57,
+        "shared": true
+      },
+      "granule_cell/36/DBBS2GrCNMDA": {
+        "contacts": 8469,
+        "independent_histories": 57,
+        "shared": true
+      }
+    },
+    "arm": "off",
+    "dt": 0.025,
+    "representatives": 1591,
+    "cells": 3423,
+    "device": "NVIDIA GeForce RTX 5060 Laptop GPU",
+    "braincell": "0.2.0+reproduction.1",
+    "jax": "0.12.1",
+    "source_sha256": "7bc0b9b88e611c804709e339a6dca46132edddfcf9c3329ed431c444a4bf97fe",
+    "warm_sha256": "70d890116e905ee4d84b78ef7dccec89bfb5261706e05cd1df8c5f84e164f026",
+    "mf_sources": 56,
+    "probe_ids": [
+      3074,
+      3114,
+      3851,
+      6002
+    ],
+    "phasic": false,
+    "tonic": false,
+    "receivers": [
+      "DBBS2GrCAMPA",
+      "DBBS2GrCNMDA"
+    ],
+    "per_kind": 8469
+  },
+  "raw_input_hashes": {
+    "runs\\bsb_reference\\plots\\selection.py": "ebbd6d19d7b97d9f5d4607e434cdbcbabcad9a289b8312f8f5cc873ed7b96825",
+    "runs\\bsb_reference\\plots\\grc_traces.py": "de76eb0aefc5da044049dac3eddfb0ede7ffb565430426e1cfeeafd692c2ae2b",
+    "runs\\bsb_reference\\plots\\grc_activation_overlap.py": "992c73fc25e6a0a80aad6e86a0d83d52d2187c9bd22ea3e6047655e15eec784c",
+    "runs\\bsb_reference\\plots\\grc_latency_overlap.py": "8ff9dc92b58c6af1ef500befdb78af1d25f8048b0d9321395e8ba7523e939926",
+    "runs\\bsb_reference\\plots\\grc_calcium_overlap.py": "eb8a69f22dc3d8dde645d5f880a4f0cc1da3d0b20eda4c7595426648eb424985",
+    "data\\full-v2\\spec\\connectivity\\mossy_to_glomerulus.npz": "f0cba352e54dc9e22fcbb1db57469fa6040bc082e382ff752b6fc027f5f96073",
+    "data\\full-v2\\spec\\connectivity\\glomerulus_to_granule.npz": "04f7085f2d375b49896f451190a8d656532b8ecd58bcf8f4d3578581a094008a",
+    "calibrated_v1\\model_v1.py": "23c3dfce06c55301497c3c0ced42609fb2c9dfb9c8e39d65b313af76ce34f8d6",
+    "bsb_validation\\dbbs_candidate.py": "7a8d4adf52c2b6bb88e6da13f7e10c4363c99bed7309d7e43d1c42ba67ffe201",
+    "calibrated_v1\\results\\figure5\\off_318.npz": "a7c83b87284214ef7d1a742eb6e234881498acf830af29b22baf00ecec36d755",
+    "calibrated_v1\\results\\figure5\\off_319.npz": "81fea09d2be5b4b2a8e4af94d8e16169a849e43ca49783ced64a0809e6ab78de",
+    "calibrated_v1\\results\\figure5\\off_321.npz": "0bc273c49e510d14847848cc536bb1d04143eff03479a2ea1fdfd4b07634dac4",
+    "calibrated_v1\\results\\figure5\\off_322.npz": "d1672e1f3e205e03331a4aed37cf86cc7216e538e0b26d255937361ae58c4aca",
+    "calibrated_v1\\results\\figure5\\off_323.npz": "e67d434acac71fba4dfa5b477f47431398aec916ef43ae8cfd324de0e738adee",
+    "calibrated_v1\\results\\figure5\\off_324.npz": "c8292e964edcf8309a210ce9fe6d44f9131d13aca3b39281d6861b069f0718ac",
+    "calibrated_v1\\results\\figure5\\off_325.npz": "a1509e6f75ccac6289dfc4272f233165ba34bd05da0d4e740455b3ee81aae172",
+    "calibrated_v1\\results\\figure5\\off_326.npz": "a33982ca22dcc9fb666306c6f54261eca6a6e7e89fb8c15bab5656712b89dc53",
+    "calibrated_v1\\results\\figure5\\off_327.npz": "093ca9581997bc7c82f1b7ceaad8f1336165fb4de69eeba6562739fc4dd76c4d",
+    "calibrated_v1\\results\\figure5\\off_328.npz": "62025d7dae71370e9cc66c52d1a516c0c6436bdce3102bad8fbbba531c0b8a44",
+    "calibrated_v1\\results\\figure5\\bsb_voltage.npz": "81d7e1998a626fdaafe39f44f8773fc9ee7acbc7d3e62d57d62e28379da95b20",
+    "calibrated_v1\\results\\figure5\\published_5b.csv": "294aa7b71f821fc8c079f09ebf81969671703db5b17e93353034ce21958cf332"
+  }
+}

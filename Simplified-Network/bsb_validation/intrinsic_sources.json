@@ -1,0 +1,128 @@
+{
+  "Leak__0": {
+    "repo": "dbbs-mod-collection",
+    "ref": "f77d11d84556fe1b0625ce193a364081a60e4dc7",
+    "path": "dbbs_mod_collection/mod/glia__dbbs_mod_collection__Leak__0.mod",
+    "git_blob": "5657a5289606942dc30acd459ae52fd2e67c79b0",
+    "url": "https://github.com/dbbs-lab/dbbs-mod-collection/blob/f77d11d84556fe1b0625ce193a364081a60e4dc7/dbbs_mod_collection/mod/glia__dbbs_mod_collection__Leak__0.mod"
+  },
+  "Nav1_6__0": {
+    "repo": "dbbs-mod-collection",
+    "ref": "f77d11d84556fe1b0625ce193a364081a60e4dc7",
+    "path": "dbbs_mod_collection/mod/glia__dbbs_mod_collection__Nav1_6__0.mod",
+    "git_blob": "710c9ff4c40a1b7d05cdc86ba88eb8e6bb257d99",
+    "url": "https://github.com/dbbs-lab/dbbs-mod-collection/blob/f77d11d84556fe1b0625ce193a364081a60e4dc7/dbbs_mod_collection/mod/glia__dbbs_mod_collection__Nav1_6__0.mod"
+  },
+  "Kv1_1__0": {
+    "repo": "dbbs-mod-collection",
+    "ref": "f77d11d84556fe1b0625ce193a364081a60e4dc7",
+    "path": "dbbs_mod_collection/mod/glia__dbbs_mod_collection__Kv1_1__0.mod",
+    "git_blob": "0166a7f3880aefbb0bfd3fe295670d5505dfd860",
+    "url": "https://github.com/dbbs-lab/dbbs-mod-collection/blob/f77d11d84556fe1b0625ce193a364081a60e4dc7/dbbs_mod_collection/mod/glia__dbbs_mod_collection__Kv1_1__0.mod"
+  },
+  "Kv3_4__0": {
+    "repo": "dbbs-mod-collection",
+    "ref": "f77d11d84556fe1b0625ce193a364081a60e4dc7",
+    "path": "dbbs_mod_collection/mod/glia__dbbs_mod_collection__Kv3_4__0.mod",
+    "git_blob": "f5b883ef06ffce2dd6152a2773bc91b035d50a6d",
+    "url": "https://github.com/dbbs-lab/dbbs-mod-collection/blob/f77d11d84556fe1b0625ce193a364081a60e4dc7/dbbs_mod_collection/mod/glia__dbbs_mod_collection__Kv3_4__0.mod"
+  },
+  "Kv4_3__0": {
+    "repo": "dbbs-mod-collection",
+    "ref": "f77d11d84556fe1b0625ce193a364081a60e4dc7",
+    "path": "dbbs_mod_collection/mod/glia__dbbs_mod_collection__Kv4_3__0.mod",
+    "git_blob": "0127d38f8980c6f6a2a2fd245e4d31d6bbe87fea",
+    "url": "https://github.com/dbbs-lab/dbbs-mod-collection/blob/f77d11d84556fe1b0625ce193a364081a60e4dc7/dbbs_mod_collection/mod/glia__dbbs_mod_collection__Kv4_3__0.mod"
+  },
+  "Kca1_1__0": {
+    "repo": "dbbs-mod-collection",
+    "ref": "f77d11d84556fe1b0625ce193a364081a60e4dc7",
+    "path": "dbbs_mod_collection/mod/glia__dbbs_mod_collection__Kca1_1__0.mod",
+    "git_blob": "d2f9b4fb70b05f89746dc63a8b3d0fd5f360b2eb",
+    "url": "https://github.com/dbbs-lab/dbbs-mod-collection/blob/f77d11d84556fe1b0625ce193a364081a60e4dc7/dbbs_mod_collection/mod/glia__dbbs_mod_collection__Kca1_1__0.mod"
+  },
+  "Kca2_2__0": {
+    "repo": "dbbs-mod-collection",
+    "ref": "f77d11d84556fe1b0625ce193a364081a60e4dc7",
+    "path": "dbbs_mod_collection/mod/glia__dbbs_mod_collection__Kca2_2__0.mod",
+    "git_blob": "21ff9da9fd4618ff1038af43a7634c40d2a00419",
+    "url": "https://github.com/dbbs-lab/dbbs-mod-collection/blob/f77d11d84556fe1b0625ce193a364081a60e4dc7/dbbs_mod_collection/mod/glia__dbbs_mod_collection__Kca2_2__0.mod"
+  },
+  "Kca3_1__0": {
+    "repo": "dbbs-mod-collection",
+    "ref": "f77d11d84556fe1b0625ce193a364081a60e4dc7",
+    "path": "dbbs_mod_collection/mod/glia__dbbs_mod_collection__Kca3_1__0.mod",
+    "git_blob": "8f1d39430c2d594d45adf8f12b115528a927b815",
+    "url": "https://github.com/dbbs-lab/dbbs-mod-collection/blob/f77d11d84556fe1b0625ce193a364081a60e4dc7/dbbs_mod_collection/mod/glia__dbbs_mod_collection__Kca3_1__0.mod"
+  },
+  "Ca__granule_cell": {
+    "repo": "dbbs-mod-collection",
+    "ref": "f77d11d84556fe1b0625ce193a364081a60e4dc7",
+    "path": "dbbs_mod_collection/mod/glia__dbbs_mod_collection__Ca__granule_cell.mod",
+    "git_blob": "fa52061db718a8b70fa88fe0e5ea41019946b11b",
+    "url": "https://github.com/dbbs-lab/dbbs-mod-collection/blob/f77d11d84556fe1b0625ce193a364081a60e4dc7/dbbs_mod_collection/mod/glia__dbbs_mod_collection__Ca__granule_cell.mod"
+  },
+  "Cav2_3__0": {
+    "repo": "dbbs-mod-collection",
+    "ref": "f77d11d84556fe1b0625ce193a364081a60e4dc7",
+    "path": "dbbs_mod_collection/mod/glia__dbbs_mod_collection__Cav2_3__0.mod",
+    "git_blob": "d43d14497443cb2a4e7fe357956d0840ee4bc56f",
+    "url": "https://github.com/dbbs-lab/dbbs-mod-collection/blob/f77d11d84556fe1b0625ce193a364081a60e4dc7/dbbs_mod_collection/mod/glia__dbbs_mod_collection__Cav2_3__0.mod"
+  },
+  "Cav3_1__0": {
+    "repo": "dbbs-mod-collection",
+    "ref": "f77d11d84556fe1b0625ce193a364081a60e4dc7",
+    "path": "dbbs_mod_collection/mod/glia__dbbs_mod_collection__Cav3_1__0.mod",
+    "git_blob": "96e0013c0bedf81353ed3a75bad8b220f9360d0a",
+    "url": "https://github.com/dbbs-lab/dbbs-mod-collection/blob/f77d11d84556fe1b0625ce193a364081a60e4dc7/dbbs_mod_collection/mod/glia__dbbs_mod_collection__Cav3_1__0.mod"
+  },
+  "cdp5__CAM_GoC": {
+    "repo": "dbbs-mod-collection",
+    "ref": "f77d11d84556fe1b0625ce193a364081a60e4dc7",
+    "path": "dbbs_mod_collection/mod/glia__dbbs_mod_collection__cdp5__CAM_GoC.mod",
+    "git_blob": "375c182686b66529d79e4067fbb448d8fc094e82",
+    "url": "https://github.com/dbbs-lab/dbbs-mod-collection/blob/f77d11d84556fe1b0625ce193a364081a60e4dc7/dbbs_mod_collection/mod/glia__dbbs_mod_collection__cdp5__CAM_GoC.mod"
+  },
+  "HCN1__golgi": {
+    "repo": "dbbs-mod-collection",
+    "ref": "f77d11d84556fe1b0625ce193a364081a60e4dc7",
+    "path": "dbbs_mod_collection/mod/glia__dbbs_mod_collection__HCN1__golgi.mod",
+    "git_blob": "63ea91efa056a090fa7144bfc7d69fdc85e6d06a",
+    "url": "https://github.com/dbbs-lab/dbbs-mod-collection/blob/f77d11d84556fe1b0625ce193a364081a60e4dc7/dbbs_mod_collection/mod/glia__dbbs_mod_collection__HCN1__golgi.mod"
+  },
+  "HCN2__0": {
+    "repo": "dbbs-mod-collection",
+    "ref": "f77d11d84556fe1b0625ce193a364081a60e4dc7",
+    "path": "dbbs_mod_collection/mod/glia__dbbs_mod_collection__HCN2__0.mod",
+    "git_blob": "20cf0255d32a23e0a4a553c3ddbf7eb31efd2e3e",
+    "url": "https://github.com/dbbs-lab/dbbs-mod-collection/blob/f77d11d84556fe1b0625ce193a364081a60e4dc7/dbbs_mod_collection/mod/glia__dbbs_mod_collection__HCN2__0.mod"
+  },
+  "Km__granule_cell": {
+    "repo": "dbbs-mod-collection",
+    "ref": "f77d11d84556fe1b0625ce193a364081a60e4dc7",
+    "path": "dbbs_mod_collection/mod/glia__dbbs_mod_collection__Km__granule_cell.mod",
+    "git_blob": "4852f1b62c8c85b5ad6eed3bd3e861b91c330335",
+    "url": "https://github.com/dbbs-lab/dbbs-mod-collection/blob/f77d11d84556fe1b0625ce193a364081a60e4dc7/dbbs_mod_collection/mod/glia__dbbs_mod_collection__Km__granule_cell.mod"
+  },
+  "swcGo": {
+    "repo": "models",
+    "ref": "e6fef918e292b53123ca662baecb845de223f41c",
+    "path": "dbbs_models/morphologies/GolgiCell.swc",
+    "git_blob": "b23a8d7f9e316806efd76e74b002c210411947f4",
+    "url": "https://github.com/dbbs-lab/models/blob/e6fef918e292b53123ca662baecb845de223f41c/dbbs_models/morphologies/GolgiCell.swc"
+  },
+  "gg2": {
+    "repo": "models",
+    "ref": "e6fef918e292b53123ca662baecb845de223f41c",
+    "path": "dbbs_models/golgi_cell_models.py",
+    "git_blob": "e048f56726dbf13b68571ce94d7b498ed1baa805",
+    "url": "https://github.com/dbbs-lab/models/blob/e6fef918e292b53123ca662baecb845de223f41c/dbbs_models/golgi_cell_models.py"
+  },
+  "mshared": {
+    "repo": "models",
+    "ref": "e6fef918e292b53123ca662baecb845de223f41c",
+    "path": "dbbs_models/_shared.py",
+    "git_blob": "c5705f4e5eaa1474e98222f4295a62cc6d01d529",
+    "url": "https://github.com/dbbs-lab/models/blob/e6fef918e292b53123ca662baecb845de223f41c/dbbs_models/_shared.py"
+  }
+}

@@ -25,8 +25,8 @@ import jax.numpy as jnp
 import numpy as np
 from jax.scipy.sparse.linalg import cg
 
-from braincell.event import _resolve_cell_location_cvs
 from braincell.mech import JunctionEndpoint
+from .event import _resolve_cell_location_cvs
 from braincell.quad._staggered import _prepare_dhs_voltage_system, _solve_dhs_voltage_system, staggered_step
 
 
@@ -86,7 +86,7 @@ class JunctionSolve:
     left: np.ndarray
     right: np.ndarray
     conductance_ns: np.ndarray
-    capacitance_pf: np.ndarray
+    n_nodes: int
 
     @classmethod
     def build(cls, batches, populations):
@@ -119,22 +119,26 @@ class JunctionSolve:
 
         left, right = np.asarray(edges, dtype=np.int32).T
         groups = tuple((name, *np.asarray(rows, dtype=np.int32).T) for name, rows in groups.items())
-        return cls(groups, left, right, np.asarray(conductances), capacitance)
+        return cls(groups, left, right, np.asarray(conductances), len(nodes))
 
     def prepare_voltages(self, populations):
-        """Promote integer initial voltages before the fixed-dtype scan."""
+        """Promote integer initial CV and point voltages before the scan."""
         for name, *_ in self.rows:
             cell = populations[name].cell
             voltage = cell.V.value
             if not jnp.issubdtype(voltage.dtype, jnp.inexact):
-                cell.V.value = voltage.astype(brainstate.environ.dftype())
-                cell._event_previous_V.value = cell.V.value
+                voltage = voltage.astype(brainstate.environ.dftype())
+                cell.V.value = voltage
+                cell._event_previous_V.value = voltage
+            if not jnp.issubdtype(cell._point_V.value.dtype, jnp.inexact):
+                cell._set_dhs_point_voltage(cell._initial_point_voltage(voltage))
 
     def validate_solver(self, populations) -> None:
         """Require the staggered integrator for every coupled population."""
         for name, *_ in self.rows:
-            if populations[name].cell.solver is not staggered_step:
-                raise ValueError(f"Coupled junctions require the staggered solver on population {name!r}.")
+            cell = populations[name].cell
+            if cell.solver is not staggered_step or cell._uses_reduction:
+                raise ValueError(f"Coupled junctions require the staggered solver on a full Cell in {name!r}.")
 
     def advance(self, populations, t, dt):
         """Solve the locally linearized cables and all gap terms together."""
@@ -142,21 +146,27 @@ class JunctionSolve:
         base = {}
         for name, *_ in self.rows:
             cell = populations[name].cell
-            initial = cell.V.value
-            cell.cache_ion_total_currents(initial)
-            source, numeric = _prepare_dhs_voltage_system(cell, t, dt)
-            systems[name] = source, numeric, initial.shape
-            base[name] = _solve_dhs_voltage_system(source, numeric, initial.shape)
+            cell.cache_ion_total_currents(cell.V.value)
+            source, numeric, shape = _prepare_dhs_voltage_system(cell, t, dt)
+            systems[name] = source, numeric, shape
+            base[name] = _solve_dhs_voltage_system(source, numeric, shape)
 
         dtype = jnp.result_type(*(value.dtype for value in base.values()))
         weight = jnp.sqrt(dt.to_decimal(u.ms) * jnp.asarray(self.conductance_ns, dtype=dtype))
-        capacitance = jnp.asarray(self.capacitance_pf, dtype=dtype)
+        capacitance = jnp.zeros(self.n_nodes, dtype=dtype)
+        for name, member, cv, row in self.rows:
+            source, _, shape = systems[name]
+            row_capacitance_pf = (source.row_capacitance_uF * u.uF).to_decimal(u.pF)
+            cap = jnp.broadcast_to(row_capacitance_pf, shape).reshape((-1, source.n_point))
+            capacitance = capacitance.at[row].set(cap[member, source.dynamic_rows_np[cv]].astype(dtype))
 
         def edge_voltage(voltages):
-            endpoints = jnp.zeros(self.capacitance_pf.size, dtype=dtype)
+            endpoints = jnp.zeros(self.n_nodes, dtype=dtype)
             for name, member, cv, row in self.rows:
+                source, _, _ = systems[name]
+                points = source.row_to_point_id_np[source.dynamic_rows_np[cv]]
                 value = voltages[name].to_decimal(u.mV)
-                endpoints = endpoints.at[row].set(value.reshape((-1, value.shape[-1]))[member, cv])
+                endpoints = endpoints.at[row].set(value.reshape((-1, value.shape[-1]))[member, points])
             return weight * (endpoints[self.left] - endpoints[self.right])
 
         def cable_response(edge_values):

@@ -1,0 +1,653 @@
+{
+  "reference_sha256": "f8a54e06213a0a325202273faf6c01f0b8a1ea683a16100a220a9b54c6cfb9f9",
+  "scope": "Same stimulus definitions, native 64-CV implementation on two grids. Sensitivity diagnostic only. Peaks use 10 mV prominence, height at least -40 mV and spacing at least 1 ms. The frozen detector is always an upward -20 mV crossing.",
+  "grids": {
+    "dev/soma": {
+      "n": 25,
+      "coarse": 74,
+      "fine": 74,
+      "absolute_error": 0,
+      "differing": {}
+    },
+    "dev/aa63": {
+      "n": 25,
+      "coarse": 91,
+      "fine": 91,
+      "absolute_error": 0,
+      "differing": {}
+    },
+    "dev/pf250": {
+      "n": 25,
+      "coarse": 91,
+      "fine": 91,
+      "absolute_error": 0,
+      "differing": {}
+    },
+    "challenge/soma": {
+      "n": 60,
+      "coarse": 350,
+      "fine": 364,
+      "absolute_error": 16,
+      "differing": {
+        "long65": [
+          7,
+          22
+        ],
+        "input07_0": [
+          8,
+          7
+        ]
+      }
+    },
+    "challenge/aa63": {
+      "n": 60,
+      "coarse": 381,
+      "fine": 380,
+      "absolute_error": 1,
+      "differing": {
+        "input07_0": [
+          9,
+          8
+        ]
+      }
+    },
+    "challenge/pf250": {
+      "n": 60,
+      "coarse": 381,
+      "fine": 380,
+      "absolute_error": 1,
+      "differing": {
+        "input07_0": [
+          9,
+          8
+        ]
+      }
+    },
+    "archive/soma": {
+      "n": 150,
+      "coarse": 563,
+      "fine": 569,
+      "absolute_error": 6,
+      "differing": {
+        "arc00_4075": [
+          4,
+          5
+        ],
+        "arc02_4075": [
+          3,
+          4
+        ],
+        "arc05_3851": [
+          3,
+          4
+        ],
+        "arc06_3851": [
+          3,
+          4
+        ],
+        "arc08_4075": [
+          3,
+          4
+        ],
+        "arc09_3851": [
+          4,
+          5
+        ]
+      }
+    },
+    "archive/aa63": {
+      "n": 150,
+      "coarse": 563,
+      "fine": 569,
+      "absolute_error": 6,
+      "differing": {
+        "arc00_4075": [
+          4,
+          5
+        ],
+        "arc02_4075": [
+          3,
+          4
+        ],
+        "arc05_3851": [
+          3,
+          4
+        ],
+        "arc06_3851": [
+          3,
+          4
+        ],
+        "arc08_4075": [
+          3,
+          4
+        ],
+        "arc09_3851": [
+          4,
+          5
+        ]
+      }
+    },
+    "archive/pf250": {
+      "n": 150,
+      "coarse": 563,
+      "fine": 569,
+      "absolute_error": 6,
+      "differing": {
+        "arc00_4075": [
+          4,
+          5
+        ],
+        "arc02_4075": [
+          3,
+          4
+        ],
+        "arc05_3851": [
+          3,
+          4
+        ],
+        "arc06_3851": [
+          3,
+          4
+        ],
+        "arc08_4075": [
+          3,
+          4
+        ],
+        "arc09_3851": [
+          4,
+          5
+        ]
+      }
+    }
+  },
+  "site_comparison": [
+    {
+      "case": "step70",
+      "dt_ms": 0.025,
+      "drive": [
+        [
+          10,
+          90,
+          70
+        ]
+      ],
+      "sites": {
+        "soma": {
+          "n_minus20": 1,
+          "n_0": 1,
+          "peaks_10mV_prominence": 17,
+          "peak_range_mV": [
+            -31.61409827665858,
+            49.32389151316444
+          ],
+          "n_of_these_peaks_below_threshold": 16
+        },
+        "ais": {
+          "n_minus20": 1,
+          "n_0": 1,
+          "peaks_10mV_prominence": 17,
+          "peak_range_mV": [
+            -30.64261187291262,
+            56.72664873099477
+          ],
+          "n_of_these_peaks_below_threshold": 16
+        },
+        "aa63": {
+          "n_minus20": 18,
+          "n_0": 18,
+          "peaks_10mV_prominence": 18,
+          "peak_range_mV": [
+            5.102439211457835,
+            52.238890995865155
+          ],
+          "n_of_these_peaks_below_threshold": 0
+        },
+        "pf10": {
+          "n_minus20": 18,
+          "n_0": 18,
+          "peaks_10mV_prominence": 18,
+          "peak_range_mV": [
+            21.614288291042026,
+            36.985030342699346
+          ],
+          "n_of_these_peaks_below_threshold": 0
+        },
+        "pf250": {
+          "n_minus20": 18,
+          "n_0": 18,
+          "peaks_10mV_prominence": 18,
+          "peak_range_mV": [
+            16.215766369358228,
+            23.634992015025706
+          ],
+          "n_of_these_peaks_below_threshold": 0
+        }
+      },
+      "hash": "9db27934a39e045a3470e5c125592eff2f029e1b8f250c1e44233bdcc848f14f"
+    },
+    {
+      "case": "step70",
+      "dt_ms": 0.0125,
+      "drive": [
+        [
+          10,
+          90,
+          70
+        ]
+      ],
+      "sites": {
+        "soma": {
+          "n_minus20": 1,
+          "n_0": 1,
+          "peaks_10mV_prominence": 16,
+          "peak_range_mV": [
+            -31.404811795508714,
+            49.98007195522085
+          ],
+          "n_of_these_peaks_below_threshold": 15
+        },
+        "ais": {
+          "n_minus20": 1,
+          "n_0": 1,
+          "peaks_10mV_prominence": 16,
+          "peak_range_mV": [
+            -30.41029343731777,
+            56.92214139288238
+          ],
+          "n_of_these_peaks_below_threshold": 15
+        },
+        "aa63": {
+          "n_minus20": 18,
+          "n_0": 18,
+          "peaks_10mV_prominence": 18,
+          "peak_range_mV": [
+            6.466154931871765,
+            53.93809655652337
+          ],
+          "n_of_these_peaks_below_threshold": 0
+        },
+        "pf10": {
+          "n_minus20": 18,
+          "n_0": 18,
+          "peaks_10mV_prominence": 18,
+          "peak_range_mV": [
+            22.920501092474932,
+            38.53460818637699
+          ],
+          "n_of_these_peaks_below_threshold": 0
+        },
+        "pf250": {
+          "n_minus20": 18,
+          "n_0": 18,
+          "peaks_10mV_prominence": 18,
+          "peak_range_mV": [
+            17.549984817602315,
+            25.374526637753803
+          ],
+          "n_of_these_peaks_below_threshold": 0
+        }
+      },
+      "hash": "1f8798e5641e7a1de0514e0cea50ba215136bec42604549edd89b80bc0935777"
+    },
+    {
+      "case": "long65",
+      "dt_ms": 0.025,
+      "drive": [
+        [
+          35,
+          175,
+          65
+        ]
+      ],
+      "sites": {
+        "soma": {
+          "n_minus20": 7,
+          "n_0": 1,
+          "peaks_10mV_prominence": 35,
+          "peak_range_mV": [
+            -31.54048339668628,
+            49.06399279873911
+          ],
+          "n_of_these_peaks_below_threshold": 28
+        },
+        "ais": {
+          "n_minus20": 19,
+          "n_0": 1,
+          "peaks_10mV_prominence": 35,
+          "peak_range_mV": [
+            -30.400854847864828,
+            56.50815199407731
+          ],
+          "n_of_these_peaks_below_threshold": 16
+        },
+        "aa63": {
+          "n_minus20": 36,
+          "n_0": 35,
+          "peaks_10mV_prominence": 36,
+          "peak_range_mV": [
+            -8.62489099588251,
+            52.222059302729456
+          ],
+          "n_of_these_peaks_below_threshold": 0
+        },
+        "pf10": {
+          "n_minus20": 36,
+          "n_0": 36,
+          "peaks_10mV_prominence": 36,
+          "peak_range_mV": [
+            6.922335969366037,
+            36.923828064573996
+          ],
+          "n_of_these_peaks_below_threshold": 0
+        },
+        "pf250": {
+          "n_minus20": 36,
+          "n_0": 36,
+          "peaks_10mV_prominence": 36,
+          "peak_range_mV": [
+            11.909637889330561,
+            23.17545698147116
+          ],
+          "n_of_these_peaks_below_threshold": 0
+        }
+      },
+      "hash": "a46c285eaa0e20e776f953982da37666fe99b53bd2330b322ee88272e59f62a7"
+    },
+    {
+      "case": "long65",
+      "dt_ms": 0.0125,
+      "drive": [
+        [
+          35,
+          175,
+          65
+        ]
+      ],
+      "sites": {
+        "soma": {
+          "n_minus20": 22,
+          "n_0": 1,
+          "peaks_10mV_prominence": 35,
+          "peak_range_mV": [
+            -28.880851324810273,
+            49.598260009946216
+          ],
+          "n_of_these_peaks_below_threshold": 13
+        },
+        "ais": {
+          "n_minus20": 28,
+          "n_0": 1,
+          "peaks_10mV_prominence": 35,
+          "peak_range_mV": [
+            -27.8294936881035,
+            56.57080559226705
+          ],
+          "n_of_these_peaks_below_threshold": 7
+        },
+        "aa63": {
+          "n_minus20": 36,
+          "n_0": 36,
+          "peaks_10mV_prominence": 36,
+          "peak_range_mV": [
+            6.4183284149403095,
+            53.882809891614066
+          ],
+          "n_of_these_peaks_below_threshold": 0
+        },
+        "pf10": {
+          "n_minus20": 36,
+          "n_0": 36,
+          "peaks_10mV_prominence": 36,
+          "peak_range_mV": [
+            23.54438721563725,
+            38.45982800481874
+          ],
+          "n_of_these_peaks_below_threshold": 0
+        },
+        "pf250": {
+          "n_minus20": 36,
+          "n_0": 36,
+          "peaks_10mV_prominence": 36,
+          "peak_range_mV": [
+            17.456834750780608,
+            24.947927779295654
+          ],
+          "n_of_these_peaks_below_threshold": 0
+        }
+      },
+      "hash": "d672ad34bae78019b1e92fdee8e8be4e050e24bbd9c46dff0cb33e2c15a0a144"
+    },
+    {
+      "case": "input07_0",
+      "dt_ms": 0.025,
+      "drive": [],
+      "sites": {
+        "soma": {
+          "n_minus20": 8,
+          "n_0": 5,
+          "peaks_10mV_prominence": 9,
+          "peak_range_mV": [
+            -24.885996116836154,
+            46.22060804478579
+          ],
+          "n_of_these_peaks_below_threshold": 1
+        },
+        "ais": {
+          "n_minus20": 8,
+          "n_0": 5,
+          "peaks_10mV_prominence": 9,
+          "peak_range_mV": [
+            -22.414057124429725,
+            55.03062351991155
+          ],
+          "n_of_these_peaks_below_threshold": 1
+        },
+        "aa63": {
+          "n_minus20": 9,
+          "n_0": 9,
+          "peaks_10mV_prominence": 9,
+          "peak_range_mV": [
+            1.4257220117550848,
+            51.81910049408936
+          ],
+          "n_of_these_peaks_below_threshold": 0
+        },
+        "pf10": {
+          "n_minus20": 9,
+          "n_0": 9,
+          "peaks_10mV_prominence": 9,
+          "peak_range_mV": [
+            12.624917540684114,
+            36.85977013185773
+          ],
+          "n_of_these_peaks_below_threshold": 0
+        },
+        "pf250": {
+          "n_minus20": 9,
+          "n_0": 9,
+          "peaks_10mV_prominence": 9,
+          "peak_range_mV": [
+            11.195467565813326,
+            23.060548707351057
+          ],
+          "n_of_these_peaks_below_threshold": 0
+        }
+      },
+      "hash": "a46c285eaa0e20e776f953982da37666fe99b53bd2330b322ee88272e59f62a7"
+    },
+    {
+      "case": "input07_0",
+      "dt_ms": 0.0125,
+      "drive": [],
+      "sites": {
+        "soma": {
+          "n_minus20": 7,
+          "n_0": 5,
+          "peaks_10mV_prominence": 7,
+          "peak_range_mV": [
+            -15.619586297736854,
+            46.87079874266116
+          ],
+          "n_of_these_peaks_below_threshold": 0
+        },
+        "ais": {
+          "n_minus20": 7,
+          "n_0": 5,
+          "peaks_10mV_prominence": 7,
+          "peak_range_mV": [
+            -13.619017205342852,
+            55.11348769438455
+          ],
+          "n_of_these_peaks_below_threshold": 0
+        },
+        "aa63": {
+          "n_minus20": 8,
+          "n_0": 8,
+          "peaks_10mV_prominence": 8,
+          "peak_range_mV": [
+            8.91311376403521,
+            53.518880978448514
+          ],
+          "n_of_these_peaks_below_threshold": 0
+        },
+        "pf10": {
+          "n_minus20": 8,
+          "n_0": 8,
+          "peaks_10mV_prominence": 8,
+          "peak_range_mV": [
+            15.28635953375574,
+            38.345952661108235
+          ],
+          "n_of_these_peaks_below_threshold": 0
+        },
+        "pf250": {
+          "n_minus20": 8,
+          "n_0": 8,
+          "peaks_10mV_prominence": 8,
+          "peak_range_mV": [
+            13.726113521805466,
+            24.801336068469944
+          ],
+          "n_of_these_peaks_below_threshold": 0
+        }
+      },
+      "hash": "d672ad34bae78019b1e92fdee8e8be4e050e24bbd9c46dff0cb33e2c15a0a144"
+    },
+    {
+      "case": "input15_0",
+      "dt_ms": 0.025,
+      "drive": [],
+      "sites": {
+        "soma": {
+          "n_minus20": 5,
+          "n_0": 4,
+          "peaks_10mV_prominence": 6,
+          "peak_range_mV": [
+            -23.09975650160977,
+            45.28072235091195
+          ],
+          "n_of_these_peaks_below_threshold": 1
+        },
+        "ais": {
+          "n_minus20": 5,
+          "n_0": 4,
+          "peaks_10mV_prominence": 6,
+          "peak_range_mV": [
+            -20.190081574660475,
+            53.953341611920095
+          ],
+          "n_of_these_peaks_below_threshold": 1
+        },
+        "aa63": {
+          "n_minus20": 6,
+          "n_0": 5,
+          "peaks_10mV_prominence": 6,
+          "peak_range_mV": [
+            -1.5323773623310462,
+            51.5801300877583
+          ],
+          "n_of_these_peaks_below_threshold": 0
+        },
+        "pf10": {
+          "n_minus20": 6,
+          "n_0": 6,
+          "peaks_10mV_prominence": 6,
+          "peak_range_mV": [
+            9.333817047557318,
+            36.86820580828635
+          ],
+          "n_of_these_peaks_below_threshold": 0
+        },
+        "pf250": {
+          "n_minus20": 6,
+          "n_0": 6,
+          "peaks_10mV_prominence": 6,
+          "peak_range_mV": [
+            9.753804261450728,
+            22.98389749141251
+          ],
+          "n_of_these_peaks_below_threshold": 0
+        }
+      },
+      "hash": "a46c285eaa0e20e776f953982da37666fe99b53bd2330b322ee88272e59f62a7"
+    },
+    {
+      "case": "input15_0",
+      "dt_ms": 0.0125,
+      "drive": [],
+      "sites": {
+        "soma": {
+          "n_minus20": 5,
+          "n_0": 4,
+          "peaks_10mV_prominence": 6,
+          "peak_range_mV": [
+            -20.10503849669222,
+            45.98276240212634
+          ],
+          "n_of_these_peaks_below_threshold": 1
+        },
+        "ais": {
+          "n_minus20": 6,
+          "n_0": 5,
+          "peaks_10mV_prominence": 6,
+          "peak_range_mV": [
+            -17.005176948985625,
+            54.17895226144305
+          ],
+          "n_of_these_peaks_below_threshold": 0
+        },
+        "aa63": {
+          "n_minus20": 6,
+          "n_0": 6,
+          "peaks_10mV_prominence": 6,
+          "peak_range_mV": [
+            2.813409293880467,
+            53.37065073338223
+          ],
+          "n_of_these_peaks_below_threshold": 0
+        },
+        "pf10": {
+          "n_minus20": 6,
+          "n_0": 6,
+          "peaks_10mV_prominence": 6,
+          "peak_range_mV": [
+            11.627675830001849,
+            38.40247083990158
+          ],
+          "n_of_these_peaks_below_threshold": 0
+        },
+        "pf250": {
+          "n_minus20": 6,
+          "n_0": 6,
+          "peaks_10mV_prominence": 6,
+          "peak_range_mV": [
+            11.265134268255885,
+            24.724177219243476
+          ],
+          "n_of_these_peaks_below_threshold": 0
+        }
+      },
+      "hash": "d672ad34bae78019b1e92fdee8e8be4e050e24bbd9c46dff0cb33e2c15a0a144"
+    }
+  ]
+}

@@ -1,0 +1,496 @@
+{
+  "free": {
+    "quad_0": {
+      "n": 25,
+      "valid": 25,
+      "soma_equal": 25,
+      "all_recorded_sites_equal": 25,
+      "strict": 13,
+      "n_ref_soma": 74,
+      "n_trial_soma": 74,
+      "max_matched_detector_ms": 2.6
+    },
+    "cubic_0": {
+      "n": 25,
+      "valid": 25,
+      "soma_equal": 25,
+      "all_recorded_sites_equal": 25,
+      "strict": 13,
+      "n_ref_soma": 74,
+      "n_trial_soma": 74,
+      "max_matched_detector_ms": 1.225
+    },
+    "delay_0": {
+      "n": 25,
+      "valid": 25,
+      "soma_equal": 25,
+      "all_recorded_sites_equal": 25,
+      "strict": 13,
+      "n_ref_soma": 74,
+      "n_trial_soma": 74,
+      "max_matched_detector_ms": 2.8000000000000003
+    },
+    "cubic_charge_0": {
+      "n": 25,
+      "valid": 25,
+      "soma_equal": 25,
+      "all_recorded_sites_equal": 25,
+      "strict": 12,
+      "n_ref_soma": 74,
+      "n_trial_soma": 74,
+      "max_matched_detector_ms": 6.7250000000000005
+    },
+    "delay_charge_0": {
+      "n": 25,
+      "valid": 0,
+      "soma_equal": 0,
+      "all_recorded_sites_equal": 0,
+      "strict": 0,
+      "n_ref_soma": 0,
+      "n_trial_soma": 0,
+      "max_matched_detector_ms": null
+    },
+    "mixed_charge_0": {
+      "n": 25,
+      "valid": 24,
+      "soma_equal": 24,
+      "all_recorded_sites_equal": 23,
+      "strict": 12,
+      "n_ref_soma": 58,
+      "n_trial_soma": 58,
+      "max_matched_detector_ms": 7.2
+    },
+    "quad_3": {
+      "n": 25,
+      "valid": 25,
+      "soma_equal": 25,
+      "all_recorded_sites_equal": 25,
+      "strict": 9,
+      "n_ref_soma": 74,
+      "n_trial_soma": 74,
+      "max_matched_detector_ms": 8.275
+    },
+    "cubic_3": {
+      "n": 25,
+      "valid": 25,
+      "soma_equal": 24,
+      "all_recorded_sites_equal": 24,
+      "strict": 12,
+      "n_ref_soma": 74,
+      "n_trial_soma": 73,
+      "max_matched_detector_ms": 0.625
+    },
+    "delay_3": {
+      "n": 25,
+      "valid": 25,
+      "soma_equal": 25,
+      "all_recorded_sites_equal": 25,
+      "strict": 9,
+      "n_ref_soma": 74,
+      "n_trial_soma": 74,
+      "max_matched_detector_ms": 6.75
+    },
+    "cubic_charge_3": {
+      "n": 25,
+      "valid": 24,
+      "soma_equal": 23,
+      "all_recorded_sites_equal": 23,
+      "strict": 16,
+      "n_ref_soma": 73,
+      "n_trial_soma": 72,
+      "max_matched_detector_ms": 0.775
+    },
+    "delay_charge_3": {
+      "n": 25,
+      "valid": 24,
+      "soma_equal": 0,
+      "all_recorded_sites_equal": 0,
+      "strict": 0,
+      "n_ref_soma": 73,
+      "n_trial_soma": 273,
+      "max_matched_detector_ms": 36.625
+    },
+    "mixed_charge_3": {
+      "n": 25,
+      "valid": 24,
+      "soma_equal": 0,
+      "all_recorded_sites_equal": 0,
+      "strict": 0,
+      "n_ref_soma": 73,
+      "n_trial_soma": 339,
+      "max_matched_detector_ms": 26.875
+    },
+    "quad_6": {
+      "n": 25,
+      "valid": 25,
+      "soma_equal": 25,
+      "all_recorded_sites_equal": 25,
+      "strict": 10,
+      "n_ref_soma": 74,
+      "n_trial_soma": 74,
+      "max_matched_detector_ms": 8.15
+    },
+    "cubic_6": {
+      "n": 25,
+      "valid": 24,
+      "soma_equal": 23,
+      "all_recorded_sites_equal": 23,
+      "strict": 15,
+      "n_ref_soma": 74,
+      "n_trial_soma": 73,
+      "max_matched_detector_ms": 0.25
+    },
+    "delay_6": {
+      "n": 25,
+      "valid": 21,
+      "soma_equal": 21,
+      "all_recorded_sites_equal": 21,
+      "strict": 7,
+      "n_ref_soma": 67,
+      "n_trial_soma": 67,
+      "max_matched_detector_ms": 7.25
+    },
+    "cubic_charge_6": {
+      "n": 25,
+      "valid": 25,
+      "soma_equal": 24,
+      "all_recorded_sites_equal": 24,
+      "strict": 18,
+      "n_ref_soma": 74,
+      "n_trial_soma": 73,
+      "max_matched_detector_ms": 0.25
+    },
+    "delay_charge_6": {
+      "n": 25,
+      "valid": 5,
+      "soma_equal": 0,
+      "all_recorded_sites_equal": 0,
+      "strict": 0,
+      "n_ref_soma": 10,
+      "n_trial_soma": 61,
+      "max_matched_detector_ms": 29.325000000000003
+    },
+    "mixed_charge_6": {
+      "n": 25,
+      "valid": 0,
+      "soma_equal": 0,
+      "all_recorded_sites_equal": 0,
+      "strict": 0,
+      "n_ref_soma": 0,
+      "n_trial_soma": 0,
+      "max_matched_detector_ms": null
+    },
+    "quad_9": {
+      "n": 25,
+      "valid": 25,
+      "soma_equal": 25,
+      "all_recorded_sites_equal": 25,
+      "strict": 18,
+      "n_ref_soma": 74,
+      "n_trial_soma": 74,
+      "max_matched_detector_ms": 5.275
+    },
+    "cubic_9": {
+      "n": 25,
+      "valid": 25,
+      "soma_equal": 25,
+      "all_recorded_sites_equal": 25,
+      "strict": 21,
+      "n_ref_soma": 74,
+      "n_trial_soma": 74,
+      "max_matched_detector_ms": 0.8
+    },
+    "delay_9": {
+      "n": 25,
+      "valid": 25,
+      "soma_equal": 25,
+      "all_recorded_sites_equal": 25,
+      "strict": 17,
+      "n_ref_soma": 74,
+      "n_trial_soma": 74,
+      "max_matched_detector_ms": 5.0
+    },
+    "cubic_charge_9": {
+      "n": 25,
+      "valid": 25,
+      "soma_equal": 24,
+      "all_recorded_sites_equal": 24,
+      "strict": 21,
+      "n_ref_soma": 74,
+      "n_trial_soma": 73,
+      "max_matched_detector_ms": 0.1
+    },
+    "delay_charge_9": {
+      "n": 25,
+      "valid": 4,
+      "soma_equal": 3,
+      "all_recorded_sites_equal": 3,
+      "strict": 3,
+      "n_ref_soma": 2,
+      "n_trial_soma": 13,
+      "max_matched_detector_ms": 0.0
+    },
+    "mixed_charge_9": {
+      "n": 25,
+      "valid": 1,
+      "soma_equal": 0,
+      "all_recorded_sites_equal": 0,
+      "strict": 0,
+      "n_ref_soma": 1,
+      "n_trial_soma": 3,
+      "max_matched_detector_ms": 0.0
+    },
+    "quad_13": {
+      "n": 25,
+      "valid": 25,
+      "soma_equal": 25,
+      "all_recorded_sites_equal": 25,
+      "strict": 23,
+      "n_ref_soma": 74,
+      "n_trial_soma": 74,
+      "max_matched_detector_ms": 2.45
+    },
+    "cubic_13": {
+      "n": 25,
+      "valid": 25,
+      "soma_equal": 25,
+      "all_recorded_sites_equal": 25,
+      "strict": 24,
+      "n_ref_soma": 74,
+      "n_trial_soma": 74,
+      "max_matched_detector_ms": 1.075
+    },
+    "delay_13": {
+      "n": 25,
+      "valid": 25,
+      "soma_equal": 25,
+      "all_recorded_sites_equal": 25,
+      "strict": 21,
+      "n_ref_soma": 74,
+      "n_trial_soma": 74,
+      "max_matched_detector_ms": 2.325
+    },
+    "cubic_charge_13": {
+      "n": 25,
+      "valid": 25,
+      "soma_equal": 24,
+      "all_recorded_sites_equal": 24,
+      "strict": 24,
+      "n_ref_soma": 74,
+      "n_trial_soma": 73,
+      "max_matched_detector_ms": 0.05
+    },
+    "delay_charge_13": {
+      "n": 25,
+      "valid": 6,
+      "soma_equal": 3,
+      "all_recorded_sites_equal": 3,
+      "strict": 3,
+      "n_ref_soma": 24,
+      "n_trial_soma": 50,
+      "max_matched_detector_ms": 0.0
+    },
+    "mixed_charge_13": {
+      "n": 25,
+      "valid": 6,
+      "soma_equal": 0,
+      "all_recorded_sites_equal": 0,
+      "strict": 0,
+      "n_ref_soma": 32,
+      "n_trial_soma": 82,
+      "max_matched_detector_ms": 6.6000000000000005
+    }
+  },
+  "existing": {
+    "taper27x12R5490": {
+      "n": 470,
+      "strict": 446,
+      "soma_unequal": [
+        [
+          "archive",
+          "0.025",
+          "arc09_3851"
+        ]
+      ],
+      "output_unequal": [
+        [
+          "archive",
+          "0.025",
+          "arc09_3851"
+        ]
+      ],
+      "both_same": 469,
+      "worst_matched_detector_ms": 0.525,
+      "timing": {
+        "n": 2048,
+        "device": "NVIDIA GeForce RTX 5060 Laptop GPU",
+        "timing_source": "benchmark.json",
+        "cv": 53,
+        "ref_ms_per_step": 9.082456105460324,
+        "ms_per_step": 7.567730667972228,
+        "relative": 1.1983233865882352
+      }
+    },
+    "taper35x9R5177": {
+      "n": 470,
+      "strict": 467,
+      "soma_unequal": [],
+      "output_unequal": [],
+      "both_same": 470,
+      "worst_matched_detector_ms": 0.125,
+      "timing": {
+        "n": 2048,
+        "device": "NVIDIA GeForce RTX 5060 Laptop GPU",
+        "timing_source": "benchmark.json",
+        "cv": 58,
+        "ref_ms_per_step": 9.082456105460324,
+        "ms_per_step": 8.274404031226368,
+        "relative": 1.095520087068809
+      }
+    },
+    "taper37x9R6169": {
+      "n": 470,
+      "strict": 468,
+      "soma_unequal": [],
+      "output_unequal": [],
+      "both_same": 470,
+      "worst_matched_detector_ms": 0.07500000000000001,
+      "timing": {
+        "n": 2048,
+        "device": "NVIDIA GeForce RTX 5060 Laptop GPU",
+        "timing_source": "benchmark_second.json",
+        "cv": 60,
+        "ref_ms_per_step": 8.653503363262871,
+        "ms_per_step": 8.489314406261883,
+        "relative": 1.019766211414528
+      }
+    },
+    "taper41x6R5691": {
+      "n": 470,
+      "strict": 470,
+      "soma_unequal": [],
+      "output_unequal": [],
+      "both_same": 470,
+      "worst_matched_detector_ms": 0.05,
+      "timing": {
+        "n": 2048,
+        "device": "NVIDIA GeForce RTX 5060 Laptop GPU",
+        "timing_source": "benchmark_second.json",
+        "cv": 61,
+        "ref_ms_per_step": 8.653503363262871,
+        "ms_per_step": 8.399143738273551,
+        "relative": 1.0297114370338785
+      }
+    },
+    "taper45x4R7500": {
+      "n": 470,
+      "strict": 470,
+      "soma_unequal": [],
+      "output_unequal": [],
+      "both_same": 470,
+      "worst_matched_detector_ms": 0.025,
+      "timing": {
+        "n": 2048,
+        "device": "NVIDIA GeForce RTX 5060 Laptop GPU",
+        "timing_source": "benchmark_second.json",
+        "cv": 63,
+        "ref_ms_per_step": 8.653503363262871,
+        "ms_per_step": 8.66112925393736,
+        "relative": 0.999395587244452
+      }
+    }
+  },
+  "example_step10": [
+    {
+      "model": "ref",
+      "site": "soma",
+      "ms": [
+        29.967159727,
+        65.389645303,
+        102.041584809
+      ],
+      "ticks": [
+        1199,
+        2616,
+        4082
+      ]
+    },
+    {
+      "model": "ref",
+      "site": "aa63",
+      "ms": [
+        30.063098615,
+        65.485554114,
+        102.132367966
+      ],
+      "ticks": [
+        1203,
+        2620,
+        4086
+      ]
+    },
+    {
+      "model": "ref",
+      "site": "pf250",
+      "ms": [
+        31.276368879,
+        66.752059476,
+        103.383093441
+      ],
+      "ticks": [
+        1252,
+        2671,
+        4136
+      ]
+    },
+    {
+      "model": "quadratic_13",
+      "site": "soma",
+      "ms": [
+        29.882371285,
+        64.548736281,
+        99.635292016
+      ],
+      "ticks": [
+        1196,
+        2582,
+        3986
+      ]
+    },
+    {
+      "model": "quadratic_13",
+      "site": "aa63",
+      "ms": [
+        29.97851467,
+        64.644582719,
+        99.729866944
+      ],
+      "ticks": [
+        1200,
+        2586,
+        3990
+      ]
+    },
+    {
+      "model": "quadratic_13",
+      "site": "pf250",
+      "ms": [
+        31.150494155,
+        65.852573654,
+        100.93404223
+      ],
+      "ticks": [
+        1247,
+        2635,
+        4038
+      ]
+    }
+  ],
+  "note": "Retrospective rate-first endpoint; previous strict grades preserved. 25 dev cases per port. 470 grid-condition checks per tapered model, with original benchmark hardware and scope. No new tapered or buffer runs.",
+  "inputs": {
+    "cases.csv": "0c5b33455281d5eaaf230c602b40f8e7afe300f3a4cc3c97be6de50c8e937714",
+    "events_ref.npz": "f8a54e06213a0a325202273faf6c01f0b8a1ea683a16100a220a9b54c6cfb9f9",
+    "detectors.csv": "618170332d34068f2bd103176839eacfe6b8167261db2be79fecb4648a2f0319",
+    "summary.csv": "c1990213e4e7647836912e08601ed9ae4892f26af40b8b79284245dd26a0fa84"
+  }
+}

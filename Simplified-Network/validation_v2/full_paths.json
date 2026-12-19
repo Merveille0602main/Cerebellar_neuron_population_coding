@@ -1,0 +1,353 @@
+{
+  "scope": "Partner reachability, not propagation. GrC return walks may revisit IDs. GoC inputs except golgi_to_granule (outputs). Ignore self-pairs for lateral edges. Outer 30 um from any x or z face of BSB slab, exploratory split only.",
+  "full-v2": {
+    "grc": 28615,
+    "goc": 70,
+    "grc_per_goc": 408.7857142857143,
+    "reachability": {
+      "isolation": {
+        "no_inhibition": 227,
+        "no_output_to_goc": 2935,
+        "isolated_from_goc": 62,
+        "both": 25515
+      },
+      "same_mf_direct_and_ff_grc": 28170,
+      "reciprocal_grc": 8239,
+      "reciprocal_pairs": 9356,
+      "any_alternating_return_grc": 25229,
+      "any_return_including_goc_side_routes_grc": 25515,
+      "mutually_reachable_goc_pairs": 2415,
+      "possible_goc_pairs": 2415
+    },
+    "goc_degrees": {
+      "outer_30um": {
+        "n": 30,
+        "glomerulus_to_golgi": {
+          "mean": 47.3,
+          "zero": 0,
+          "min": 6,
+          "max": 79
+        },
+        "mf_via_glom_to_golgi": {
+          "mean": 14.133333333333333,
+          "zero": 0,
+          "min": 5,
+          "max": 23
+        },
+        "ascending_axon_to_golgi": {
+          "mean": 260.7,
+          "zero": 0,
+          "min": 7,
+          "max": 659
+        },
+        "parallel_fiber_to_golgi": {
+          "mean": 815.4666666666667,
+          "zero": 0,
+          "min": 92,
+          "max": 1402
+        },
+        "aa_or_pf": {
+          "mean": 1054.3,
+          "zero": 0,
+          "min": 126,
+          "max": 1964
+        },
+        "golgi_to_golgi_between_cells": {
+          "mean": 13.1,
+          "zero": 0,
+          "min": 4,
+          "max": 26
+        },
+        "gap_goc_between_cells": {
+          "mean": 6.233333333333333,
+          "zero": 0,
+          "min": 2,
+          "max": 10
+        },
+        "golgi_to_granule": {
+          "mean": 893.3,
+          "zero": 1,
+          "min": 0,
+          "max": 1556
+        }
+      },
+      "interior": {
+        "n": 40,
+        "glomerulus_to_golgi": {
+          "mean": 63.0,
+          "zero": 1,
+          "min": 0,
+          "max": 90
+        },
+        "mf_via_glom_to_golgi": {
+          "mean": 18.525,
+          "zero": 1,
+          "min": 0,
+          "max": 23
+        },
+        "ascending_axon_to_golgi": {
+          "mean": 365.25,
+          "zero": 0,
+          "min": 9,
+          "max": 748
+        },
+        "parallel_fiber_to_golgi": {
+          "mean": 977.2,
+          "zero": 0,
+          "min": 249,
+          "max": 1521
+        },
+        "aa_or_pf": {
+          "mean": 1310.325,
+          "zero": 0,
+          "min": 276,
+          "max": 2111
+        },
+        "golgi_to_golgi_between_cells": {
+          "mean": 17.675,
+          "zero": 0,
+          "min": 4,
+          "max": 32
+        },
+        "gap_goc_between_cells": {
+          "mean": 9.625,
+          "zero": 0,
+          "min": 4,
+          "max": 18
+        },
+        "golgi_to_granule": {
+          "mean": 1072.175,
+          "zero": 2,
+          "min": 0,
+          "max": 1807
+        }
+      },
+      "all": {
+        "n": 70,
+        "glomerulus_to_golgi": {
+          "mean": 56.27142857142857,
+          "zero": 1,
+          "min": 0,
+          "max": 90
+        },
+        "mf_via_glom_to_golgi": {
+          "mean": 16.642857142857142,
+          "zero": 1,
+          "min": 0,
+          "max": 23
+        },
+        "ascending_axon_to_golgi": {
+          "mean": 320.4428571428571,
+          "zero": 0,
+          "min": 7,
+          "max": 748
+        },
+        "parallel_fiber_to_golgi": {
+          "mean": 907.8857142857142,
+          "zero": 0,
+          "min": 92,
+          "max": 1521
+        },
+        "aa_or_pf": {
+          "mean": 1200.6,
+          "zero": 0,
+          "min": 126,
+          "max": 2111
+        },
+        "golgi_to_golgi_between_cells": {
+          "mean": 15.714285714285714,
+          "zero": 0,
+          "min": 4,
+          "max": 32
+        },
+        "gap_goc_between_cells": {
+          "mean": 8.17142857142857,
+          "zero": 0,
+          "min": 2,
+          "max": 18
+        },
+        "golgi_to_granule": {
+          "mean": 995.5142857142857,
+          "zero": 3,
+          "min": 0,
+          "max": 1807
+        }
+      }
+    }
+  },
+  "feedback-v1": {
+    "grc": 15421,
+    "goc": 59,
+    "grc_per_goc": 261.3728813559322,
+    "reachability": {
+      "isolation": {
+        "no_inhibition": 352,
+        "no_output_to_goc": 17,
+        "isolated_from_goc": 0,
+        "both": 15052
+      },
+      "same_mf_direct_and_ff_grc": 14954,
+      "reciprocal_grc": 5091,
+      "reciprocal_pairs": 5855,
+      "any_alternating_return_grc": 15048,
+      "any_return_including_goc_side_routes_grc": 15052,
+      "mutually_reachable_goc_pairs": 1711,
+      "possible_goc_pairs": 1711
+    },
+    "goc_degrees": {
+      "outer_30um": {
+        "n": 23,
+        "glomerulus_to_golgi": {
+          "mean": 46.91304347826087,
+          "zero": 0,
+          "min": 6,
+          "max": 79
+        },
+        "mf_via_glom_to_golgi": {
+          "mean": 14.130434782608695,
+          "zero": 0,
+          "min": 5,
+          "max": 23
+        },
+        "ascending_axon_to_golgi": {
+          "mean": 145.3913043478261,
+          "zero": 0,
+          "min": 3,
+          "max": 433
+        },
+        "parallel_fiber_to_golgi": {
+          "mean": 519.4782608695652,
+          "zero": 0,
+          "min": 60,
+          "max": 1061
+        },
+        "aa_or_pf": {
+          "mean": 653.5217391304348,
+          "zero": 0,
+          "min": 82,
+          "max": 1422
+        },
+        "golgi_to_golgi_between_cells": {
+          "mean": 10.73913043478261,
+          "zero": 0,
+          "min": 3,
+          "max": 23
+        },
+        "gap_goc_between_cells": {
+          "mean": 5.391304347826087,
+          "zero": 0,
+          "min": 2,
+          "max": 9
+        },
+        "golgi_to_granule": {
+          "mean": 536.1739130434783,
+          "zero": 0,
+          "min": 52,
+          "max": 1031
+        }
+      },
+      "interior": {
+        "n": 36,
+        "glomerulus_to_golgi": {
+          "mean": 65.25,
+          "zero": 0,
+          "min": 5,
+          "max": 90
+        },
+        "mf_via_glom_to_golgi": {
+          "mean": 19.11111111111111,
+          "zero": 0,
+          "min": 5,
+          "max": 23
+        },
+        "ascending_axon_to_golgi": {
+          "mean": 313.8333333333333,
+          "zero": 0,
+          "min": 15,
+          "max": 722
+        },
+        "parallel_fiber_to_golgi": {
+          "mean": 820.2222222222222,
+          "zero": 0,
+          "min": 184,
+          "max": 1521
+        },
+        "aa_or_pf": {
+          "mean": 1105.8333333333333,
+          "zero": 0,
+          "min": 214,
+          "max": 2111
+        },
+        "golgi_to_golgi_between_cells": {
+          "mean": 16.083333333333332,
+          "zero": 0,
+          "min": 4,
+          "max": 28
+        },
+        "gap_goc_between_cells": {
+          "mean": 8.666666666666666,
+          "zero": 0,
+          "min": 4,
+          "max": 16
+        },
+        "golgi_to_granule": {
+          "mean": 648.0555555555555,
+          "zero": 2,
+          "min": 0,
+          "max": 1356
+        }
+      },
+      "all": {
+        "n": 59,
+        "glomerulus_to_golgi": {
+          "mean": 58.101694915254235,
+          "zero": 0,
+          "min": 5,
+          "max": 90
+        },
+        "mf_via_glom_to_golgi": {
+          "mean": 17.16949152542373,
+          "zero": 0,
+          "min": 5,
+          "max": 23
+        },
+        "ascending_axon_to_golgi": {
+          "mean": 248.16949152542372,
+          "zero": 0,
+          "min": 3,
+          "max": 722
+        },
+        "parallel_fiber_to_golgi": {
+          "mean": 702.9830508474577,
+          "zero": 0,
+          "min": 60,
+          "max": 1521
+        },
+        "aa_or_pf": {
+          "mean": 929.5084745762712,
+          "zero": 0,
+          "min": 82,
+          "max": 2111
+        },
+        "golgi_to_golgi_between_cells": {
+          "mean": 14.0,
+          "zero": 0,
+          "min": 3,
+          "max": 28
+        },
+        "gap_goc_between_cells": {
+          "mean": 7.389830508474576,
+          "zero": 0,
+          "min": 2,
+          "max": 16
+        },
+        "golgi_to_granule": {
+          "mean": 604.4406779661017,
+          "zero": 2,
+          "min": 0,
+          "max": 1356
+        }
+      }
+    }
+  }
+}

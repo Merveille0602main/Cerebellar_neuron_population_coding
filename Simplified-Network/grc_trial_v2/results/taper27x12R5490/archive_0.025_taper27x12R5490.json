@@ -1,0 +1,68 @@
+{
+  "reference": "ref",
+  "model": "taper27x12R5490",
+  "cv": 53,
+  "n": 150,
+  "dt_ms": 0.025,
+  "device": "NVIDIA GeForce RTX 5060 Laptop GPU",
+  "n_passed": 145,
+  "failures": [
+    "arc04_5987",
+    "arc04_24861",
+    "arc06_3074",
+    "arc08_3076",
+    "arc09_3851"
+  ],
+  "passed": false,
+  "count_mismatch_cases_sites": {
+    "soma": 1,
+    "aa63": 1,
+    "pf": 13
+  },
+  "reference_events": {
+    "soma": 563,
+    "aa63": 563,
+    "pf": 7319,
+    "other": 3378
+  },
+  "matched_count_events": {
+    "soma": 559,
+    "aa63": 559,
+    "pf": 7267,
+    "other": 3354
+  },
+  "detector_ticks_when_counts_match": {
+    "total": 7826,
+    "same": 7255,
+    "worst": 4
+  },
+  "maxima": {
+    "max_event_error_ms": 0.09885070286898667,
+    "max_detector_tick_time_error_ms": 0.1,
+    "max_silent_somatic_error_mV": 0.011374304278881198,
+    "max_first_peak_error_mV": 0.09462810362401797,
+    "max_first_halfwidth_relative": 0.000922088686882927,
+    "max_epsp_relative_above_1mV": 0.0,
+    "max_dendrite_calcium_auc_relative": 0.1193214287190445
+  },
+  "worst_case": {
+    "max_event_error_ms": "arc04_24861",
+    "max_detector_tick_time_error_ms": "arc04_24861",
+    "max_silent_somatic_error_mV": "arc05_3076",
+    "max_first_peak_error_mV": "arc07_4075",
+    "max_first_halfwidth_relative": "arc07_24861",
+    "max_epsp_relative_above_1mV": null,
+    "max_dendrite_calcium_auc_relative": "arc09_3851"
+  },
+  "reference_warm_block_s": 0.6582924344947969,
+  "trial_warm_block_s": 0.793625530499412,
+  "omit_initial_blocks": 2,
+  "warm_ratio": 0.8294748709514767,
+  "input_sha256": "fb7ae6e14079daecf03d5c1faf2e8a0e71502687d4682576e65560fa0f0e1085",
+  "receptor_rows": 2732,
+  "reference_sha256": "7f558908765d571248e64968df7b8ec6d744c5459ec9f3e1b39aa408706b6746",
+  "trial_sha256": "6017b9be70059df377e349488c31c604df65222de5a1184156962a5a8a733a62",
+  "source_versions_agree": true,
+  "matched_only": "Time errors exclude unmatched counts, which always fail.",
+  "gates_sha256": "71271cf9c61eba6138a76260a28af5a1047322739db87acdfff7987379098730"
+}

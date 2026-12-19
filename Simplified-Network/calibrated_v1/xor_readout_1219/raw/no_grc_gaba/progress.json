@@ -1,0 +1,57 @@
+{
+  "job": "2016663",
+  "source_job": "2008901",
+  "signature": {
+    "arm": "no_grc_gaba",
+    "dt_ms": 0.025,
+    "bits": 64,
+    "chunk_ms": 10,
+    "solver": "extended",
+    "hashes": {
+      "runtime": "3a838af0a2bda0e7736eaf381e6659aecf8540b2c4149a84dfb830fceb516ce6",
+      "spec": "f8c244f1ed22dd6070025f743c71d172dfb2d666e8dbfc77e6a4292eb8a67112",
+      "source": "6b815447c0d4597f7917257e7b4e08b6c955763fd4b2c474b33ce16f75bb851c",
+      "accelerator": "9c979ccc43e864accd43ed044feb731954b7ee5ecf18cfd96d6eac069b812c14",
+      "gate_support": "032b556480782385825021fd4dd75664f9c8e01d9b50931a7966080072baf5c0",
+      "startup": "apical_receiver_mask",
+      "kinetics": "compact",
+      "calibration": "190a9c1c02d74dcae7b490faf168a1966be53fb72e29ec8bca8c9a0a94461773"
+    },
+    "jax": "0.12.1",
+    "braincell": "0.2.0+reproduction.1",
+    "device": "NVIDIA GeForce RTX 4090"
+  },
+  "checkpoint_device": "NVIDIA GeForce RTX 5090",
+  "source": "calibrated-v1-1218a/no_grc_gaba/recent.zip",
+  "complete": true,
+  "done": [
+    19101,
+    19102,
+    19103,
+    19104,
+    19105,
+    19106,
+    19107,
+    19108,
+    19109,
+    19110
+  ],
+  "neurons": {
+    "mossy_fibers": 117,
+    "glomerulus": 2336,
+    "granule_cell": 28615,
+    "golgi_cell": 70
+  },
+  "muted": [
+    "golgi_to_granule"
+  ],
+  "rows": 633149,
+  "checkpoint_sha256": "f7794af426bdb88042b717b04cf0daab3a2f07f6fb243db8da86b4e0e8ae5e15",
+  "states": 1148,
+  "replay_counts": {
+    "gr": 123,
+    "go": 16
+  },
+  "seconds": 2111.1379894632846,
+  "peak_GiB": 14.189651250839233
+}

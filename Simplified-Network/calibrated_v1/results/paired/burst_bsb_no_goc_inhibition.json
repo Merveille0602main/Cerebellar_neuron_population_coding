@@ -1,0 +1,1099 @@
+{
+  "repeats": 1,
+  "stimulated_glomeruli": 87,
+  "grc_by_active_dendrites": {
+    "0": {
+      "cells": 21068,
+      "cell_trials": 21068,
+      "spikes": {
+        "mean": 0.01751471425859123,
+        "SD": 0.13117907242785004,
+        "n": 21068
+      },
+      "active_fraction": {
+        "mean": 0.01751471425859123,
+        "SD": 0.0,
+        "n": 1
+      },
+      "latency_ms_20": {
+        "mean": 9.481603721297413,
+        "SD": 3.69487837433086,
+        "n": 106
+      },
+      "latency_ms_40": {
+        "mean": 26.42994574692387,
+        "SD": 11.359899261873716,
+        "n": 369
+      },
+      "mean_trial_count": {
+        "mean": 0.01751471425859123,
+        "SD": 0.0,
+        "n": 1
+      }
+    },
+    "1": {
+      "cells": 2361,
+      "cell_trials": 2361,
+      "spikes": {
+        "mean": 0.6425243540872512,
+        "SD": 0.5561601253863254,
+        "n": 2361
+      },
+      "active_fraction": {
+        "mean": 0.6031342651418891,
+        "SD": 0.0,
+        "n": 1
+      },
+      "latency_ms_20": {
+        "mean": 8.507451309594389,
+        "SD": 2.7652580642335485,
+        "n": 1285
+      },
+      "latency_ms_40": {
+        "mean": 10.067889694894987,
+        "SD": 5.59179877822152,
+        "n": 1424
+      },
+      "mean_trial_count": {
+        "mean": 0.6425243540872512,
+        "SD": 0.0,
+        "n": 1
+      }
+    },
+    "2": {
+      "cells": 892,
+      "cell_trials": 892,
+      "spikes": {
+        "mean": 2.208520179372197,
+        "SD": 0.425128899783769,
+        "n": 892
+      },
+      "active_fraction": {
+        "mean": 1.0,
+        "SD": 0.0,
+        "n": 1
+      },
+      "latency_ms_20": {
+        "mean": 4.274271248236715,
+        "SD": 0.7567286185708547,
+        "n": 892
+      },
+      "latency_ms_40": {
+        "mean": 4.274271248236715,
+        "SD": 0.7567286185708547,
+        "n": 892
+      },
+      "mean_trial_count": {
+        "mean": 2.208520179372197,
+        "SD": 0.0,
+        "n": 1
+      }
+    },
+    "3": {
+      "cells": 164,
+      "cell_trials": 164,
+      "spikes": {
+        "mean": 3.817073170731707,
+        "SD": 0.646341463414634,
+        "n": 164
+      },
+      "active_fraction": {
+        "mean": 1.0,
+        "SD": 0.0,
+        "n": 1
+      },
+      "latency_ms_20": {
+        "mean": 2.1213414112342477,
+        "SD": 0.20783516683230252,
+        "n": 164
+      },
+      "latency_ms_40": {
+        "mean": 2.1213414112342477,
+        "SD": 0.20783516683230252,
+        "n": 164
+      },
+      "mean_trial_count": {
+        "mean": 3.817073170731707,
+        "SD": 0.0,
+        "n": 1
+      }
+    },
+    "4": {
+      "cells": 6,
+      "cell_trials": 6,
+      "spikes": {
+        "mean": 5.0,
+        "SD": 0.0,
+        "n": 6
+      },
+      "active_fraction": {
+        "mean": 1.0,
+        "SD": 0.0,
+        "n": 1
+      },
+      "latency_ms_20": {
+        "mean": 1.5374999478281097,
+        "SD": 0.01909406539537148,
+        "n": 6
+      },
+      "latency_ms_40": {
+        "mean": 1.5374999478281097,
+        "SD": 0.01909406539537148,
+        "n": 6
+      },
+      "mean_trial_count": {
+        "mean": 5.0,
+        "SD": 0.0,
+        "n": 1
+      }
+    }
+  },
+  "baseline": [
+    {
+      "mossy_fibers": {
+        "mean": 4.068376068376068,
+        "SD": 2.703990390055546,
+        "n": 117,
+        "total": 238,
+        "silent": 17,
+        "median": 4.0,
+        "p95": 8.399999999999977
+      },
+      "granule_cell": {
+        "mean": 0.5571203914031102,
+        "SD": 1.0591189227597018,
+        "n": 28615,
+        "total": 7971,
+        "silent": 21657,
+        "median": 0.0,
+        "p95": 2.0
+      },
+      "golgi_cell": {
+        "mean": 27.97142857142857,
+        "SD": 8.44811293987586,
+        "n": 70,
+        "total": 979,
+        "silent": 0,
+        "median": 26.0,
+        "p95": 43.099999999999994
+      }
+    }
+  ],
+  "window_Hz": {
+    "mossy_fibers": {
+      "-500_0": {
+        "mean": 4.068376068376068,
+        "SD": 0.0,
+        "n": 1
+      },
+      "0_20": {
+        "mean": 11.965811965811966,
+        "SD": 0.0,
+        "n": 1
+      },
+      "0_40": {
+        "mean": 9.615384615384615,
+        "SD": 0.0,
+        "n": 1
+      },
+      "40_100": {
+        "mean": 3.2763532763532766,
+        "SD": 0.0,
+        "n": 1
+      },
+      "100_200": {
+        "mean": 4.700854700854701,
+        "SD": 0.0,
+        "n": 1
+      },
+      "200_500": {
+        "mean": 4.188034188034188,
+        "SD": 0.0,
+        "n": 1
+      }
+    },
+    "granule_cell": {
+      "-500_0": {
+        "mean": 0.5571203914031102,
+        "SD": 0.0,
+        "n": 1
+      },
+      "0_20": {
+        "mean": 6.0859688974314174,
+        "SD": 0.0,
+        "n": 1
+      },
+      "0_40": {
+        "mean": 4.0878909662764285,
+        "SD": 0.0,
+        "n": 1
+      },
+      "40_100": {
+        "mean": 0.5801153241307007,
+        "SD": 0.0,
+        "n": 1
+      },
+      "100_200": {
+        "mean": 1.011707146601433,
+        "SD": 0.0,
+        "n": 1
+      },
+      "200_500": {
+        "mean": 0.48878793173743373,
+        "SD": 0.0,
+        "n": 1
+      }
+    },
+    "golgi_cell": {
+      "-500_0": {
+        "mean": 27.97142857142857,
+        "SD": 0.0,
+        "n": 1
+      },
+      "0_20": {
+        "mean": 72.14285714285714,
+        "SD": 0.0,
+        "n": 1
+      },
+      "0_40": {
+        "mean": 61.07142857142857,
+        "SD": 0.0,
+        "n": 1
+      },
+      "40_100": {
+        "mean": 12.142857142857142,
+        "SD": 0.0,
+        "n": 1
+      },
+      "100_200": {
+        "mean": 31.0,
+        "SD": 0.0,
+        "n": 1
+      },
+      "200_500": {
+        "mean": 24.857142857142858,
+        "SD": 0.0,
+        "n": 1
+      }
+    }
+  },
+  "regression": {
+    "granule_cell": {
+      "n": 28615,
+      "rank": 3,
+      "intercept": 0.5360891322759341,
+      "coefficients": {
+        "glomerulus_to_granule": 5.297063391087618,
+        "golgi_to_granule": -0.6126584846492564
+      },
+      "R2": 0.7742442001249016
+    },
+    "grc_fig3c": {
+      "n": 3423,
+      "rank": 3,
+      "intercept": -16.310250625636968,
+      "coefficients": {
+        "glomerulus_to_granule": 8.484423723912931,
+        "golgi_to_granule": -1.1935135261048861
+      },
+      "R2": 0.858180014859861
+    },
+    "golgi_cell": {
+      "n": 70,
+      "rank": 5,
+      "intercept": 35.28655401876108,
+      "coefficients": {
+        "glomerulus_to_golgi": 0.4887797516608741,
+        "ascending_axon_to_golgi": 0.07719889825237158,
+        "parallel_fiber_to_golgi": 0.11635954103994779,
+        "golgi_to_golgi": -0.000894098311891383
+      },
+      "R2": 0.8671479039177086
+    }
+  },
+  "activated_grc_40ms": {
+    "mean": 3022.0,
+    "SD": 0.0,
+    "n": 1,
+    "per_trial": [
+      3022
+    ],
+    "fraction": {
+      "mean": 0.10560894635680587,
+      "SD": 0.0,
+      "n": 1
+    }
+  },
+  "activated_inner_40ms": {
+    "mean": 2855.0,
+    "SD": 0.0,
+    "n": 1
+  },
+  "four_claws_five_causal_windows": {
+    "success": 6,
+    "n": 6
+  },
+  "four_claws_exactly_five_spikes": 6,
+  "four_claws_first_under2ms": 6,
+  "goc": {
+    "cell_mean_peak_Hz": {
+      "mean": 91.5328301326854,
+      "SD": 41.277435894666716,
+      "n": 58
+    },
+    "eligible_cell_trials": 58,
+    "whole_file_max_Hz": [
+      256.41025641398767
+    ],
+    "whole_file_max_summary_Hz": {
+      "mean": 256.41025641398767,
+      "SD": 0.0,
+      "n": 1
+    },
+    "peak_Hz_all_eligible": {
+      "mean": 91.5328301326854,
+      "SD": 41.277435894666716,
+      "n": 58
+    },
+    "counts_per_cell": {
+      "mean": 2.442857142857143,
+      "SD": 1.129294524226953,
+      "n": 70
+    },
+    "max_count": 6,
+    "median_interval_after_burst_ms": 65.74999999904321,
+    "interval_samples": 69
+  },
+  "baseline_replicates": {
+    "mossy_fibers": {
+      "mean": {
+        "mean": 4.068376068376068,
+        "SD": 0.0,
+        "n": 1
+      },
+      "SD": {
+        "mean": 2.703990390055546,
+        "SD": 0.0,
+        "n": 1
+      },
+      "silent": {
+        "mean": 17.0,
+        "SD": 0.0,
+        "n": 1
+      }
+    },
+    "granule_cell": {
+      "mean": {
+        "mean": 0.5571203914031102,
+        "SD": 0.0,
+        "n": 1
+      },
+      "SD": {
+        "mean": 1.0591189227597018,
+        "SD": 0.0,
+        "n": 1
+      },
+      "silent": {
+        "mean": 21657.0,
+        "SD": 0.0,
+        "n": 1
+      }
+    },
+    "golgi_cell": {
+      "mean": {
+        "mean": 27.97142857142857,
+        "SD": 0.0,
+        "n": 1
+      },
+      "SD": {
+        "mean": 8.44811293987586,
+        "SD": 0.0,
+        "n": 1
+      },
+      "silent": {
+        "mean": 0.0,
+        "SD": 0.0,
+        "n": 1
+      }
+    }
+  },
+  "activity_by_trial": [
+    {
+      "grc_active": 3022,
+      "grc_baseline_Hz": 0.5571203914031102,
+      "grc_40_100_Hz": 0.5801153241307008,
+      "grc_active_drive_spikes": 1.21034180543383,
+      "grc_active_drive_first20_ms": 6.434533394710407,
+      "grc_active_drive_first20_fraction": 0.6856558574349986,
+      "goc_40_spikes": 2.442857142857143,
+      "goc_eligible_peak_Hz": 91.5328301326854,
+      "goc_eligible": 58
+    }
+  ],
+  "grc_within_cell_SD_spikes": {
+    "mean": 0.0,
+    "SD": 0.0,
+    "n": 3423
+  },
+  "arm": "no_goc_inhibition",
+  "version": "bsb",
+  "trials": [
+    {
+      "version": "bsb",
+      "arm": "no_goc_inhibition",
+      "trial": "sensory_burst_gabazine_nogap",
+      "mf_ticks": "d24c2253b2af4e93522ca40d8e53283f4cea5e695b262bdc26ee1be569cc09f2",
+      "pre_near": 0.4257854821235103,
+      "pre_expected": 0.3465939157427385,
+      "pre_excess": 0.0791915663807718,
+      "pre_direct": 0.08084406472011502,
+      "pre_indirect": 0.0784244384884157,
+      "post_near": 0.6612543775867558,
+      "gr_pre_Hz": 0.5571203914031102,
+      "gr_early_Hz": 6.0859688974314174,
+      "gr_burst_Hz": 4.0878909662764285,
+      "gr_recovery_Hz": 0.5801153241307007,
+      "gr_mid_Hz": 1.011707146601433,
+      "gr_late_Hz": 0.48878793173743373,
+      "gr_active": 3022,
+      "gr_spikes": 4679,
+      "gr_recovery_delta_Hz": 0.022994932727590456,
+      "go_pre_Hz": 27.97142857142857,
+      "go_early_Hz": 72.14285714285714,
+      "go_burst_Hz": 61.07142857142857,
+      "go_recovery_Hz": 12.142857142857142,
+      "go_mid_Hz": 31.0,
+      "go_late_Hz": 24.857142857142858,
+      "go_active": 69,
+      "go_spikes": 171,
+      "go_recovery_delta_Hz": -15.82857142857143,
+      "mf_pre_Hz": 4.068376068376068,
+      "mf_early_Hz": 11.965811965811966,
+      "mf_burst_Hz": 9.615384615384615,
+      "mf_recovery_Hz": 3.2763532763532766,
+      "mf_mid_Hz": 4.700854700854701,
+      "mf_late_Hz": 4.188034188034188,
+      "gr_all_excess": 2465.5833333333335,
+      "gr_driven_excess": 2426.25,
+      "gr_undriven_excess": 39.333333333333314,
+      "gr_background": 556.4166666666666,
+      "gr_last_excess": 2791,
+      "d0_spikes": 0.01751471425859123,
+      "d0_prob40": 0.01751471425859123,
+      "d0_prob20": 0.005031327131194229,
+      "d0_lat20_ms": 9.481603721297413,
+      "d1_spikes": 0.6425243540872512,
+      "d1_prob40": 0.6031342651418891,
+      "d1_prob20": 0.5442609063955951,
+      "d1_lat20_ms": 8.507451309594389,
+      "d2_spikes": 2.208520179372197,
+      "d2_prob40": 1.0,
+      "d2_prob20": 1.0,
+      "d2_lat20_ms": 4.274271248236715,
+      "d3_spikes": 3.817073170731707,
+      "d3_prob40": 1.0,
+      "d3_prob20": 1.0,
+      "d3_lat20_ms": 2.1213414112342477,
+      "d4_spikes": 5.0,
+      "d4_prob40": 1.0,
+      "d4_prob20": 1.0,
+      "d4_lat20_ms": 1.5374999478281097,
+      "go_eligible": 58,
+      "go_peak_mean_Hz": 91.5328301326854,
+      "go_peak_max_Hz": 256.41025641398767,
+      "go_pause_n": 69,
+      "go_pause_median_ms": 65.74999999904321
+    }
+  ],
+  "background": {
+    "all": {
+      "cells": 28615,
+      "control_windows_by_trial": [
+        [
+          1040,
+          523,
+          279,
+          87,
+          1439,
+          218,
+          92,
+          267,
+          1238,
+          798,
+          465,
+          231
+        ]
+      ],
+      "stimulated_by_trial": [
+        3022
+      ],
+      "baseline_by_trial": [
+        556.4166666666666
+      ],
+      "excess_by_trial": [
+        2465.5833333333335
+      ],
+      "mean_pre": {
+        "mean": 556.4166666666666,
+        "SD": 0.0,
+        "n": 1
+      },
+      "mean_post": {
+        "mean": 3022.0,
+        "SD": 0.0,
+        "n": 1
+      },
+      "mean_excess": {
+        "mean": 2465.5833333333335,
+        "SD": 0.0,
+        "n": 1
+      },
+      "excess_percentage_points": {
+        "mean": 8.616401654144097,
+        "SD": 0.0,
+        "n": 1
+      },
+      "last_window_excess": {
+        "mean": 2791.0,
+        "SD": 0.0,
+        "n": 1
+      },
+      "late_minus_early_pre": {
+        "mean": -82.5,
+        "SD": 0.0,
+        "n": 1
+      },
+      "mean_excess_spike_count": {
+        "mean": 4121.666666666667,
+        "SD": 0.0,
+        "n": 1
+      },
+      "mean_excess_Hz": {
+        "mean": 3.600966858873551,
+        "SD": 0.0,
+        "n": 1
+      },
+      "newly_active_no_pre_spikes": {
+        "mean": 2269.0,
+        "SD": 0.0,
+        "n": 1
+      }
+    },
+    "undriven": {
+      "cells": 25192,
+      "control_windows_by_trial": [
+        [
+          1029,
+          493,
+          235,
+          38,
+          1376,
+          210,
+          79,
+          262,
+          1067,
+          728,
+          256,
+          187
+        ]
+      ],
+      "stimulated_by_trial": [
+        536
+      ],
+      "baseline_by_trial": [
+        496.6666666666667
+      ],
+      "excess_by_trial": [
+        39.333333333333314
+      ],
+      "mean_pre": {
+        "mean": 496.6666666666667,
+        "SD": 0.0,
+        "n": 1
+      },
+      "mean_post": {
+        "mean": 536.0,
+        "SD": 0.0,
+        "n": 1
+      },
+      "mean_excess": {
+        "mean": 39.333333333333314,
+        "SD": 0.0,
+        "n": 1
+      },
+      "excess_percentage_points": {
+        "mean": 0.1561342225044987,
+        "SD": 0.0,
+        "n": 1
+      },
+      "last_window_excess": {
+        "mean": 349.0,
+        "SD": 0.0,
+        "n": 1
+      },
+      "late_minus_early_pre": {
+        "mean": -133.66666666666669,
+        "SD": 0.0,
+        "n": 1
+      },
+      "mean_excess_spike_count": {
+        "mean": 39.0,
+        "SD": 0.0,
+        "n": 1
+      },
+      "mean_excess_Hz": {
+        "mean": 0.0387027627818355,
+        "SD": 0.0,
+        "n": 1
+      },
+      "newly_active_no_pre_spikes": {
+        "mean": 337.0,
+        "SD": 0.0,
+        "n": 1
+      }
+    },
+    "driven": {
+      "cells": 3423,
+      "control_windows_by_trial": [
+        [
+          11,
+          30,
+          44,
+          49,
+          63,
+          8,
+          13,
+          5,
+          171,
+          70,
+          209,
+          44
+        ]
+      ],
+      "stimulated_by_trial": [
+        2486
+      ],
+      "baseline_by_trial": [
+        59.75
+      ],
+      "excess_by_trial": [
+        2426.25
+      ],
+      "mean_pre": {
+        "mean": 59.75,
+        "SD": 0.0,
+        "n": 1
+      },
+      "mean_post": {
+        "mean": 2486.0,
+        "SD": 0.0,
+        "n": 1
+      },
+      "mean_excess": {
+        "mean": 2426.25,
+        "SD": 0.0,
+        "n": 1
+      },
+      "excess_percentage_points": {
+        "mean": 70.88080631025416,
+        "SD": 0.0,
+        "n": 1
+      },
+      "last_window_excess": {
+        "mean": 2442.0,
+        "SD": 0.0,
+        "n": 1
+      },
+      "late_minus_early_pre": {
+        "mean": 51.166666666666664,
+        "SD": 0.0,
+        "n": 1
+      },
+      "mean_excess_spike_count": {
+        "mean": 4082.6666666666665,
+        "SD": 0.0,
+        "n": 1
+      },
+      "mean_excess_Hz": {
+        "mean": 29.817898529554967,
+        "SD": 0.0,
+        "n": 1
+      },
+      "newly_active_no_pre_spikes": {
+        "mean": 1932.0,
+        "SD": 0.0,
+        "n": 1
+      }
+    },
+    "interior_0": {
+      "cells": 21068,
+      "control_windows_by_trial": [
+        [
+          687,
+          361,
+          211,
+          38,
+          917,
+          164,
+          41,
+          258,
+          727,
+          715,
+          253,
+          172
+        ]
+      ],
+      "stimulated_by_trial": [
+        369
+      ],
+      "baseline_by_trial": [
+        378.6666666666667
+      ],
+      "excess_by_trial": [
+        -9.666666666666686
+      ],
+      "mean_pre": {
+        "mean": 378.6666666666667,
+        "SD": 0.0,
+        "n": 1
+      },
+      "mean_post": {
+        "mean": 369.0,
+        "SD": 0.0,
+        "n": 1
+      },
+      "mean_excess": {
+        "mean": -9.666666666666686,
+        "SD": 0.0,
+        "n": 1
+      },
+      "excess_percentage_points": {
+        "mean": -0.04588317195114242,
+        "SD": 0.0,
+        "n": 1
+      },
+      "last_window_excess": {
+        "mean": 197.0,
+        "SD": 0.0,
+        "n": 1
+      },
+      "late_minus_early_pre": {
+        "mean": -35.333333333333314,
+        "SD": 0.0,
+        "n": 1
+      },
+      "mean_excess_spike_count": {
+        "mean": -9.916666666666686,
+        "SD": 0.0,
+        "n": 1
+      },
+      "mean_excess_Hz": {
+        "mean": -0.011767451427124887,
+        "SD": 0.0,
+        "n": 1
+      },
+      "newly_active_no_pre_spikes": {
+        "mean": 235.0,
+        "SD": 0.0,
+        "n": 1
+      }
+    },
+    "interior_1": {
+      "cells": 2361,
+      "control_windows_by_trial": [
+        [
+          10,
+          23,
+          32,
+          41,
+          49,
+          8,
+          9,
+          5,
+          95,
+          64,
+          135,
+          41
+        ]
+      ],
+      "stimulated_by_trial": [
+        1424
+      ],
+      "baseline_by_trial": [
+        42.666666666666664
+      ],
+      "excess_by_trial": [
+        1381.3333333333333
+      ],
+      "mean_pre": {
+        "mean": 42.666666666666664,
+        "SD": 0.0,
+        "n": 1
+      },
+      "mean_post": {
+        "mean": 1424.0,
+        "SD": 0.0,
+        "n": 1
+      },
+      "mean_excess": {
+        "mean": 1381.3333333333333,
+        "SD": 0.0,
+        "n": 1
+      },
+      "excess_percentage_points": {
+        "mean": 58.50628264859522,
+        "SD": 0.0,
+        "n": 1
+      },
+      "last_window_excess": {
+        "mean": 1383.0,
+        "SD": 0.0,
+        "n": 1
+      },
+      "late_minus_early_pre": {
+        "mean": 30.999999999999996,
+        "SD": 0.0,
+        "n": 1
+      },
+      "mean_excess_spike_count": {
+        "mean": 1473.8333333333333,
+        "SD": 0.0,
+        "n": 1
+      },
+      "mean_excess_Hz": {
+        "mean": 15.60602851898913,
+        "SD": 0.0,
+        "n": 1
+      },
+      "newly_active_no_pre_spikes": {
+        "mean": 1053.0,
+        "SD": 0.0,
+        "n": 1
+      }
+    },
+    "interior_2": {
+      "cells": 892,
+      "control_windows_by_trial": [
+        [
+          1,
+          7,
+          12,
+          8,
+          14,
+          0,
+          4,
+          0,
+          55,
+          6,
+          60,
+          3
+        ]
+      ],
+      "stimulated_by_trial": [
+        892
+      ],
+      "baseline_by_trial": [
+        14.166666666666666
+      ],
+      "excess_by_trial": [
+        877.8333333333334
+      ],
+      "mean_pre": {
+        "mean": 14.166666666666666,
+        "SD": 0.0,
+        "n": 1
+      },
+      "mean_post": {
+        "mean": 892.0,
+        "SD": 0.0,
+        "n": 1
+      },
+      "mean_excess": {
+        "mean": 877.8333333333334,
+        "SD": 0.0,
+        "n": 1
+      },
+      "excess_percentage_points": {
+        "mean": 98.41180866965621,
+        "SD": 0.0,
+        "n": 1
+      },
+      "last_window_excess": {
+        "mean": 889.0,
+        "SD": 0.0,
+        "n": 1
+      },
+      "late_minus_early_pre": {
+        "mean": 14.333333333333332,
+        "SD": 0.0,
+        "n": 1
+      },
+      "mean_excess_spike_count": {
+        "mean": 1955.75,
+        "SD": 0.0,
+        "n": 1
+      },
+      "mean_excess_Hz": {
+        "mean": 54.81362107623318,
+        "SD": 0.0,
+        "n": 1
+      },
+      "newly_active_no_pre_spikes": {
+        "mean": 742.0,
+        "SD": 0.0,
+        "n": 1
+      }
+    },
+    "interior_3": {
+      "cells": 164,
+      "control_windows_by_trial": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          21,
+          0,
+          14,
+          0
+        ]
+      ],
+      "stimulated_by_trial": [
+        164
+      ],
+      "baseline_by_trial": [
+        2.9166666666666665
+      ],
+      "excess_by_trial": [
+        161.08333333333334
+      ],
+      "mean_pre": {
+        "mean": 2.9166666666666665,
+        "SD": 0.0,
+        "n": 1
+      },
+      "mean_post": {
+        "mean": 164.0,
+        "SD": 0.0,
+        "n": 1
+      },
+      "mean_excess": {
+        "mean": 161.08333333333334,
+        "SD": 0.0,
+        "n": 1
+      },
+      "excess_percentage_points": {
+        "mean": 98.22154471544715,
+        "SD": 0.0,
+        "n": 1
+      },
+      "last_window_excess": {
+        "mean": 164.0,
+        "SD": 0.0,
+        "n": 1
+      },
+      "late_minus_early_pre": {
+        "mean": 5.833333333333333,
+        "SD": 0.0,
+        "n": 1
+      },
+      "mean_excess_spike_count": {
+        "mean": 623.0833333333334,
+        "SD": 0.0,
+        "n": 1
+      },
+      "mean_excess_Hz": {
+        "mean": 94.98221544715447,
+        "SD": 0.0,
+        "n": 1
+      },
+      "newly_active_no_pre_spikes": {
+        "mean": 131.0,
+        "SD": 0.0,
+        "n": 1
+      }
+    },
+    "interior_4": {
+      "cells": 6,
+      "control_windows_by_trial": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "stimulated_by_trial": [
+        6
+      ],
+      "baseline_by_trial": [
+        0.0
+      ],
+      "excess_by_trial": [
+        6.0
+      ],
+      "mean_pre": {
+        "mean": 0.0,
+        "SD": 0.0,
+        "n": 1
+      },
+      "mean_post": {
+        "mean": 6.0,
+        "SD": 0.0,
+        "n": 1
+      },
+      "mean_excess": {
+        "mean": 6.0,
+        "SD": 0.0,
+        "n": 1
+      },
+      "excess_percentage_points": {
+        "mean": 100.0,
+        "SD": 0.0,
+        "n": 1
+      },
+      "last_window_excess": {
+        "mean": 6.0,
+        "SD": 0.0,
+        "n": 1
+      },
+      "late_minus_early_pre": {
+        "mean": 0.0,
+        "SD": 0.0,
+        "n": 1
+      },
+      "mean_excess_spike_count": {
+        "mean": 30.0,
+        "SD": 0.0,
+        "n": 1
+      },
+      "mean_excess_Hz": {
+        "mean": 125.0,
+        "SD": 0.0,
+        "n": 1
+      },
+      "newly_active_no_pre_spikes": {
+        "mean": 6.0,
+        "SD": 0.0,
+        "n": 1
+      }
+    }
+  },
+  "post_shift_matrix": [
+    [
+      0.6612543775867558
+    ]
+  ]
+}

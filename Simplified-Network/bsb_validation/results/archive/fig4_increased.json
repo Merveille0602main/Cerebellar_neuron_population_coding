@@ -1,0 +1,144 @@
+{
+  "source": "results_gapx2.5.hdf5",
+  "spikes_in_record": 5124,
+  "spikes_used": 2821,
+  "verified_whole_file": false,
+  "sensory_MF_ids": [
+    240,
+    241,
+    274,
+    186
+  ],
+  "observed": {
+    "coincidence5": {
+      "ordered_pairs": 1168,
+      "nonfiring_sources": 4,
+      "mean_fraction": 0.4755901733039156,
+      "weighted_fraction": 0.44824169379790096,
+      "weighted_denominator": 49451,
+      "weighted_numerator": 22166,
+      "all_pairs_per_source": 0.4765247572162751,
+      "all_pairs_weighted": 0.4495763483043821,
+      "sem_descriptive": 0.008217570526764372
+    },
+    "spearman_electrotonic_vs_central_peak": -0.43597038977741026,
+    "all_pairs_mean_fraction": 0.33426436652140024,
+    "valid_distance_pairs": 4258,
+    "direct": {
+      "n_used": 344,
+      "n_available": 384,
+      "negative_ms_z": [
+        -1.2,
+        0.5879715424770205
+      ],
+      "positive_ms_z": [
+        1.2,
+        0.5477346471041377
+      ],
+      "zero_z": 0.15595948578260113
+    },
+    "indirect": {
+      "n_used": 740,
+      "n_available": 842,
+      "negative_ms_z": [
+        -0.7,
+        0.30078778731818656
+      ],
+      "positive_ms_z": [
+        0.4,
+        0.31838513410642416
+      ],
+      "zero_z": 0.3097330231490641
+    },
+    "all_near": {
+      "n_used": 1084,
+      "n_available": 1226,
+      "negative_ms_z": [
+        -1.2,
+        0.33223916610069426
+      ],
+      "positive_ms_z": [
+        1.2,
+        0.34514198972657256
+      ],
+      "zero_z": 0.2609340408113673
+    }
+  },
+  "uniform": {
+    "coincidence5": {
+      "ordered_pairs": 1168,
+      "nonfiring_sources": 4,
+      "mean_fraction": 0.17698094984946414,
+      "weighted_fraction": 0.20131038806090878,
+      "weighted_denominator": 49451,
+      "weighted_numerator": 9955,
+      "all_pairs_per_source": 0.20488007511782147,
+      "all_pairs_weighted": 0.23582940688762613,
+      "sem_descriptive": 0.004386311039151983
+    },
+    "spearman_electrotonic_vs_central_peak": -0.003190349178102928,
+    "all_pairs_mean_fraction": 0.17466496938343887,
+    "valid_distance_pairs": 4248,
+    "direct": {
+      "n_used": 288,
+      "n_available": 384,
+      "negative_ms_z": [
+        -1.8,
+        0.12404324300312955
+      ],
+      "positive_ms_z": [
+        2.2,
+        0.08108600800939386
+      ],
+      "zero_z": -0.004498513971721375
+    },
+    "indirect": {
+      "n_used": 641,
+      "n_available": 842,
+      "negative_ms_z": [
+        -1.4,
+        0.07232534727996463
+      ],
+      "positive_ms_z": [
+        1.3,
+        0.07308935929341673
+      ],
+      "zero_z": 0.04197487151760093
+    },
+    "all_near": {
+      "n_used": 929,
+      "n_available": 1226,
+      "negative_ms_z": [
+        -1.4,
+        0.051250862433878115
+      ],
+      "positive_ms_z": [
+        1.5,
+        0.048943055487434384
+      ],
+      "zero_z": 0.02756762176418348
+    }
+  },
+  "lexical_order_sensitivity": {
+    "ordered_pairs": 1152,
+    "nonfiring_sources": 4,
+    "mean_fraction": 0.3420032674730494,
+    "weighted_fraction": 0.2985996623299235,
+    "weighted_denominator": 50345,
+    "weighted_numerator": 15033,
+    "all_pairs_per_source": 0.34276295567461446,
+    "all_pairs_weighted": 0.29929486542854306,
+    "sem_descriptive": 0.007828704529020177
+  },
+  "unfiltered_spatial_sensitivity": {
+    "ordered_pairs": 4554,
+    "nonfiring_sources": 4,
+    "mean_fraction": 0.33426436652140024,
+    "weighted_fraction": 0.2932817533098038,
+    "weighted_denominator": 194649,
+    "weighted_numerator": 57087,
+    "all_pairs_per_source": 0.33530528698869505,
+    "all_pairs_weighted": 0.29401640902342163,
+    "sem_descriptive": 0.0039002595812754164
+  }
+}

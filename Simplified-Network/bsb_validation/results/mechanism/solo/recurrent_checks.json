@@ -1,0 +1,1341 @@
+{
+  "center": {
+    "coupled_center_200": {
+      "model": 89,
+      "author": 89,
+      "matching_count": 70,
+      "matching_first": 70,
+      "exact_events": 87,
+      "unmatched_count": 0,
+      "ordinal_nonzero": [
+        {
+          "id": 12,
+          "order": 2,
+          "model_ms": 110.22500000000001,
+          "author_ms": 110.2,
+          "ticks": 1
+        },
+        {
+          "id": 16,
+          "order": 3,
+          "model_ms": 179.525,
+          "author_ms": 179.5,
+          "ticks": 1
+        }
+      ],
+      "voltage": {
+        "mae_mV": 0.0010707977866317281,
+        "max_mV": 8.2221781227875,
+        "rmse_mV": 0.032486087727047745
+      },
+      "peak_error_id": 12,
+      "peak_error_time_ms": 182.22500000000002,
+      "errors_above_1mV": 79,
+      "total_samples": 560000,
+      "q99_mV": 0.006833326244058057,
+      "source_sha256": "0c587401707e1a1388b8fcff2ccfa331d09492a17579cfb5e0e72af8a17f0345",
+      "author_voltage_sha256": "0719152779da06fce372626b9d9357f6a1c5030e4e6620f3682272ab0ade9351"
+    },
+    "brain-go-center-center-200-shared": {
+      "model": 92,
+      "author": 89,
+      "matching_count": 67,
+      "matching_first": 0,
+      "exact_events": 0,
+      "unmatched_count": 3,
+      "ordinal_nonzero": [
+        {
+          "id": 0,
+          "order": 1,
+          "model_ms": 28.525000000000002,
+          "author_ms": 28.6,
+          "ticks": -3
+        },
+        {
+          "id": 0,
+          "order": 2,
+          "model_ms": 195.4,
+          "author_ms": 196.07500000000002,
+          "ticks": -27
+        },
+        {
+          "id": 1,
+          "order": 1,
+          "model_ms": 29.35,
+          "author_ms": 29.400000000000002,
+          "ticks": -2
+        },
+        {
+          "id": 2,
+          "order": 1,
+          "model_ms": 29.0,
+          "author_ms": 29.1,
+          "ticks": -4
+        },
+        {
+          "id": 3,
+          "order": 1,
+          "model_ms": 29.125,
+          "author_ms": 29.225,
+          "ticks": -4
+        },
+        {
+          "id": 4,
+          "order": 1,
+          "model_ms": 28.825000000000003,
+          "author_ms": 28.900000000000002,
+          "ticks": -3
+        },
+        {
+          "id": 4,
+          "order": 2,
+          "model_ms": 134.07500000000002,
+          "author_ms": 134.15,
+          "ticks": -3
+        },
+        {
+          "id": 5,
+          "order": 1,
+          "model_ms": 28.700000000000003,
+          "author_ms": 28.8,
+          "ticks": -4
+        },
+        {
+          "id": 6,
+          "order": 1,
+          "model_ms": 28.625,
+          "author_ms": 28.700000000000003,
+          "ticks": -3
+        },
+        {
+          "id": 6,
+          "order": 2,
+          "model_ms": 193.55,
+          "author_ms": 193.775,
+          "ticks": -9
+        },
+        {
+          "id": 7,
+          "order": 1,
+          "model_ms": 29.175,
+          "author_ms": 29.275000000000002,
+          "ticks": -4
+        },
+        {
+          "id": 8,
+          "order": 1,
+          "model_ms": 28.575000000000003,
+          "author_ms": 28.650000000000002,
+          "ticks": -3
+        },
+        {
+          "id": 9,
+          "order": 1,
+          "model_ms": 28.725,
+          "author_ms": 28.8,
+          "ticks": -3
+        },
+        {
+          "id": 10,
+          "order": 1,
+          "model_ms": 28.55,
+          "author_ms": 28.625,
+          "ticks": -3
+        },
+        {
+          "id": 10,
+          "order": 2,
+          "model_ms": 193.97500000000002,
+          "author_ms": 194.32500000000002,
+          "ticks": -14
+        },
+        {
+          "id": 11,
+          "order": 1,
+          "model_ms": 29.025000000000002,
+          "author_ms": 29.150000000000002,
+          "ticks": -5
+        },
+        {
+          "id": 12,
+          "order": 1,
+          "model_ms": 28.675,
+          "author_ms": 28.75,
+          "ticks": -3
+        },
+        {
+          "id": 12,
+          "order": 2,
+          "model_ms": 110.95,
+          "author_ms": 110.2,
+          "ticks": 30
+        },
+        {
+          "id": 12,
+          "order": 3,
+          "model_ms": 183.35000000000002,
+          "author_ms": 182.22500000000002,
+          "ticks": 45
+        },
+        {
+          "id": 13,
+          "order": 1,
+          "model_ms": 28.825000000000003,
+          "author_ms": 28.925,
+          "ticks": -4
+        },
+        {
+          "id": 14,
+          "order": 1,
+          "model_ms": 29.150000000000002,
+          "author_ms": 29.275000000000002,
+          "ticks": -5
+        },
+        {
+          "id": 15,
+          "order": 1,
+          "model_ms": 29.25,
+          "author_ms": 29.3,
+          "ticks": -2
+        },
+        {
+          "id": 15,
+          "order": 2,
+          "model_ms": 192.4,
+          "author_ms": 192.675,
+          "ticks": -11
+        },
+        {
+          "id": 16,
+          "order": 1,
+          "model_ms": 29.200000000000003,
+          "author_ms": 29.275000000000002,
+          "ticks": -3
+        },
+        {
+          "id": 16,
+          "order": 2,
+          "model_ms": 124.075,
+          "author_ms": 124.025,
+          "ticks": 2
+        },
+        {
+          "id": 16,
+          "order": 3,
+          "model_ms": 180.425,
+          "author_ms": 179.5,
+          "ticks": 37
+        },
+        {
+          "id": 17,
+          "order": 1,
+          "model_ms": 29.325000000000003,
+          "author_ms": 29.375,
+          "ticks": -2
+        },
+        {
+          "id": 18,
+          "order": 1,
+          "model_ms": 29.375,
+          "author_ms": 29.450000000000003,
+          "ticks": -3
+        },
+        {
+          "id": 18,
+          "order": 2,
+          "model_ms": 195.82500000000002,
+          "author_ms": 197.32500000000002,
+          "ticks": -60
+        },
+        {
+          "id": 19,
+          "order": 1,
+          "model_ms": 29.200000000000003,
+          "author_ms": 29.325000000000003,
+          "ticks": -5
+        },
+        {
+          "id": 20,
+          "order": 1,
+          "model_ms": 29.35,
+          "author_ms": 29.450000000000003,
+          "ticks": -4
+        },
+        {
+          "id": 21,
+          "order": 1,
+          "model_ms": 28.85,
+          "author_ms": 28.925,
+          "ticks": -3
+        },
+        {
+          "id": 21,
+          "order": 2,
+          "model_ms": 132.525,
+          "author_ms": 134.65,
+          "ticks": -85
+        },
+        {
+          "id": 22,
+          "order": 1,
+          "model_ms": 28.975,
+          "author_ms": 29.05,
+          "ticks": -3
+        },
+        {
+          "id": 23,
+          "order": 1,
+          "model_ms": 28.725,
+          "author_ms": 28.85,
+          "ticks": -5
+        },
+        {
+          "id": 24,
+          "order": 1,
+          "model_ms": 29.175,
+          "author_ms": 29.3,
+          "ticks": -5
+        },
+        {
+          "id": 25,
+          "order": 1,
+          "model_ms": 29.275000000000002,
+          "author_ms": 29.375,
+          "ticks": -4
+        },
+        {
+          "id": 26,
+          "order": 1,
+          "model_ms": 29.375,
+          "author_ms": 29.425,
+          "ticks": -2
+        },
+        {
+          "id": 26,
+          "order": 2,
+          "model_ms": 157.47500000000002,
+          "author_ms": 157.775,
+          "ticks": -12
+        },
+        {
+          "id": 27,
+          "order": 1,
+          "model_ms": 29.1,
+          "author_ms": 29.200000000000003,
+          "ticks": -4
+        },
+        {
+          "id": 28,
+          "order": 1,
+          "model_ms": 29.400000000000002,
+          "author_ms": 29.5,
+          "ticks": -4
+        },
+        {
+          "id": 29,
+          "order": 1,
+          "model_ms": 28.75,
+          "author_ms": 28.825000000000003,
+          "ticks": -3
+        },
+        {
+          "id": 29,
+          "order": 2,
+          "model_ms": 191.95000000000002,
+          "author_ms": 192.07500000000002,
+          "ticks": -5
+        },
+        {
+          "id": 30,
+          "order": 1,
+          "model_ms": 28.85,
+          "author_ms": 28.900000000000002,
+          "ticks": -2
+        },
+        {
+          "id": 30,
+          "order": 2,
+          "model_ms": 129.6,
+          "author_ms": 129.475,
+          "ticks": 5
+        },
+        {
+          "id": 31,
+          "order": 1,
+          "model_ms": 28.85,
+          "author_ms": 28.950000000000003,
+          "ticks": -4
+        },
+        {
+          "id": 32,
+          "order": 1,
+          "model_ms": 29.0,
+          "author_ms": 29.1,
+          "ticks": -4
+        },
+        {
+          "id": 32,
+          "order": 2,
+          "model_ms": 168.3,
+          "author_ms": 168.22500000000002,
+          "ticks": 3
+        },
+        {
+          "id": 33,
+          "order": 1,
+          "model_ms": 28.775000000000002,
+          "author_ms": 28.900000000000002,
+          "ticks": -5
+        },
+        {
+          "id": 34,
+          "order": 1,
+          "model_ms": 28.725,
+          "author_ms": 28.85,
+          "ticks": -5
+        },
+        {
+          "id": 35,
+          "order": 1,
+          "model_ms": 29.525000000000002,
+          "author_ms": 29.625,
+          "ticks": -4
+        },
+        {
+          "id": 36,
+          "order": 1,
+          "model_ms": 28.8,
+          "author_ms": 28.875,
+          "ticks": -3
+        },
+        {
+          "id": 37,
+          "order": 1,
+          "model_ms": 28.775000000000002,
+          "author_ms": 28.900000000000002,
+          "ticks": -5
+        },
+        {
+          "id": 38,
+          "order": 1,
+          "model_ms": 28.825000000000003,
+          "author_ms": 28.900000000000002,
+          "ticks": -3
+        },
+        {
+          "id": 39,
+          "order": 1,
+          "model_ms": 29.3,
+          "author_ms": 29.425,
+          "ticks": -5
+        },
+        {
+          "id": 40,
+          "order": 1,
+          "model_ms": 28.900000000000002,
+          "author_ms": 29.0,
+          "ticks": -4
+        },
+        {
+          "id": 41,
+          "order": 1,
+          "model_ms": 29.1,
+          "author_ms": 29.225,
+          "ticks": -5
+        },
+        {
+          "id": 42,
+          "order": 1,
+          "model_ms": 29.25,
+          "author_ms": 29.325000000000003,
+          "ticks": -3
+        },
+        {
+          "id": 43,
+          "order": 1,
+          "model_ms": 29.475,
+          "author_ms": 29.575000000000003,
+          "ticks": -4
+        },
+        {
+          "id": 44,
+          "order": 1,
+          "model_ms": 28.85,
+          "author_ms": 28.975,
+          "ticks": -5
+        },
+        {
+          "id": 45,
+          "order": 1,
+          "model_ms": 29.35,
+          "author_ms": 29.400000000000002,
+          "ticks": -2
+        },
+        {
+          "id": 45,
+          "order": 2,
+          "model_ms": 193.75,
+          "author_ms": 195.10000000000002,
+          "ticks": -54
+        },
+        {
+          "id": 46,
+          "order": 1,
+          "model_ms": 29.200000000000003,
+          "author_ms": 29.3,
+          "ticks": -4
+        },
+        {
+          "id": 47,
+          "order": 1,
+          "model_ms": 28.950000000000003,
+          "author_ms": 29.025000000000002,
+          "ticks": -3
+        },
+        {
+          "id": 48,
+          "order": 1,
+          "model_ms": 28.5,
+          "author_ms": 28.6,
+          "ticks": -4
+        },
+        {
+          "id": 49,
+          "order": 1,
+          "model_ms": 28.925,
+          "author_ms": 29.025000000000002,
+          "ticks": -4
+        },
+        {
+          "id": 50,
+          "order": 1,
+          "model_ms": 28.75,
+          "author_ms": 28.825000000000003,
+          "ticks": -3
+        },
+        {
+          "id": 50,
+          "order": 2,
+          "model_ms": 159.20000000000002,
+          "author_ms": 158.75,
+          "ticks": 18
+        },
+        {
+          "id": 51,
+          "order": 1,
+          "model_ms": 28.8,
+          "author_ms": 28.875,
+          "ticks": -3
+        },
+        {
+          "id": 51,
+          "order": 2,
+          "model_ms": 130.275,
+          "author_ms": 132.35,
+          "ticks": -83
+        },
+        {
+          "id": 52,
+          "order": 1,
+          "model_ms": 28.725,
+          "author_ms": 28.825000000000003,
+          "ticks": -4
+        },
+        {
+          "id": 53,
+          "order": 1,
+          "model_ms": 29.35,
+          "author_ms": 29.475,
+          "ticks": -5
+        },
+        {
+          "id": 54,
+          "order": 1,
+          "model_ms": 29.0,
+          "author_ms": 29.075000000000003,
+          "ticks": -3
+        },
+        {
+          "id": 54,
+          "order": 2,
+          "model_ms": 133.025,
+          "author_ms": 132.875,
+          "ticks": 6
+        },
+        {
+          "id": 55,
+          "order": 1,
+          "model_ms": 29.3,
+          "author_ms": 29.425,
+          "ticks": -5
+        },
+        {
+          "id": 56,
+          "order": 1,
+          "model_ms": 29.025000000000002,
+          "author_ms": 29.1,
+          "ticks": -3
+        },
+        {
+          "id": 57,
+          "order": 1,
+          "model_ms": 28.725,
+          "author_ms": 28.8,
+          "ticks": -3
+        },
+        {
+          "id": 58,
+          "order": 1,
+          "model_ms": 28.475,
+          "author_ms": 28.575000000000003,
+          "ticks": -4
+        },
+        {
+          "id": 59,
+          "order": 1,
+          "model_ms": 29.175,
+          "author_ms": 29.325000000000003,
+          "ticks": -6
+        },
+        {
+          "id": 60,
+          "order": 1,
+          "model_ms": 28.875,
+          "author_ms": 28.950000000000003,
+          "ticks": -3
+        },
+        {
+          "id": 61,
+          "order": 1,
+          "model_ms": 28.700000000000003,
+          "author_ms": 28.8,
+          "ticks": -4
+        },
+        {
+          "id": 62,
+          "order": 1,
+          "model_ms": 29.150000000000002,
+          "author_ms": 29.25,
+          "ticks": -4
+        },
+        {
+          "id": 63,
+          "order": 1,
+          "model_ms": 28.775000000000002,
+          "author_ms": 28.85,
+          "ticks": -3
+        },
+        {
+          "id": 64,
+          "order": 1,
+          "model_ms": 29.075000000000003,
+          "author_ms": 29.150000000000002,
+          "ticks": -3
+        },
+        {
+          "id": 65,
+          "order": 1,
+          "model_ms": 29.175,
+          "author_ms": 29.3,
+          "ticks": -5
+        },
+        {
+          "id": 66,
+          "order": 1,
+          "model_ms": 28.875,
+          "author_ms": 29.0,
+          "ticks": -5
+        },
+        {
+          "id": 67,
+          "order": 1,
+          "model_ms": 29.425,
+          "author_ms": 29.525000000000002,
+          "ticks": -4
+        },
+        {
+          "id": 68,
+          "order": 1,
+          "model_ms": 29.6,
+          "author_ms": 29.675,
+          "ticks": -3
+        },
+        {
+          "id": 69,
+          "order": 1,
+          "model_ms": 28.625,
+          "author_ms": 28.725,
+          "ticks": -4
+        }
+      ],
+      "voltage": {
+        "mae_mV": 0.17577368971712695,
+        "max_mV": 83.31678162570333,
+        "rmse_mV": 2.2165982686069703
+      },
+      "peak_error_id": 51,
+      "peak_error_time_ms": 132.45000000000002,
+      "errors_above_1mV": 7792,
+      "total_samples": 560000,
+      "q99_mV": 2.478808787254599,
+      "source_sha256": "fc3242ec1a64a887bb152c154f06fa4cac2044a8e81775e841e65884ec38bf32",
+      "author_voltage_sha256": "0719152779da06fce372626b9d9357f6a1c5030e4e6620f3682272ab0ade9351"
+    },
+    "brain-go-lagged-center-200": {
+      "model": 91,
+      "author": 89,
+      "matching_count": 68,
+      "matching_first": 32,
+      "exact_events": 32,
+      "unmatched_count": 2,
+      "ordinal_nonzero": [
+        {
+          "id": 0,
+          "order": 2,
+          "model_ms": 195.625,
+          "author_ms": 196.07500000000002,
+          "ticks": -18
+        },
+        {
+          "id": 1,
+          "order": 1,
+          "model_ms": 29.375,
+          "author_ms": 29.400000000000002,
+          "ticks": -1
+        },
+        {
+          "id": 4,
+          "order": 2,
+          "model_ms": 134.175,
+          "author_ms": 134.15,
+          "ticks": 1
+        },
+        {
+          "id": 5,
+          "order": 1,
+          "model_ms": 28.775000000000002,
+          "author_ms": 28.8,
+          "ticks": -1
+        },
+        {
+          "id": 6,
+          "order": 2,
+          "model_ms": 193.70000000000002,
+          "author_ms": 193.775,
+          "ticks": -3
+        },
+        {
+          "id": 8,
+          "order": 1,
+          "model_ms": 28.625,
+          "author_ms": 28.650000000000002,
+          "ticks": -1
+        },
+        {
+          "id": 10,
+          "order": 2,
+          "model_ms": 194.15,
+          "author_ms": 194.32500000000002,
+          "ticks": -7
+        },
+        {
+          "id": 11,
+          "order": 1,
+          "model_ms": 29.125,
+          "author_ms": 29.150000000000002,
+          "ticks": -1
+        },
+        {
+          "id": 12,
+          "order": 1,
+          "model_ms": 28.725,
+          "author_ms": 28.75,
+          "ticks": -1
+        },
+        {
+          "id": 12,
+          "order": 2,
+          "model_ms": 110.825,
+          "author_ms": 110.2,
+          "ticks": 25
+        },
+        {
+          "id": 12,
+          "order": 3,
+          "model_ms": 183.425,
+          "author_ms": 182.22500000000002,
+          "ticks": 48
+        },
+        {
+          "id": 13,
+          "order": 1,
+          "model_ms": 28.900000000000002,
+          "author_ms": 28.925,
+          "ticks": -1
+        },
+        {
+          "id": 15,
+          "order": 2,
+          "model_ms": 192.5,
+          "author_ms": 192.675,
+          "ticks": -7
+        },
+        {
+          "id": 16,
+          "order": 1,
+          "model_ms": 29.25,
+          "author_ms": 29.275000000000002,
+          "ticks": -1
+        },
+        {
+          "id": 16,
+          "order": 2,
+          "model_ms": 124.17500000000001,
+          "author_ms": 124.025,
+          "ticks": 6
+        },
+        {
+          "id": 16,
+          "order": 3,
+          "model_ms": 180.275,
+          "author_ms": 179.5,
+          "ticks": 31
+        },
+        {
+          "id": 18,
+          "order": 2,
+          "model_ms": 196.25,
+          "author_ms": 197.32500000000002,
+          "ticks": -43
+        },
+        {
+          "id": 20,
+          "order": 1,
+          "model_ms": 29.425,
+          "author_ms": 29.450000000000003,
+          "ticks": -1
+        },
+        {
+          "id": 21,
+          "order": 1,
+          "model_ms": 28.900000000000002,
+          "author_ms": 28.925,
+          "ticks": -1
+        },
+        {
+          "id": 21,
+          "order": 2,
+          "model_ms": 132.975,
+          "author_ms": 134.65,
+          "ticks": -67
+        },
+        {
+          "id": 23,
+          "order": 1,
+          "model_ms": 28.825000000000003,
+          "author_ms": 28.85,
+          "ticks": -1
+        },
+        {
+          "id": 24,
+          "order": 1,
+          "model_ms": 29.275000000000002,
+          "author_ms": 29.3,
+          "ticks": -1
+        },
+        {
+          "id": 26,
+          "order": 1,
+          "model_ms": 29.400000000000002,
+          "author_ms": 29.425,
+          "ticks": -1
+        },
+        {
+          "id": 26,
+          "order": 2,
+          "model_ms": 157.70000000000002,
+          "author_ms": 157.775,
+          "ticks": -3
+        },
+        {
+          "id": 27,
+          "order": 1,
+          "model_ms": 29.175,
+          "author_ms": 29.200000000000003,
+          "ticks": -1
+        },
+        {
+          "id": 28,
+          "order": 1,
+          "model_ms": 29.475,
+          "author_ms": 29.5,
+          "ticks": -1
+        },
+        {
+          "id": 29,
+          "order": 1,
+          "model_ms": 28.8,
+          "author_ms": 28.825000000000003,
+          "ticks": -1
+        },
+        {
+          "id": 29,
+          "order": 2,
+          "model_ms": 192.05,
+          "author_ms": 192.07500000000002,
+          "ticks": -1
+        },
+        {
+          "id": 30,
+          "order": 2,
+          "model_ms": 129.6,
+          "author_ms": 129.475,
+          "ticks": 5
+        },
+        {
+          "id": 32,
+          "order": 1,
+          "model_ms": 29.075000000000003,
+          "author_ms": 29.1,
+          "ticks": -1
+        },
+        {
+          "id": 32,
+          "order": 2,
+          "model_ms": 168.20000000000002,
+          "author_ms": 168.22500000000002,
+          "ticks": -1
+        },
+        {
+          "id": 33,
+          "order": 1,
+          "model_ms": 28.875,
+          "author_ms": 28.900000000000002,
+          "ticks": -1
+        },
+        {
+          "id": 34,
+          "order": 1,
+          "model_ms": 28.825000000000003,
+          "author_ms": 28.85,
+          "ticks": -1
+        },
+        {
+          "id": 35,
+          "order": 1,
+          "model_ms": 29.6,
+          "author_ms": 29.625,
+          "ticks": -1
+        },
+        {
+          "id": 36,
+          "order": 1,
+          "model_ms": 28.85,
+          "author_ms": 28.875,
+          "ticks": -1
+        },
+        {
+          "id": 37,
+          "order": 1,
+          "model_ms": 28.875,
+          "author_ms": 28.900000000000002,
+          "ticks": -1
+        },
+        {
+          "id": 38,
+          "order": 1,
+          "model_ms": 28.875,
+          "author_ms": 28.900000000000002,
+          "ticks": -1
+        },
+        {
+          "id": 39,
+          "order": 1,
+          "model_ms": 29.400000000000002,
+          "author_ms": 29.425,
+          "ticks": -1
+        },
+        {
+          "id": 41,
+          "order": 1,
+          "model_ms": 29.200000000000003,
+          "author_ms": 29.225,
+          "ticks": -1
+        },
+        {
+          "id": 43,
+          "order": 1,
+          "model_ms": 29.55,
+          "author_ms": 29.575000000000003,
+          "ticks": -1
+        },
+        {
+          "id": 45,
+          "order": 2,
+          "model_ms": 194.07500000000002,
+          "author_ms": 195.10000000000002,
+          "ticks": -41
+        },
+        {
+          "id": 46,
+          "order": 1,
+          "model_ms": 29.275000000000002,
+          "author_ms": 29.3,
+          "ticks": -1
+        },
+        {
+          "id": 50,
+          "order": 1,
+          "model_ms": 28.8,
+          "author_ms": 28.825000000000003,
+          "ticks": -1
+        },
+        {
+          "id": 50,
+          "order": 2,
+          "model_ms": 159.20000000000002,
+          "author_ms": 158.75,
+          "ticks": 18
+        },
+        {
+          "id": 51,
+          "order": 2,
+          "model_ms": 130.725,
+          "author_ms": 132.35,
+          "ticks": -65
+        },
+        {
+          "id": 54,
+          "order": 2,
+          "model_ms": 133.0,
+          "author_ms": 132.875,
+          "ticks": 5
+        },
+        {
+          "id": 55,
+          "order": 1,
+          "model_ms": 29.400000000000002,
+          "author_ms": 29.425,
+          "ticks": -1
+        },
+        {
+          "id": 56,
+          "order": 1,
+          "model_ms": 29.075000000000003,
+          "author_ms": 29.1,
+          "ticks": -1
+        },
+        {
+          "id": 57,
+          "order": 1,
+          "model_ms": 28.775000000000002,
+          "author_ms": 28.8,
+          "ticks": -1
+        },
+        {
+          "id": 58,
+          "order": 1,
+          "model_ms": 28.55,
+          "author_ms": 28.575000000000003,
+          "ticks": -1
+        },
+        {
+          "id": 59,
+          "order": 1,
+          "model_ms": 29.3,
+          "author_ms": 29.325000000000003,
+          "ticks": -1
+        },
+        {
+          "id": 62,
+          "order": 1,
+          "model_ms": 29.225,
+          "author_ms": 29.25,
+          "ticks": -1
+        },
+        {
+          "id": 63,
+          "order": 1,
+          "model_ms": 28.825000000000003,
+          "author_ms": 28.85,
+          "ticks": -1
+        },
+        {
+          "id": 65,
+          "order": 1,
+          "model_ms": 29.275000000000002,
+          "author_ms": 29.3,
+          "ticks": -1
+        },
+        {
+          "id": 67,
+          "order": 1,
+          "model_ms": 29.5,
+          "author_ms": 29.525000000000002,
+          "ticks": -1
+        },
+        {
+          "id": 68,
+          "order": 1,
+          "model_ms": 29.650000000000002,
+          "author_ms": 29.675,
+          "ticks": -1
+        },
+        {
+          "id": 69,
+          "order": 1,
+          "model_ms": 28.700000000000003,
+          "author_ms": 28.725,
+          "ticks": -1
+        }
+      ],
+      "voltage": {
+        "mae_mV": 0.09160218860788154,
+        "max_mV": 81.93968699004255,
+        "rmse_mV": 1.66590835873392
+      },
+      "peak_error_id": 21,
+      "peak_error_time_ms": 134.75,
+      "errors_above_1mV": 4551,
+      "total_samples": 560000,
+      "q99_mV": 0.7555136697843259,
+      "source_sha256": "da6b384dec3f2ca590b3d19f1c29118ecfcf58c389111141a84363e80ed8b360",
+      "author_voltage_sha256": "0719152779da06fce372626b9d9357f6a1c5030e4e6620f3682272ab0ade9351"
+    }
+  },
+  "none": {
+    "coupled_none_200": {
+      "model": 93,
+      "author": 93,
+      "matching_count": 70,
+      "matching_first": 70,
+      "exact_events": 89,
+      "unmatched_count": 0,
+      "ordinal_nonzero": [
+        {
+          "id": 12,
+          "order": 3,
+          "model_ms": 172.0,
+          "author_ms": 171.95000000000002,
+          "ticks": 2
+        },
+        {
+          "id": 21,
+          "order": 2,
+          "model_ms": 136.20000000000002,
+          "author_ms": 136.3,
+          "ticks": -4
+        },
+        {
+          "id": 38,
+          "order": 2,
+          "model_ms": 192.97500000000002,
+          "author_ms": 193.05,
+          "ticks": -3
+        },
+        {
+          "id": 57,
+          "order": 2,
+          "model_ms": 192.22500000000002,
+          "author_ms": 192.25,
+          "ticks": -1
+        }
+      ],
+      "voltage": {
+        "mae_mV": 0.0036718852341427106,
+        "max_mV": 47.81415838553867,
+        "rmse_mV": 0.1941639457068058
+      },
+      "peak_error_id": 21,
+      "peak_error_time_ms": 136.25,
+      "errors_above_1mV": 286,
+      "total_samples": 560000,
+      "q99_mV": 0.015370933687037791,
+      "source_sha256": "77072edf85a26f715beb2228f06f6ae95eb2451c2650ba842418758f34066378",
+      "author_voltage_sha256": "ecbef57e88ecb8f7c003e01567f509b7c1faae72c5fc147edd7437168c565ff3"
+    },
+    "brain-go-none-center-200-shared": {
+      "model": 93,
+      "author": 93,
+      "matching_count": 70,
+      "matching_first": 70,
+      "exact_events": 70,
+      "unmatched_count": 0,
+      "ordinal_nonzero": [
+        {
+          "id": 2,
+          "order": 2,
+          "model_ms": 172.75,
+          "author_ms": 172.8,
+          "ticks": -2
+        },
+        {
+          "id": 4,
+          "order": 2,
+          "model_ms": 123.575,
+          "author_ms": 123.375,
+          "ticks": 8
+        },
+        {
+          "id": 4,
+          "order": 3,
+          "model_ms": 191.55,
+          "author_ms": 190.625,
+          "ticks": 37
+        },
+        {
+          "id": 7,
+          "order": 2,
+          "model_ms": 163.625,
+          "author_ms": 163.175,
+          "ticks": 18
+        },
+        {
+          "id": 10,
+          "order": 2,
+          "model_ms": 170.25,
+          "author_ms": 170.20000000000002,
+          "ticks": 2
+        },
+        {
+          "id": 12,
+          "order": 2,
+          "model_ms": 97.0,
+          "author_ms": 96.025,
+          "ticks": 39
+        },
+        {
+          "id": 12,
+          "order": 3,
+          "model_ms": 174.32500000000002,
+          "author_ms": 171.95000000000002,
+          "ticks": 95
+        },
+        {
+          "id": 13,
+          "order": 2,
+          "model_ms": 170.5,
+          "author_ms": 169.675,
+          "ticks": 33
+        },
+        {
+          "id": 15,
+          "order": 2,
+          "model_ms": 173.525,
+          "author_ms": 173.425,
+          "ticks": 4
+        },
+        {
+          "id": 16,
+          "order": 2,
+          "model_ms": 116.2,
+          "author_ms": 115.775,
+          "ticks": 17
+        },
+        {
+          "id": 16,
+          "order": 3,
+          "model_ms": 165.47500000000002,
+          "author_ms": 164.20000000000002,
+          "ticks": 51
+        },
+        {
+          "id": 18,
+          "order": 2,
+          "model_ms": 172.57500000000002,
+          "author_ms": 172.47500000000002,
+          "ticks": 4
+        },
+        {
+          "id": 21,
+          "order": 2,
+          "model_ms": 134.85,
+          "author_ms": 136.3,
+          "ticks": -58
+        },
+        {
+          "id": 29,
+          "order": 2,
+          "model_ms": 184.65,
+          "author_ms": 184.525,
+          "ticks": 5
+        },
+        {
+          "id": 30,
+          "order": 2,
+          "model_ms": 123.0,
+          "author_ms": 122.775,
+          "ticks": 9
+        },
+        {
+          "id": 38,
+          "order": 2,
+          "model_ms": 192.15,
+          "author_ms": 193.05,
+          "ticks": -36
+        },
+        {
+          "id": 42,
+          "order": 2,
+          "model_ms": 193.85000000000002,
+          "author_ms": 193.82500000000002,
+          "ticks": 1
+        },
+        {
+          "id": 45,
+          "order": 2,
+          "model_ms": 138.05,
+          "author_ms": 137.975,
+          "ticks": 3
+        },
+        {
+          "id": 50,
+          "order": 2,
+          "model_ms": 137.875,
+          "author_ms": 137.82500000000002,
+          "ticks": 2
+        },
+        {
+          "id": 54,
+          "order": 2,
+          "model_ms": 172.10000000000002,
+          "author_ms": 171.97500000000002,
+          "ticks": 5
+        },
+        {
+          "id": 56,
+          "order": 2,
+          "model_ms": 172.875,
+          "author_ms": 172.775,
+          "ticks": 4
+        },
+        {
+          "id": 57,
+          "order": 2,
+          "model_ms": 191.82500000000002,
+          "author_ms": 192.25,
+          "ticks": -17
+        },
+        {
+          "id": 63,
+          "order": 2,
+          "model_ms": 185.95000000000002,
+          "author_ms": 185.925,
+          "ticks": 1
+        }
+      ],
+      "voltage": {
+        "mae_mV": 0.0915074566864504,
+        "max_mV": 84.30931282759482,
+        "rmse_mV": 1.6958913936353368
+      },
+      "peak_error_id": 12,
+      "peak_error_time_ms": 174.425,
+      "errors_above_1mV": 4430,
+      "total_samples": 560000,
+      "q99_mV": 0.6935271513348772,
+      "source_sha256": "f6fce623da416bfc7f7093d538d50b6e102ae63cc77418eebbce1d2fdc361915",
+      "author_voltage_sha256": "ecbef57e88ecb8f7c003e01567f509b7c1faae72c5fc147edd7437168c565ff3"
+    }
+  }
+}

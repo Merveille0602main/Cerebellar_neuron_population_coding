@@ -42,6 +42,8 @@ else:
 
 
 ArrayLike = Union[brainstate.typing.ArrayLike, Callable]
+GRC_GABA_ALPHA1_MAX = 0.000918807 * u.uS
+GRC_GABA_ALPHA6_MAX = 0.000132842 * u.uS
 
 
 def _backward_euler_markov(states: tuple, matrix_per_ms):
@@ -436,7 +438,7 @@ class _GABAAlpha1(_GranuleGlutamateBase):
         self,
         size: brainstate.typing.Size,
         *,
-        g_max_alpha1: ArrayLike = 0.000918807 * u.uS,
+        g_max_alpha1: ArrayLike = GRC_GABA_ALPHA1_MAX,
         g_max_factor: ArrayLike = 1.0,
         E_rev: ArrayLike = -65.0 * u.mV,
         U: ArrayLike = 0.35,
@@ -548,7 +550,7 @@ class GrCGABA2020(_GABAAlpha1):
         0.03, 0.4, 10.0, 0.040001, 0.4316, 0.86042, 2.7012,
     )
 
-    def __init__(self, size, *, g_max_alpha6: ArrayLike = 0.000132842 * u.uS, **kwargs):
+    def __init__(self, size, *, g_max_alpha6: ArrayLike = GRC_GABA_ALPHA6_MAX, **kwargs):
         super().__init__(size, **kwargs)
         self.g_max_alpha6 = braintools.init.param(
             g_max_alpha6, self.varshape, allow_none=False

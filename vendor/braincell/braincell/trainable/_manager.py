@@ -44,6 +44,7 @@ class _TargetRow:
     population_index: int
     cv_id: int
     point_id: int
+    logical_id: int | None = None
 
 
 @dataclass(frozen=True)
@@ -60,6 +61,8 @@ class ParameterBinding:
     baseline: object | None = None
     _rows: tuple[_TargetRow, ...] = field(default=(), repr=False)
     _evaluate: object = field(default=None, repr=False, compare=False)
+    _prepare_write: object = field(default=None, repr=False, compare=False)
+    _direct_root_name: str | None = field(default=None, repr=False)
 
 
 class TrainableManager(brainstate.nn.Module):
@@ -73,6 +76,9 @@ class TrainableManager(brainstate.nn.Module):
         self._owned_targets: set[tuple[str, str, int, int, str]] = set()
         self._root_names_by_id: dict[int, str] = {}
         self._target_axes: dict[tuple[int, str], str] = {}
+        self._sealed = False
+        self._generation = 0
+        self._declaration_states = {}
 
     def parameters(self) -> ParameterSet:
         """Return a live optimizer-facing view over the original roots."""
@@ -82,6 +88,91 @@ class TrainableManager(brainstate.nn.Module):
         """Return immutable binding metadata in registration order."""
         return tuple(self._binding_list)
 
+    def _rollout_materialization_states(self):
+        """Return guarded states when mappings can be evaluated at rollout entry.
+
+        Only ordinary density channel nodes retain physical State references.
+        Merged layouts, ion refresh hooks and point targets can also publish
+        derived Python attributes, so they retain per-step materialization.
+        Source callbacks must read only registered roots and write no States.
+        The caller must additionally check that the step writes none of the
+        returned States. This is a tracing-time check, never a value cache.
+        """
+        from braincell._base_channel import IonChannel
+
+        runtime = self._cell()._runtime
+        if runtime is None or type(self).materialize is not TrainableManager.materialize:
+            return None
+        targets = {}
+        for binding in self._binding_list:
+            if binding._prepare_write is not None:
+                return None
+            for row in binding._rows:
+                layout = _runtime_layout(runtime, row)
+                state = runtime.state_buffers.get((int(layout.id), binding.target_field))
+                node = runtime.runtime_nodes.get(int(layout.id))
+                if (
+                    not layout.kind.startswith("channel:")
+                    or not isinstance(state, RuntimeParameterState)
+                    or not isinstance(node, IonChannel)
+                    # Channel.__getattribute__ expands State-backed parameters
+                    # to dense values; inspect storage identity without reading
+                    # through that public array adapter.
+                    or vars(node).get(binding.target_field) is not state
+                    or type(node)._on_param_updated is not IonChannel._on_param_updated
+                ):
+                    return None
+                targets[id(state)] = state
+
+        roots = {id(root.val): root.val for root in self.roots.values()
+                 if isinstance(root.val, brainstate.State)}
+        evaluate = brainstate.transform.StatefulFunction(
+            lambda: tuple(binding._evaluate() for binding in self._binding_list),
+            return_only_write=False,
+        )
+        evaluate.make_jaxpr()
+        trace = evaluate.get_state_trace()
+        if trace.get_write_states() or any(id(state) not in roots for state in trace.states):
+            return None
+        return tuple({**roots, **targets}.values())
+
+    def _rollout_direct_reads(self):
+        """Resolve identity bindings to root reads with only a shape view.
+
+        Called only after the state-backed materialization guard succeeds.
+        Eligibility uses ownership, coordinate order, units and dtype, never
+        equality of parameter values. Runtime State objects keep their identity;
+        the functional transition forwards the root value to their consumers.
+        """
+        runtime = self._cell()._runtime
+        reads = []
+        for binding in self._binding_list:
+            if binding._direct_root_name is None:
+                continue
+            root = self.roots[binding._direct_root_name]
+            if type(root.t) is not brainstate.nn.IdentityT or not isinstance(root.val, brainstate.ParamState):
+                continue
+            layouts = {_runtime_layout(runtime, row).id for row in binding._rows}
+            if len(layouts) != 1:
+                continue
+            state = runtime.state_buffers[(int(next(iter(layouts))), binding.target_field)]
+            if state.axis != _binding_axis(binding) or len(state.full_shape) != 2:
+                continue
+            population, n_cv = state.full_shape
+            expected_rows = tuple((pop, cv) for pop in range(population) for cv in range(n_cv))
+            if binding.row_keys != expected_rows:
+                continue
+            raw, physical = root.val.value, state.value
+            if getattr(raw, "unit", None) != getattr(physical, "unit", None):
+                continue
+            if getattr(raw, "dtype", None) != getattr(physical, "dtype", None):
+                continue
+            shape = tuple(getattr(physical, "shape", ()))
+            if np.prod(getattr(raw, "shape", ()), dtype=int) != np.prod(shape, dtype=int):
+                continue
+            reads.append((state, root.val, shape))
+        return tuple(reads)
+
     def owns(self, *, category: str, owner: str, population_index: int, cv_id: int, field: str) -> bool:
         """Return whether a logical density row/field is binding-owned."""
         return (category, owner, int(population_index), int(cv_id), field) in self._owned_targets
@@ -89,11 +180,10 @@ class TrainableManager(brainstate.nn.Module):
     def register(self, view, fields: dict[str, ParameterSource]) -> None:
         """Validate and atomically register trainable fields for one density View."""
         cell = self._cell()
-        if cell._initialized:
-            raise RuntimeError("trainable() must be called before Cell.init_state().")
-        if cell.network_owner is not None:
-            raise NotImplementedError(
-                "Trainable density parameters are Cell-local in P0 and cannot target a Network Cell."
+        cell._raise_if_not_initialized("trainable(); provide declaration values and call init_state() first")
+        if self._sealed:
+            raise RuntimeError(
+                "Trainable registration is frozen by a gradient engine; rebuild the training setup after reset()."
             )
         if not view.rows:
             raise ValueError("trainable() requires a non-empty View.")
@@ -107,9 +197,16 @@ class TrainableManager(brainstate.nn.Module):
         names_before = dict(self._root_names_by_id)
         bindings_before = len(self._binding_list)
         owned_before = set(self._owned_targets)
+        axes_before = dict(self._target_axes)
+        states_before = [
+            (state, state.value, getattr(state, "axis", None)) for state in brainstate.graph.states(cell).values()
+        ]
         try:
             for target_field, source in fields.items():
                 self._register_one(view, target_field, source)
+            if hasattr(view, "_validate_bindings"):
+                view._validate_bindings(self._binding_list)
+            self.materialize()
         except Exception:
             self.roots.clear()
             self.roots.update(roots_before)
@@ -118,7 +215,40 @@ class TrainableManager(brainstate.nn.Module):
             del self._binding_list[bindings_before:]
             self._owned_targets.clear()
             self._owned_targets.update(owned_before)
+            self._target_axes = axes_before
+            for state, value, axis in states_before:
+                state.value = value
+                if axis is not None:
+                    state.axis = axis
             raise
+        self._generation += 1
+        cell._run_loop_cache.clear()
+
+    def clear(self) -> None:
+        """Detach all training registrations when the Cell is deinitialized."""
+        self.roots.clear()
+        self.roots = {}
+        for state, value in self._declaration_states.values():
+            state.value = value
+        self._declaration_states.clear()
+        self._binding_list.clear()
+        self._owned_targets.clear()
+        self._root_names_by_id.clear()
+        self._target_axes.clear()
+        self._sealed = False
+        self._generation += 1
+
+    def seal(self):
+        """Freeze registration and return the runtime/registry identity."""
+        cell = self._cell()
+        cell._raise_if_not_initialized("build a gradient engine")
+        self._sealed = True
+        return (cell._runtime_generation, self._generation)
+
+    def check_token(self, token) -> None:
+        cell = self._cell()
+        if not cell._initialized or token != (cell._runtime_generation, self._generation):
+            raise RuntimeError("Gradient engine is stale after reset(); initialize, register and build a new engine.")
 
     def materialize(self) -> None:
         """Evaluate every binding and atomically update runtime physical states."""
@@ -129,15 +259,27 @@ class TrainableManager(brainstate.nn.Module):
 
         evaluated = [(binding, binding._evaluate()) for binding in self._binding_list]
         pending: dict[tuple[int, str], tuple[RuntimeParameterState, object, str]] = {}
+        point_commits = []
         for binding, values in evaluated:
+            if binding._prepare_write is not None:
+                if tuple(getattr(values, "shape", ())) != (len(binding._rows),):
+                    raise ValueError(f"Binding {binding.name!r} must produce one value per logical row.")
+                point_commits.extend(binding._prepare_write(values))
+                continue
             required_axis = _binding_axis(binding)
             if tuple(getattr(values, "shape", ())) != (len(binding._rows),):
                 raise ValueError(
                     f"Binding {binding.name!r} returned shape {getattr(values, 'shape', ())!r}; "
                     f"expected ({len(binding._rows)},)."
                 )
+            # Group static row metadata before emitting array operations. A
+            # scalar scatter per population/CV row expands both AD graphs and
+            # compiler work even when every row belongs to one parameter field.
+            selections = {}
             for index, row in enumerate(binding._rows):
                 layout = _runtime_layout(runtime, row)
+                selections.setdefault(int(layout.id), (layout, []))[1].append((index, row))
+            for layout, selected_rows in selections.values():
                 key = (int(layout.id), binding.target_field)
                 if key not in pending:
                     state = runtime.state_buffers.get(key)
@@ -147,10 +289,26 @@ class TrainableManager(brainstate.nn.Module):
                         )
                     pending[key] = (state, state.dense_value(), required_axis)
                 state, full, pending_axis = pending[key]
+                if binding.target_field.endswith("_initializer"):
+                    node = runtime.get_runtime_node(layout.id)
+                    if any(selected_row.category == "ion" for _, selected_row in selected_rows):
+                        mask = node._runtime_ion_initial_masks[binding.target_field]
+                        point_commits.extend(
+                            (mask, (selected_row.population_index, selected_row.cv_id), True)
+                            for _, selected_row in selected_rows
+                            if selected_row.category == "ion"
+                        )
+                # Equal initial values do not imply shared trainable ownership.
+                indices = np.asarray([index for index, _ in selected_rows], dtype=np.int32)
+                populations = np.asarray([row.population_index for _, row in selected_rows], dtype=np.int32)
+                cvs = np.asarray([row.cv_id for _, row in selected_rows], dtype=np.int32)
+                selected = np.zeros(state.full_shape, dtype=bool)
+                selected[populations, cvs] = True
+                replacements = values if len(selected_rows) == len(binding._rows) else values[indices]
                 pending[key] = (
                     state,
-                    _set_row(full, row.population_index, row.cv_id, values[index]),
-                    _join_axes(pending_axis, required_axis),
+                    _set_rows(full, populations, cvs, replacements),
+                    _join_axes(_join_axes(pending_axis, required_axis), _compact_axis(selected, state.point_mask)),
                 )
 
         commits = []
@@ -161,33 +319,38 @@ class TrainableManager(brainstate.nn.Module):
             else:
                 axis = _join_axes(axis, required_axis)
             commits.append((key, state, axis, _project_axis(full, axis, state.point_mask)))
+        # Merge selections before committing so a later unit/shape error cannot
+        # leave a partially updated physical parameter vector.
+        point_pending = {}
+        for state, indices, values in point_commits:
+            current = point_pending.get(id(state), (state, state.value))[1]
+            point_pending[id(state)] = (state, _set_items(current, indices, values))
         for key, state, axis, value in commits:
             state.value = value
             state.axis = axis
             self._target_axes[key] = axis
+        for state, value in point_pending.values():
+            state.value = value
+        if point_pending and hasattr(cell, "_refresh_geometry_runtime") and any(
+            binding.target_owner == "geometry" for binding in self._binding_list
+        ):
+            cell._refresh_geometry_runtime()
         if commits:
             from braincell._compute.bindings import _sync_runtime_node_param
 
             for (layout_id, field), _state, _axis, _value in commits:
                 _sync_runtime_node_param(runtime, layout_id=layout_id, var_name=field)
 
-    def runtime_reset(self) -> None:
-        """Forget runtime layout identities while retaining roots and bindings."""
-        self._target_axes.clear()
-
     def _register_one(self, view, target_field: str, source: ParameterSource) -> None:
         if not isinstance(target_field, str) or not target_field:
             raise ValueError("Trainable target field must be a non-empty string.")
         if not isinstance(source, (DirectSource, ScaleSource, ParameterizedSource)):
             raise TypeError(f"Field {target_field!r} expects a braincell.trainable parameter source.")
-        mechanism = view.rows[0].mechanism
-        schema = density_parameter_schema(mechanism)
-        if not schema:
-            raise NotImplementedError(
-                f"Channel {mechanism.class_name!r} has no trainable parameter schema in this release."
-            )
+        point_target = hasattr(view, "_trainable_schema")
+        mechanism = None if point_target else view.rows[0].mechanism
+        schema = view._trainable_schema() if point_target else density_parameter_schema(mechanism)
         if target_field not in schema:
-            raise KeyError(f"Channel {mechanism.class_name!r} has no trainable parameter {target_field!r}.")
+            raise KeyError(f"{view.rows[0].mechanism_type!r} has no trainable parameter {target_field!r}.")
 
         rows = tuple(
             _TargetRow(
@@ -197,15 +360,26 @@ class TrainableManager(brainstate.nn.Module):
                 int(row.population_index),
                 int(row.cv_id),
                 int(row.point_id),
+                getattr(row, "logical_id", None),
             )
             for row in view.rows
         )
-        target_keys = {(row.category, row.owner, row.population_index, row.cv_id, target_field) for row in rows}
+        target_keys = {
+            (
+                row.category,
+                row.owner,
+                row.population_index,
+                row.cv_id if row.logical_id is None else row.logical_id,
+                target_field,
+            )
+            for row in rows
+        }
         overlap = target_keys.intersection(self._owned_targets)
         if overlap:
             raise ValueError(f"Trainable target rows are already bound: {tuple(sorted(overlap))!r}.")
 
-        current = tuple(view._row_value(source_row, target_field) for source_row in view.rows)
+        needs_current = isinstance(source, ScaleSource) or (isinstance(source, DirectSource) and source.initial is None)
+        current = tuple(view._row_value(source_row, target_field) for source_row in view.rows) if needs_current else ()
         base_name = _base_name(rows, target_field, source)
         if isinstance(source, DirectSource):
             evaluate, root_names = self._prepare_direct(source, rows, current, base_name)
@@ -227,18 +401,22 @@ class TrainableManager(brainstate.nn.Module):
             )
         for index in range(len(rows)):
             schema[target_field].validate(sample[index], target_field)
-        unit = schema[target_field].default.unit if isinstance(schema[target_field].default, u.Quantity) else None
+        unit = sample.unit if isinstance(sample, u.Quantity) else None
         binding = ParameterBinding(
             name=base_name,
             target_owner=rows[0].owner,
             target_field=target_field,
-            row_keys=tuple((row.population_index, row.cv_id) for row in rows),
+            row_keys=tuple(
+                (row.population_index, row.cv_id if row.logical_id is None else row.logical_id) for row in rows
+            ),
             group_by=group_by,
             root_names=root_names,
             unit=unit,
             baseline=baseline,
             _rows=rows,
             _evaluate=evaluate,
+            _prepare_write=(lambda values: view._prepare_write(target_field, values)) if point_target else None,
+            _direct_root_name=root_names[0] if isinstance(source, DirectSource) else None,
         )
         self._binding_list.append(binding)
         self._owned_targets.update(target_keys)
@@ -350,18 +528,20 @@ class TrainableManager(brainstate.nn.Module):
 
 
 def _base_name(rows, field: str, source: ParameterSource) -> str:
-    fingerprint = hashlib.sha256(repr(tuple((row.population_index, row.cv_id) for row in rows)).encode()).hexdigest()[
-        :8
-    ]
+    fingerprint = hashlib.sha256(
+        repr(
+            tuple((row.population_index, row.cv_id if row.logical_id is None else row.logical_id) for row in rows)
+        ).encode()
+    ).hexdigest()[:8]
     role = "direct" if isinstance(source, DirectSource) else "scale" if isinstance(source, ScaleSource) else "function"
-    return f"channel.{rows[0].owner}.{field}.{role}.{fingerprint}"
+    return f"{rows[0].category}.{rows[0].owner}.{field}.{role}.{fingerprint}"
 
 
 def _group_indices(rows, group_by: str) -> tuple[np.ndarray, int]:
     keys = []
     for row in rows:
         if group_by == "row":
-            key = (row.population_index, row.cv_id)
+            key = (row.population_index, row.cv_id if row.logical_id is None else row.logical_id)
         elif group_by == "population":
             key = row.population_index
         elif group_by == "cv":
@@ -411,6 +591,10 @@ def _require_root_shape(value: object, n_groups: int) -> None:
 def _gather(value: object, indices: np.ndarray):
     if tuple(getattr(value, "shape", ())) == ():
         return u.math.broadcast_to(value, (len(indices),))
+    # A direct per-row parameter already has the requested coordinates. Avoid
+    # creating gather (and its AD scatter) for an identity map.
+    if np.array_equal(indices, np.arange(value.shape[0])):
+        return value
     return value[jnp.asarray(indices)]
 
 
@@ -424,6 +608,16 @@ def _stack(values: tuple[object, ...]):
         unit = first.unit
         return u.Quantity(u.math.stack([value.to_decimal(unit) for value in values]), unit)
     return u.math.stack(values)
+
+
+def _set_items(current, indices, values):
+    if isinstance(current, u.Quantity):
+        raw = values.to_decimal(current.unit)
+        return u.Quantity(
+            jnp.asarray(current.mantissa, dtype=jnp.result_type(current.mantissa, raw)).at[indices].set(raw),
+            current.unit,
+        )
+    return jnp.asarray(current, dtype=jnp.result_type(current, values)).at[indices].set(values)
 
 
 def _equal_value(left: object, right: object) -> bool:
@@ -457,17 +651,34 @@ def _runtime_layout(runtime, row: _TargetRow):
     return matches[0]
 
 
-def _set_row(full: object, population_index: int, point_id: int, value: object):
+def _set_rows(full: object, populations: np.ndarray, cvs: np.ndarray, values: object):
+    """Write a static selection together, preserving units and dtype promotion."""
     if isinstance(full, u.Quantity):
-        if not isinstance(value, u.Quantity):
+        if not isinstance(values, u.Quantity):
             raise TypeError(f"Materialized value requires a Quantity compatible with {full.unit}.")
-        mantissa = (
-            jnp.asarray(full.to_decimal(full.unit)).at[population_index, point_id].set(value.to_decimal(full.unit))
-        )
-        return u.Quantity(mantissa, full.unit)
-    if isinstance(value, u.Quantity):
-        raise TypeError("Materialized value must be dimensionless.")
-    return jnp.asarray(full).at[population_index, point_id].set(value)
+        current, replacement = full.mantissa, values.to_decimal(full.unit)
+    else:
+        if isinstance(values, u.Quantity):
+            raise TypeError("Materialized value must be dimensionless.")
+        current, replacement = full, values
+    dtype = jnp.result_type(current, replacement)
+    shape = tuple(current.shape)
+    flat_indices = np.ravel_multi_index((populations, cvs), shape)
+    # Preserve sequential last-write semantics even for repeated static rows.
+    _, reverse_positions = np.unique(flat_indices[::-1], return_index=True)
+    positions = len(flat_indices) - 1 - reverse_positions
+    if len(positions) != len(flat_indices):
+        populations, cvs = populations[positions], cvs[positions]
+        replacement = replacement[positions]
+        flat_indices = flat_indices[positions]
+    if len(flat_indices) == int(np.prod(shape)):
+        order = np.argsort(flat_indices)
+        if not np.array_equal(order, np.arange(len(order))):
+            replacement = replacement[order]
+        result = jnp.asarray(replacement, dtype=dtype).reshape(shape)
+    else:
+        result = jnp.asarray(current, dtype=dtype).at[populations, cvs].set(replacement)
+    return u.Quantity(result, full.unit) if isinstance(full, u.Quantity) else result
 
 
 def _compact_axis(value: object, point_mask: object | None) -> str:

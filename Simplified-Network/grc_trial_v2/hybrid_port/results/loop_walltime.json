@@ -1,0 +1,65 @@
+{
+  "scope": "One isolated process per arm. Wall seconds from the original runner clock, not pure compile time or a steady-state benchmark. Includes construction, preparation, compilation, first dispatch and execution, excluding file writing except the save field.",
+  "data": {
+    "quiet_port": {
+      "built": 163.48,
+      "prepared": 293.77,
+      "completed_simulation_ms": [
+        10,
+        20,
+        30,
+        40
+      ],
+      "elapsed_to_each_block": [
+        384.24,
+        394.54,
+        400.13,
+        405.64
+      ],
+      "through_first_block_after_preparation_s": 90.47,
+      "recording_complete_s": 405.64,
+      "save_complete_s": 407.31,
+      "log_sha256": "ac78c9a4c9a8b943fdc08d658a196405b46394ac73f8411371a866fa9b1d7dc4"
+    },
+    "quiet_hybrid": {
+      "built": 167.84,
+      "prepared": 298.62,
+      "completed_simulation_ms": [
+        10,
+        20,
+        30,
+        40
+      ],
+      "elapsed_to_each_block": [
+        395.56,
+        408.46,
+        414.53,
+        421.36
+      ],
+      "through_first_block_after_preparation_s": 96.94,
+      "recording_complete_s": 421.36,
+      "save_complete_s": 424.51,
+      "log_sha256": "ac78c9a4c9a8b943fdc08d658a196405b46394ac73f8411371a866fa9b1d7dc4"
+    },
+    "quiet_fast": {
+      "built": 175.35,
+      "prepared": 327.13,
+      "completed_simulation_ms": [
+        10,
+        20,
+        30,
+        40
+      ],
+      "elapsed_to_each_block": [
+        856.8,
+        892.69,
+        897.39,
+        901.98
+      ],
+      "through_first_block_after_preparation_s": 529.67,
+      "recording_complete_s": 901.98,
+      "save_complete_s": 903.62,
+      "log_sha256": "93f5985d9dd5d1c9102c7a46fdf935658e3c3db8b9c97a5e3b99cf6e8e03f772"
+    }
+  }
+}

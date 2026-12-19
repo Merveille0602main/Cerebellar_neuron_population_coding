@@ -166,7 +166,7 @@ def _run_case(case: ChannelNoConcCase, *, solver: str | None = None) -> dict[str
         )
 
     probe_loc = at("soma", 0.5)
-    cell.place(probe_loc, build_braincell_stimulus(case.stimulus))
+    cell.place(probe_loc, build_braincell_stimulus(case.stimulus, dt_ms=float(case.simulation.dt_ms)))
     cell.place(probe_loc, StateProbe())
     cell.place(
         probe_loc,

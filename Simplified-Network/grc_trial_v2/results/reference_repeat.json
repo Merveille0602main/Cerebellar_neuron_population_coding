@@ -1,0 +1,44 @@
+{
+  "archive_0.0125_ref": {
+    "max_voltage_mV": 3.635343368557642e-07,
+    "max_calcium_mM": 7.29538911919958e-12,
+    "tick_disagreement": 0,
+    "initial": "edb53611a0473b35b6c214d6434c0d8ddaa2aa27fc5f49b49f5c3b01575e028b",
+    "rerun": "13ef0359b816851c1b13e85ad620823dc2a05ab0b1bf25749c9d33e51db7b9a4"
+  },
+  "archive_0.025_ref": {
+    "max_voltage_mV": 1.1235078059002035e-06,
+    "max_calcium_mM": 3.7858002323309936e-11,
+    "tick_disagreement": 0,
+    "initial": "95a653d2f358c6e60417c5c7d41225e5b2a5fd33dbf23be0fdd1d94487e9544f",
+    "rerun": "7f558908765d571248e64968df7b8ec6d744c5459ec9f3e1b39aa408706b6746"
+  },
+  "challenge_0.0125_ref": {
+    "max_voltage_mV": 1.4694170253903849e-06,
+    "max_calcium_mM": 3.767386402842021e-11,
+    "tick_disagreement": 0,
+    "initial": "f25318150325225bcecba3b30ec4b75a97b8dd1738253773715b10d28c172f4c",
+    "rerun": "ec2a8743aab5df997a9a2a56041427cb09e046cba111d547106cd2211f68daac"
+  },
+  "challenge_0.025_ref": {
+    "max_voltage_mV": 6.231784333010637e-07,
+    "max_calcium_mM": 2.5084512592088437e-11,
+    "tick_disagreement": 0,
+    "initial": "d839bc4458c538f6235368ea77f5696be60dba1de9025551f0727755cfa84ad0",
+    "rerun": "089d374a00d8d54f75e63df9ed49446653ad509a2aa44ba1ddf95d940c79fe62"
+  },
+  "dev_0.0125_ref": {
+    "max_voltage_mV": 1.356754403047944e-06,
+    "max_calcium_mM": 2.674932671198338e-11,
+    "tick_disagreement": 0,
+    "initial": "40587ae83c3521e0044ef08e7990d185e5df24e09cd917fab864c3bba317b12d",
+    "rerun": "a6358dadba8c1aa35f67106a2ccc1c6972b2b2cfdf1c370f51444882dfcba6d6"
+  },
+  "dev_0.025_ref": {
+    "max_voltage_mV": 7.816512352931682e-07,
+    "max_calcium_mM": 2.2748720442111736e-11,
+    "tick_disagreement": 0,
+    "initial": "bebda25169aebb4a0f93dd35cbf69e9d7a488170140697e543b78bf5f6006932",
+    "rerun": "53e90465c43344f257edc75f99f43dc12d452eecbc4606b94539bcd9d605528b"
+  }
+}

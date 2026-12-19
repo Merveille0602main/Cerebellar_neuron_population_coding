@@ -1,0 +1,51 @@
+{
+  "bsb_md5": "f0e17f89718c05756eb07a5da77b5c4c",
+  "original_populations": {
+    "basket_cell": 147,
+    "glomerulus": 2336,
+    "golgi_cell": 70,
+    "granule_cell": 28615,
+    "mossy_fibers": 117,
+    "purkinje_cell": 99,
+    "stellate_cell": 299
+  },
+  "matched_populations": {
+    "mossy_fibers": 117,
+    "glomerulus": 2336,
+    "granule_cell": 28615,
+    "golgi_cell": 70
+  },
+  "route_rows": {
+    "mossy_to_glomerulus": 2336,
+    "glomerulus_to_granule": 114460,
+    "glomerulus_to_golgi": 3939,
+    "ascending_axon_to_golgi": 22431,
+    "parallel_fiber_to_golgi": 63552,
+    "golgi_to_granule": 96887,
+    "golgi_to_golgi": 181476,
+    "gap_goc": 2082
+  },
+  "scaffold_pairs_verified": 1965,
+  "chemical_receivers": 623575,
+  "directed_gaps": 2082,
+  "physical_gaps": 1041,
+  "intercellular_gaps": 984,
+  "grc_per_goc": 408.7857142857143,
+  "unmodeled_routes": [
+    "ascending_axon_to_purkinje",
+    "basket_to_basket",
+    "basket_to_purkinje",
+    "golgi_to_glomerulus",
+    "parallel_fiber_to_basket",
+    "parallel_fiber_to_purkinje",
+    "parallel_fiber_to_stellate",
+    "stellate_to_purkinje",
+    "stellate_to_stellate"
+  ],
+  "grc_no_goc_input": 227,
+  "grc_no_output_to_goc": 2935,
+  "sha256": "f8c244f1ed22dd6070025f743c71d172dfb2d666e8dbfc77e6a4292eb8a67112",
+  "same_drive_and_core_as_job": 2003123,
+  "functional_evidence": "Rechecked archived full-v2 chemical pilot and native placement checks. Static verification covers all selected contacts. A GPU trial is required for full dynamics.",
+  "resource_conservation": "fail"
+}

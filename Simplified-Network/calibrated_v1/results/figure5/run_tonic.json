@@ -1,0 +1,32 @@
+{
+  "kind": "forward_ionic_fp64",
+  "dynamic_per_cell": 1910,
+  "n_cv": 64,
+  "graph_sha256": "1a7b10e8a24c19645e93e7a2fd00062ffe07e69a99773cdc6d27ef179b60f3e8",
+  "header_sha256": "38b4d4471cde3df5a57d26f5b320f92a9162cec923de57f3627db32fb28c6e4b",
+  "binary_sha256": "b343c5f618df1b78a6f4183309e766c3266fc05ec259ecb6db7f78a63e64ffd3",
+  "dt_ms": 0.025,
+  "arm": "tonic",
+  "dt": 0.025,
+  "representatives": 127,
+  "cells": 127,
+  "device": "NVIDIA GeForce RTX 5060 Laptop GPU",
+  "braincell": "0.2.0+reproduction.1",
+  "jax": "0.12.1",
+  "source_sha256": "7bc0b9b88e611c804709e339a6dca46132edddfcf9c3329ed431c444a4bf97fe",
+  "warm_sha256": "5ffe2711122d20806c497ff7c03f65812e69363cbfe2f41ee326e16f1cdead6e",
+  "mf_sources": 40,
+  "probe_ids": [
+    3074,
+    3114,
+    3851,
+    6002
+  ],
+  "phasic": false,
+  "tonic": true,
+  "receivers": [
+    "DBBS2GrCAMPA",
+    "DBBS2GrCNMDA"
+  ],
+  "per_kind": 711
+}

@@ -1,0 +1,58 @@
+{
+  "draws": 256,
+  "prespecified": false,
+  "targets": "paired intact GrC total for each trial",
+  "minimum_difference_before_thinning": 1032,
+  "off_matched_total": {
+    "mse": [
+      0.8952887067031055,
+      0.9626237402850389,
+      1.025632402050933
+    ],
+    "accuracy": [
+      0.425,
+      0.575,
+      0.75
+    ]
+  },
+  "read_random_889": {
+    "mse": [
+      0.12984317134041598,
+      0.3781067392717903,
+      1.274150416879417
+    ],
+    "accuracy": [
+      0.75,
+      0.9,
+      1.0
+    ]
+  },
+  "remove_random_889": {
+    "mse": [
+      0.076725411948408,
+      0.07984352317403959,
+      0.08427891938809551
+    ],
+    "accuracy": [
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  "GrC": {
+    "mse": 0.07971766290621726,
+    "accuracy": 1.0
+  },
+  "GrC_dual": {
+    "mse": 0.07702861485623151,
+    "accuracy": 1.0
+  },
+  "GrC_other": {
+    "mse": 0.9693410552942886,
+    "accuracy": 0.65
+  },
+  "no_grc_gaba": {
+    "mse": 0.6265002207627854,
+    "accuracy": 0.85
+  }
+}

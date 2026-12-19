@@ -1,0 +1,606 @@
+{
+  "dt_ms": 0.025,
+  "temperature_C": 32,
+  "device": "NVIDIA GeForce RTX 5060 Laptop GPU",
+  "events_ms": [
+    100.0,
+    110.0
+  ],
+  "partners_distinct": 1100,
+  "contacts_distinct_cells": 176035,
+  "target_branches_per_pair": {
+    "mean": 16.76909090909091,
+    "SD": 12.306810719379923,
+    "n": 1100
+  },
+  "targets": {
+    "q5": {
+      "ids": [
+        5,
+        14
+      ],
+      "contacts": 152,
+      "post_branches": 25,
+      "distinct_pre_compartments": 116,
+      "distinct_post_compartments": 136
+    },
+    "q50": {
+      "ids": [
+        0,
+        49
+      ],
+      "contacts": 160,
+      "post_branches": 31,
+      "distinct_pre_compartments": 132,
+      "distinct_post_compartments": 134
+    },
+    "q95": {
+      "ids": [
+        0,
+        6
+      ],
+      "contacts": 168,
+      "post_branches": 6,
+      "distinct_pre_compartments": 58,
+      "distinct_post_compartments": 33
+    },
+    "self": {
+      "ids": [
+        4,
+        4
+      ],
+      "contacts": 161,
+      "post_branches": 32,
+      "distinct_pre_compartments": 113,
+      "distinct_post_compartments": 136
+    },
+    "one": {
+      "from": "q50",
+      "contacts": 1
+    },
+    "branches": {
+      "from": "q50",
+      "contacts": 31
+    }
+  },
+  "conditions": {
+    "control/quiet/empty": {
+      "terminal_arrivals": "empty",
+      "pre_mV": -63.7144292353902,
+      "first_after_ms": 12.650000000000006,
+      "post_spikes_ms": [
+        12.650000000000006
+      ],
+      "n_pre": 2,
+      "peak_0_10_nS": 0.0,
+      "peak_nS": 0.0,
+      "integral_nS_ms": 0.0,
+      "subthreshold_min_delta_mV": 0.0,
+      "subthreshold_max_delta_mV": 0.0,
+      "subthreshold_samples": 400
+    },
+    "GoCGABAAlpha1/q5/single": {
+      "terminal_arrivals": "single",
+      "pre_mV": -63.71442923539041,
+      "first_after_ms": 56.22500000000002,
+      "post_spikes_ms": [
+        56.22500000000002
+      ],
+      "n_pre": 2,
+      "peak_0_10_nS": 98.05046396328075,
+      "peak_nS": 98.05046396328075,
+      "integral_nS_ms": 1392.8593858459653,
+      "subthreshold_min_delta_mV": -1.6566689301339323,
+      "subthreshold_max_delta_mV": -9.947598300641403e-14,
+      "subthreshold_samples": 400
+    },
+    "GoCGABAAlpha1/q5/pair10": {
+      "terminal_arrivals": "pair10",
+      "pre_mV": -63.71442923539065,
+      "first_after_ms": null,
+      "post_spikes_ms": [],
+      "n_pre": 2,
+      "peak_0_10_nS": 98.05046396328075,
+      "peak_nS": 99.90200781495712,
+      "integral_nS_ms": 2476.6843431456596,
+      "subthreshold_min_delta_mV": -1.6566689301340034,
+      "subthreshold_max_delta_mV": -3.126388037344441e-13,
+      "subthreshold_samples": 400
+    },
+    "GoCGABAAlpha1/q50/single": {
+      "terminal_arrivals": "single",
+      "pre_mV": -63.714429235390725,
+      "first_after_ms": 57.10000000000002,
+      "post_spikes_ms": [
+        57.10000000000002
+      ],
+      "n_pre": 2,
+      "peak_0_10_nS": 103.21101469819027,
+      "peak_nS": 103.21101469819027,
+      "integral_nS_ms": 1466.1677745747002,
+      "subthreshold_min_delta_mV": -1.6902861717910582,
+      "subthreshold_max_delta_mV": -3.979039320256561e-13,
+      "subthreshold_samples": 400
+    },
+    "GoCGABAAlpha1/q50/pair10": {
+      "terminal_arrivals": "pair10",
+      "pre_mV": -63.7144292353913,
+      "first_after_ms": null,
+      "post_spikes_ms": [],
+      "n_pre": 2,
+      "peak_0_10_nS": 103.21101469819027,
+      "peak_nS": 105.16000822627068,
+      "integral_nS_ms": 2607.0361506796417,
+      "subthreshold_min_delta_mV": -1.6902861717912714,
+      "subthreshold_max_delta_mV": -1.0658141036401503e-12,
+      "subthreshold_samples": 400
+    },
+    "GoCGABAAlpha1/q95/single": {
+      "terminal_arrivals": "single",
+      "pre_mV": -63.714429235390284,
+      "first_after_ms": 39.05000000000001,
+      "post_spikes_ms": [
+        39.05000000000001
+      ],
+      "n_pre": 2,
+      "peak_0_10_nS": 108.37156543309979,
+      "peak_nS": 108.37156543309979,
+      "integral_nS_ms": 1539.4761633034352,
+      "subthreshold_min_delta_mV": -1.1302659492760512,
+      "subthreshold_max_delta_mV": -7.105427357601002e-14,
+      "subthreshold_samples": 400
+    },
+    "GoCGABAAlpha1/q95/pair10": {
+      "terminal_arrivals": "pair10",
+      "pre_mV": -63.71442923539149,
+      "first_after_ms": 52.32500000000002,
+      "post_spikes_ms": [
+        52.32500000000002
+      ],
+      "n_pre": 2,
+      "peak_0_10_nS": 108.37156543309979,
+      "peak_nS": 110.41800863758424,
+      "integral_nS_ms": 2737.3879582136237,
+      "subthreshold_min_delta_mV": -1.130265949277046,
+      "subthreshold_max_delta_mV": -1.2718714970105793e-12,
+      "subthreshold_samples": 400
+    },
+    "GoCGABAAlpha1/self/single": {
+      "terminal_arrivals": "single",
+      "pre_mV": -63.7144292353904,
+      "first_after_ms": 57.45000000000002,
+      "post_spikes_ms": [
+        57.45000000000002
+      ],
+      "n_pre": 2,
+      "peak_0_10_nS": 103.85608354005396,
+      "peak_nS": 103.85608354005396,
+      "integral_nS_ms": 1475.3313231657921,
+      "subthreshold_min_delta_mV": -1.7003549544244976,
+      "subthreshold_max_delta_mV": -1.7053025658242404e-13,
+      "subthreshold_samples": 400
+    },
+    "GoCGABAAlpha1/self/pair10": {
+      "terminal_arrivals": "pair10",
+      "pre_mV": -63.71442923539182,
+      "first_after_ms": null,
+      "post_spikes_ms": [],
+      "n_pre": 2,
+      "peak_0_10_nS": 103.85608354005396,
+      "peak_nS": 105.81725827768487,
+      "integral_nS_ms": 2623.3301266213894,
+      "subthreshold_min_delta_mV": -1.7003549544247818,
+      "subthreshold_max_delta_mV": -1.5916157281026244e-12,
+      "subthreshold_samples": 400
+    },
+    "GoCGABAAlpha1/one/single": {
+      "terminal_arrivals": "single",
+      "pre_mV": -63.714429235390746,
+      "first_after_ms": 13.025000000000006,
+      "post_spikes_ms": [
+        13.025000000000006
+      ],
+      "n_pre": 2,
+      "peak_0_10_nS": 0.6450688418636881,
+      "peak_nS": 0.6450688418636881,
+      "integral_nS_ms": 9.163548591091876,
+      "subthreshold_min_delta_mV": -0.058207778981561376,
+      "subthreshold_max_delta_mV": -5.400124791776761e-13,
+      "subthreshold_samples": 400
+    },
+    "GoCGABAAlpha1/one/pair10": {
+      "terminal_arrivals": "pair10",
+      "pre_mV": -63.71442923539079,
+      "first_after_ms": 13.050000000000011,
+      "post_spikes_ms": [
+        13.050000000000011
+      ],
+      "n_pre": 2,
+      "peak_0_10_nS": 0.6450688418636881,
+      "peak_nS": 0.6572500514141907,
+      "integral_nS_ms": 16.29397594174776,
+      "subthreshold_min_delta_mV": -0.058207778981049785,
+      "subthreshold_max_delta_mV": -5.684341886080801e-13,
+      "subthreshold_samples": 400
+    },
+    "GoCGABAAlpha1/branches/single": {
+      "terminal_arrivals": "single",
+      "pre_mV": -63.71442923539143,
+      "first_after_ms": 30.474999999999994,
+      "post_spikes_ms": [
+        30.474999999999994
+      ],
+      "n_pre": 2,
+      "peak_0_10_nS": 19.997134097774325,
+      "peak_nS": 19.997134097774325,
+      "integral_nS_ms": 284.0700063238482,
+      "subthreshold_min_delta_mV": -1.0408451776320078,
+      "subthreshold_max_delta_mV": -1.2079226507921703e-12,
+      "subthreshold_samples": 400
+    },
+    "GoCGABAAlpha1/branches/pair10": {
+      "terminal_arrivals": "pair10",
+      "pre_mV": -63.71442923539149,
+      "first_after_ms": 43.0,
+      "post_spikes_ms": [
+        43.0
+      ],
+      "n_pre": 2,
+      "peak_0_10_nS": 19.997134097774325,
+      "peak_nS": 20.374751593839925,
+      "integral_nS_ms": 505.11325419418057,
+      "subthreshold_min_delta_mV": -1.0408451776315033,
+      "subthreshold_max_delta_mV": -1.2505552149377763e-12,
+      "subthreshold_samples": 400
+    },
+    "DBBS2GoCGABA/q5/single": {
+      "terminal_arrivals": "single",
+      "pre_mV": -63.714429235391336,
+      "first_after_ms": null,
+      "post_spikes_ms": [],
+      "n_pre": 2,
+      "peak_0_10_nS": 152.52065193212778,
+      "peak_nS": 152.52065193212778,
+      "integral_nS_ms": 2031.9576170083308,
+      "subthreshold_min_delta_mV": -1.719070161758296,
+      "subthreshold_max_delta_mV": -1.1084466677857563e-12,
+      "subthreshold_samples": 400
+    },
+    "DBBS2GoCGABA/q5/pair10": {
+      "terminal_arrivals": "pair10",
+      "pre_mV": -63.71442923539241,
+      "first_after_ms": null,
+      "post_spikes_ms": [],
+      "n_pre": 2,
+      "peak_0_10_nS": 152.52065193212778,
+      "peak_nS": 152.52065193212778,
+      "integral_nS_ms": 2659.311513643517,
+      "subthreshold_min_delta_mV": -1.719070161758367,
+      "subthreshold_max_delta_mV": -2.1174173525650986e-12,
+      "subthreshold_samples": 400
+    },
+    "DBBS2GoCGABA/q50/single": {
+      "terminal_arrivals": "single",
+      "pre_mV": -63.714429235392295,
+      "first_after_ms": null,
+      "post_spikes_ms": [],
+      "n_pre": 2,
+      "peak_0_10_nS": 160.5480546653976,
+      "peak_nS": 160.5480546653976,
+      "integral_nS_ms": 2138.902754745611,
+      "subthreshold_min_delta_mV": -1.743351206465249,
+      "subthreshold_max_delta_mV": -2.0534685063466895e-12,
+      "subthreshold_samples": 400
+    },
+    "DBBS2GoCGABA/q50/pair10": {
+      "terminal_arrivals": "pair10",
+      "pre_mV": -63.71442923539243,
+      "first_after_ms": null,
+      "post_spikes_ms": [],
+      "n_pre": 2,
+      "peak_0_10_nS": 160.5480546653976,
+      "peak_nS": 160.5480546653976,
+      "integral_nS_ms": 2799.2752775194913,
+      "subthreshold_min_delta_mV": -1.7433512064654053,
+      "subthreshold_max_delta_mV": -2.1458390619955026e-12,
+      "subthreshold_samples": 400
+    },
+    "DBBS2GoCGABA/q95/single": {
+      "terminal_arrivals": "single",
+      "pre_mV": -63.714429235392274,
+      "first_after_ms": 45.849999999999994,
+      "post_spikes_ms": [
+        45.849999999999994
+      ],
+      "n_pre": 2,
+      "peak_0_10_nS": 168.5754573986674,
+      "peak_nS": 168.5754573986674,
+      "integral_nS_ms": 2245.847892482892,
+      "subthreshold_min_delta_mV": -1.1951392606047193,
+      "subthreshold_max_delta_mV": -2.0250467969162855e-12,
+      "subthreshold_samples": 400
+    },
+    "DBBS2GoCGABA/q95/pair10": {
+      "terminal_arrivals": "pair10",
+      "pre_mV": -63.714429235392906,
+      "first_after_ms": 53.099999999999994,
+      "post_spikes_ms": [
+        53.099999999999994
+      ],
+      "n_pre": 2,
+      "peak_0_10_nS": 168.5754573986674,
+      "peak_nS": 168.5754573986674,
+      "integral_nS_ms": 2939.239041395466,
+      "subthreshold_min_delta_mV": -1.195139260605032,
+      "subthreshold_max_delta_mV": -2.6432189770275727e-12,
+      "subthreshold_samples": 400
+    },
+    "DBBS2GoCGABA/self/single": {
+      "terminal_arrivals": "single",
+      "pre_mV": -63.714429235392366,
+      "first_after_ms": null,
+      "post_spikes_ms": [],
+      "n_pre": 2,
+      "peak_0_10_nS": 161.5514800070563,
+      "peak_nS": 161.5514800070563,
+      "integral_nS_ms": 2152.2708969627715,
+      "subthreshold_min_delta_mV": -1.750520529056729,
+      "subthreshold_max_delta_mV": -2.1174173525650986e-12,
+      "subthreshold_samples": 400
+    },
+    "DBBS2GoCGABA/self/pair10": {
+      "terminal_arrivals": "pair10",
+      "pre_mV": -63.71442923539305,
+      "first_after_ms": null,
+      "post_spikes_ms": [],
+      "n_pre": 2,
+      "peak_0_10_nS": 161.5514800070563,
+      "peak_nS": 161.5514800070563,
+      "integral_nS_ms": 2816.770748003988,
+      "subthreshold_min_delta_mV": -1.750520529056871,
+      "subthreshold_max_delta_mV": -2.7853275241795927e-12,
+      "subthreshold_samples": 400
+    },
+    "DBBS2GoCGABA/one/single": {
+      "terminal_arrivals": "single",
+      "pre_mV": -63.71442923539219,
+      "first_after_ms": 13.125,
+      "post_spikes_ms": [
+        13.125
+      ],
+      "n_pre": 2,
+      "peak_0_10_nS": 1.0034253416587344,
+      "peak_nS": 1.0034253416587344,
+      "integral_nS_ms": 13.368142217160074,
+      "subthreshold_min_delta_mV": -0.07121496531495097,
+      "subthreshold_max_delta_mV": -1.9326762412674725e-12,
+      "subthreshold_samples": 400
+    },
+    "DBBS2GoCGABA/one/pair10": {
+      "terminal_arrivals": "pair10",
+      "pre_mV": -63.71442923538868,
+      "first_after_ms": 13.150000000000006,
+      "post_spikes_ms": [
+        13.150000000000006
+      ],
+      "n_pre": 2,
+      "peak_0_10_nS": 1.0034253416587344,
+      "peak_nS": 1.0034253416587344,
+      "integral_nS_ms": 17.49547048449682,
+      "subthreshold_min_delta_mV": -0.07121496530710658,
+      "subthreshold_max_delta_mV": 1.5631940186722204e-12,
+      "subthreshold_samples": 400
+    },
+    "DBBS2GoCGABA/branches/single": {
+      "terminal_arrivals": "single",
+      "pre_mV": -63.71442923538895,
+      "first_after_ms": 36.150000000000006,
+      "post_spikes_ms": [
+        36.150000000000006
+      ],
+      "n_pre": 2,
+      "peak_0_10_nS": 31.106185591420754,
+      "peak_nS": 31.106185591420754,
+      "integral_nS_ms": 414.4124087319622,
+      "subthreshold_min_delta_mV": -1.158813282724381,
+      "subthreshold_max_delta_mV": 1.2860823517257813e-12,
+      "subthreshold_samples": 400
+    },
+    "DBBS2GoCGABA/branches/pair10": {
+      "terminal_arrivals": "pair10",
+      "pre_mV": -63.71442923538886,
+      "first_after_ms": 43.474999999999994,
+      "post_spikes_ms": [
+        43.474999999999994
+      ],
+      "n_pre": 2,
+      "peak_0_10_nS": 31.106185591420754,
+      "peak_nS": 31.106185591420754,
+      "integral_nS_ms": 542.3595850194015,
+      "subthreshold_min_delta_mV": -1.1588132827242106,
+      "subthreshold_max_delta_mV": 1.3571366253017914e-12,
+      "subthreshold_samples": 400
+    },
+    "DBBS2GoCGABADefault/q5/single": {
+      "terminal_arrivals": "single",
+      "pre_mV": -63.714429235389105,
+      "first_after_ms": 41.20000000000002,
+      "post_spikes_ms": [
+        41.20000000000002
+      ],
+      "n_pre": 2,
+      "peak_0_10_nS": 43.79282582493815,
+      "peak_nS": 43.79282582493815,
+      "integral_nS_ms": 583.4302756908041,
+      "subthreshold_min_delta_mV": -1.2370366357448148,
+      "subthreshold_max_delta_mV": 1.1297629498585593e-12,
+      "subthreshold_samples": 400
+    },
+    "DBBS2GoCGABADefault/q5/pair10": {
+      "terminal_arrivals": "pair10",
+      "pre_mV": -63.71442923538919,
+      "first_after_ms": 49.025000000000006,
+      "post_spikes_ms": [
+        49.025000000000006
+      ],
+      "n_pre": 2,
+      "peak_0_10_nS": 43.79282582493815,
+      "peak_nS": 43.79282582493815,
+      "integral_nS_ms": 763.5606355988308,
+      "subthreshold_min_delta_mV": -1.237036635745227,
+      "subthreshold_max_delta_mV": 1.0373923942097463e-12,
+      "subthreshold_samples": 400
+    },
+    "DBBS2GoCGABADefault/q50/single": {
+      "terminal_arrivals": "single",
+      "pre_mV": -63.71442923539297,
+      "first_after_ms": 42.650000000000006,
+      "post_spikes_ms": [
+        42.650000000000006
+      ],
+      "n_pre": 2,
+      "peak_0_10_nS": 46.097711394671734,
+      "peak_nS": 46.097711394671734,
+      "integral_nS_ms": 614.1371323061097,
+      "subthreshold_min_delta_mV": -1.288916446220398,
+      "subthreshold_max_delta_mV": -2.9700686354772188e-12,
+      "subthreshold_samples": 400
+    },
+    "DBBS2GoCGABADefault/q50/pair10": {
+      "terminal_arrivals": "pair10",
+      "pre_mV": -63.714429235391634,
+      "first_after_ms": 50.650000000000006,
+      "post_spikes_ms": [
+        50.650000000000006
+      ],
+      "n_pre": 2,
+      "peak_0_10_nS": 46.097711394671734,
+      "peak_nS": 46.097711394671734,
+      "integral_nS_ms": 803.7480374724535,
+      "subthreshold_min_delta_mV": -1.2889164462197158,
+      "subthreshold_max_delta_mV": -1.5418777365994174e-12,
+      "subthreshold_samples": 400
+    },
+    "DBBS2GoCGABADefault/q95/single": {
+      "terminal_arrivals": "single",
+      "pre_mV": -63.714429235392075,
+      "first_after_ms": 26.200000000000003,
+      "post_spikes_ms": [
+        26.200000000000003
+      ],
+      "n_pre": 2,
+      "peak_0_10_nS": 48.40259696440532,
+      "peak_nS": 48.40259696440532,
+      "integral_nS_ms": 644.8439889214151,
+      "subthreshold_min_delta_mV": -0.8150776660400822,
+      "subthreshold_max_delta_mV": -1.9753088054130785e-12,
+      "subthreshold_samples": 400
+    },
+    "DBBS2GoCGABADefault/q95/pair10": {
+      "terminal_arrivals": "pair10",
+      "pre_mV": -63.7144292353901,
+      "first_after_ms": 29.400000000000006,
+      "post_spikes_ms": [
+        29.400000000000006
+      ],
+      "n_pre": 2,
+      "peak_0_10_nS": 48.40259696440532,
+      "peak_nS": 48.40259696440532,
+      "integral_nS_ms": 843.9354393460762,
+      "subthreshold_min_delta_mV": -0.8150776660375953,
+      "subthreshold_max_delta_mV": 1.1368683772161603e-13,
+      "subthreshold_samples": 400
+    },
+    "DBBS2GoCGABADefault/self/single": {
+      "terminal_arrivals": "single",
+      "pre_mV": -63.71442923539016,
+      "first_after_ms": 43.150000000000006,
+      "post_spikes_ms": [
+        43.150000000000006
+      ],
+      "n_pre": 2,
+      "peak_0_10_nS": 46.38582209088843,
+      "peak_nS": 46.38582209088843,
+      "integral_nS_ms": 617.9754893830228,
+      "subthreshold_min_delta_mV": -1.3072635624208147,
+      "subthreshold_max_delta_mV": 4.973799150320701e-14,
+      "subthreshold_samples": 400
+    },
+    "DBBS2GoCGABADefault/self/pair10": {
+      "terminal_arrivals": "pair10",
+      "pre_mV": -63.7144292353902,
+      "first_after_ms": 51.224999999999994,
+      "post_spikes_ms": [
+        51.224999999999994
+      ],
+      "n_pre": 2,
+      "peak_0_10_nS": 46.38582209088843,
+      "peak_nS": 46.38582209088843,
+      "integral_nS_ms": 808.7714627066563,
+      "subthreshold_min_delta_mV": -1.3072635624209568,
+      "subthreshold_max_delta_mV": 2.1316282072803006e-14,
+      "subthreshold_samples": 400
+    },
+    "DBBS2GoCGABADefault/one/single": {
+      "terminal_arrivals": "single",
+      "pre_mV": -63.7144292353904,
+      "first_after_ms": 12.800000000000011,
+      "post_spikes_ms": [
+        12.800000000000011
+      ],
+      "n_pre": 2,
+      "peak_0_10_nS": 0.288110696216699,
+      "peak_nS": 0.288110696216699,
+      "integral_nS_ms": 3.8383570769131854,
+      "subthreshold_min_delta_mV": -0.022719321778893686,
+      "subthreshold_max_delta_mV": -1.9184653865522705e-13,
+      "subthreshold_samples": 400
+    },
+    "DBBS2GoCGABADefault/one/pair10": {
+      "terminal_arrivals": "pair10",
+      "pre_mV": -63.714429235390035,
+      "first_after_ms": 12.800000000000011,
+      "post_spikes_ms": [
+        12.800000000000011
+      ],
+      "n_pre": 2,
+      "peak_0_10_nS": 0.288110696216699,
+      "peak_nS": 0.288110696216699,
+      "integral_nS_ms": 5.0234252342028345,
+      "subthreshold_min_delta_mV": -0.022719321778225776,
+      "subthreshold_max_delta_mV": 1.7053025658242404e-13,
+      "subthreshold_samples": 400
+    },
+    "DBBS2GoCGABADefault/branches/single": {
+      "terminal_arrivals": "single",
+      "pre_mV": -63.71442923539041,
+      "first_after_ms": 18.47500000000001,
+      "post_spikes_ms": [
+        18.47500000000001
+      ],
+      "n_pre": 2,
+      "peak_0_10_nS": 8.931431582717666,
+      "peak_nS": 8.931431582717666,
+      "integral_nS_ms": 118.98906938430873,
+      "subthreshold_min_delta_mV": -0.5409713979445598,
+      "subthreshold_max_delta_mV": -1.9895196601282805e-13,
+      "subthreshold_samples": 400
+    },
+    "DBBS2GoCGABADefault/branches/pair10": {
+      "terminal_arrivals": "pair10",
+      "pre_mV": -63.714429235391115,
+      "first_after_ms": 19.60000000000001,
+      "post_spikes_ms": [
+        19.60000000000001
+      ],
+      "n_pre": 2,
+      "peak_0_10_nS": 8.931431582717666,
+      "peak_nS": 8.931431582717666,
+      "integral_nS_ms": 155.72618226028786,
+      "subthreshold_min_delta_mV": -0.540971397944574,
+      "subthreshold_max_delta_mV": -8.881784197001252e-13,
+      "subthreshold_samples": 400
+    }
+  },
+  "wall_s": 1157.0265769330008
+}

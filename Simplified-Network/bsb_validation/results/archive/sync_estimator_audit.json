@@ -1,0 +1,209 @@
+{
+  "standard": {
+    "source": "golgi_spike_example.hdf5",
+    "spikes": 2774,
+    "targets": [
+      213,
+      214,
+      222,
+      223
+    ],
+    "whole_file_verified": true,
+    "by_cell_id": {
+      "all_neighbors": {
+        "ordered_pairs": 1164,
+        "nonfiring_sources": 4,
+        "mean_fraction": 0.4220216144533439,
+        "weighted_fraction": 0.3943594455318979,
+        "weighted_denominator": 50066,
+        "weighted_numerator": 19744,
+        "all_pairs_per_source": 0.42476136708512613,
+        "all_pairs_weighted": 0.3955978108896257,
+        "sem_descriptive": 0.007810424819141597
+      },
+      "direct_only": {
+        "ordered_pairs": 366,
+        "nonfiring_sources": 4,
+        "mean_fraction": 0.4764040083425429,
+        "weighted_fraction": 0.4268245838668374,
+        "weighted_denominator": 15620,
+        "weighted_numerator": 6667,
+        "all_pairs_per_source": 0.4783222978084958,
+        "all_pairs_weighted": 0.4275288092189501,
+        "sem_descriptive": 0.014724752457073791
+      },
+      "nonzero_lags": 11,
+      "control_including_self_code_KO": 0.4261544284632854,
+      "uniform": {
+        "ordered_pairs": 1164,
+        "nonfiring_sources": 4,
+        "mean_fraction": 0.18615046571014823,
+        "weighted_fraction": 0.20369112771142092,
+        "weighted_denominator": 50066,
+        "weighted_numerator": 10198,
+        "all_pairs_per_source": 0.21697310044767829,
+        "all_pairs_weighted": 0.23864498861502817,
+        "sem_descriptive": 0.004527194209894415
+      }
+    },
+    "lexical": {
+      "all_neighbors": {
+        "ordered_pairs": 1167,
+        "nonfiring_sources": 4,
+        "mean_fraction": 0.3149915334827973,
+        "weighted_fraction": 0.27099504583107686,
+        "weighted_denominator": 49857,
+        "weighted_numerator": 13511,
+        "all_pairs_per_source": 0.31713415150602886,
+        "all_pairs_weighted": 0.27165693884509695,
+        "sem_descriptive": 0.007490894662011476
+      },
+      "direct_only": {
+        "ordered_pairs": 366,
+        "nonfiring_sources": 4,
+        "mean_fraction": 0.31146370118109457,
+        "weighted_fraction": 0.2722236536975006,
+        "weighted_denominator": 15524,
+        "weighted_numerator": 4226,
+        "all_pairs_per_source": 0.31312812320451977,
+        "all_pairs_weighted": 0.2728678175727905,
+        "sem_descriptive": 0.013352509217590923
+      },
+      "nonzero_lags": 11,
+      "control_including_self_code_KO": 0.3094184036024396,
+      "uniform": {
+        "ordered_pairs": 1167,
+        "nonfiring_sources": 4,
+        "mean_fraction": 0.17298760625581833,
+        "weighted_fraction": 0.17267384720300058,
+        "weighted_denominator": 49857,
+        "weighted_numerator": 8609,
+        "all_pairs_per_source": 0.2027689466947335,
+        "all_pairs_weighted": 0.20133582044647694,
+        "sem_descriptive": 0.004707910983126709
+      }
+    }
+  },
+  "disabled": {
+    "source": "results_gap_knockout.hdf5",
+    "spikes": 2395,
+    "targets": [
+      213,
+      214,
+      222,
+      223
+    ],
+    "whole_file_verified": true,
+    "by_cell_id": {
+      "all_neighbors": {
+        "ordered_pairs": 1131,
+        "nonfiring_sources": 6,
+        "mean_fraction": 0.34188351665107924,
+        "weighted_fraction": 0.3295015569030506,
+        "weighted_denominator": 42713,
+        "weighted_numerator": 14074,
+        "all_pairs_per_source": 0.3436134739215076,
+        "all_pairs_weighted": 0.3304848640928991,
+        "sem_descriptive": 0.0067130087313732965
+      },
+      "direct_only": {
+        "ordered_pairs": 355,
+        "nonfiring_sources": 6,
+        "mean_fraction": 0.36074106719972093,
+        "weighted_fraction": 0.33052884615384615,
+        "weighted_denominator": 13312,
+        "weighted_numerator": 4400,
+        "all_pairs_per_source": 0.3625208288685772,
+        "all_pairs_weighted": 0.33203125,
+        "sem_descriptive": 0.012717544984664013
+      },
+      "nonzero_lags": 11
+    },
+    "lexical": {
+      "all_neighbors": {
+        "ordered_pairs": 1127,
+        "nonfiring_sources": 6,
+        "mean_fraction": 0.25722411176044235,
+        "weighted_fraction": 0.2351837264260229,
+        "weighted_denominator": 43162,
+        "weighted_numerator": 10151,
+        "all_pairs_per_source": 0.25849505674491846,
+        "all_pairs_weighted": 0.23580927667855983,
+        "sem_descriptive": 0.006335995756521116
+      },
+      "direct_only": {
+        "ordered_pairs": 354,
+        "nonfiring_sources": 6,
+        "mean_fraction": 0.24726606951987667,
+        "weighted_fraction": 0.22384811646405522,
+        "weighted_denominator": 13326,
+        "weighted_numerator": 2983,
+        "all_pairs_per_source": 0.24810908846180008,
+        "all_pairs_weighted": 0.22422332282755517,
+        "sem_descriptive": 0.011404000380973904
+      },
+      "nonzero_lags": 11
+    }
+  },
+  "increased": {
+    "source": "results_gapx2.5.hdf5",
+    "spikes": 2821,
+    "targets": [
+      240,
+      241,
+      274,
+      186
+    ],
+    "whole_file_verified": false,
+    "by_cell_id": {
+      "all_neighbors": {
+        "ordered_pairs": 1168,
+        "nonfiring_sources": 4,
+        "mean_fraction": 0.4755901733039156,
+        "weighted_fraction": 0.44824169379790096,
+        "weighted_denominator": 49451,
+        "weighted_numerator": 22166,
+        "all_pairs_per_source": 0.4765247572162751,
+        "all_pairs_weighted": 0.4495763483043821,
+        "sem_descriptive": 0.008217570526764372
+      },
+      "direct_only": {
+        "ordered_pairs": 366,
+        "nonfiring_sources": 4,
+        "mean_fraction": 0.5360490618772491,
+        "weighted_fraction": 0.5056310679611651,
+        "weighted_denominator": 15450,
+        "weighted_numerator": 7812,
+        "all_pairs_per_source": 0.5367993634923045,
+        "all_pairs_weighted": 0.5067961165048543,
+        "sem_descriptive": 0.01552061176357863
+      },
+      "nonzero_lags": 11
+    },
+    "lexical": {
+      "all_neighbors": {
+        "ordered_pairs": 1152,
+        "nonfiring_sources": 4,
+        "mean_fraction": 0.3420032674730494,
+        "weighted_fraction": 0.2985996623299235,
+        "weighted_denominator": 50345,
+        "weighted_numerator": 15033,
+        "all_pairs_per_source": 0.34276295567461446,
+        "all_pairs_weighted": 0.29929486542854306,
+        "sem_descriptive": 0.007828704529020177
+      },
+      "direct_only": {
+        "ordered_pairs": 360,
+        "nonfiring_sources": 4,
+        "mean_fraction": 0.3465676281838374,
+        "weighted_fraction": 0.2978331321090424,
+        "weighted_denominator": 15737,
+        "weighted_numerator": 4687,
+        "all_pairs_per_source": 0.3473557319660892,
+        "all_pairs_weighted": 0.2985321217512868,
+        "sem_descriptive": 0.014292137801978261
+      },
+      "nonzero_lags": 11
+    }
+  }
+}

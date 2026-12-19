@@ -1,0 +1,67 @@
+{
+  "reference": "ref",
+  "model": "cut21",
+  "cv": 35,
+  "n": 25,
+  "dt_ms": 0.025,
+  "device": "NVIDIA GeForce RTX 5060 Laptop GPU",
+  "n_passed": 21,
+  "failures": [
+    "step10",
+    "step15",
+    "step20",
+    "burst4"
+  ],
+  "passed": false,
+  "count_mismatch_cases_sites": {
+    "soma": 0,
+    "aa63": 0,
+    "pf": 0
+  },
+  "reference_events": {
+    "soma": 74,
+    "aa63": 91,
+    "pf": 1183,
+    "other": 461
+  },
+  "matched_count_events": {
+    "soma": 74,
+    "aa63": 91,
+    "pf": 1183,
+    "other": 461
+  },
+  "detector_ticks_when_counts_match": {
+    "total": 1274,
+    "same": 719,
+    "worst": 102
+  },
+  "maxima": {
+    "max_event_error_ms": 2.5411012802679522,
+    "max_detector_tick_time_error_ms": 2.5500000000000003,
+    "max_silent_somatic_error_mV": 0.09949340312666521,
+    "max_first_peak_error_mV": 0.09783036610195239,
+    "max_first_halfwidth_relative": 0.0009118806131600543,
+    "max_epsp_relative_above_1mV": 8.934237220215024e-05,
+    "max_dendrite_calcium_auc_relative": 0.030740837774542396
+  },
+  "worst_case": {
+    "max_event_error_ms": "step10",
+    "max_detector_tick_time_error_ms": "step10",
+    "max_silent_somatic_error_mV": "step5",
+    "max_first_peak_error_mV": "burst2_gaba+3",
+    "max_first_halfwidth_relative": "burst2_gaba+3",
+    "max_epsp_relative_above_1mV": "mf1",
+    "max_dendrite_calcium_auc_relative": "step10"
+  },
+  "reference_warm_block_s": 0.7014346694995766,
+  "trial_warm_block_s": 0.4768533739988925,
+  "omit_initial_blocks": 2,
+  "warm_ratio": 1.470965096917204,
+  "input_sha256": "cc0ff4dff08efbcc9fe8564099be9399f6e83e4dc1d0d53c6b38c9bbe76dea64",
+  "receptor_rows": 66,
+  "reference_sha256": "dff4e93c11e825bf1ebde810d51072640e6ad36fbc5b3fd5658c0f71a42b2d93",
+  "trial_sha256": "25445032552fd2f73ce04082c0c4ee45326b67733183e679725cfd93a556e78c",
+  "source_versions_agree": true,
+  "matched_only": "Time errors exclude unmatched counts, which always fail.",
+  "gates_sha256": "71271cf9c61eba6138a76260a28af5a1047322739db87acdfff7987379098730"
+}

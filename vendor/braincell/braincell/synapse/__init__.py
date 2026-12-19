@@ -13,10 +13,9 @@
 # limitations under the License.
 # ==============================================================================
 
-# -*- coding: utf-8 -*-
+from .exponential import Exp2Syn, ExpSyn
 
-from .markov import *
-from .markov import __all__ as _markov_all
-from braincell._synapse_schema import DerivedSpec, ParameterSpec, StateSpec
-
-__all__ = [*_markov_all, "DerivedSpec", "ParameterSpec", "StateSpec"]
+__all__ = [
+    "Exp2Syn",
+    "ExpSyn",
+]

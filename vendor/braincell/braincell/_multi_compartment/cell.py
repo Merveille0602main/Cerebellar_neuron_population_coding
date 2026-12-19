@@ -28,7 +28,8 @@ The lifecycle has two phases:
 1. **DECLARING** (default). ``paint`` / ``place`` / ``cv_policy`` /
    ``V_th`` / ``V_init`` / ``solver`` / ``spk_fun`` setters are all
    mutable. Runtime methods raise.
-2. **INITIALIZED**. After :meth:`init_state`, mutation is frozen and
+2. **INITIALIZED**. After :meth:`init_state`, structure is frozen, existing
+   numerical parameters can be updated through Views, and
    the runtime surface (:meth:`run`, :meth:`update`,
    :meth:`sample_probe`, inspection, ...) becomes available. Call
    :meth:`reset` to drop the runtime and re-enter DECLARING.
@@ -41,7 +42,7 @@ import operator
 import warnings
 import weakref
 from types import MappingProxyType
-from typing import Callable, Mapping, Optional
+from typing import Callable, ClassVar, Mapping, Optional
 from dataclasses import dataclass
 
 import brainstate
@@ -51,27 +52,21 @@ import jax
 import jax.numpy as jnp
 import numpy as np
 
-from braincell._base import (
-    Channel,
-    HHTypedNeuron,
-    Ion,
-    IonChannel,
-    MixIons,
-    Synapse as RuntimeSynapse,
-    _cast_like,
-    _zero_spike_like,
+from braincell._base_channel import Channel, IonChannel, Synapse as RuntimeSynapse
+from braincell._base_ion import Ion, MixIons
+from braincell._base_neuron import HHTypedNeuron, _zero_spike_like
+from braincell._misc import (
+    is_traced_value,
+    scalar_decimal,
+    profiler_call_name as _call_name,
+    profiler_scope_name as _scope_name,
 )
-from braincell._misc import is_traced_value
 from braincell._typing import Initializer, Size
-from braincell._compute.table import (
-    MechanismObjectCell,
-    MechanismObjectTable,
-    mechanism_cell_key,
-)
+from braincell._compute.table import MechanismObjectTable, build_mechanism_object_table
 from braincell._compute.scheduling import build_node_scheduling
 from braincell._compute.state import CellRuntimeState
 from braincell._compute.bindings import _is_root_level_runtime_node
-from braincell._compute.layouts import mechanism_signature
+from braincell._compute.layouts import layout_id_from_key
 from braincell._discretization.mechanism import (
     PaintRule,
     PlaceRule,
@@ -90,28 +85,27 @@ from braincell._discretization.base import (
     NodeTree,
     build_discretization,
 )
-from braincell._discretization.node_build import (
-    _EPS_PARAM,
-    _locate_branch_cv_by_x,
-    locate_node_on_branch,
-)
 from braincell.filter import LocsetBatch, LocsetExpr, LocsetMask, RegionExpr, RegionMask, at
-from braincell.filter.helper import normalize_region_intervals
-from braincell.event import EventOutputCollection, _CellSpikeSource
-from braincell.recording import RecordingSpec, compile_recording
+from braincell.network.event import EventOutputCollection, _CellSpikeSource
+from braincell.network.recording import RecordingSpec, compile_recording, recording_is_active
+from braincell.reduction import ReductionOutput, ReductionViewCollection
+from braincell.reduction.runtime import ReductionInputRuntime, build_reduction_input_runtime
 from braincell.morph.morphology import Morphology, clone_morpho
 from braincell.quad import get_integrator, ind_exp_euler_step
 from braincell.quad._exp_euler import _ind_exp_euler_step_selected
-from braincell.quad._staggered import _finish_staggered_step, build_cv_axial_operator
+from braincell.quad._staggered import build_cv_axial_operator
 from braincell.quad.protocol import DiffEqGroupState, IndependentIntegration, state_grouping
-from braincell.mech import CVContext, SynapseSpec as SynapsePlacement
-from . import currents, probes, run as run_module
+from braincell.mech import CVContext, Synapse as SynapsePlacement
+from . import currents, field_resolution, probes, run as run_module
 from braincell._compute import bridge
-from .synapses import SynapseView, _SynapseStore
+from .synapses import SynapseView, _SynapseStore, raise_on_name_type_conflict
+from .clamps import ClampView, _ClampStore
 from .selection import BranchSelector, CVSelector, _CellScope
+from .lifecycle import DiscreteView
 from .density_views import ChannelView, IonView
+from .geometry import GeometryView
 
-__all__ = ["Cell", "CellView", "CellSelection", "MultiCompartment"]
+__all__ = ["Cell", "CellView", "MultiCompartment"]
 
 
 @dataclass(frozen=True)
@@ -121,7 +115,7 @@ class AxialOperatorCache:
 
 
 @dataclass(frozen=True)
-class RuntimeIonBinding:
+class RuntimeIonBinding(DiscreteView):
     """One runtime ion seen through a CV or node inspection view."""
 
     name: str
@@ -130,16 +124,19 @@ class RuntimeIonBinding:
     cv_ids: tuple[int, ...] = ()
     point_ids: tuple[int, ...] = ()
 
+    def __post_init__(self):
+        self._bind_view(self.cell)
+
     def get(self, field: str):
         """Return one field projected into the local CV or node view."""
         if not hasattr(self.runtime, field):
             raise AttributeError(f"Runtime ion {self.name!r} has no field {field!r}.")
         raw = getattr(self.runtime, field)
         if self.cv_ids:
-            values = self.cell._coerce_named_vis_cv_values_object(raw)
+            values = field_resolution.coerce_named_cv_values(self.cell, raw, caller="Runtime CV inspection")
             return _select_local_values(values, ids=self.cv_ids)
         if self.point_ids:
-            values = self.cell._coerce_runtime_point_values_object(raw)
+            values = field_resolution.coerce_runtime_point_values(self.cell, raw)
             return _select_local_values(values, ids=self.point_ids)
         return raw
 
@@ -150,7 +147,7 @@ class RuntimeIonBinding:
 
 
 @dataclass(frozen=True)
-class RuntimeCVView:
+class RuntimeCVView(DiscreteView):
     """Readonly runtime inspection view anchored at one static CV."""
 
     id: int
@@ -158,10 +155,14 @@ class RuntimeCVView:
     layout_ids: tuple[int, ...]
     mid_node_id: int
     ions: Mapping[str, RuntimeIonBinding]
+    _cell: "Cell"
+
+    def __post_init__(self):
+        self._bind_view(self._cell)
 
 
 @dataclass(frozen=True)
-class RuntimeNodeView:
+class RuntimeNodeView(DiscreteView):
     """Readonly runtime inspection view anchored at one static node."""
 
     id: int
@@ -169,6 +170,10 @@ class RuntimeNodeView:
     layout_ids: tuple[int, ...]
     source_cv_ids: tuple[int, ...]
     ions: Mapping[str, RuntimeIonBinding]
+    _cell: "Cell"
+
+    def __post_init__(self):
+        self._bind_view(self._cell)
 
 
 class _CellFacade:
@@ -179,17 +184,13 @@ class _CellFacade:
         raise NotImplementedError
 
     @property
-    def _view_population_indices(self) -> tuple[int, ...]:
-        raise NotImplementedError
-
-    @property
     def root(self) -> "Cell":
         """Return the root Cell that owns this view."""
         return self._view_root
 
     @property
     def _scope(self) -> _CellScope:
-        return _CellScope.root(self._view_root)
+        return self._view_root._root_scope()
 
     def _with_scope(self, scope: _CellScope) -> "CellView":
         return CellView(self._view_root, scope.population_indices, scope=scope)
@@ -251,6 +252,45 @@ class _CellFacade:
         """Return Ion logical owners intersecting this scope."""
         return IonView(self._view_root, self._scope)
 
+    @property
+    def geometry(self) -> GeometryView:
+        """Return fixed-grid runtime geometry parameters for this scope."""
+        self._raise_if_not_initialized("geometry; call init_state() first")
+        return GeometryView(self._view_root, self._scope)
+
+    # CV selections expose geometry fields directly.  ``geometry`` remains a
+    # compatibility namespace, while these aliases make geometry a content
+    # view at the same level as ``channels`` and ``synapses``.
+    @property
+    def length(self):
+        self._raise_if_not_initialized("length; call init_state() first")
+        return self.geometry.length
+
+    @property
+    def radius_scale(self):
+        self._raise_if_not_initialized("radius_scale; call init_state() first")
+        return self.geometry.radius_scale
+
+    @property
+    def Ra(self):
+        self._raise_if_not_initialized("Ra; call init_state() first")
+        return self.geometry.Ra
+
+    @property
+    def cm(self):
+        self._raise_if_not_initialized("cm; call init_state() first")
+        return self.geometry.cm
+
+    @property
+    def radius_mid(self):
+        self._raise_if_not_initialized("radius_mid; call init_state() first")
+        return self.geometry.radius_mid
+
+    @property
+    def diam_arc_mean(self):
+        self._raise_if_not_initialized("diam_arc_mean; call init_state() first")
+        return self.geometry.diam_arc_mean
+
     def record(
         self,
         name: str,
@@ -290,7 +330,7 @@ class _CellFacade:
         )
 
 
-class PopulationRuntimeView:
+class PopulationRuntimeView(DiscreteView):
     """Provide read-only population selection over one runtime object."""
 
     __slots__ = ("_runtime", "_population_indices", "_population_size", "_packed_population_index")
@@ -301,12 +341,14 @@ class PopulationRuntimeView:
         population_indices: tuple[int, ...],
         population_size: int,
         *,
+        cell,
         packed_population_index: np.ndarray | None = None,
     ) -> None:
         self._runtime = runtime
         self._population_indices = population_indices
         self._population_size = population_size
         self._packed_population_index = packed_population_index
+        self._bind_view(cell)
 
     @property
     def root(self):
@@ -345,7 +387,7 @@ class PopulationRuntimeView:
         return self.get(field)
 
 
-class CellView(_CellFacade):
+class CellView(DiscreteView, _CellFacade):
     """View selected members of a homogeneous :class:`Cell` population.
 
     A view owns no morphology, discretization, or runtime state. It stores a
@@ -372,13 +414,15 @@ class CellView(_CellFacade):
         self._cell = cell
         self._population_indices = tuple(population_indices)
         self._selection_scope = (
-            _CellScope.root(cell).select_population(tuple(population_indices)) if scope is None else scope
+            cell._root_scope().select_population(tuple(population_indices)) if scope is None else scope
         )
+        self._bind_view(cell)
 
     @property
     def root(self) -> "Cell":
         """Return the root :class:`Cell` that owns all data."""
         return self._cell
+
 
     @property
     def cell(self) -> "Cell":
@@ -395,11 +439,8 @@ class CellView(_CellFacade):
         return self._cell
 
     @property
-    def _view_population_indices(self) -> tuple[int, ...]:
-        return self._population_indices
-
-    @property
     def _scope(self) -> _CellScope:
+        self._check_view()
         return self._selection_scope
 
     def _with_scope(self, scope: _CellScope) -> "CellView":
@@ -433,6 +474,7 @@ class CellView(_CellFacade):
         return (len(self._scope.pairs),)
 
     def __len__(self) -> int:
+        self._check_view()
         return len(self._population_indices)
 
     @property
@@ -512,7 +554,11 @@ class CellView(_CellFacade):
         """Return control-volume declarations selected by this scope."""
         if not self._scope.spatially_restricted:
             return self._cell.cvs
-        return tuple(self._cell.cvs[cv_id] for cv_id in self._scope.cv_ids)
+        return CVCollectionView(
+            self._cell,
+            tuple(self._cell.cvs[cv_id] for cv_id in self._scope.cv_ids),
+            self._scope,
+        )
 
     @property
     def cv_midpoints(self) -> LocsetMask:
@@ -602,6 +648,14 @@ class CellView(_CellFacade):
         return selected
 
     @property
+    def clamps(self):
+        """Return logical current clamps owned by this population/spatial view."""
+        selected = self._cell.clamps.for_population(self._population_indices)
+        if self._scope.spatially_restricted:
+            selected = selected.for_scope_pairs(self._scope.pairs)
+        return selected
+
+    @property
     def connections(self):
         """Return routing rows whose destination synapses belong to selected cells."""
         selected = self._cell.connections.for_population(self._population_indices)
@@ -615,9 +669,23 @@ class CellView(_CellFacade):
         return self._cell.event_outputs.for_population(self._population_indices)
 
     @property
+    def reductions(self) -> ReductionViewCollection:
+        """Return registered reduction models over selected population members."""
+        if self._scope.spatially_restricted:
+            raise RuntimeError("Reduction parameters can only be selected by population, not by morphology location.")
+        return ReductionViewCollection(self._cell, self._population_indices)
+
+    @property
+    def outputs(self) -> Mapping[str, object]:
+        """Return initialized model outputs gathered over selected members."""
+        if self._scope.spatially_restricted:
+            raise RuntimeError("Model outputs can only be selected by population, not by morphology location.")
+        return self._cell._selected_outputs(self._population_indices)
+
+    @property
     def V_init(self):
         """Return effective initial voltages for selected cells."""
-        return self._cell._selected_population_parameter("V_init", self._population_indices)
+        return self._selected_voltage_parameter("V_init")
 
     @V_init.setter
     def V_init(self, value) -> None:
@@ -626,7 +694,17 @@ class CellView(_CellFacade):
     @property
     def V_th(self):
         """Return effective spike thresholds for selected cells."""
-        return self._cell._selected_population_parameter("V_th", self._population_indices)
+        return self._selected_voltage_parameter("V_th")
+
+    def _selected_voltage_parameter(self, name):
+        values = self._cell._selected_population_parameter(name, self._population_indices)
+        if not self._scope.spatially_restricted:
+            return values
+        if not self._cell.pop_size:
+            return values[self._scope.pair_cv_id]
+        local = {population: i for i, population in enumerate(self._population_indices)}
+        rows = np.asarray([local[p] for p, _ in self._scope.pairs], dtype=np.int32)
+        return values[rows, self._scope.pair_cv_id]
 
     @V_th.setter
     def V_th(self, value) -> None:
@@ -650,6 +728,14 @@ class CellView(_CellFacade):
     def spike(self):
         """Return initialized spike values gathered over selected cells."""
         self._cell._raise_if_not_initialized("CellView.spike")
+        if self._cell._uses_reduction:
+            return _select_model_output(
+                self._cell.spike.value,
+                population_indices=self._population_indices,
+                population_size=self._cell._population_size,
+                batch_size=self._cell._runtime_batch_size,
+                detailed=False,
+            )
         return _select_population_value(
             self._cell.spike.value,
             population_indices=self._population_indices,
@@ -657,22 +743,22 @@ class CellView(_CellFacade):
         )
 
     def set(self, **parameters) -> "CellView":
-        """Set shape-preserving declaration parameters for selected cells.
+        """Set runtime initial-voltage/threshold parameters on selected CVs.
 
         Parameters
         ----------
         **parameters
             Supported keys are ``V_init`` and ``V_th``. Values must be
             concrete voltage quantities that broadcast within the selected
-            population-by-CV shape. Passing ``None`` for ``V_init`` removes
-            selected overrides and restores the root declaration.
+            population-by-CV shape. Spatial selections accept a scalar or
+            one value per selected logical row. Requires initialization.
 
         Returns
         -------
         CellView
             This view.
         """
-        self._cell._set_selected_population_parameters(self._population_indices, parameters)
+        self._cell._set_runtime_voltage_parameters(self._scope, parameters)
         return self
 
     def place(
@@ -730,7 +816,7 @@ class CellView(_CellFacade):
     def get_ion(self, name: str) -> PopulationRuntimeView:
         """Return read-only selected-population inspection for one runtime ion."""
         runtime = self._cell.get_ion(name)
-        return PopulationRuntimeView(runtime, self._population_indices, self._cell._population_size)
+        return PopulationRuntimeView(runtime, self._population_indices, self._cell._population_size, cell=self._cell)
 
     def get_runtime_node(self, layout_id: int) -> PopulationRuntimeView:
         """Return read-only selected-population inspection for a runtime node."""
@@ -740,6 +826,7 @@ class CellView(_CellFacade):
             runtime,
             self._population_indices,
             self._cell._population_size,
+            cell=self._cell,
             packed_population_index=layout.population_index,
         )
 
@@ -750,8 +837,96 @@ class CellView(_CellFacade):
         )
 
 
-# Compatibility name retained for code written against the first selection API.
-CellSelection = CellView
+class CVCollectionView(tuple):
+    """Tuple-compatible CV position view with unified geometry fields."""
+
+    def __new__(cls, cell, records, scope=None):
+        obj = super().__new__(cls, records)
+        obj._cell = cell
+        obj._scope = scope
+        return obj
+
+    @property
+    def cell(self):
+        return self._cell
+
+    def __getitem__(self, selector):
+        result = super().__getitem__(selector)
+        if isinstance(selector, slice):
+            scope = self._scope
+            ids = tuple(cv.id for cv in result)
+            scope = (self._cell._root_scope() if scope is None else scope).select_cv_ids(ids)
+            return CVCollectionView(self._cell, result, scope)
+        return result
+
+    def _geometry(self):
+        self._cell._raise_if_not_initialized(
+            "CV geometry; call init_state() before reading runtime geometry"
+        )
+        scope = self._scope
+        if scope is None:
+            scope = self._cell._root_scope().select_cv_ids(tuple(cv.id for cv in self))
+        return GeometryView(self._cell, scope)
+
+    def _content_view(self):
+        scope = self._scope
+        if scope is None:
+            scope = self._cell._root_scope()
+        else:
+            scope = scope.select_cv_ids(tuple(cv.id for cv in self))
+        return CellView(self._cell, scope.population_indices, scope=scope)
+
+    @property
+    def channels(self):
+        return self._content_view().channels
+
+    @property
+    def ions(self):
+        return self._content_view().ions
+
+    @property
+    def synapses(self):
+        return self._content_view().synapses
+
+    @property
+    def connections(self):
+        return self._content_view().connections
+
+    @property
+    def length(self):
+        return self._geometry().length
+
+    @property
+    def radius_scale(self):
+        return self._geometry().radius_scale
+
+    @property
+    def Ra(self):
+        return self._geometry().Ra
+
+    @property
+    def cm(self):
+        return self._geometry().cm
+
+    @property
+    def radius_mid(self):
+        return self._geometry().radius_mid
+
+    @property
+    def diam_arc_mean(self):
+        return self._geometry().diam_arc_mean
+
+    @property
+    def area(self):
+        return self._geometry().area
+
+    @property
+    def resistance_prox(self):
+        return self._geometry().resistance_prox
+
+    @property
+    def resistance_dist(self):
+        return self._geometry().resistance_dist
 
 
 class Cell(_CellFacade, HHTypedNeuron):
@@ -792,6 +967,10 @@ class Cell(_CellFacade, HHTypedNeuron):
 
     __module__ = "braincell"
 
+    # A Cell lays its DiffEqState leaves out per compartment, so a solver that
+    # flattens them must concatenate rather than stack. See DiffEqModule.
+    diffeq_state_merging: ClassVar[str] = "concat"
+
     # ------------------------------------------------------------------
     # Construction
 
@@ -831,12 +1010,10 @@ class Cell(_CellFacade, HHTypedNeuron):
 
         self._V_th = V_th
         self._V_th_declaration = V_th
+        self._V_th_parameter = None
+        self._next_detector_id = 0
         self._V_init = V_init
         self._V_init_materialized = None
-        self._population_parameter_overrides: dict[str, dict[int, object]] = {
-            "V_init": {},
-            "V_th": {},
-        }
         self._spk_fun = spk_fun
         self._name = name
         self._solver_name, self._solver_fn = _resolve_solver(solver)
@@ -850,23 +1027,34 @@ class Cell(_CellFacade, HHTypedNeuron):
         self._membrane_linearizer = _validate_membrane_linearizer(membrane_linearizer)
 
         self._discretization_cache: Discretization | None = None
+        self._cv_collection_cache = None
         self._discretization_cache_key: object = None
+        self._view_generation = 0
+        self._runtime_generation = 0
+        self._runtime_V_init = None
+        self._runtime_V_init_mask = None
+        self._root_scope_cache: _CellScope | None = None
 
         self._current_time_state = brainstate.ShortTermState(0.0 * u.ms)
         self._node_scheduling_cache: dict[tuple[str, int], object] = {}
         self._run_loop_cache: dict[tuple[object, ...], object] = {}
 
         self._runtime: CellRuntimeState | None = None
+        self._reduction_models: dict[str, object] = {}
+        self._selected_model_name = "detailed"
+        self._reduction_input_runtime: ReductionInputRuntime | None = None
+        self._reduction_output_states: dict[str, brainstate.State] = {}
+        self._pending_reduction_inputs = None
+        self._runtime_batch_size: int | None = None
         self._runtime_cvs_cache: tuple[RuntimeCVView, ...] | None = None
         self._runtime_nodes_cache: tuple[RuntimeNodeView, ...] | None = None
         self._synapse_store_cache: _SynapseStore | None = None
+        self._clamp_store_cache: _ClampStore | None = None
         self._spike_event_source_cache: _CellSpikeSource | None = None
-        self._axial_jax = None
         self._synapse_input_bindings: dict[str, list[tuple[object, object, object]]] = {}
-        self._synapse_parameter_overrides: dict[tuple[int, int, str], object] = {}
-        self._density_parameter_overrides: dict[tuple[str, str, int, int, str], object] = {}
-        self._synapse_spec_origins: dict[int, SynapsePlacement] = {}
+        self._synapse_origins: dict[int, SynapsePlacement] = {}
         self._connection_store_cache = None
+        self._connection_weight_declarations = ()
         self._network_owner_ref: weakref.ReferenceType | None = None
         self._recording_specs: dict[str, RecordingSpec] = {}
         self._compiled_recording_cache: dict[tuple, tuple] = {}
@@ -877,8 +1065,7 @@ class Cell(_CellFacade, HHTypedNeuron):
 
         self.trainables = TrainableManager(self)
 
-        # Eager policy validation via the preview.
-        _ = self.cvs
+        self.discretize()
 
     # ------------------------------------------------------------------
     # Phase guards
@@ -923,6 +1110,30 @@ class Cell(_CellFacade, HHTypedNeuron):
     def morpho(self) -> Morphology:
         return self._morpho
 
+    @morpho.setter
+    def morpho(self, value: Morphology) -> None:
+        self.morphology = value
+
+    @property
+    def morphology(self) -> Morphology:
+        """Return the declaration morphology (``morpho`` compatibility alias)."""
+        return self._morpho
+
+    @morphology.setter
+    def morphology(self, value: Morphology) -> None:
+        """Replace the declaration morphology and refresh the fixed grid."""
+        self._raise_if_initialized("assign morphology")
+        if not isinstance(value, Morphology):
+            raise TypeError(f"morphology must be Morphology, got {type(value).__name__!s}.")
+        previous = self._morpho
+        self._morpho = value
+        try:
+            self.discretize()
+        except Exception:
+            self._morpho = previous
+            raise
+        self._declaration_morpho = value
+
     @property
     def cv_policy(self) -> CVPolicy:
         return self._discretization_policy
@@ -932,8 +1143,13 @@ class Cell(_CellFacade, HHTypedNeuron):
         self._raise_if_initialized("assign cv_policy")
         if not isinstance(value, CVPolicy):
             raise TypeError(f"cv_policy must be CVPolicy, got {type(value).__name__!s}.")
+        previous = self._discretization_policy
         self._discretization_policy = value
-        self._invalidate_discretization_cache()
+        try:
+            self.discretize()
+        except Exception:
+            self._discretization_policy = previous
+            raise
 
     @property
     def paint_rules(self) -> tuple[PaintRule, ...]:
@@ -945,7 +1161,7 @@ class Cell(_CellFacade, HHTypedNeuron):
 
     @property
     def V_th(self):
-        return self._V_th
+        return self._V_th if self._V_th_parameter is None else self._V_th_parameter.value
 
     @V_th.setter
     def V_th(self, value) -> None:
@@ -954,9 +1170,12 @@ class Cell(_CellFacade, HHTypedNeuron):
         # ``_initialized`` is still False at that point. After
         # ``init_state`` completes, the guard rejects further assignment.
         self._raise_if_initialized("assign V_th")
+        if self._V_th_parameter is not None:
+            from braincell.trainable._targets import require_unbound
+
+            require_unbound(self, "threshold", "V_th", range(self._population_size * self.n_compartment), "threshold")
+            self._V_th_parameter.value = bridge.fill_like(self.varshape, value)
         self._V_th = value
-        if hasattr(self, "_population_parameter_overrides"):
-            self._population_parameter_overrides["V_th"].clear()
 
     @property
     def V_init(self):
@@ -967,8 +1186,6 @@ class Cell(_CellFacade, HHTypedNeuron):
         self._raise_if_initialized("assign V_init")
         self._V_init = value
         self._V_init_materialized = None
-        if hasattr(self, "_population_parameter_overrides"):
-            self._population_parameter_overrides["V_init"].clear()
 
     @property
     def solver(self):
@@ -1049,7 +1266,7 @@ class Cell(_CellFacade, HHTypedNeuron):
                 ),
             ),
         )
-        self._invalidate_discretization_cache()
+        self.discretize()
 
     def _place_per_cell(self, population_indices, locsets, mechanisms) -> None:
         """Append one independently sized locset row per selected cell."""
@@ -1064,12 +1281,12 @@ class Cell(_CellFacade, HHTypedNeuron):
             raise TypeError("Per-cell locset sequences currently support Synapse point mechanisms only.")
 
         lengths = tuple(_resolved_locset_length(locset, self._morpho) for locset in locsets)
-        per_mechanism_rows = tuple(_split_synapse_spec_rows(mechanism, lengths=lengths) for mechanism in mechanisms)
+        per_mechanism_rows = tuple(_split_synapse_rows(mechanism, lengths=lengths) for mechanism in mechanisms)
         incoming = []
         for row, (population_index, locset) in enumerate(zip(population_indices, locsets)):
             row_mechanisms = tuple(rows[row] for rows in per_mechanism_rows)
             for source, materialized in zip(mechanisms, row_mechanisms):
-                self._synapse_spec_origins[id(materialized)] = source
+                self._synapse_origins[id(materialized)] = source
             incoming.append(
                 normalize_place_rule(
                     locset,
@@ -1078,39 +1295,64 @@ class Cell(_CellFacade, HHTypedNeuron):
                     aligned=False,
                 )
             )
-        self._place_rules = merge_place_rules(self._place_rules, tuple(incoming))
-        self._invalidate_discretization_cache()
+        previous_rules = self._place_rules
+        self._place_rules = merge_place_rules(previous_rules, tuple(incoming))
+        try:
+            self.discretize()
+        except Exception:
+            self._place_rules = previous_rules
+            raise
 
-    def _set_selected_population_parameters(self, population_indices, parameters) -> None:
-        """Store declaration-time overrides without changing population shape."""
-        self._raise_if_initialized("set CellView parameters")
+    def _set_runtime_voltage_parameters(self, scope, parameters) -> None:
+        self._raise_if_not_initialized("CellView.set(); use Cell constructor parameters before init_state()")
         unknown = set(parameters) - {"V_init", "V_th"}
         if unknown:
             raise KeyError(f"CellView.set() does not support parameters {sorted(unknown)!r}.")
-        indices = tuple(int(index) for index in population_indices)
+        pairs = tuple(scope.pairs)
+        if not pairs:
+            return
+        pop = np.asarray([p for p, _ in pairs], dtype=np.int32)
+        cv = np.asarray([c for _, c in pairs], dtype=np.int32)
+        indices = (pop, cv) if self.pop_size else (cv,)
+        pending = {}
         for name, value in parameters.items():
-            overrides = self._population_parameter_overrides[name]
             if value is None:
-                if name != "V_init":
-                    raise TypeError("CellView V_th must be a voltage quantity, not None.")
-                for index in indices:
-                    overrides.pop(index, None)
-                self._V_init_materialized = None
-                continue
-            normalized = _normalize_selected_voltage_parameter(
-                value,
-                count=len(indices),
-                n_cv=self.n_cv,
-                name=name,
-            )
-            for index, item in zip(indices, normalized):
-                overrides[index] = item
+                raise TypeError(f"CellView {name} must be a voltage quantity, not None.")
+            if scope.spatially_restricted:
+                rows = _normalize_selected_voltage_parameter(value, count=1, n_cv=len(pairs), name=name)
+            else:
+                rows = _normalize_selected_voltage_parameter(
+                    value, count=len(scope.population_indices), n_cv=self.n_cv, name=name
+                )
+            values = jnp.asarray(u.math.stack(rows).to_decimal(u.mV)).reshape(-1)
+            if name == "V_th":
+                from braincell.trainable._targets import require_unbound
+
+                require_unbound(self, "threshold", "V_th", pop * self.n_cv + cv, "threshold")
+                current = bridge.fill_like(self.varshape, self.V_th)
+            else:
+                current = self._V_init_materialized.value
+            # Flatten the population axes for the logical selector's indices.
+            shape = current.shape
+            flat = current.reshape((self._population_size, self.n_cv)) if self.pop_size else current
+            updated = flat.at[indices].set(u.Quantity(values, u.mV))
+            pending[name] = updated.reshape(shape)
+        for name, value in pending.items():
             if name == "V_init":
-                self._V_init_materialized = None
+                self._runtime_V_init.value = value
+                mask = self._runtime_V_init_mask.value
+                flat_mask = mask.reshape((self._population_size, self.n_cv)) if self.pop_size else mask
+                self._runtime_V_init_mask.value = flat_mask.at[indices].set(True).reshape(mask.shape)
+                self._V_init_materialized.value = value
+            elif self._V_th_parameter is not None:
+                self._V_th_parameter.value = value
+            else:
+                self._V_th = value
+        self._run_loop_cache.clear()
 
     def _materialize_population_parameter(self, name: str):
         if name == "V_th":
-            value = bridge.fill_like(self.varshape, self._V_th)
+            value = bridge.fill_like(self.varshape, self.V_th)
         elif name == "V_init":
             initializer = self._V_init
             if initializer is None:
@@ -1120,17 +1362,15 @@ class Cell(_CellFacade, HHTypedNeuron):
             value = braintools.init.param(initializer, self.varshape)
         else:  # pragma: no cover - internal invariant
             raise KeyError(name)
-        return _apply_population_parameter_overrides(
-            value,
-            overrides=self._population_parameter_overrides[name],
-            name=name,
-        )
+        if name == "V_init" and self._runtime_V_init is not None:
+            value = u.math.where(self._runtime_V_init_mask.value, self._runtime_V_init.value, value)
+        return value
 
     def _selected_population_parameter(self, name: str, population_indices):
         if name == "V_th" and self._initialized:
-            values = self._V_th
+            values = self.V_th
         elif name == "V_init" and self._V_init_materialized is not None:
-            values = self._V_init_materialized
+            values = self._V_init_materialized.value
         else:
             if name == "V_init" and callable(self._V_init):
                 raise RuntimeError(
@@ -1147,11 +1387,15 @@ class Cell(_CellFacade, HHTypedNeuron):
     def paint(self, region: RegionExpr, *mechanisms) -> "Cell":
         """Paint mechanisms onto ``region``. Returns ``self`` for chaining."""
         self._raise_if_initialized("paint()")
-        self._paint_rules = merge_paint_rules(
-            self._paint_rules,
-            normalize_paint_rules(region, mechanisms),
-        )
-        self._invalidate_discretization_cache()
+        previous_rules = self._paint_rules
+        self._paint_rules = merge_paint_rules(previous_rules, normalize_paint_rules(region, mechanisms))
+        try:
+            # Paint is a declaration. Keep the derived grid current immediately
+            # so init_state() can consume it without a hidden policy pass.
+            self.discretize()
+        except Exception:
+            self._paint_rules = previous_rules
+            raise
         return self
 
     def place(
@@ -1192,8 +1436,9 @@ class Cell(_CellFacade, HHTypedNeuron):
                     "LocsetBatch batch rows must match the population size, "
                     f"got {len(locset)!r} rows for {len(population_indices)!r} cells."
                 )
+        previous_rules = self._place_rules
         self._place_rules = merge_place_rules(
-            self._place_rules,
+            previous_rules,
             (
                 normalize_place_rule(
                     locset,
@@ -1203,7 +1448,11 @@ class Cell(_CellFacade, HHTypedNeuron):
                 ),
             ),
         )
-        self._invalidate_discretization_cache()
+        try:
+            self.discretize()
+        except Exception:
+            self._place_rules = previous_rules
+            raise
         return self
 
     def bind_synapse_input(self, synapse: str, source, *, weight=1.0, transform=None) -> "Cell":
@@ -1212,7 +1461,7 @@ class Cell(_CellFacade, HHTypedNeuron):
         Parameters
         ----------
         synapse : str
-            Synapse instance name, matching ``braincell.mech.SynapseSpec(name=...)``
+            Synapse instance name, matching ``braincell.mech.Synapse(name=...)``
             or its default instance name.
         source : array-like or callable
             Presynaptic drive source. Callables are evaluated every step; this
@@ -1239,14 +1488,29 @@ class Cell(_CellFacade, HHTypedNeuron):
     def _invalidate_discretization_cache(self) -> None:
         self._discretization_cache = None
         self._discretization_cache_key = None
+        self._cv_collection_cache = None
         self._synapse_store_cache = None
+        self._clamp_store_cache = None
         self._runtime_cvs_cache = None
         self._runtime_nodes_cache = None
+        self._root_scope_cache = None
         self._run_loop_cache.clear()
 
     def _discretization_key(self) -> tuple[object, ...]:
+        # ``Morphology`` is mutable and shared -- ``cell.morpho`` hands the
+        # caller the very tree this cell discretizes -- so identity alone
+        # cannot say whether it still looks the way it did when the cache
+        # was filled. ``revision`` advances on every structural change;
+        # pairing it with the identity is the same test
+        # ``braincell.filter.SelectionCache`` applies.
+        #
+        # The ``id()`` is sound here, unlike for a temporary whose address
+        # can be recycled: this cell holds ``self._morpho`` alive for as
+        # long as the key it appears in, and both sites that reassign the
+        # attribute invalidate the cache outright.
         return (
             id(self._morpho),
+            self._morpho.revision,
             self._discretization_policy,
             self._paint_rules,
             self._place_rules,
@@ -1254,19 +1518,66 @@ class Cell(_CellFacade, HHTypedNeuron):
 
     @property
     def _discretization(self) -> Discretization:
+        if self._initialized:
+            if self._discretization_cache_key != self._discretization_key():
+                raise RuntimeError("Initialized morphology has changed; reset() before changing declarations.")
+            return self._discretization_cache
         key = self._discretization_key()
         if self._discretization_cache is not None and self._discretization_cache_key == key:
             return self._discretization_cache
+        self.discretize()
+        return self._discretization_cache
 
+    def discretize(self) -> "Cell":
+        """Atomically rebuild the declaration preview before initialization.
+
+        Creation, policy assignment, initialization and dirty preview reads
+        call this method automatically. Existing selections expire on success.
+        Runtime parameters never trigger rediscretization.
+
+        Returns
+        -------
+        Cell
+            This Cell with a refreshed discrete preview.
+
+        Raises
+        ------
+        RuntimeError
+            If already initialized. Call ``reset()`` before editing declarations.
+        """
+        self._raise_if_initialized("discretize()")
         discretization = build_discretization(
             self._morpho,
             policy=self._discretization_policy,
             paint_rules=self._paint_rules,
             place_rules=self._place_rules,
         )
+        self._invalidate_discretization_cache()
         self._discretization_cache = discretization
-        self._discretization_cache_key = key
-        return discretization
+        self._discretization_cache_key = self._discretization_key()
+        self._view_generation += 1
+        return self
+
+    def _check_view_generation(self, generation: int) -> None:
+        if not self._initialized:
+            _ = self._discretization
+        if generation != self._view_generation:
+            raise RuntimeError(
+                "This discrete View is stale; select it again after discretize(), init_state() or reset()."
+            )
+
+    def _root_scope(self) -> _CellScope:
+        """Return the cached unrestricted population/CV scope for this Cell.
+
+        The root scope materializes one entry per ``(population, CV)`` pair, so
+        rebuilding it per attribute access costs ``pop_size * n_cv`` tuples on
+        every ``cell.soma``, ``cell.channels``, or ``cell.record`` lookup. It
+        depends only on the discretization and is invalidated alongside it.
+        """
+        _ = self._discretization
+        if self._root_scope_cache is None:
+            self._root_scope_cache = _CellScope.root(self)
+        return self._root_scope_cache
 
     @property
     def n_cv(self) -> int:
@@ -1274,7 +1585,10 @@ class Cell(_CellFacade, HHTypedNeuron):
 
     @property
     def cvs(self) -> tuple[CV, ...]:
-        return self._discretization.cvs
+        records = self._discretization.cvs
+        if self._cv_collection_cache is None:
+            self._cv_collection_cache = CVCollectionView(self, records)
+        return self._cv_collection_cache
 
     @property
     def cv_midpoints(self) -> LocsetMask:
@@ -1282,7 +1596,7 @@ class Cell(_CellFacade, HHTypedNeuron):
         cvs = self.cvs
         return LocsetMask.from_columns(
             [cv.branch_id for cv in cvs],
-            [(cv.prox + cv.dist) * 0.5 for cv in cvs],
+            [cv.midpoint for cv in cvs],
         )
 
     @property
@@ -1322,9 +1636,14 @@ class Cell(_CellFacade, HHTypedNeuron):
         return SynapseView(self)
 
     @property
+    def clamps(self) -> ClampView:
+        """Return a view over all logical current-clamp instances."""
+        return ClampView(self)
+
+    @property
     def connections(self):
         """Return a unified view over all direct event-routing rows."""
-        from braincell.connection import ConnectionView
+        from braincell.network.connection import ConnectionView
 
         return ConnectionView(self._get_connection_store())
 
@@ -1332,6 +1651,43 @@ class Cell(_CellFacade, HHTypedNeuron):
     def event_outputs(self) -> EventOutputCollection:
         """Return named live event-output ports for this cell population."""
         return EventOutputCollection(self)
+
+    @property
+    def reductions(self) -> ReductionViewCollection:
+        """Return all Cell-local registered reduction models."""
+        return ReductionViewCollection(self, tuple(range(self._population_size)))
+
+    @property
+    def outputs(self) -> Mapping[str, object]:
+        """Return the selected model's initialized raw outputs."""
+        return self._selected_outputs(tuple(range(self._population_size)))
+
+    def add_reduction(self, name: str, model):
+        """Register one interchangeable reduced model under a Cell-local name."""
+        self._raise_if_initialized("add a reduction model")
+        if not isinstance(name, str) or not name:
+            raise ValueError("Reduction model name must be a non-empty string.")
+        if name == "detailed":
+            raise ValueError("Reduction model name 'detailed' is reserved for the full Cell model.")
+        if name in self._reduction_models:
+            raise ValueError(f"Cell already has a reduction model named {name!r}.")
+        required = ("init_state", "update", "reset_state", "reset")
+        missing = tuple(method for method in required if not callable(getattr(model, method, None)))
+        if missing:
+            raise TypeError(f"Reduction model {type(model).__name__!r} is missing callable methods {missing!r}.")
+        self._reduction_models[name] = model
+        self._run_loop_cache.clear()
+        return self.reductions[name]
+
+    def use_model(self, name: str = "detailed") -> "Cell":
+        """Select the detailed model or one registered reduction for the next initialization."""
+        self._raise_if_initialized("select a Cell execution model")
+        if name != "detailed" and name not in self._reduction_models:
+            raise KeyError(f"Unknown Cell model {name!r}; available reductions: {tuple(self._reduction_models)!r}.")
+        self._selected_model_name = name
+        self._run_loop_cache.clear()
+        self._compiled_recording_cache.clear()
+        return self
 
     def _get_spike_event_source(self) -> _CellSpikeSource:
         if self._spike_event_source_cache is None:
@@ -1344,30 +1700,36 @@ class Cell(_CellFacade, HHTypedNeuron):
             self._synapse_store_cache = _SynapseStore(self)
         return self._synapse_store_cache
 
+    def _get_clamp_store(self) -> _ClampStore:
+        """Return the logical current-clamp store for this declaration."""
+        if self._clamp_store_cache is None:
+            self._clamp_store_cache = _ClampStore(self)
+        return self._clamp_store_cache
+
     def _get_connection_store(self):
         """Return the private Cell-owned routing-row store."""
         if self._connection_store_cache is None:
-            from braincell.connection import _ConnectionStore
+            from braincell.network.connection import _ConnectionStore
 
             self._connection_store_cache = _ConnectionStore(self)
         return self._connection_store_cache
 
     def _validate_synapse_names(self, mechanisms) -> None:
         """Reject one logical group name being reused across model types."""
-        declared = {}
-        for rule in self._place_rules:
-            for mechanism in rule.mechanisms:
-                if isinstance(mechanism, SynapsePlacement):
-                    declared.setdefault(mechanism.instance_name, mechanism.synapse_type)
-        for mechanism in mechanisms:
-            if not isinstance(mechanism, SynapsePlacement):
-                continue
-            previous = declared.setdefault(mechanism.instance_name, mechanism.synapse_type)
-            if previous != mechanism.synapse_type:
-                raise ValueError(
-                    f"Synapses with the same name {mechanism.instance_name!r} cannot use different synapse types "
-                    f"({previous!r} and {mechanism.synapse_type!r})."
-                )
+        declared = raise_on_name_type_conflict(
+            (mechanism.instance_name, mechanism.synapse_type)
+            for rule in self._place_rules
+            for mechanism in rule.mechanisms
+            if isinstance(mechanism, SynapsePlacement)
+        )
+        raise_on_name_type_conflict(
+            (
+                (mechanism.instance_name, mechanism.synapse_type)
+                for mechanism in mechanisms
+                if isinstance(mechanism, SynapsePlacement)
+            ),
+            known=declared,
+        )
 
     @property
     def recordings(self) -> Mapping[str, RecordingSpec]:
@@ -1385,13 +1747,82 @@ class Cell(_CellFacade, HHTypedNeuron):
 
     def _compiled_recordings(self, dt) -> tuple:
         self._raise_if_not_initialized("compile recordings")
-        dt_ms = float(np.asarray(dt.to_decimal(u.ms), dtype=float).reshape(()))
+        dt_ms = scalar_decimal(dt, u.ms)
         key = (dt_ms, tuple(self._recording_specs))
         cached = self._compiled_recording_cache.get(key)
         if cached is None:
-            cached = tuple(compile_recording(self, spec, dt=dt) for spec in self._recording_specs.values())
+            cached = tuple(
+                compile_recording(self, spec, dt=dt)
+                for spec in self._recording_specs.values()
+                if recording_is_active(self, spec)
+            )
             self._compiled_recording_cache[key] = cached
         return cached
+
+    @property
+    def _uses_reduction(self) -> bool:
+        return self._selected_model_name != "detailed"
+
+    def _selected_outputs(self, population_indices: tuple[int, ...]) -> Mapping[str, object]:
+        if not self._initialized:
+            return MappingProxyType({})
+        if not self._uses_reduction:
+            values = {"voltage": self.V.value}
+        else:
+            values = {name: state.value for name, state in self._reduction_output_states.items()}
+        selected = {
+            name: _select_model_output(
+                value,
+                population_indices=population_indices,
+                population_size=self._population_size,
+                batch_size=self._runtime_batch_size,
+                detailed=not self._uses_reduction,
+            )
+            for name, value in values.items()
+        }
+        return MappingProxyType(selected)
+
+    def _validate_reduction_output(self, output) -> ReductionOutput:
+        if not isinstance(output, ReductionOutput):
+            raise TypeError(
+                f"Reduction model {self._selected_model_name!r} must return ReductionOutput, "
+                f"got {type(output).__name__!s}."
+            )
+        prefix = ((self._runtime_batch_size,) if self._runtime_batch_size is not None else ()) + self.pop_size
+        event_shape = tuple(getattr(output.event, "shape", ()))
+        if event_shape != prefix:
+            raise ValueError(f"Reduction event shape must be {prefix!r} for this Cell, got {event_shape!r}.")
+        for name, value in output.values.items():
+            shape = tuple(getattr(value, "shape", ()))
+            if shape[: len(prefix)] != prefix:
+                raise ValueError(
+                    f"Reduction output {name!r} must start with Cell runtime shape {prefix!r}, got {shape!r}."
+                )
+        return output
+
+    def _publish_reduction_output(self, output, *, initialize: bool = False) -> None:
+        output = self._validate_reduction_output(output)
+        if initialize:
+            self._reduction_output_states = {
+                name: brainstate.ShortTermState(value) for name, value in output.values.items()
+            }
+            self.spike = brainstate.ShortTermState(output.event)
+            return
+        if tuple(output.values) != tuple(self._reduction_output_states):
+            raise ValueError(
+                "Reduction output names must remain unchanged after init_state(); "
+                f"expected {tuple(self._reduction_output_states)!r}, got {tuple(output.values)!r}."
+            )
+        for name, value in output.values.items():
+            current = self._reduction_output_states[name].value
+            expected = tuple(current.shape)
+            actual = tuple(getattr(value, "shape", ()))
+            if actual != expected:
+                raise ValueError(f"Reduction output {name!r} changed shape from {expected!r} to {actual!r}.")
+            _require_same_value_type(current, value, name=f"Reduction output {name!r}")
+            self._reduction_output_states[name].value = value
+        _require_same_value_type(self.spike.value, output.event, name="Reduction event")
+        self.spike.value = output.event
 
     def get_point_placement(self, placement_id: int):
         """Return one static point placement by its stable id."""
@@ -1417,14 +1848,26 @@ class Cell(_CellFacade, HHTypedNeuron):
         self._raise_if_network_owned("init_state()")
         self._raise_if_initialized("init_state()")
 
-        morpho = clone_morpho(self._morpho)
-        self._morpho = morpho
-        self._invalidate_discretization_cache()
+        if batch_size is not None:
+            if isinstance(batch_size, bool) or not isinstance(batch_size, (int, np.integer)):
+                raise TypeError("Cell init_state() batch_size must be an integer or None.")
+            if int(batch_size) < 1:
+                raise ValueError("Cell init_state() batch_size must be >= 1.")
+        # Declaration mutations (morphology, policy and paint/place rules) keep
+        # the discretization cache current while the cell is uninitialized.
+        # Initialization consumes that snapshot; it must never silently rerun a
+        # policy or create a second grid generation.
         _ = self._discretization
-        self._runtime = CellRuntimeState.from_cell(self)
-
-        # Save scalar V_th declaration before the vector overwrite below.
+        self._runtime_batch_size = None if batch_size is None else int(batch_size)
+        store = self._get_connection_store()
+        self._connection_weight_declarations = tuple((call, call.weight) for call in store._calls)
         self._V_th_declaration = self._V_th
+        if self._uses_reduction:
+            self._init_reduction_state(batch_size=batch_size)
+            self._runtime_generation += 1
+            return
+        self._runtime = CellRuntimeState.from_cell(self)
+        self._runtime.refresh_geometry()
 
         self._in_size = self.varshape
         self._out_size = self.varshape
@@ -1438,13 +1881,16 @@ class Cell(_CellFacade, HHTypedNeuron):
                 root_nodes[f"layout_{layout.id}"] = node
 
         self.ion_channels = self._format_elements(IonChannel, **root_nodes)
-        if self.trainables.bindings():
-            self.trainables.materialize()
-        self.C = bridge.cv_value_vector(self, attr_name="cm")
+        self.C = bridge.broadcast_to_shape(self._runtime.cable.cm, self.pop_size + (self.n_cv,), name="Cell.C")
         self._V_th = self._materialize_population_parameter("V_th")
 
         v_value = self._materialize_population_parameter("V_init")
-        self._V_init_materialized = v_value
+        from braincell._parameter_schema import RuntimeParameterState
+
+        self._V_init_materialized = RuntimeParameterState(v_value)
+        self._V_th_parameter = RuntimeParameterState(self._V_th)
+        self._runtime_V_init = RuntimeParameterState(v_value)
+        self._runtime_V_init_mask = brainstate.LongTermState(jnp.zeros(self.pop_size + (self.n_cv,), dtype=bool))
         v_value = bridge.expand_with_batch_axis(v_value, batch_size, name="Cell.V")
         # A Cell is spatial: every hidden state's trailing axis enumerates
         # CVs (V and painted density state) or sparse point-layout rows, so all
@@ -1454,6 +1900,14 @@ class Cell(_CellFacade, HHTypedNeuron):
         self.V = DiffEqGroupState(v_value)
         self.spike = brainstate.ShortTermState(_zero_spike_like(self.V.value))
         self._event_previous_V = brainstate.ShortTermState(self.V.value)
+        clamp_store = self._get_clamp_store()
+        self._step_clamp_components = brainstate.ShortTermState(
+            u.Quantity(jnp.zeros((len(clamp_store.id),), dtype=float), u.nA)
+        )
+        self._step_clamp_point_current = brainstate.ShortTermState(
+            u.Quantity(jnp.zeros(self._runtime.pop_size + (self._runtime.n_point,), dtype=float), u.nA)
+        )
+        self._point_V = brainstate.ShortTermState(self._initial_point_voltage(self.V.value))
         self._current_time_state.value = 0.0 * u.ms
 
         cv_V = self.V.value
@@ -1470,12 +1924,28 @@ class Cell(_CellFacade, HHTypedNeuron):
         # Dense CV axial operators are only needed by derivative-based voltage
         # solvers. The default DHS/staggered path builds its own static source,
         # so defer this matrix until ``_get_axial_operator()`` is actually used.
-        self._runtime.axial_operator_np = None
+        self._runtime.axial_operator_source = None
         self._runtime.axial_operator_cache = None
-        self._axial_jax = None
         self._initialized = True
+        # Selections created during declaration are not runtime Views.  A
+        # successful initialization creates the runtime generation and makes
+        # those pre-init selections stale; callers must select again.
+        self._view_generation += 1
+        self._runtime_generation += 1
         self._runtime_cvs_cache = self._build_runtime_cv_views()
         self._runtime_nodes_cache = self._build_runtime_node_views()
+
+    def _init_reduction_state(self, *, batch_size=None) -> None:
+        """Allocate only packed synapse inputs plus the selected reduced model."""
+        self._in_size = self.pop_size
+        self._out_size = self.pop_size
+        self._reduction_input_runtime = build_reduction_input_runtime(self)
+        model = self._reduction_models[self._selected_model_name]
+        output = model.init_state(self._reduction_input_runtime.context, batch_size=batch_size)
+        self._publish_reduction_output(output, initialize=True)
+        self._pending_reduction_inputs = self._reduction_input_runtime.take_inputs()
+        self._current_time_state.value = 0.0 * u.ms
+        self._initialized = True
 
     def reset(self) -> None:
         """Drop runtime and per-step state; return to DECLARING.
@@ -1497,6 +1967,12 @@ class Cell(_CellFacade, HHTypedNeuron):
         self._raise_if_not_initialized("reset()")
 
         self.connections.clear_runtime()
+        for call, weight in self._connection_weight_declarations:
+            call.weight = weight
+        self._connection_weight_declarations = ()
+
+        if self._uses_reduction:
+            self._reduction_models[self._selected_model_name].reset()
 
         for name in ("_in_size", "_out_size", "ion_channels", "C"):
             if hasattr(self, name):
@@ -1511,13 +1987,24 @@ class Cell(_CellFacade, HHTypedNeuron):
             delattr(self, "spike")
         if hasattr(self, "_event_previous_V"):
             delattr(self, "_event_previous_V")
+        for name in ("_step_clamp_components", "_step_clamp_point_current", "_point_V"):
+            if hasattr(self, name):
+                delattr(self, name)
         self._current_time_state.value = 0.0 * u.ms
 
         self._runtime = None
-        self.trainables.runtime_reset()
+        self._reduction_input_runtime = None
+        self._reduction_output_states = {}
+        self._pending_reduction_inputs = None
+        self._runtime_batch_size = None
+        self.trainables.clear()
+        self._runtime_V_init = None
+        self._runtime_V_init_mask = None
+        self._V_th_parameter = None
+        self._view_generation += 1
+        self._runtime_generation += 1
         self._runtime_cvs_cache = None
         self._runtime_nodes_cache = None
-        self._axial_jax = None
         self._node_scheduling_cache.clear()
         self._run_loop_cache.clear()
         self._compiled_recording_cache.clear()
@@ -1534,11 +2021,15 @@ class Cell(_CellFacade, HHTypedNeuron):
     @property
     def runtime(self) -> CellRuntimeState:
         self._raise_if_not_initialized("runtime")
+        if self._uses_reduction:
+            raise RuntimeError("Detailed Cell runtime is unavailable while a reduction model is selected.")
         return self._runtime
 
     @property
     def n_point(self) -> int:
         self._raise_if_not_initialized("n_point")
+        if self._uses_reduction:
+            raise RuntimeError("Detailed point runtime is unavailable while a reduction model is selected.")
         return self._runtime.n_point
 
     @property
@@ -1556,10 +2047,6 @@ class Cell(_CellFacade, HHTypedNeuron):
     @property
     def _view_root(self) -> "Cell":
         return self
-
-    @property
-    def _view_population_indices(self) -> tuple[int, ...]:
-        return tuple(range(self._population_size))
 
     @property
     def varshape(self) -> tuple[int, ...]:
@@ -1597,6 +2084,7 @@ class Cell(_CellFacade, HHTypedNeuron):
         node_tree = self.node_tree
         return tuple(
             RuntimeCVView(
+                _cell=self,
                 id=int(cv.id),
                 declaration=cv,
                 layout_ids=tuple(int(layout.id) for layout in runtime.get_cv_layouts(int(cv.id))),
@@ -1610,6 +2098,7 @@ class Cell(_CellFacade, HHTypedNeuron):
         runtime = self.runtime
         return tuple(
             RuntimeNodeView(
+                _cell=self,
                 id=int(node.id),
                 declaration=node,
                 layout_ids=tuple(int(layout.id) for layout in runtime.get_point_layouts(int(node.id))),
@@ -1636,598 +2125,6 @@ class Cell(_CellFacade, HHTypedNeuron):
             )
             for name, ion in runtime.ions.items()
         }
-
-    def vis_topology(
-        self,
-        *,
-        level: str = "node",
-        preset: str = "dendrotweaks",
-        layout: str | None = None,
-        layout_scale: float = 1.0,
-        region: RegionExpr | RegionMask | None = None,
-        locset: LocsetExpr | LocsetMask | None = None,
-        coverage_mode: str = "fraction",
-        highlight_color: str = "#ef4444",
-        value=None,
-        cmap: str | None = None,
-        vmin: float | None = None,
-        vmax: float | None = None,
-        norm=None,
-        value_label: str | None = None,
-        show_colorbar: bool = True,
-        node_color: str | None = None,
-        edge_color: str | None = None,
-        root_color: str | None = None,
-        ax=None,
-        show: bool = True,
-    ) -> object:
-        """Dispatch to one of the topology visualization levels.
-
-        This is a thin wrapper around :meth:`vis_node`,
-        :meth:`vis_cv`, and :meth:`vis_branch`. It lets callers select
-        a topology level dynamically while keeping one stable entry
-        point.
-
-        Parameters
-        ----------
-        level : {"node", "cv", "branch"}, optional
-            Topology abstraction level to render.
-        preset : str, optional
-            Name of the built-in topology preset.
-        layout : str or None, optional
-            Explicit layout algorithm override.
-        layout_scale : float, optional
-            Global spacing multiplier for the resolved layout.
-        region : RegionExpr or RegionMask or None, optional
-            Region selection used for highlighting / coverage.
-        locset : LocsetExpr or LocsetMask or None, optional
-            Discrete location selection. Supported by ``level="node"``
-            and ``level="cv"`` only.
-        coverage_mode : {"fraction", "any", "all"}, optional
-            Coverage display rule for region-based highlighting.
-        highlight_color : str, optional
-            Highlight colour used for selected nodes.
-        value : object, optional
-            Runtime value selector. Supported by ``level="node"`` and
-            ``level="cv"`` only.
-        cmap : str or None, optional
-            Matplotlib colormap name used in value mode.
-        vmin, vmax : float or None, optional
-            Explicit lower and upper bounds for the value colormap.
-        norm : matplotlib.colors.Normalize or None, optional
-            Explicit normalization object for value mode.
-        value_label : str or None, optional
-            Colorbar label override for value mode.
-        show_colorbar : bool, optional
-            If ``True`` (default), draw a colorbar in value mode.
-        node_color, edge_color, root_color : str or None, optional
-            Base style colour overrides.
-        ax : matplotlib.axes.Axes or None, optional
-            Destination axes. When ``None``, a fresh figure and axes
-            are created.
-        show : bool, optional
-            If ``True`` (default), call ``matplotlib.pyplot.show()``
-            after rendering.
-
-        Returns
-        -------
-        object
-            The rendered Matplotlib axes.
-
-        Raises
-        ------
-        ValueError
-            If ``level`` is invalid, or if branch-level rendering is
-            given parameters that are only supported by node/CV value
-            modes.
-
-        See Also
-        --------
-        vis_node
-            Render the full runtime node topology.
-        vis_cv
-            Render one node per control volume.
-        vis_branch
-            Render one node per morphology branch.
-
-        Examples
-        --------
-        Render node topology:
-
-        >>> ax = cell.vis_topology(level="node", show=False)  # doctest: +SKIP
-
-        Render CV topology:
-
-        >>> ax = cell.vis_topology(level="cv", show=False)  # doctest: +SKIP
-
-        Render branch topology:
-
-        >>> ax = cell.vis_topology(level="branch", show=False)  # doctest: +SKIP
-        """
-        if level == "node":
-            return self.vis_node(
-                preset=preset,
-                layout=layout,
-                layout_scale=layout_scale,
-                region=region,
-                locset=locset,
-                coverage_mode=coverage_mode,
-                highlight_color=highlight_color,
-                value=value,
-                cmap=cmap,
-                vmin=vmin,
-                vmax=vmax,
-                norm=norm,
-                value_label=value_label,
-                show_colorbar=show_colorbar,
-                node_color=node_color,
-                edge_color=edge_color,
-                root_color=root_color,
-                ax=ax,
-                show=show,
-            )
-        if level == "cv":
-            return self.vis_cv(
-                preset=preset,
-                layout=layout,
-                layout_scale=layout_scale,
-                region=region,
-                locset=locset,
-                coverage_mode=coverage_mode,
-                highlight_color=highlight_color,
-                value=value,
-                cmap=cmap,
-                vmin=vmin,
-                vmax=vmax,
-                norm=norm,
-                value_label=value_label,
-                show_colorbar=show_colorbar,
-                node_color=node_color,
-                edge_color=edge_color,
-                root_color=root_color,
-                ax=ax,
-                show=show,
-            )
-        if level == "branch":
-            if locset is not None:
-                raise ValueError("Cell.vis_topology(level='branch', ...) does not support locset.")
-            if value is not None:
-                raise ValueError("Cell.vis_topology(level='branch', ...) does not support value.")
-            if cmap is not None or vmin is not None or vmax is not None or norm is not None or value_label is not None:
-                raise ValueError("Cell.vis_topology(level='branch', ...) does not support value-colormap parameters.")
-            if show_colorbar is not True:
-                raise ValueError("Cell.vis_topology(level='branch', ...) does not support show_colorbar.")
-            return self.vis_branch(
-                preset=preset,
-                layout=layout,
-                layout_scale=layout_scale,
-                region=region,
-                coverage_mode=coverage_mode,
-                highlight_color=highlight_color,
-                node_color=node_color,
-                edge_color=edge_color,
-                root_color=root_color,
-                ax=ax,
-                show=show,
-            )
-        raise ValueError("Cell.vis_topology(...) level must be one of {'node', 'cv', 'branch'}.")
-
-    def vis_node(
-        self,
-        *,
-        preset: str = "dendrotweaks",
-        layout: str | None = None,
-        layout_scale: float = 1.0,
-        region: RegionExpr | RegionMask | None = None,
-        locset: LocsetExpr | LocsetMask | None = None,
-        coverage_mode: str = "fraction",
-        highlight_color: str = "#ef4444",
-        value=None,
-        cmap: str | None = None,
-        vmin: float | None = None,
-        vmax: float | None = None,
-        norm=None,
-        value_label: str | None = None,
-        show_colorbar: bool = True,
-        node_color: str | None = None,
-        edge_color: str | None = None,
-        root_color: str | None = None,
-        ax=None,
-        show: bool = True,
-    ) -> object:
-        """Visualize the runtime node tree with cell-aware inputs.
-
-        ``Cell.vis_node(...)`` is the high-level node-tree entry point.
-        It resolves ``region`` / ``locset`` selections against the cell's
-        morphology and CVs, maps those selections to runtime midpoint
-        points, and can also colour points by runtime state such as
-        voltage or mechanism parameters.
-
-        Parameters
-        ----------
-        preset : str, optional
-            Name of the built-in point-topology preset.
-        layout : str or None, optional
-            Explicit layout algorithm override.
-        layout_scale : float, optional
-            Global spacing multiplier for the resolved layout.
-        region : RegionExpr or RegionMask or None, optional
-            Continuous morphology selection to highlight. In v1,
-            selected CVs are mapped to their midpoint point ids only.
-        locset : LocsetExpr or LocsetMask or None, optional
-            Discrete morphology locations to highlight. In v1, each
-            location is mapped to the CV midpoint point that owns the
-            location.
-        coverage_mode : {"fraction", "any", "all"}, optional
-            Coverage display rule for ``region``. Locset-backed
-            highlights are always treated as full intensity.
-        highlight_color : str, optional
-            Colour used for highlighted points.
-        value : object, optional
-            Point colouring source. Supported forms are:
-
-            - point-space array of length ``n_point``
-            - CV-space array of length ``n_cv`` (scattered to point space)
-            - ``"V"`` or ``"voltage"``
-            - ``("ion", ion_name, field)``
-            - ``("channel", class_name, field)``
-            - ``("layout_id", layout_id, field)``
-
-            ``value`` is mutually exclusive with ``region`` / ``locset``
-            in v1.
-        cmap : str or None, optional
-            Matplotlib colormap name used in value mode.
-        vmin, vmax : float or None, optional
-            Explicit lower and upper bounds for the value colormap.
-        norm : matplotlib.colors.Normalize or None, optional
-            Explicit normalization object for value mode.
-        value_label : str or None, optional
-            Colorbar label override. When ``None``, certain named value
-            selectors infer a label automatically.
-        show_colorbar : bool, optional
-            If ``True`` (default), draw a colorbar in value mode.
-        node_color, edge_color, root_color : str or None, optional
-            Base style colour overrides.
-        ax : matplotlib.axes.Axes or None, optional
-            Destination axes. When ``None``, a fresh figure and axes
-            are created.
-        show : bool, optional
-            If ``True`` (default), call ``matplotlib.pyplot.show()``
-            after rendering.
-
-        Returns
-        -------
-        object
-            The rendered Matplotlib axes.
-
-        Raises
-        ------
-        RuntimeError
-            If the cell is not initialized.
-        ValueError
-            If ``value`` is combined with ``region`` or ``locset``, or
-            if a supplied value source cannot be mapped into point
-            space.
-
-        Notes
-        -----
-        Highlight mode and value mode are mutually exclusive in v1.
-        Region and locset mappings use CV midpoint semantics to stay
-        consistent with the current runtime lowering model.
-
-        Examples
-        --------
-        Highlight a region:
-
-        >>> ax = cell.vis_node(region=some_region, show=False)  # doctest: +SKIP
-
-        Colour nodes by voltage:
-
-        >>> ax = cell.vis_node(value="V", cmap="viridis", show=False)  # doctest: +SKIP
-
-        Colour nodes by a channel parameter:
-
-        >>> ax = cell.vis_node(value=("channel", "IL", "g_max"), show=False)  # doctest: +SKIP
-        """
-        self._raise_if_not_initialized("vis_node()")
-        if value is not None and (region is not None or locset is not None):
-            raise ValueError("Cell.vis_node(...) does not support value together with region/locset highlighting.")
-
-        highlight_point_ids = None
-        highlight_fractions = None
-        values = None
-        resolved_value_label = value_label
-
-        if region is not None or locset is not None:
-            highlight_fractions = self._node_highlight_fractions(region=region, locset=locset)
-        elif value is not None:
-            values, inferred_label = self._resolve_vis_node_values(value)
-            if resolved_value_label is None:
-                resolved_value_label = inferred_label
-
-        from braincell.vis.point_topology import plot_point_topology
-
-        rendered_ax = plot_point_topology(
-            self.node_tree,
-            preset=preset,
-            layout=layout,
-            layout_scale=layout_scale,
-            highlight_point_ids=highlight_point_ids,
-            highlight_fractions=highlight_fractions,
-            coverage_mode=coverage_mode,
-            highlight_color=highlight_color,
-            values=values,
-            cmap=cmap,
-            vmin=vmin,
-            vmax=vmax,
-            norm=norm,
-            value_label=resolved_value_label,
-            show_colorbar=show_colorbar,
-            node_color=node_color,
-            edge_color=edge_color,
-            root_color=root_color,
-            ax=ax,
-        )
-        if show:
-            import matplotlib.pyplot as plt
-
-            plt.show()
-        return rendered_ax
-
-    def vis_cv(
-        self,
-        *,
-        preset: str = "dendrotweaks",
-        layout: str | None = None,
-        layout_scale: float = 1.0,
-        region: RegionExpr | RegionMask | None = None,
-        locset: LocsetExpr | LocsetMask | None = None,
-        coverage_mode: str = "fraction",
-        highlight_color: str = "#ef4444",
-        value=None,
-        cmap: str | None = None,
-        vmin: float | None = None,
-        vmax: float | None = None,
-        norm=None,
-        value_label: str | None = None,
-        show_colorbar: bool = True,
-        node_color: str | None = None,
-        edge_color: str | None = None,
-        root_color: str | None = None,
-        ax=None,
-        show: bool = True,
-    ) -> object:
-        """Visualize the cell at the control-volume topology level.
-
-        ``Cell.vis_cv(...)`` renders one node per control volume. It
-        shares the same high-level selector model as
-        :meth:`vis_node`, but collapses the view to CV granularity.
-
-        Parameters
-        ----------
-        preset : str, optional
-            Name of the built-in topology preset.
-        layout : str or None, optional
-            Explicit layout algorithm override.
-        layout_scale : float, optional
-            Global spacing multiplier for the resolved layout.
-        region : RegionExpr or RegionMask or None, optional
-            Region used to compute per-CV coverage.
-        locset : LocsetExpr or LocsetMask or None, optional
-            Discrete morphology locations to highlight. Each location
-            is mapped to its owning CV.
-        coverage_mode : {"fraction", "any", "all"}, optional
-            Coverage display rule. ``"fraction"`` blends by overlap
-            fraction, ``"any"`` highlights any overlap fully, and
-            ``"all"`` only highlights fully covered CVs.
-        highlight_color : str, optional
-            Highlight colour used in coverage mode.
-        value : object, optional
-            CV colouring source. Supports the same high-level selector
-            forms as :meth:`vis_node`.
-        cmap : str or None, optional
-            Matplotlib colormap name used in value mode.
-        vmin, vmax : float or None, optional
-            Explicit lower and upper bounds for the value colormap.
-        norm : matplotlib.colors.Normalize or None, optional
-            Explicit normalization object for value mode.
-        value_label : str or None, optional
-            Colorbar label override.
-        show_colorbar : bool, optional
-            If ``True`` (default), draw a colorbar in value mode.
-        node_color, edge_color, root_color : str or None, optional
-            Base style colour overrides.
-        ax : matplotlib.axes.Axes or None, optional
-            Destination axes. When ``None``, a fresh figure and axes
-            are created.
-        show : bool, optional
-            If ``True`` (default), call ``matplotlib.pyplot.show()``
-            after rendering.
-
-        Returns
-        -------
-        object
-            The rendered Matplotlib axes.
-
-        Raises
-        ------
-        ValueError
-            If the cell has no unique root CV, or if ``value`` is
-            combined with ``region`` / ``locset``.
-
-        Notes
-        -----
-        Each CV is represented by one node. ``region`` / ``locset``
-        and ``value`` remain mutually exclusive in v1.
-
-        See Also
-        --------
-        vis_node
-            Render the lower-level runtime node topology.
-        vis_branch
-            Render the higher-level morphology branch topology.
-        vis_topology
-            Thin dispatcher over the available topology levels.
-
-        Examples
-        --------
-        Highlight a region at CV level:
-
-        >>> ax = cell.vis_cv(region=some_region, show=False)  # doctest: +SKIP
-
-        Colour CVs by voltage:
-
-        >>> ax = cell.vis_cv(value="V", cmap="viridis", show=False)  # doctest: +SKIP
-        """
-        cvs = self.cvs
-        root_ids = [cv.id for cv in cvs if cv.parent_cv is None]
-        if len(root_ids) != 1:
-            raise ValueError(f"Cell.vis_cv(...) expects exactly one root CV, got {root_ids!r}.")
-        if value is not None and (region is not None or locset is not None):
-            raise ValueError("Cell.vis_cv(...) does not support value together with region/locset highlighting.")
-
-        coverage_fractions = None
-        values = None
-        resolved_value_label = value_label
-        if region is not None or locset is not None:
-            coverage_fractions = self._cv_highlight_fractions(region=region, locset=locset)
-        elif value is not None:
-            values, inferred_label = self._resolve_vis_cv_values(value)
-            if resolved_value_label is None:
-                resolved_value_label = inferred_label
-
-        from braincell.vis.point_topology import _plot_discrete_topology_graph
-
-        rendered_ax = _plot_discrete_topology_graph(
-            node_ids=tuple(cv.id for cv in cvs),
-            edges=tuple((int(cv.parent_cv), int(cv.id)) for cv in cvs if cv.parent_cv is not None),
-            root_id=int(root_ids[0]),
-            preset=preset,
-            layout=layout,
-            layout_scale=layout_scale,
-            highlight_fractions=coverage_fractions,
-            coverage_mode=coverage_mode,
-            highlight_color=highlight_color,
-            values=values,
-            cmap=cmap,
-            vmin=vmin,
-            vmax=vmax,
-            norm=norm,
-            value_label=resolved_value_label,
-            show_colorbar=show_colorbar,
-            node_color=node_color,
-            edge_color=edge_color,
-            root_color=root_color,
-            ax=ax,
-        )
-        if show:
-            import matplotlib.pyplot as plt
-
-            plt.show()
-        return rendered_ax
-
-    def vis_branch(
-        self,
-        *,
-        preset: str = "dendrotweaks",
-        layout: str | None = None,
-        layout_scale: float = 1.0,
-        region: RegionExpr | RegionMask | None = None,
-        coverage_mode: str = "fraction",
-        highlight_color: str = "#ef4444",
-        node_color: str | None = None,
-        edge_color: str | None = None,
-        root_color: str | None = None,
-        ax=None,
-        show: bool = True,
-    ) -> object:
-        """Visualize the cell at the branch topology level.
-
-        ``Cell.vis_branch(...)`` renders one node per morphology
-        branch. This view is intended for topology and region coverage
-        inspection rather than runtime-value inspection.
-
-        Parameters
-        ----------
-        preset : str, optional
-            Name of the built-in topology preset.
-        layout : str or None, optional
-            Explicit layout algorithm override.
-        layout_scale : float, optional
-            Global spacing multiplier for the resolved layout.
-        region : RegionExpr or RegionMask or None, optional
-            Region used to compute per-branch coverage.
-        coverage_mode : {"fraction", "any", "all"}, optional
-            Coverage display rule. ``"fraction"`` blends by overlap
-            fraction, ``"any"`` highlights any overlap fully, and
-            ``"all"`` only highlights fully covered branches.
-        highlight_color : str, optional
-            Highlight colour used in coverage mode.
-        node_color, edge_color, root_color : str or None, optional
-            Base style colour overrides.
-        ax : matplotlib.axes.Axes or None, optional
-            Destination axes. When ``None``, a fresh figure and axes
-            are created.
-        show : bool, optional
-            If ``True`` (default), call ``matplotlib.pyplot.show()``
-            after rendering.
-
-        Returns
-        -------
-        object
-            The rendered Matplotlib axes.
-
-        Raises
-        ------
-        ValueError
-            If an invalid coverage configuration is supplied by the
-            low-level renderer.
-
-        Notes
-        -----
-        This view is topology-only and does not support value-based
-        colormaps. Each branch is represented by one node.
-
-        See Also
-        --------
-        vis_node
-            Render the full runtime node topology.
-        vis_cv
-            Render one node per control volume.
-        vis_topology
-            Thin dispatcher over the available topology levels.
-
-        Examples
-        --------
-        Render partial branch coverage:
-
-        >>> ax = cell.vis_branch(region=some_region, show=False)  # doctest: +SKIP
-        """
-        morpho = self.morpho
-        coverage_fractions = None if region is None else self._branch_coverage_fractions(region)
-
-        from braincell.vis.point_topology import _plot_discrete_topology_graph
-
-        rendered_ax = _plot_discrete_topology_graph(
-            node_ids=tuple(branch.index for branch in morpho.branches),
-            edges=tuple((edge.parent.index, edge.child.index) for edge in morpho.edges),
-            root_id=int(morpho.root.index),
-            preset=preset,
-            layout=layout,
-            layout_scale=layout_scale,
-            highlight_fractions=coverage_fractions,
-            coverage_mode=coverage_mode,
-            highlight_color=highlight_color,
-            node_color=node_color,
-            edge_color=edge_color,
-            root_color=root_color,
-            ax=ax,
-        )
-        if show:
-            import matplotlib.pyplot as plt
-
-            plt.show()
-        return rendered_ax
 
     def node_scheduling(self, *, max_group_size: int = 256, algorithm: str = "dhs"):
         self._raise_if_not_initialized("node_scheduling()")
@@ -2280,561 +2177,38 @@ class Cell(_CellFacade, HHTypedNeuron):
         self._raise_if_not_initialized("_cv_to_point()")
         return bridge.cv_to_point(cv_values, self._runtime)
 
+    def _initial_point_voltage(self, cv_values):
+        """Expand CV voltage to every point for the initial DHS linearization."""
+
+        return cv_values[..., self._runtime.point_to_representative_cv_np]
+
+    def _dhs_point_voltage(self, cv_values=None):
+        """Return cached DHS point voltage with current midpoint values."""
+
+        values = self.V.value if cv_values is None else cv_values
+        point_values = self._point_V.value
+        midpoint_ids = self._runtime.node_tree.cv_to_mid_node_id
+        return point_values.at[..., midpoint_ids].set(values)
+
+    def _set_dhs_point_voltage(self, point_values):
+        """Publish one complete point-tree voltage solution."""
+
+        self._point_V.value = point_values
+
+    def _point_voltage_for_mechanisms(self, cv_values=None):
+        """Return the electrical point voltage used by the active solver."""
+
+        values = self.V.value if cv_values is None else cv_values
+        if self._solver_name in {"staggered", "dhs_voltage"} and hasattr(self, "_point_V"):
+            return self._dhs_point_voltage(values)
+        return bridge.cv_to_point(values, self._runtime)
+
     def _cv_to_point_unchecked(self, cv_values):
         return bridge.cv_to_point(cv_values, self._runtime)
-
-    # Internal aliases kept while older inspection helpers are still in use.
-    def _discretization_to_point(self, cv_values):
-        return self._cv_to_point(cv_values)
-
-    def _discretization_to_point_unchecked(self, cv_values):
-        return self._cv_to_point_unchecked(cv_values)
 
     def _point_to_cv(self, point_values):
         self._raise_if_not_initialized("_point_to_cv()")
         return bridge.point_to_cv(point_values, self._runtime)
-
-    def _resolve_vis_node_highlight_ids(
-        self,
-        *,
-        region: RegionExpr | RegionMask | None,
-        locset: LocsetExpr | LocsetMask | None,
-    ) -> set[int]:
-        point_ids: set[int] = set()
-        if region is not None:
-            point_ids.update(self._region_to_vis_node_ids(region))
-        if locset is not None:
-            point_ids.update(self._locset_to_vis_node_ids(locset))
-        return point_ids
-
-    def _node_highlight_fractions(
-        self,
-        *,
-        region: RegionExpr | RegionMask | None,
-        locset: LocsetExpr | LocsetMask | None,
-    ) -> dict[int, float]:
-        fractions: dict[int, float] = {}
-        node_tree = self.node_tree
-        if region is not None:
-            for cv_id, fraction in self._cv_coverage_fractions(region).items():
-                point_id = int(node_tree.cv_to_mid_node_id[int(cv_id)])
-                fractions[point_id] = max(fractions.get(point_id, 0.0), float(fraction))
-        if locset is not None:
-            for cv_id in self._resolve_vis_locset_cv_ids(locset):
-                point_id = int(node_tree.cv_to_mid_node_id[int(cv_id)])
-                fractions[point_id] = max(fractions.get(point_id, 0.0), 1.0)
-        return fractions
-
-    def _cv_highlight_fractions(
-        self,
-        *,
-        region: RegionExpr | RegionMask | None,
-        locset: LocsetExpr | LocsetMask | None,
-    ) -> dict[int, float]:
-        fractions: dict[int, float] = {}
-        if region is not None:
-            fractions.update(self._cv_coverage_fractions(region))
-        if locset is not None:
-            for cv_id in self._resolve_vis_locset_cv_ids(locset):
-                fractions[int(cv_id)] = max(fractions.get(int(cv_id), 0.0), 1.0)
-        return fractions
-
-    def _region_to_vis_node_ids(self, region: RegionExpr | RegionMask) -> set[int]:
-        branch_intervals = self._resolve_vis_region_intervals(region)
-
-        point_ids: set[int] = set()
-        node_tree = self.node_tree
-        for cv in self.cvs:
-            intervals = branch_intervals.get(int(cv.branch_id))
-            if not intervals:
-                continue
-            midpoint = 0.5 * (float(cv.prox) + float(cv.dist))
-            for prox, dist in intervals:
-                lo, hi = (prox, dist) if prox <= dist else (dist, prox)
-                if lo <= midpoint <= hi:
-                    point_ids.add(int(node_tree.cv_to_mid_node_id[cv.id]))
-                    break
-        return point_ids
-
-    def _resolve_vis_region_intervals(
-        self,
-        region: RegionExpr | RegionMask,
-    ) -> dict[int, tuple[tuple[float, float], ...]]:
-        if isinstance(region, RegionExpr):
-            mask = region.evaluate(self.morpho)
-        elif isinstance(region, RegionMask):
-            mask = region
-        else:
-            raise TypeError(
-                f"Cell region visualization expects RegionExpr or RegionMask, got {type(region).__name__!s}."
-            )
-        normalized = normalize_region_intervals(mask.intervals)
-        grouped: dict[int, list[tuple[float, float]]] = {}
-        for branch_id, prox, dist in normalized:
-            grouped.setdefault(int(branch_id), []).append((float(prox), float(dist)))
-        return {branch_id: tuple(intervals) for branch_id, intervals in grouped.items()}
-
-    def _cv_coverage_fractions(self, region: RegionExpr | RegionMask) -> dict[int, float]:
-        branch_intervals = self._resolve_vis_region_intervals(region)
-        fractions: dict[int, float] = {}
-        for cv in self.cvs:
-            intervals = branch_intervals.get(int(cv.branch_id), ())
-            total = max(float(cv.dist) - float(cv.prox), 1e-12)
-            overlap = 0.0
-            for left, right in intervals:
-                start = max(float(cv.prox), float(left))
-                end = min(float(cv.dist), float(right))
-                if end - start <= 1e-9:
-                    continue
-                overlap += end - start
-            fractions[int(cv.id)] = float(np.clip(overlap / total, 0.0, 1.0))
-        return fractions
-
-    def _branch_coverage_fractions(self, region: RegionExpr | RegionMask) -> dict[int, float]:
-        branch_intervals = self._resolve_vis_region_intervals(region)
-        fractions: dict[int, float] = {}
-        for branch in self.morpho.branches:
-            intervals = branch_intervals.get(int(branch.index), ())
-            covered = sum(max(0.0, float(right) - float(left)) for left, right in intervals)
-            fractions[int(branch.index)] = float(np.clip(covered, 0.0, 1.0))
-        return fractions
-
-    def _resolve_vis_locset_cv_ids(self, locset: LocsetExpr | LocsetMask) -> set[int]:
-        if isinstance(locset, LocsetExpr):
-            mask = locset.evaluate(self.morpho)
-        elif isinstance(locset, LocsetMask):
-            mask = locset
-        else:
-            raise TypeError(f"Cell visualization expects LocsetExpr or LocsetMask, got {type(locset).__name__!s}.")
-
-        grouped: dict[int, list[int]] = {}
-        for cv in self.cvs:
-            grouped.setdefault(int(cv.branch_id), []).append(int(cv.id))
-        cv_ids_by_branch = {branch_id: tuple(ids) for branch_id, ids in grouped.items()}
-
-        cv_ids: set[int] = set()
-        for branch_id, x in mask.points:
-            ids = cv_ids_by_branch.get(int(branch_id))
-            if not ids:
-                continue
-            cv_id = _locate_branch_cv_by_x(ids, self.cvs, x=float(x), epsilon=_EPS_PARAM)
-            cv_ids.add(int(cv_id))
-        return cv_ids
-
-    def _locset_to_vis_node_ids(self, locset: LocsetExpr | LocsetMask) -> set[int]:
-        if isinstance(locset, LocsetExpr):
-            mask = locset.evaluate(self.morpho)
-        elif isinstance(locset, LocsetMask):
-            mask = locset
-        else:
-            raise TypeError(f"Cell visualization expects LocsetExpr or LocsetMask, got {type(locset).__name__!s}.")
-        point_ids: set[int] = set()
-        node_tree = self.node_tree
-        for branch_id, x in mask.points:
-            point_ids.add(
-                int(
-                    locate_node_on_branch(
-                        node_tree,
-                        cvs=self.cvs,
-                        branch_id=int(branch_id),
-                        x=float(x),
-                    )
-                )
-            )
-        return point_ids
-
-    def _single_population_view(self, values, *, caller: str, field: str = "value"):
-        """Reduce a ``pop_size + (n,)`` field to the single-member ``(n,)`` view.
-
-        Inspection and visualization both answer questions about *one*
-        morphology, so the leading population axes have to be singleton
-        before the spatial mapping helpers can interpret the trailing axis.
-        Collapsing them here keeps a default ``pop_size=1`` cell behaving
-        exactly as a rank-0 population used to.
-
-        Parameters
-        ----------
-        values : array-like or Quantity
-            Field values shaped ``pop_size + (n,)``. Scalars and 1-D values
-            pass through untouched.
-        caller : str
-            Entry point description, used only in the error message.
-        field : str, default 'value'
-            Field name, used only in the error message. The default suits
-            the coercers, which are handed whatever the caller passed as
-            ``value=``; named-field callers pass the real name.
-
-        Returns
-        -------
-        array-like or Quantity
-            ``values`` with every leading singleton axis removed.
-
-        Raises
-        ------
-        ValueError
-            If any leading population axis holds more than one member, since
-            there is then no single morphology to answer for.
-        """
-        shape = getattr(values, "shape", None)
-        if shape is None or len(shape) < 2:
-            return values
-        leading = shape[:-1]
-        if any(int(dim) != 1 for dim in leading):
-            raise ValueError(
-                f"{caller} addresses a single morphology, but field {field!r} has "
-                f"population shape {tuple(int(d) for d in leading)!r} from "
-                f"pop_size={tuple(int(d) for d in self.pop_size)!r}. Index the "
-                f"population axis first."
-            )
-        return values[(0,) * len(leading)]
-
-    def _vis_cv_voltage(self):
-        """Return ``V`` as a plain ``(n_cv,)`` CV vector for visualization."""
-        return self._single_population_view(self.V.value, field="V", caller="Cell.vis_cv(...)")
-
-    def _resolve_vis_node_values(self, value) -> tuple[object, str | None]:
-        if isinstance(value, str):
-            key = value.strip().lower()
-            if key in {"v", "voltage"}:
-                return self._cv_to_node_values(self._vis_cv_voltage()), "V"
-            raise ValueError(f"Unsupported Cell.vis_node value string {value!r}.")
-
-        if isinstance(value, tuple) and len(value) == 3 and isinstance(value[0], str):
-            mode = value[0]
-            if mode == "ion":
-                ion_name, field = str(value[1]), str(value[2])
-                ion = self.get_ion(ion_name)
-                if not hasattr(ion, field):
-                    raise AttributeError(f"Ion {ion_name!r} has no field {field!r}.")
-                return self._coerce_named_vis_node_values_object(getattr(ion, field)), f"{ion_name}.{field}"
-            if mode == "channel":
-                class_name, field = str(value[1]), str(value[2])
-                layout = self._resolve_unique_layout_by_kind(f"channel:{class_name}")
-                return self._layout_field_to_point_values(layout.id, field), f"{class_name}.{field}"
-            if mode == "layout_id":
-                layout_id, field = int(value[1]), str(value[2])
-                return self._layout_field_to_point_values(layout_id, field), f"layout_{layout_id}.{field}"
-            raise ValueError(f"Unsupported Cell.vis_node value tuple selector {mode!r}.")
-
-        return self._coerce_vis_node_values_object(value), None
-
-    def _resolve_vis_cv_values(self, value) -> tuple[object, str | None]:
-        if isinstance(value, str):
-            key = value.strip().lower()
-            if key in {"v", "voltage"}:
-                return self._vis_cv_voltage(), "V"
-            raise ValueError(f"Unsupported Cell.vis_cv value string {value!r}.")
-
-        if isinstance(value, tuple) and len(value) == 3 and isinstance(value[0], str):
-            mode = value[0]
-            if mode == "ion":
-                ion_name, field = str(value[1]), str(value[2])
-                ion = self.get_ion(ion_name)
-                if not hasattr(ion, field):
-                    raise AttributeError(f"Ion {ion_name!r} has no field {field!r}.")
-                return self._coerce_named_vis_cv_values_object(getattr(ion, field)), f"{ion_name}.{field}"
-            if mode == "channel":
-                class_name, field = str(value[1]), str(value[2])
-                layout = self._resolve_unique_layout_by_kind(f"channel:{class_name}")
-                return self._layout_field_to_cv_values(layout.id, field), f"{class_name}.{field}"
-            if mode == "layout_id":
-                layout_id, field = int(value[1]), str(value[2])
-                return self._layout_field_to_cv_values(layout_id, field), f"layout_{layout_id}.{field}"
-            raise ValueError(f"Unsupported Cell.vis_cv value tuple selector {mode!r}.")
-
-        return self._coerce_vis_cv_values_object(value), None
-
-    def _coerce_vis_node_values_object(self, value):
-        """Coerce a caller-supplied field into unmasked point-space values."""
-        raw, original, rewrap = _split_unit(self._single_population_view(value, caller="Cell.vis_node(...)"))
-        if raw.ndim == 0:
-            return rewrap(np.full((self.n_point,), float(raw), dtype=float))
-        if raw.ndim != 1:
-            raise ValueError("Cell.vis_node(...) only supports scalar or 1-D value arrays.")
-        if raw.shape[0] == self.n_point:
-            return original
-        if raw.shape[0] == self.n_cv:
-            return self._cv_to_node_values(original)
-        raise ValueError(
-            f"Cell.vis_node(value=...) expects a point array of length {self.n_point} "
-            f"or a CV array of length {self.n_cv}, got length {raw.shape[0]}."
-        )
-
-    def _coerce_runtime_point_values_object(self, value):
-        """Coerce one runtime field into unmasked point-space values."""
-        raw, original, rewrap = _split_unit(self._single_population_view(value, caller="Runtime point inspection"))
-        if raw.ndim == 0:
-            return rewrap(np.full((self.n_point,), float(raw), dtype=float))
-        if raw.ndim != 1:
-            raise ValueError("Runtime point inspection only supports scalar or 1-D value arrays.")
-        if raw.shape[0] == self.n_point:
-            return original
-        if raw.shape[0] == self.n_cv:
-            return self._cv_to_point(original)
-        raise ValueError(
-            f"Runtime point inspection expects a point array of length {self.n_point} "
-            f"or a CV array of length {self.n_cv}, got length {raw.shape[0]}."
-        )
-
-    def _coerce_vis_cv_values_object(self, value):
-        """Coerce a caller-supplied field into CV-space values."""
-        raw, original, rewrap = _split_unit(self._single_population_view(value, caller="Cell.vis_cv(...)"))
-        if raw.ndim == 0:
-            return rewrap(np.full((self.n_cv,), float(raw), dtype=float))
-        if raw.ndim != 1:
-            raise ValueError("Cell.vis_cv(...) only supports scalar or 1-D value arrays.")
-        if raw.shape[0] == self.n_cv:
-            return original
-        if raw.shape[0] == self.n_point:
-            return self._point_to_cv(original)
-        raise ValueError(
-            f"Cell.vis_cv(value=...) expects a CV array of length {self.n_cv} "
-            f"or a point array of length {self.n_point}, got length {raw.shape[0]}."
-        )
-
-    def _coerce_named_vis_node_values_object(self, value):
-        """Coerce a *named* state/parameter field into point-space values.
-
-        A named field already in point space is masked down to midpoints,
-        which is the difference from :meth:`_coerce_vis_node_values_object`:
-        a named value is defined per CV, so only the midpoint carries it.
-        """
-        raw, original, rewrap = _split_unit(self._single_population_view(value, caller="Cell.vis_node(...)"))
-        if raw.ndim == 0:
-            return self._cv_to_node_values(rewrap(np.full((self.n_cv,), float(raw), dtype=float)))
-        if raw.ndim != 1:
-            raise ValueError("Cell.vis_node(...) only supports scalar or 1-D named value arrays.")
-        if raw.shape[0] == self.n_point:
-            return self._mask_non_midpoint_points(original)
-        if raw.shape[0] == self.n_cv:
-            return self._cv_to_node_values(original)
-        raise ValueError("Cell.vis_node(...) cannot map the named value into point space.")
-
-    def _coerce_named_vis_cv_values_object(self, value):
-        """Coerce a *named* state/parameter field into CV-space values."""
-        raw, original, rewrap = _split_unit(self._single_population_view(value, caller="Cell.vis_cv(...)"))
-        if raw.ndim == 0:
-            return rewrap(np.full((self.n_cv,), float(raw), dtype=float))
-        if raw.ndim != 1:
-            raise ValueError("Cell.vis_cv(...) only supports scalar or 1-D named value arrays.")
-        if raw.shape[0] == self.n_cv:
-            return original
-        if raw.shape[0] == self.n_point:
-            return self._point_to_cv(self._mask_non_midpoint_points(original))
-        raise ValueError("Cell.vis_cv(...) cannot map the named value into CV space.")
-
-    def _resolve_unique_layout_by_kind(self, kind: str):
-        matches = [layout for layout in self.layouts if layout.kind == kind]
-        if len(matches) == 1:
-            return matches[0]
-        if len(matches) == 0:
-            raise ValueError(f"Cell.vis_node(...) found no runtime layout with kind {kind!r}.")
-        details = ", ".join(f"id={layout.id}:{layout.kind}" for layout in matches)
-        raise ValueError(
-            f"Cell.vis_node(...) found multiple runtime layouts for {kind!r}: {details}. "
-            "Use ('layout_id', id, field) to select one exact layout."
-        )
-
-    def _cv_to_node_values(self, cv_values):
-        node_tree = self.node_tree
-        if hasattr(cv_values, "to_decimal") and hasattr(cv_values, "unit"):
-            unit = cv_values.unit
-            raw = np.asarray(cv_values.to_decimal(unit), dtype=float).reshape(-1)
-            if raw.shape != (self.n_cv,):
-                raise ValueError(f"_cv_to_node_values expects shape ({self.n_cv},), got {raw.shape!r}.")
-            point_values = np.full((self.n_point,), np.nan, dtype=float)
-            point_values[np.asarray(node_tree.cv_to_mid_node_id, dtype=np.int32)] = raw
-            return u.Quantity(point_values, unit)
-        raw = np.asarray(cv_values, dtype=float).reshape(-1)
-        if raw.shape != (self.n_cv,):
-            raise ValueError(f"_cv_to_node_values expects shape ({self.n_cv},), got {raw.shape!r}.")
-        point_values = np.full((self.n_point,), np.nan, dtype=float)
-        point_values[np.asarray(node_tree.cv_to_mid_node_id, dtype=np.int32)] = raw
-        return point_values
-
-    def _discretization_to_node_values(self, cv_values):
-        return self._cv_to_node_values(cv_values)
-
-    def _mask_non_midpoint_points(self, point_values):
-        node_tree = self.node_tree
-        midpoint_ids = np.asarray(node_tree.cv_to_mid_node_id, dtype=np.int32)
-        midpoint_mask = np.zeros((self.n_point,), dtype=bool)
-        midpoint_mask[midpoint_ids] = True
-        if hasattr(point_values, "to_decimal") and hasattr(point_values, "unit"):
-            unit = point_values.unit
-            raw = np.asarray(point_values.to_decimal(unit), dtype=float).reshape(-1)
-            if raw.shape != (self.n_point,):
-                raise ValueError(f"_mask_non_midpoint_points expects shape ({self.n_point},), got {raw.shape!r}.")
-            masked = raw.copy()
-            masked[~midpoint_mask] = np.nan
-            return u.Quantity(masked, unit)
-        raw = np.asarray(point_values, dtype=float).reshape(-1)
-        if raw.shape != (self.n_point,):
-            raise ValueError(f"_mask_non_midpoint_points expects shape ({self.n_point},), got {raw.shape!r}.")
-        masked = raw.copy()
-        masked[~midpoint_mask] = np.nan
-        return masked
-
-    def _layout_field_to_point_values(self, layout_id: int, field: str):
-        layout = next((candidate for candidate in self.layouts if candidate.id == int(layout_id)), None)
-        if layout is None:
-            raise KeyError(f"Unknown layout id {layout_id!r}.")
-
-        try:
-            raw_values = self.get_state(layout.id, field)
-        except KeyError:
-            node = self.get_runtime_node(layout.id)
-            if not hasattr(node, field):
-                raise AttributeError(f"Runtime layout {layout.id!r} has no field {field!r}.")
-            raw_values = getattr(node, field)
-        return self._layout_values_to_point_space(layout, raw_values, field=field)
-
-    def _layout_field_to_cv_values(self, layout_id: int, field: str):
-        layout = next((candidate for candidate in self.layouts if candidate.id == int(layout_id)), None)
-        if layout is None:
-            raise KeyError(f"Unknown layout id {layout_id!r}.")
-        try:
-            raw_values = self.get_state(layout.id, field)
-        except KeyError:
-            node = self.get_runtime_node(layout.id)
-            if not hasattr(node, field):
-                raise AttributeError(f"Runtime layout {layout.id!r} has no field {field!r}.")
-            raw_values = getattr(node, field)
-        return self._layout_values_to_cv_space(layout, raw_values, field=field)
-
-    def _layout_values_to_point_space(self, layout, raw_values, *, field: str):
-        n_point = self.n_point
-        density_point_ids = np.asarray(
-            [self.node_tree.cv_to_mid_node_id[int(cv_id)] for cv_id in layout.source_cv_ids],
-            dtype=np.int32,
-        )
-        raw_values = self._single_population_view(raw_values, field=field, caller="Cell.vis_node(...)")
-        if hasattr(raw_values, "to_decimal") and hasattr(raw_values, "unit"):
-            unit = raw_values.unit
-            raw = np.asarray(raw_values.to_decimal(unit), dtype=float)
-            point_values = np.full((n_point,), np.nan, dtype=float)
-            if raw.ndim == 0:
-                indices = density_point_ids if layout.target == "density" else layout.point_index
-                if indices is None:
-                    raise ValueError(f"Layout {layout.id!r} has no spatial index for field {field!r}.")
-                point_values[np.asarray(indices, dtype=np.int32)] = float(raw)
-                return u.Quantity(point_values, unit)
-            if raw.ndim != 1:
-                raise ValueError(f"Cell.vis_node(...) only supports 1-D value fields; {field!r} is not 1-D.")
-            array = raw.reshape(-1)
-            if layout.target == "density" and array.shape[0] == self.n_cv:
-                cv_ids = np.asarray(layout.source_cv_ids, dtype=np.int32)
-                point_values[density_point_ids] = array[cv_ids]
-                return u.Quantity(point_values, unit)
-            if array.shape[0] == n_point:
-                if layout.point_index is None:
-                    raise ValueError(f"Layout {layout.id!r} has no point_index for field {field!r}.")
-                point_values[np.asarray(layout.point_index, dtype=np.int32)] = array[
-                    np.asarray(layout.point_index, dtype=np.int32)
-                ]
-                return u.Quantity(point_values, unit)
-            if layout.point_index is None or array.shape[0] != len(layout.point_index):
-                raise ValueError(
-                    f"Cell.vis_node(...) cannot map field {field!r} from layout {layout.id!r} "
-                    f"with shape {array.shape!r} into point space."
-                )
-            point_values[layout.point_index] = array
-            return u.Quantity(point_values, unit)
-
-        raw = np.asarray(raw_values, dtype=float)
-        point_values = np.full((n_point,), np.nan, dtype=float)
-        if raw.ndim == 0:
-            indices = density_point_ids if layout.target == "density" else layout.point_index
-            if indices is None:
-                raise ValueError(f"Layout {layout.id!r} has no spatial index for field {field!r}.")
-            point_values[np.asarray(indices, dtype=np.int32)] = float(raw)
-            return point_values
-        if raw.ndim != 1:
-            raise ValueError(f"Cell.vis_node(...) only supports 1-D value fields; {field!r} is not 1-D.")
-        array = raw.reshape(-1)
-        if layout.target == "density" and array.shape[0] == self.n_cv:
-            cv_ids = np.asarray(layout.source_cv_ids, dtype=np.int32)
-            point_values[density_point_ids] = array[cv_ids]
-            return point_values
-        if array.shape[0] == n_point:
-            if layout.point_index is None:
-                raise ValueError(f"Layout {layout.id!r} has no point_index for field {field!r}.")
-            point_values[np.asarray(layout.point_index, dtype=np.int32)] = array[
-                np.asarray(layout.point_index, dtype=np.int32)
-            ]
-            return point_values
-        if layout.point_index is None or array.shape[0] != len(layout.point_index):
-            raise ValueError(
-                f"Cell.vis_node(...) cannot map field {field!r} from layout {layout.id!r} "
-                f"with shape {array.shape!r} into point space."
-            )
-        point_values[layout.point_index] = array
-        return point_values
-
-    def _layout_values_to_cv_space(self, layout, raw_values, *, field: str):
-        n_cv = self.n_cv
-        raw_values = self._single_population_view(raw_values, field=field, caller="Cell.vis_cv(...)")
-        source_cv_ids = tuple(int(cv_id) for cv_id in layout.source_cv_ids)
-        midpoint_by_cv = {cv_id: int(self.node_tree.cv_to_mid_node_id[cv_id]) for cv_id in source_cv_ids}
-        if hasattr(raw_values, "to_decimal") and hasattr(raw_values, "unit"):
-            unit = raw_values.unit
-            raw = np.asarray(raw_values.to_decimal(unit), dtype=float)
-            cv_values = np.full((n_cv,), np.nan, dtype=float)
-            if raw.ndim == 0:
-                for cv_id in source_cv_ids:
-                    cv_values[cv_id] = float(raw)
-                return u.Quantity(cv_values, unit)
-            if raw.ndim != 1:
-                raise ValueError(f"Cell.vis_cv(...) only supports 1-D value fields; {field!r} is not 1-D.")
-            array = raw.reshape(-1)
-            if array.shape[0] == n_cv:
-                return raw_values
-            if array.shape[0] == self.n_point:
-                for cv_id, point_id in midpoint_by_cv.items():
-                    cv_values[cv_id] = array[point_id]
-                return u.Quantity(cv_values, unit)
-            if layout.point_index is None or array.shape[0] != len(layout.point_index):
-                raise ValueError(
-                    f"Cell.vis_cv(...) cannot map field {field!r} from layout {layout.id!r} "
-                    f"with shape {array.shape!r} into CV space."
-                )
-            value_by_point = {
-                int(point_id): float(array[index])
-                for index, point_id in enumerate(np.asarray(layout.point_index, dtype=np.int32))
-            }
-            for cv_id, point_id in midpoint_by_cv.items():
-                if point_id in value_by_point:
-                    cv_values[cv_id] = value_by_point[point_id]
-            return u.Quantity(cv_values, unit)
-
-        raw = np.asarray(raw_values, dtype=float)
-        cv_values = np.full((n_cv,), np.nan, dtype=float)
-        if raw.ndim == 0:
-            for cv_id in source_cv_ids:
-                cv_values[cv_id] = float(raw)
-            return cv_values
-        if raw.ndim != 1:
-            raise ValueError(f"Cell.vis_cv(...) only supports 1-D value fields; {field!r} is not 1-D.")
-        array = raw.reshape(-1)
-        if array.shape[0] == n_cv:
-            return array
-        if array.shape[0] == self.n_point:
-            for cv_id, point_id in midpoint_by_cv.items():
-                cv_values[cv_id] = array[point_id]
-            return cv_values
-        if layout.point_index is None or array.shape[0] != len(layout.point_index):
-            raise ValueError(
-                f"Cell.vis_cv(...) cannot map field {field!r} from layout {layout.id!r} "
-                f"with shape {array.shape!r} into CV space."
-            )
-        value_by_point = {
-            int(point_id): float(array[index])
-            for index, point_id in enumerate(np.asarray(layout.point_index, dtype=np.int32))
-        }
-        for cv_id, point_id in midpoint_by_cv.items():
-            if point_id in value_by_point:
-                cv_values[cv_id] = value_by_point[point_id]
-        return cv_values
 
     # ------------------------------------------------------------------
     # Solver path (runtime-only)
@@ -2864,7 +2238,12 @@ class Cell(_CellFacade, HHTypedNeuron):
         self._raise_if_not_initialized("compute_membrane_derivative()")
         t = self._resolve_t()
         I_total = currents.total_membrane_current(self, V_cv=V, t=t)
-        return I_total / self.C
+        return I_total / self._current_capacitance()
+
+    def _current_capacitance(self):
+        """Return capacitance from current geometry states."""
+        cable = self._runtime.current_cable()
+        return bridge.broadcast_to_shape(cable.cm, self.pop_size + (self.n_cv,), name="Cell.C")
 
     def _voltage_linearizer(self):
         """Return the configured voltage-only membrane linearizer."""
@@ -2883,34 +2262,44 @@ class Cell(_CellFacade, HHTypedNeuron):
         runtime = self._runtime
         if runtime is None:
             raise RuntimeError("_get_axial_operator() requires init_state() first.")
+        if runtime.geometry is not None and any(is_traced_value(state.value) for state in runtime.geometry.values()):
+            return build_cv_axial_operator(
+                self, node_tree=self.node_tree,
+                scheduling=self._node_scheduling_unchecked(algorithm="dhs"),
+            ) * (u.ms**-1)
         float_dtype = jnp.asarray(0.0).dtype
         cache = runtime.axial_operator_cache
         if cache is not None and cache.float_dtype == float_dtype:
-            self._axial_jax = cache.operator
             return cache.operator
 
-        if runtime.axial_operator_np is None:
-            runtime.axial_operator_np = np.asarray(
-                build_cv_axial_operator(
-                    self,
-                    node_tree=self.node_tree,
-                    scheduling=self._node_scheduling_unchecked(algorithm="dhs"),
-                ),
-                dtype=np.float64,
+        source = runtime.axial_operator_source
+        if source is None:
+            source = build_cv_axial_operator(
+                self,
+                node_tree=self.node_tree,
+                scheduling=self._node_scheduling_unchecked(algorithm="dhs"),
             )
+            if not is_traced_value(source):
+                runtime.axial_operator_source = source
 
-        operator = jnp.asarray(runtime.axial_operator_np, dtype=brainstate.environ.dftype()) * (u.ms**-1)
+        operator = jnp.asarray(source, dtype=brainstate.environ.dftype()) * (u.ms**-1)
         cache = AxialOperatorCache(float_dtype=float_dtype, operator=operator)
         if not is_traced_value(operator):
             runtime.axial_operator_cache = cache
-        self._axial_jax = operator
         return operator
+
+    def _refresh_geometry_runtime(self):
+        """Refresh cable-derived runtime values without rebuilding the grid."""
+        self._raise_if_not_initialized("refresh geometry")
+        self._runtime.refresh_geometry()
+        self.C = bridge.broadcast_to_shape(self._runtime.cable.cm, self.pop_size + (self.n_cv,), name="Cell.C")
+        self._run_loop_cache.clear()
 
     def compute_axial_derivative(self, V):
         self._raise_if_not_initialized("compute_axial_derivative()")
         V_mv = u.Quantity(u.math.asarray(V.to_decimal(u.mV)), u.mV)
         axial_operator = self._get_axial_operator()
-        return -u.math.matmul(V_mv, axial_operator.T)
+        return -u.math.matmul(axial_operator, V_mv[..., None])[..., 0]
 
     def compute_voltage_derivative(self, V):
         return self.compute_membrane_derivative(V) + self.compute_axial_derivative(V)
@@ -2924,16 +2313,10 @@ class Cell(_CellFacade, HHTypedNeuron):
     def _family_channel_nodes(self):
         nodes = []
         for path, node in self._top_level_ion_channel_nodes():
-            if isinstance(node, Ion):
-                for child_path, child in brainstate.graph.nodes(
-                    node,
-                    Channel,
-                    allowed_hierarchy=(1, 1),
-                ).items():
-                    if getattr(child, "_skip_family_update", False):
-                        continue
-                    nodes.append((path + child_path, child))
-            elif isinstance(node, MixIons):
+            # ``Ion`` and ``MixIons`` are siblings, not a hierarchy
+            # (both derive from ``IonChannel, Container``), and a channel
+            # under either is reached the same way.
+            if isinstance(node, (Ion, MixIons)):
                 for child_path, child in brainstate.graph.nodes(
                     node,
                     Channel,
@@ -2946,72 +2329,11 @@ class Cell(_CellFacade, HHTypedNeuron):
                 nodes.append((path, node))
         return tuple(nodes)
 
-    def _integrate_selected_ion_channel_states(self, selected_paths, point_V, excluded_paths=()):
-        selected_paths = tuple(tuple(path) for path in selected_paths)
-        if not selected_paths:
-            return
-        excluded_paths = [("V",), *tuple(tuple(path) for path in excluded_paths)]
-
-        def _pre_integral():
-            for path, node in self._top_level_ion_channel_nodes():
-                if isinstance(node, Ion) and path in selected_paths:
-                    node.pre_integral(point_V, recursive_child=False)
-                if isinstance(node, Channel) and path in selected_paths:
-                    node.pre_integral(point_V)
-                if isinstance(node, (Ion, MixIons)):
-                    self._run_selected_child_channel_hook(
-                        node,
-                        path,
-                        selected_paths,
-                        "pre_integral",
-                        point_V,
-                    )
-
-        def _compute_derivative():
-            for path, node in self._top_level_ion_channel_nodes():
-                if isinstance(node, Ion) and path in selected_paths:
-                    node.compute_derivative(point_V, recursive_child=False)
-                if isinstance(node, Channel) and path in selected_paths:
-                    node.compute_derivative(point_V)
-                if isinstance(node, (Ion, MixIons)):
-                    self._run_selected_child_channel_hook(
-                        node,
-                        path,
-                        selected_paths,
-                        "compute_derivative",
-                        point_V,
-                    )
-
-        def _post_integral():
-            for path, node in self._top_level_ion_channel_nodes():
-                if isinstance(node, Ion) and path in selected_paths:
-                    node.post_integral(point_V, recursive_child=False)
-                if isinstance(node, Channel) and path in selected_paths:
-                    node.post_integral(point_V)
-                if isinstance(node, (Ion, MixIons)):
-                    self._run_selected_child_channel_hook(
-                        node,
-                        path,
-                        selected_paths,
-                        "post_integral",
-                        point_V,
-                    )
-
-        _ind_exp_euler_step_selected(
-            self,
-            include_paths=selected_paths,
-            excluded_paths=excluded_paths,
-            pre_integral=_pre_integral,
-            compute_derivative=_compute_derivative,
-            post_integral=_post_integral,
-            allow_empty=True,
-        )
-
     def _integrate_selected_ion_self_states(
         self,
         ion_nodes,
         selected_paths,
-        point_V,
+        cv_V,
         excluded_paths,
     ):
         selected_paths = tuple(tuple(path) for path in selected_paths)
@@ -3023,7 +2345,7 @@ class Cell(_CellFacade, HHTypedNeuron):
         def _run_phase(hook_name):
             for path, ion in ion_nodes:
                 if path in selected_path_set:
-                    getattr(ion, hook_name)(point_V, recursive_child=False)
+                    getattr(ion, hook_name)(cv_V, recursive_child=False)
 
         _ind_exp_euler_step_selected(
             self,
@@ -3034,22 +2356,6 @@ class Cell(_CellFacade, HHTypedNeuron):
             post_integral=lambda: _run_phase("post_integral"),
             allow_empty=True,
         )
-
-    @staticmethod
-    def _run_selected_child_channel_hook(parent, parent_path, selected_paths, hook_name, cv_V):
-        for child_path, child in brainstate.graph.nodes(
-            parent,
-            Channel,
-            allowed_hierarchy=(1, 1),
-        ).items():
-            full_path = parent_path + child_path
-            if full_path not in selected_paths:
-                continue
-            if isinstance(parent, Ion):
-                getattr(child, hook_name)(cv_V, parent.pack_info())
-            else:
-                infos = tuple([parent._get_ion(root).pack_info() for root in child.root_type.__args__])
-                getattr(child, hook_name)(cv_V, *infos)
 
     def _update_ion_channels_by_integration(self, cv_V):
         with jax.named_scope("braincell:ion_update:integration:dependent"):
@@ -3156,12 +2462,12 @@ class Cell(_CellFacade, HHTypedNeuron):
 
     def _runtime_node_phase_args(self, path, node, cv_V):
         if isinstance(node, RuntimeSynapse):
-            layout_id = _layout_id_from_runtime_path(path)
+            layout_id = layout_id_from_key(path)
             layout = self._runtime.layouts[layout_id]
             if layout.point_index is None:
                 raise ValueError(f"Synapse layout {layout.id!r} is missing point_index.")
             point_V = bridge.cv_to_point(cv_V, self._runtime)
-            return (_gather_layout_point_values(point_V, layout),)
+            return (layout.gather_points(point_V),)
         return self._channel_update_args(path, node, cv_V)
 
     @staticmethod
@@ -3241,8 +2547,10 @@ class Cell(_CellFacade, HHTypedNeuron):
         before calling the corresponding internal cell phases.
         """
         self._raise_if_not_initialized("update()")
+        self._prepare_step_clamps()
         self._begin_step()
-        spk = self._update_dynamics()
+        with brainstate.environ.context(_braincell_step_clamps_prepared=True):
+            spk = self._update_dynamics()
         self._prepare_next_synapse_inputs(t=self._resolve_t() + brainstate.environ.get_dt())
         return spk
 
@@ -3260,18 +2568,50 @@ class Cell(_CellFacade, HHTypedNeuron):
         delivered; it does not integrate continuous synapse dynamics.
         """
         self._raise_if_not_initialized("_begin_step()")
-        point_V = self._cv_to_point(self.V.value)
+        if self._uses_reduction:
+            self._pending_reduction_inputs = self._reduction_input_runtime.take_inputs()
+            return
+        point_V = self._point_voltage_for_mechanisms(self.V.value)
         self._apply_runtime_synapse_events(point_V)
 
-    def _update_dynamics(self, *, coupled_voltage=None):
-        """Advance continuous cell dynamics and update spike state.
+    def _prepare_step_clamps(self, *, t=None, dt=None) -> None:
+        """Sample all current clamps at the main-step midpoint and cache them."""
+        self._raise_if_not_initialized("_prepare_step_clamps()")
+        if self._uses_reduction:
+            return
+        if len(self._get_clamp_store().id) == 0:
+            return
+        step_t = self._resolve_t() if t is None else t
+        step_dt = brainstate.environ.get_dt() if dt is None else dt
+        components = self._get_clamp_store().evaluate(self._runtime, t=step_t + 0.5 * step_dt)
+        self._step_clamp_components.value = components
+        self._step_clamp_point_current.value = self._get_clamp_store().scatter_to_points(
+            components,
+            pop_size=self._runtime.pop_size,
+            n_point=self._runtime.n_point,
+        )
 
-        Parameters
-        ----------
-        coupled_voltage : brainunit.Quantity, optional
-            Final voltage from the network's coupled cable solve. When
-            supplied, only the mechanism states still need to advance.
-            The original voltage remains the start of the crossing interval.
+    def _solver_clamp_point_current(self, *, t):
+        """Return the prepared point current, with a direct-solver fallback."""
+        if len(self._get_clamp_store().id) == 0:
+            return self._step_clamp_point_current.value
+        if brainstate.environ.get("_braincell_step_clamps_prepared", False):
+            return self._step_clamp_point_current.value
+        try:
+            dt = brainstate.environ.get_dt()
+        except KeyError:
+            return self._runtime.evaluate_point_clamps(t=t)
+        if u.get_unit(dt).is_unitless:
+            return self._runtime.evaluate_point_clamps(t=t)
+        components = self._get_clamp_store().evaluate(self._runtime, t=t + 0.5 * dt)
+        return self._get_clamp_store().scatter_to_points(
+            components,
+            pop_size=self._runtime.pop_size,
+            n_point=self._runtime.n_point,
+        )
+
+    def _update_dynamics(self, *, coupled_point_voltage=None):
+        """Advance continuous cell dynamics and update spike state.
 
         Returns
         -------
@@ -3296,17 +2636,21 @@ class Cell(_CellFacade, HHTypedNeuron):
         """
         self._raise_if_not_initialized("_update_dynamics()")
 
-        last_V = self.V.value
-        self._event_previous_V.value = last_V
         if brainstate.environ.get("dt", None) is None:
             raise ValueError("Cell.update(...) requires brainstate.environ['dt'] to be set.")
+        if self._uses_reduction:
+            output = self._reduction_models[self._selected_model_name].update(self._pending_reduction_inputs)
+            self._publish_reduction_output(output)
+            return self.spike.value
+
+        last_V = self.V.value
+        self._event_previous_V.value = last_V
 
         with jax.named_scope("braincell:cell_update:solver"):
-            if coupled_voltage is None:
+            if coupled_point_voltage is None:
                 self.solver(self)
             else:
-                self.V.value = coupled_voltage
-                _finish_staggered_step(self)
+                self.solver(self, coupled_point_voltage=coupled_point_voltage)
 
         with jax.named_scope("braincell:cell_update:clear_ion_total_current_cache"):
             self.clear_ion_total_current_cache()
@@ -3330,7 +2674,14 @@ class Cell(_CellFacade, HHTypedNeuron):
         delivery layer before this preparation phase.
         """
         self._raise_if_not_initialized("_prepare_next_synapse_inputs()")
-        point_V = self._cv_to_point(self.V.value)
+        if self._uses_reduction:
+            if t is None:
+                self._prepare_runtime_synapse_inputs(None)
+            else:
+                with brainstate.environ.context(t=t):
+                    self._prepare_runtime_synapse_inputs(None)
+            return
+        point_V = self._point_voltage_for_mechanisms(self.V.value)
         if t is None:
             self._prepare_runtime_synapse_inputs(point_V)
         else:
@@ -3356,7 +2707,7 @@ class Cell(_CellFacade, HHTypedNeuron):
             if layout.id not in self._runtime.event_buffers:
                 continue
             payload = self._runtime.get_event_buffer(layout.id)
-            args = (_gather_layout_point_values(point_V, layout),)
+            args = (layout.gather_points(point_V),)
             synapse.apply_events(payload, *args)
             self._runtime.clear_event_buffer(layout.id)
 
@@ -3388,10 +2739,10 @@ class Cell(_CellFacade, HHTypedNeuron):
         _ = point_V
         self._raise_if_not_initialized("_prepare_runtime_synapse_inputs()")
         t = self._resolve_t()
-        for layout, _ in self._runtime.iter_synapse_layouts():
-            if layout.id not in self._runtime.event_buffers:
+        for layout in self._event_layouts():
+            if layout.id not in self._event_runtime().event_buffers:
                 continue
-            total_drive = self._runtime.get_event_buffer(layout.id)
+            total_drive = self._event_runtime().get_event_buffer(layout.id)
             contact_drive = self._evaluate_contact_inputs(
                 layout,
                 t=t,
@@ -3403,7 +2754,7 @@ class Cell(_CellFacade, HHTypedNeuron):
                 layout,
                 total_drive,
             )
-            self._runtime.event_buffers[layout.id].value = total_drive
+            self._set_event_buffer(layout.id, total_drive)
 
     def _evaluate_contact_inputs(self, layout, *, t, template, scheduled_only=True):
         """Return weighted Connection arrivals addressed to one synapse layout."""
@@ -3413,17 +2764,14 @@ class Cell(_CellFacade, HHTypedNeuron):
         if dt is None:
             raise ValueError("Connection event delivery requires brainstate.environ['dt'].")
 
-        output = jnp.zeros_like(
-            jnp.asarray(template.to_decimal(template.unit))
-            if isinstance(template, u.Quantity)
-            else jnp.asarray(template)
-        )
+        output = _zeros_like_event_template(template)
+        synapse_store = self._get_synapse_store()
         for connection in self.connections._call_views(scheduled=scheduled_only):
             synapse_type = str(connection.synapse_type[0])
-            if self._get_synapse_store().layout_id(synapse_type) != int(layout.id):
+            if synapse_store.layout_id(synapse_type) != int(layout.id):
                 continue
             row_index = np.arange(len(connection), dtype=np.int32)
-            local_index = self._get_synapse_store().runtime_rows(connection.synapse_id).astype(np.int32)
+            local_index = synapse_store.runtime_rows(connection.synapse_id).astype(np.int32)
             event_count = connection.source.event_count(
                 connection.source_index[row_index],
                 t=t,
@@ -3431,21 +2779,11 @@ class Cell(_CellFacade, HHTypedNeuron):
                 dt=dt,
             )
             connection_weight = connection.weight
-            if connection_weight is None:
-                if isinstance(template, u.Quantity):
-                    raise TypeError("Trigger-only Connection cannot target a physical event buffer.")
-                weight = 1.0
-            elif isinstance(template, u.Quantity):
-                if not isinstance(connection_weight, u.Quantity):
-                    raise TypeError("Connection weight is dimensionless but its target event buffer is not.")
-                weight = connection_weight[row_index].to_decimal(template.unit)
-            else:
-                if isinstance(connection_weight, u.Quantity):
-                    raise TypeError("Connection weight has units but its target event buffer is dimensionless.")
-                weight = connection_weight[row_index]
-            contribution = event_count * u.math.asarray(weight)
+            if connection_weight is not None:
+                connection_weight = connection_weight[row_index]
+            contribution = event_count * u.math.asarray(_connection_event_weight(template, connection_weight))
             output = output.at[local_index].add(contribution)
-        return u.Quantity(output, template.unit) if isinstance(template, u.Quantity) else output
+        return _rewrap_event_template(template, output)
 
     def _apply_direct_live_connection_events(self) -> None:
         """Route live direct sources and run target handlers at this boundary."""
@@ -3456,57 +2794,73 @@ class Cell(_CellFacade, HHTypedNeuron):
         if dt is None:
             raise ValueError("Live Connection delivery requires brainstate.environ['dt'].")
         t = self._resolve_t()
-        layouts = tuple(self._runtime.iter_synapse_layouts())
+        layouts = self._event_layouts()
         drives = {}
-        for layout, _ in layouts:
-            if layout.id not in self._runtime.event_buffers:
+        event_runtime = self._event_runtime()
+        for layout in layouts:
+            if layout.id not in event_runtime.event_buffers:
                 continue
-            template = self._runtime.get_event_buffer(layout.id)
-            raw = template.to_decimal(template.unit) if isinstance(template, u.Quantity) else template
-            drives[layout.id] = jnp.zeros_like(jnp.asarray(raw))
+            drives[layout.id] = _zeros_like_event_template(event_runtime.get_event_buffer(layout.id))
 
+        synapse_store = self._get_synapse_store()
         for connection in live_connections:
             counts = connection.event_count(t=t, dt=dt)
             synapse_type = str(connection.synapse_type[0])
-            layout_id = self._get_synapse_store().layout_id(synapse_type)
+            layout_id = synapse_store.layout_id(synapse_type)
             if layout_id not in drives:
                 continue
-            template = self._runtime.get_event_buffer(layout_id)
-            connection_weight = connection.weight
-            if connection_weight is None:
-                if isinstance(template, u.Quantity):
-                    raise TypeError("Trigger-only Connection cannot target a physical event buffer.")
-                weight = 1.0
-            elif isinstance(template, u.Quantity):
-                if not isinstance(connection_weight, u.Quantity):
-                    raise TypeError("Connection weight is dimensionless but its target event buffer is not.")
-                weight = connection_weight.to_decimal(template.unit)
-            else:
-                if isinstance(connection_weight, u.Quantity):
-                    raise TypeError("Connection weight has units but its target event buffer is dimensionless.")
-                weight = connection_weight
-            contribution = counts * u.math.asarray(weight)
-            local_indices = self._get_synapse_store().runtime_rows(connection.synapse_id).astype(np.int32)
+            template = event_runtime.get_event_buffer(layout_id)
+            contribution = counts * u.math.asarray(_connection_event_weight(template, connection.weight))
+            local_indices = synapse_store.runtime_rows(connection.synapse_id).astype(np.int32)
             drives[layout_id] = drives[layout_id].at[local_indices].add(contribution)
 
-        point_v = self._cv_to_point(self.V.value)
-        for layout, synapse in layouts:
+        point_v = None if self._uses_reduction else self._cv_to_point(self.V.value)
+        for layout in layouts:
             if layout.id not in drives:
                 continue
-            template = self._runtime.get_event_buffer(layout.id)
-            drive = (
-                u.Quantity(drives[layout.id], template.unit) if isinstance(template, u.Quantity) else drives[layout.id]
-            )
+            template = event_runtime.get_event_buffer(layout.id)
+            drive = _rewrap_event_template(template, drives[layout.id])
             self._apply_synapse_layout_event_drive(layout.id, drive, point_v=point_v)
 
     def _apply_synapse_layout_event_drive(self, layout_id: int, drive, *, point_v=None) -> None:
         """Apply one already-aggregated boundary payload to a runtime layout."""
-        layout = next(layout for layout in self._runtime.layouts if int(layout.id) == int(layout_id))
+        if self._uses_reduction:
+            current = self._reduction_input_runtime.get_event_buffer(layout_id)
+            self._set_event_buffer(layout_id, current + _coerce_drive_like(drive, current))
+            return
+        layout = self._runtime.layouts[int(layout_id)]
         synapse = self._runtime.get_runtime_node(layout.id)
         if point_v is None:
             point_v = self._cv_to_point(self.V.value)
-        args = (_gather_layout_point_values(point_v, layout),)
+        args = (layout.gather_points(point_v),)
         synapse.apply_events(drive, *args)
+
+    def _event_runtime(self):
+        """Return the detailed or reduced owner of packed event buffers."""
+        return self._reduction_input_runtime if self._uses_reduction else self._runtime
+
+    def _event_layouts(self):
+        """Return executable synapse input layouts without exposing runtime nodes."""
+        if self._uses_reduction:
+            return self._reduction_input_runtime.layouts
+        return tuple(layout for layout, _ in self._runtime.iter_synapse_layouts())
+
+    def _event_layout(self, layout_id: int):
+        """Return one input layout by its stable runtime id."""
+        for layout in self._event_layouts():
+            if int(layout.id) == int(layout_id):
+                return layout
+        raise KeyError(f"Unknown synapse event layout id {layout_id!r}.")
+
+    def _set_event_buffer(self, layout_id: int, value) -> None:
+        self._event_runtime().event_buffers[int(layout_id)].value = value
+
+    def _write_event_arrival(self, layout_id: int, arrival) -> None:
+        """Merge one Network arrival with any event staged for this boundary."""
+        if self._uses_reduction:
+            current = self._reduction_input_runtime.get_event_buffer(layout_id)
+            arrival = current + _coerce_drive_like(arrival, current)
+        self._set_event_buffer(layout_id, arrival)
 
     def _evaluate_bound_synapse_inputs(self, layout, template):
         drive = u.math.zeros_like(template)
@@ -3570,9 +2924,9 @@ class Cell(_CellFacade, HHTypedNeuron):
         for path, node in self.runtime_objects(IonChannel, allowed_hierarchy=(1, 1)).items():
             if not isinstance(node, RuntimeSynapse):
                 continue
-            layout_id = _layout_id_from_runtime_path(path)
+            layout_id = layout_id_from_key(path)
             layout = self._runtime.layouts[layout_id]
-            args = (_gather_layout_point_values(point_V, layout),)
+            args = (layout.gather_points(point_V),)
             with jax.named_scope(_scope_name("braincell:synapse_update:runtime", path, node)):
                 jax.named_call(
                     ind_exp_euler_step,
@@ -3588,15 +2942,36 @@ class Cell(_CellFacade, HHTypedNeuron):
         """
         self._raise_if_network_owned("reset_state()")
         self._raise_if_not_initialized("reset_state()")
+        if batch_size is not None and (isinstance(batch_size, bool) or not isinstance(batch_size, (int, np.integer))):
+            raise TypeError("Cell reset_state() batch_size must be an integer or None.")
+        requested_batch = None if batch_size is None else int(batch_size)
+        if requested_batch != self._runtime_batch_size:
+            raise ValueError(
+                "Cell reset_state() must preserve the init_state() batch size; "
+                f"expected {self._runtime_batch_size!r}, got {requested_batch!r}."
+            )
+        if self._uses_reduction:
+            self.connections.reset_runtime()
+            self._reduction_input_runtime.clear_event_buffers()
+            output = self._reduction_models[self._selected_model_name].reset_state(batch_size=batch_size)
+            self._publish_reduction_output(output)
+            self._pending_reduction_inputs = self._reduction_input_runtime.take_inputs()
+            self._current_time_state.value = 0.0 * u.ms
+            return
         if self.trainables.bindings():
             self.trainables.materialize()
         self.connections.reset_runtime()
         v_value = self._materialize_population_parameter("V_init")
-        self._V_init_materialized = v_value
+        self._V_init_materialized.value = v_value
         self.V.value = bridge.expand_with_batch_axis(v_value, batch_size, name="Cell.V")
+        self._point_V.value = self._initial_point_voltage(self.V.value)
         self.spike.value = _zero_spike_like(self.V.value)
         self._event_previous_V.value = self.V.value
         self._current_time_state.value = 0.0 * u.ms
+        self._step_clamp_components.value = u.Quantity(jnp.zeros_like(self._step_clamp_components.value.mantissa), u.nA)
+        self._step_clamp_point_current.value = u.Quantity(
+            jnp.zeros_like(self._step_clamp_point_current.value.mantissa), u.nA
+        )
         for layout_id in self._runtime.event_buffers:
             self._runtime.clear_event_buffer(layout_id)
         with state_grouping(True):
@@ -3610,6 +2985,8 @@ class Cell(_CellFacade, HHTypedNeuron):
     @property
     def layouts(self):
         self._raise_if_not_initialized("layouts")
+        if self._uses_reduction:
+            raise RuntimeError("Detailed mechanism layouts are unavailable while a reduction model is selected.")
         return self._runtime.layouts
 
     @property
@@ -3664,104 +3041,33 @@ class Cell(_CellFacade, HHTypedNeuron):
 
     def sample_probe(self, name: str):
         self._raise_if_not_initialized("sample_probe()")
+        if self._uses_reduction:
+            raise KeyError(f"Detailed probe {name!r} is inactive while a reduction model is selected.")
         return probes.sample_probe(self, name)
 
     def sample_probes(self) -> dict[str, object]:
         self._raise_if_not_initialized("sample_probes()")
+        if self._uses_reduction:
+            return {}
         return probes.sample_probes(self)
 
     def mech_table(self) -> MechanismObjectTable:
+        """Return the point-domain mechanism table for this cell.
+
+        Returns
+        -------
+        braincell._compute.table.MechanismObjectTable
+            Rows are mechanism identities, columns are point ids.
+
+        Raises
+        ------
+        RuntimeError
+            If :meth:`init_state` has not been called.
+        """
         self._raise_if_not_initialized("mech_table()")
-        runtime = self._runtime
-        node_tree = self.node_tree
-        column_ids = tuple(range(len(node_tree.nodes)))
-
-        row_keys: list[tuple[str, str]] = []
-        row_labels: list[str] = []
-        row_index_by_key: dict[tuple[str, str], int] = {}
-        pending_cells: list[tuple[int, int, MechanismObjectCell]] = []
-        layout_id_by_signature = {
-            (layout.target,) + mechanism_signature(runtime.get_layout_mechanism(layout.id)): layout.id
-            for layout in runtime.layouts
-        }
-        layout_id_by_synapse_type = {
-            runtime.get_layout_mechanism(layout.id).synapse_type: layout.id
-            for layout in runtime.layouts
-            if isinstance(runtime.get_layout_mechanism(layout.id), SynapsePlacement)
-        }
-
-        def ensure_row(mechanism: object) -> int:
-            row_key = mechanism_cell_key(mechanism)
-            row_index = row_index_by_key.get(row_key)
-            if row_index is not None:
-                return row_index
-            row_index = len(row_keys)
-            row_keys.append(row_key)
-            class_name, instance_name = row_key
-            row_labels.append(class_name if class_name == instance_name else f"{instance_name}:{class_name}")
-            row_index_by_key[row_key] = row_index
-            return row_index
-
-        for cv in self.cvs:
-            midpoint_point_id = int(node_tree.cv_to_mid_node_id[cv.id])
-            for mechanism in cv.density_mech:
-                row_key = mechanism_cell_key(mechanism)
-                row_index = ensure_row(mechanism)
-                layout_id = layout_id_by_signature[("density",) + mechanism_signature(mechanism)]
-                pending_cells.append(
-                    (
-                        row_index,
-                        midpoint_point_id,
-                        MechanismObjectCell(
-                            runtime=runtime,
-                            layout_id=int(layout_id),
-                            class_name=row_key[0],
-                            instance_name=row_key[1],
-                            column_id=midpoint_point_id,
-                            domain="point",
-                            cv_id=None,
-                            point_id=midpoint_point_id,
-                        ),
-                    )
-                )
-
-        for point_id, node in enumerate(node_tree.nodes):
-            for mechanism in node.point_mech:
-                row_key = mechanism_cell_key(mechanism)
-                row_index = ensure_row(mechanism)
-                layout_id = (
-                    layout_id_by_synapse_type[mechanism.synapse_type]
-                    if isinstance(mechanism, SynapsePlacement)
-                    else layout_id_by_signature[("point",) + mechanism_signature(mechanism)]
-                )
-                pending_cells.append(
-                    (
-                        row_index,
-                        int(point_id),
-                        MechanismObjectCell(
-                            runtime=runtime,
-                            layout_id=int(layout_id),
-                            class_name=row_key[0],
-                            instance_name=row_key[1],
-                            column_id=int(point_id),
-                            domain="point",
-                            cv_id=None,
-                            point_id=int(point_id),
-                        ),
-                    )
-                )
-
-        values = np.full((len(row_keys), len(column_ids)), None, dtype=object)
-        for row_index, column_id, cell in pending_cells:
-            values[row_index, int(column_id)] = cell
-
-        return MechanismObjectTable(
-            domain="point",
-            row_keys=tuple(row_keys),
-            row_labels=tuple(row_labels),
-            column_ids=column_ids,
-            values=values,
-        )
+        if self._uses_reduction:
+            raise RuntimeError("Detailed mechanism inspection is unavailable while a reduction model is selected.")
+        return build_mechanism_object_table(self._runtime, self.cvs)
 
     # ------------------------------------------------------------------
     # Run (auto-inits from DECLARING)
@@ -3779,7 +3085,7 @@ class Cell(_CellFacade, HHTypedNeuron):
             raise RuntimeError(f"Cell belongs to Network {owner_name!r}; run it through Network {owner_name!r}.")
         if not self._initialized:
             self.init_state()
-        elif self.trainables.bindings():
+        elif not self._uses_reduction and self.trainables.bindings():
             self.trainables.materialize()
         return run_module.run(self, dt=dt, duration=duration)
 
@@ -3796,40 +3102,6 @@ MultiCompartment = Cell
 # Helpers
 
 
-def _split_unit(value):
-    """Separate a possibly-united field into the parts a coercer needs.
-
-    Every ``Cell`` inspection coercer decides what a field means purely
-    from its length, then either returns it untouched or maps it between
-    point and CV space. Only two steps care about units: reading the
-    length needs a bare mantissa, and synthesizing an array from a scalar
-    needs the unit put back. Splitting those out here lets each coercer
-    state its length rules once instead of once per storage flavour.
-
-    Parameters
-    ----------
-    value : array-like or Quantity
-        A field taken from a runtime buffer or supplied by a caller.
-
-    Returns
-    -------
-    mantissa : numpy.ndarray
-        Unitless values, for shape and length tests.
-    original : array-like or Quantity
-        ``value`` itself when it carried a unit, else ``mantissa``. This is
-        what to return or hand to a spatial mapper, so the unit survives.
-    rewrap : Callable[[numpy.ndarray], object]
-        Puts the unit back on a freshly built array; identity when there
-        was no unit.
-    """
-    if hasattr(value, "to_decimal") and hasattr(value, "unit"):
-        unit = value.unit
-        mantissa = np.asarray(value.to_decimal(unit), dtype=float)
-        return mantissa, value, lambda array: u.Quantity(array, unit)
-    mantissa = np.asarray(value, dtype=float)
-    return mantissa, mantissa, lambda array: array
-
-
 def _is_per_cell_locset_sequence(value) -> bool:
     """Return whether ``value`` is the public sequence-of-locsets form."""
     if isinstance(value, (LocsetExpr, LocsetMask, LocsetBatch, str, bytes)):
@@ -3844,7 +3116,7 @@ def _resolved_locset_length(locset, morpho: Morphology) -> int:
     return len(locset)
 
 
-def _split_synapse_spec_rows(
+def _split_synapse_rows(
     mechanism: SynapsePlacement,
     *,
     lengths: tuple[int, ...],
@@ -3928,31 +3200,6 @@ def _select_local_values(values, *, ids: tuple[int, ...]):
     return values[list(int(idx) for idx in ids)]
 
 
-def _normalize_population_selection(selection, *, size: int) -> tuple[int, ...]:
-    """Normalize one integer, slice, or one-dimensional integer selection."""
-    if isinstance(selection, slice):
-        indices = tuple(range(size))[selection]
-    elif isinstance(selection, (int, np.integer)) and not isinstance(selection, bool):
-        index = int(selection)
-        if index < 0:
-            index += size
-        indices = (index,)
-    else:
-        array = np.asarray(selection)
-        if array.ndim != 1 or not np.issubdtype(array.dtype, np.integer):
-            raise TypeError("Cell selection must be an integer, slice, or one-dimensional integer sequence.")
-        normalized = []
-        for raw in array.tolist():
-            index = int(raw)
-            if index < 0:
-                index += size
-            normalized.append(index)
-        indices = tuple(dict.fromkeys(normalized))
-    if any(index < 0 or index >= size for index in indices):
-        raise IndexError(f"Cell population selection is outside [0, {size!r}): {indices!r}.")
-    return tuple(indices)
-
-
 def _select_population_value(value, *, population_indices: tuple[int, ...], population_size: int):
     """Gather the population axis of an array-like value when it has one."""
     shape = tuple(getattr(value, "shape", ()))
@@ -3967,6 +3214,38 @@ def _select_population_value(value, *, population_indices: tuple[int, ...], popu
     index = [slice(None)] * len(shape)
     index[axis] = np.asarray(population_indices, dtype=np.int32)
     return value[tuple(index)]
+
+
+def _select_model_output(
+    value,
+    *,
+    population_indices: tuple[int, ...],
+    population_size: int,
+    batch_size: int | None,
+    detailed: bool,
+):
+    """Gather the explicit population axis from a detailed or reduced output."""
+    shape = tuple(getattr(value, "shape", ()))
+    if not shape:
+        return value
+    axis = (1 if batch_size is not None else 0) if not detailed else len(shape) - 2
+    if shape[axis] != population_size:
+        raise RuntimeError(f"Cell output population axis has size {shape[axis]!r}; expected {population_size!r}.")
+    index = [slice(None)] * len(shape)
+    index[axis] = np.asarray(population_indices, dtype=np.int32)
+    return value[tuple(index)]
+
+
+def _require_same_value_type(previous, current, *, name: str) -> None:
+    """Require one reduced output to preserve dtype and exact unit."""
+    previous_unit = u.get_unit(previous)
+    current_unit = u.get_unit(current)
+    if previous_unit != current_unit:
+        raise TypeError(f"{name} changed unit from {previous_unit!r} to {current_unit!r}.")
+    previous_dtype = jnp.asarray(u.get_magnitude(previous)).dtype
+    current_dtype = jnp.asarray(u.get_magnitude(current)).dtype
+    if previous_dtype != current_dtype:
+        raise TypeError(f"{name} changed dtype from {previous_dtype!r} to {current_dtype!r}.")
 
 
 def _select_packed_population_value(value, *, owners: np.ndarray, population_indices: tuple[int, ...]):
@@ -4006,21 +3285,6 @@ def _normalize_selected_voltage_parameter(value, *, count: int, n_cv: int, name:
                 f"CellView {name} with shape {decimal.shape!r} cannot broadcast to {target_shape!r}."
             ) from exc
     return tuple(u.Quantity(np.array(row, copy=True), u.mV) for row in normalized)
-
-
-def _apply_population_parameter_overrides(value, *, overrides: Mapping[int, object], name: str):
-    """Scatter per-cell declaration overrides into an existing dense value."""
-    if not overrides:
-        return value
-    if not isinstance(value, u.Quantity):
-        raise TypeError(f"Cell {name} must materialize as a voltage quantity before applying CellView overrides.")
-    unit = value.unit
-    decimal = np.array(value.to_decimal(unit), copy=True)
-    if decimal.ndim != 2:
-        raise ValueError(f"Cell {name} must have population-by-CV shape, got {decimal.shape!r}.")
-    for population_index, row in overrides.items():
-        decimal[int(population_index)] = row.to_decimal(unit)
-    return u.Quantity(decimal, unit)
 
 
 def _coerce_drive_like(value, template):
@@ -4070,36 +3334,49 @@ def _resolve_subsolver_schedule(subsolver, substeps):
     return solver_name, solver_fn, normalized_substeps
 
 
-def _layout_id_from_runtime_path(path) -> int:
-    if len(path) == 0:
-        raise ValueError(f"Expected runtime layout path ending with 'layout_<id>', got {path!r}.")
-    last = path[-1]
-    if not isinstance(last, str) or not last.startswith("layout_"):
-        raise ValueError(f"Expected runtime layout path ending with 'layout_<id>', got {path!r}.")
-    return int(last.split("_", 1)[1])
+def _zeros_like_event_template(template):
+    """Build a zeroed mantissa array shaped like one event buffer template."""
+    raw = template.to_decimal(template.unit) if isinstance(template, u.Quantity) else template
+    return jnp.zeros_like(jnp.asarray(raw))
 
 
-def _gather_layout_point_values(values, layout):
-    """Gather point values for a broadcast or packed point layout."""
-    if layout.point_index is None:
-        raise ValueError(f"Point layout {layout.id!r} is missing point_index.")
-    if layout.population_index is None:
-        return values[..., layout.point_index]
-    return values[..., layout.population_index, layout.point_index]
+def _rewrap_event_template(template, mantissa):
+    """Restore the event buffer template's unit onto an accumulated mantissa."""
+    return u.Quantity(mantissa, template.unit) if isinstance(template, u.Quantity) else mantissa
 
 
-def _scope_name(prefix: str, path, node) -> str:
-    """Build a stable, profiler-safe internal JAX scope name."""
-    path_name = "_".join(str(part) for part in path) if path else "root"
-    class_name = type(getattr(node, "_channel", node)).__name__
-    raw = f"{prefix}:{path_name}:{class_name}"
-    cleaned = "".join(ch if ch.isalnum() or ch in ":_" else "_" for ch in raw)
-    return cleaned[:180]
+def _connection_event_weight(template, connection_weight):
+    """Coerce one Connection weight into its target event buffer's unit system.
 
+    Parameters
+    ----------
+    template : array_like or brainunit.Quantity
+        Event buffer the weighted arrivals are accumulated into.
+    connection_weight : array_like, brainunit.Quantity, or None
+        Declared Connection weight, already narrowed to the contributing rows.
+        ``None`` marks a trigger-only Connection.
 
-def _call_name(prefix: str, path, node) -> str:
-    """Build a profiler-safe ``jax.named_call`` name."""
-    return _scope_name(prefix, path, node).replace(":", "_")
+    Returns
+    -------
+    array_like
+        Weight expressed in ``template``'s unit, ready to multiply event counts.
+
+    Raises
+    ------
+    TypeError
+        If the weight and the target event buffer disagree on dimensionality.
+    """
+    if connection_weight is None:
+        if isinstance(template, u.Quantity):
+            raise TypeError("Trigger-only Connection cannot target a physical event buffer.")
+        return 1.0
+    if isinstance(template, u.Quantity):
+        if not isinstance(connection_weight, u.Quantity):
+            raise TypeError("Connection weight is dimensionless but its target event buffer is not.")
+        return connection_weight.to_decimal(template.unit)
+    if isinstance(connection_weight, u.Quantity):
+        raise TypeError("Connection weight has units but its target event buffer is dimensionless.")
+    return connection_weight
 
 
 _RANK0_POP_SIZE_MESSAGE = (

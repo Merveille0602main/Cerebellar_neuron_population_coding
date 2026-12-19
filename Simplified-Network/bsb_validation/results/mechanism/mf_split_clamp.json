@@ -1,0 +1,3182 @@
+{
+  "neuron": "9.0.1",
+  "background_relative_ms": {
+    "318/213": [
+      -142.60000000000036,
+      -99.52499999999964
+    ],
+    "318/214": [
+      -397.89999999999964,
+      -279.6750000000002
+    ],
+    "318/222": [
+      -467.0500000000002,
+      -228.55000000000018,
+      3.800000000000182,
+      16.625,
+      28.725000000000364
+    ],
+    "318/223": [
+      -496.02499999999964
+    ],
+    "319/213": [
+      -154.25,
+      -104.69999999999982,
+      -52.375
+    ],
+    "319/214": [
+      -473.4499999999998,
+      -177.875,
+      -69.77499999999964,
+      2.324999999999818
+    ],
+    "319/222": [
+      -346.625
+    ],
+    "319/223": [
+      -429.125,
+      -334.39999999999964
+    ],
+    "321/213": [
+      -53.774999999999636,
+      -1.550000000000182
+    ],
+    "321/214": [
+      -348.14999999999964,
+      -262.9499999999998,
+      -247.0,
+      -189.72500000000036
+    ],
+    "321/222": [
+      -394.60000000000036
+    ],
+    "321/223": [
+      -238.57499999999982,
+      -78.77499999999964,
+      -55.875
+    ],
+    "322/213": [
+      -384.02499999999964,
+      -286.64999999999964,
+      -28.949999999999818
+    ],
+    "322/214": [
+      -434.97500000000036,
+      -401.1999999999998,
+      -188.375,
+      29.774999999999636
+    ],
+    "322/222": [
+      -498.625,
+      15.824999999999818,
+      31.274999999999636
+    ],
+    "322/223": [
+      -417.75,
+      -383.125,
+      -179.44999999999982
+    ],
+    "323/213": [],
+    "323/214": [
+      -401.27499999999964,
+      -385.64999999999964,
+      -298.8000000000002,
+      -108.32499999999982
+    ],
+    "323/222": [
+      -315.9250000000002
+    ],
+    "323/223": [
+      -379.6750000000002
+    ],
+    "324/213": [
+      -124.125,
+      -110.60000000000036
+    ],
+    "324/214": [
+      -100.47500000000036
+    ],
+    "324/222": [],
+    "324/223": [
+      -356.6750000000002,
+      -306.22500000000036,
+      -268.02499999999964,
+      -102.97500000000036
+    ],
+    "325/213": [
+      -357.52499999999964,
+      -252.89999999999964
+    ],
+    "325/214": [
+      -171.14999999999964
+    ],
+    "325/222": [
+      -428.52499999999964,
+      -386.47500000000036,
+      -204.30000000000018
+    ],
+    "325/223": [
+      -161.97500000000036,
+      -106.39999999999964,
+      -77.39999999999964
+    ],
+    "326/213": [],
+    "326/214": [
+      -97.14999999999964,
+      -3.824999999999818,
+      9.324999999999818
+    ],
+    "326/222": [
+      -324.9250000000002,
+      -154.85000000000036,
+      10.850000000000364
+    ],
+    "326/223": [
+      -466.52499999999964,
+      -417.875
+    ],
+    "327/213": [
+      -477.25,
+      -413.47500000000036
+    ],
+    "327/214": [
+      -490.77499999999964,
+      -393.89999999999964
+    ],
+    "327/222": [
+      -281.97500000000036,
+      -54.100000000000364
+    ],
+    "327/223": [
+      -232.85000000000036,
+      -45.850000000000364,
+      26.675000000000182
+    ],
+    "328/213": [
+      -216.22500000000036
+    ],
+    "328/214": [
+      22.574999999999818
+    ],
+    "328/222": [
+      -270.10000000000036
+    ],
+    "328/223": [
+      -138.25,
+      -13.149999999999636
+    ],
+    "stress/4": [
+      -4.0
+    ],
+    "stress/10": [
+      -10.0
+    ],
+    "stress/20": [
+      -20.0
+    ],
+    "stress/50": [
+      -50.0
+    ],
+    "none": []
+  },
+  "hold_mV": -70,
+  "temperature_C": 32,
+  "steps": {
+    "0.025": {
+      "gl_gr_ampa": {
+        "trials": {
+          "318/213": {
+            "merged_charge_fC": -408.095249053401,
+            "split_charge_fC": -425.55191261701424,
+            "merged_peak_pA": -30.769675269397656,
+            "split_peak_pA": -33.048566904018664,
+            "charge_change_pct": 4.277595390807631,
+            "peak_change_pct": 7.406290819349359
+          },
+          "318/214": {
+            "merged_charge_fC": -426.50124967597185,
+            "split_charge_fC": -423.76969873214625,
+            "merged_peak_pA": -32.94849764321719,
+            "split_peak_pA": -32.99242436225205,
+            "charge_change_pct": -0.6404555545618917,
+            "peak_change_pct": 0.1333193382913045
+          },
+          "318/222": {
+            "merged_charge_fC": -499.37230524779255,
+            "split_charge_fC": -714.8245356843886,
+            "merged_peak_pA": -41.23519201241038,
+            "split_peak_pA": -60.442515873106956,
+            "charge_change_pct": 43.144609377103315,
+            "peak_change_pct": 46.57993069346163
+          },
+          "318/223": {
+            "merged_charge_fC": -425.00445642630325,
+            "split_charge_fC": -423.4569385581843,
+            "merged_peak_pA": -33.02109849550425,
+            "split_peak_pA": -32.983838560341525,
+            "charge_change_pct": -0.3641180332863869,
+            "peak_change_pct": -0.11283675244115887
+          },
+          "319/213": {
+            "merged_charge_fC": -384.99605361836143,
+            "split_charge_fC": -430.49782091668044,
+            "merged_peak_pA": -28.01909187148529,
+            "split_peak_pA": -33.217148696712094,
+            "charge_change_pct": 11.818762003057826,
+            "peak_change_pct": 18.551839042709318
+          },
+          "319/214": {
+            "merged_charge_fC": -441.5459773703934,
+            "split_charge_fC": -537.6890068639125,
+            "merged_peak_pA": -35.0527893933141,
+            "split_peak_pA": -48.18042832296448,
+            "charge_change_pct": 21.7741830796635,
+            "peak_change_pct": 37.45105355910512
+          },
+          "319/222": {
+            "merged_charge_fC": -425.2800583686151,
+            "split_charge_fC": -423.4968473584316,
+            "merged_peak_pA": -33.002719284130805,
+            "split_peak_pA": -32.98494979995338,
+            "charge_change_pct": -0.4193027571111396,
+            "peak_change_pct": -0.053842484991750705
+          },
+          "319/223": {
+            "merged_charge_fC": -426.74275015727454,
+            "split_charge_fC": -423.6911663519599,
+            "merged_peak_pA": -33.00880451560474,
+            "split_peak_pA": -32.990192656830644,
+            "charge_change_pct": -0.7150874394913576,
+            "peak_change_pct": -0.05638452845299069
+          },
+          "321/213": {
+            "merged_charge_fC": -419.7416355962582,
+            "split_charge_fC": -504.0368539418698,
+            "merged_peak_pA": -38.829111060114634,
+            "split_peak_pA": -48.42846224845149,
+            "charge_change_pct": 20.08264398785866,
+            "peak_change_pct": 24.722047263650417
+          },
+          "321/214": {
+            "merged_charge_fC": -423.9022950476749,
+            "split_charge_fC": -425.6314817767327,
+            "merged_peak_pA": -32.224411668070566,
+            "split_peak_pA": -33.044674983736094,
+            "charge_change_pct": 0.40792105852205385,
+            "peak_change_pct": 2.5454718122232878
+          },
+          "321/222": {
+            "merged_charge_fC": -425.23286281334833,
+            "split_charge_fC": -423.479286744213,
+            "merged_peak_pA": -33.01594006164005,
+            "split_peak_pA": -32.98445613451961,
+            "charge_change_pct": -0.41238018565489254,
+            "peak_change_pct": -0.09535977791836903
+          },
+          "321/223": {
+            "merged_charge_fC": -383.9833187014716,
+            "split_charge_fC": -430.15742598599974,
+            "merged_peak_pA": -27.95798689257442,
+            "split_peak_pA": -33.20710219211544,
+            "charge_change_pct": 12.025029483227701,
+            "peak_change_pct": 18.775011661999088
+          },
+          "322/213": {
+            "merged_charge_fC": -395.01515112902774,
+            "split_charge_fC": -430.5697624521131,
+            "merged_peak_pA": -29.04531538527358,
+            "split_peak_pA": -33.27022242056149,
+            "charge_change_pct": 9.000822176431367,
+            "peak_change_pct": 14.545915509080686
+          },
+          "322/214": {
+            "merged_charge_fC": -468.52286641561324,
+            "split_charge_fC": -517.8378550978132,
+            "merged_peak_pA": -32.62862477411002,
+            "split_peak_pA": -36.655216316743946,
+            "charge_change_pct": 10.525631130766211,
+            "peak_change_pct": 12.340671942229452
+          },
+          "322/222": {
+            "merged_charge_fC": -496.7070854798501,
+            "split_charge_fC": -610.4911986859502,
+            "merged_peak_pA": -33.02106213608227,
+            "split_peak_pA": -46.883536558846345,
+            "charge_change_pct": 22.907688763122348,
+            "peak_change_pct": 41.98070421125697
+          },
+          "322/223": {
+            "merged_charge_fC": -424.707250239684,
+            "split_charge_fC": -424.4267073991573,
+            "merged_peak_pA": -32.55888221831253,
+            "split_peak_pA": -33.01099328458039,
+            "charge_change_pct": -0.0660555807249219,
+            "peak_change_pct": 1.3885951711621214
+          },
+          "323/213": {
+            "merged_charge_fC": -423.41620255656346,
+            "split_charge_fC": -423.41620255656346,
+            "merged_peak_pA": -32.98275716174078,
+            "split_peak_pA": -32.98275716174078,
+            "charge_change_pct": 0.0,
+            "peak_change_pct": 0.0
+          },
+          "323/214": {
+            "merged_charge_fC": -416.9582507823705,
+            "split_charge_fC": -425.9289615643351,
+            "merged_peak_pA": -31.527249436020323,
+            "split_peak_pA": -33.055794269540925,
+            "charge_change_pct": 2.1514649884328163,
+            "peak_change_pct": 4.848329178295585
+          },
+          "323/222": {
+            "merged_charge_fC": -425.2452743146444,
+            "split_charge_fC": -423.51222231824886,
+            "merged_peak_pA": -32.98554073744964,
+            "split_peak_pA": -32.98538732289572,
+            "charge_change_pct": -0.4075417414546534,
+            "peak_change_pct": -0.0004650963740249203
+          },
+          "323/223": {
+            "merged_charge_fC": -425.2560694548918,
+            "split_charge_fC": -423.4840801459559,
+            "merged_peak_pA": -33.01307723960737,
+            "split_peak_pA": -32.98459020655553,
+            "charge_change_pct": -0.4166875998283359,
+            "peak_change_pct": -0.08629014752269404
+          },
+          "324/213": {
+            "merged_charge_fC": -407.33705248596584,
+            "split_charge_fC": -425.4519098579912,
+            "merged_peak_pA": -30.714718355738345,
+            "split_peak_pA": -33.045222581313666,
+            "charge_change_pct": 4.447142056307163,
+            "peak_change_pct": 7.587581297615653
+          },
+          "324/214": {
+            "merged_charge_fC": -414.1797921059599,
+            "split_charge_fC": -424.1462075099533,
+            "merged_peak_pA": -31.663160380026664,
+            "split_peak_pA": -33.005976493692216,
+            "charge_change_pct": 2.4063017061546343,
+            "peak_change_pct": 4.2409415154673225
+          },
+          "324/222": {
+            "merged_charge_fC": -423.41620255656346,
+            "split_charge_fC": -423.41620255656346,
+            "merged_peak_pA": -32.98275716174078,
+            "split_peak_pA": -32.98275716174078,
+            "charge_change_pct": 0.0,
+            "peak_change_pct": 0.0
+          },
+          "324/223": {
+            "merged_charge_fC": -415.0482528570425,
+            "split_charge_fC": -426.4581331504802,
+            "merged_peak_pA": -31.26535365453745,
+            "split_peak_pA": -33.071610609121784,
+            "charge_change_pct": 2.74904910812086,
+            "peak_change_pct": 5.777183826360455
+          },
+          "325/213": {
+            "merged_charge_fC": -426.1659854564589,
+            "split_charge_fC": -423.8444350713164,
+            "merged_peak_pA": -32.88497984302723,
+            "split_peak_pA": -32.994568269435725,
+            "charge_change_pct": -0.5447526232427724,
+            "peak_change_pct": 0.33324766179454457
+          },
+          "325/214": {
+            "merged_charge_fC": -422.1214847089021,
+            "split_charge_fC": -423.7103334571914,
+            "merged_peak_pA": -32.568180423261985,
+            "split_peak_pA": -32.991354816841195,
+            "charge_change_pct": 0.3763960863979676,
+            "peak_change_pct": 1.299349205511513
+          },
+          "325/222": {
+            "merged_charge_fC": -425.9565602585524,
+            "split_charge_fC": -424.3056155176035,
+            "merged_peak_pA": -32.709001707488056,
+            "split_peak_pA": -33.00736338801692,
+            "charge_change_pct": -0.3875852363787402,
+            "peak_change_pct": 0.9121699377959258
+          },
+          "325/223": {
+            "merged_charge_fC": -392.9732890476666,
+            "split_charge_fC": -428.69258397761155,
+            "merged_peak_pA": -28.925251348760586,
+            "split_peak_pA": -33.147772698761116,
+            "charge_change_pct": 9.089496901050765,
+            "peak_change_pct": 14.598045490040178
+          },
+          "326/213": {
+            "merged_charge_fC": -423.41620255656346,
+            "split_charge_fC": -423.41620255656346,
+            "merged_peak_pA": -32.98275716174078,
+            "split_peak_pA": -32.98275716174078,
+            "charge_change_pct": 0.0,
+            "peak_change_pct": 0.0
+          },
+          "326/214": {
+            "merged_charge_fC": -424.83467957855396,
+            "split_charge_fC": -577.3397959752983,
+            "merged_peak_pA": -31.878416648646176,
+            "split_peak_pA": -45.818907596037384,
+            "charge_change_pct": 35.89752054800073,
+            "peak_change_pct": 43.730186166517896
+          },
+          "326/222": {
+            "merged_charge_fC": -450.20770781197336,
+            "split_charge_fC": -532.8684301186894,
+            "merged_peak_pA": -32.36280773998016,
+            "split_peak_pA": -46.32922440541328,
+            "charge_change_pct": 18.360574657517592,
+            "peak_change_pct": 43.15576317619492
+          },
+          "326/223": {
+            "merged_charge_fC": -426.6566090618486,
+            "split_charge_fC": -423.6194279876173,
+            "merged_peak_pA": -33.0402457561824,
+            "split_peak_pA": -32.98819020201307,
+            "charge_change_pct": -0.7118560945087782,
+            "peak_change_pct": -0.15755195815875256
+          },
+          "327/213": {
+            "merged_charge_fC": -426.64497556064237,
+            "split_charge_fC": -423.617652339813,
+            "merged_peak_pA": -33.04021878006678,
+            "split_peak_pA": -32.98814170303523,
+            "charge_change_pct": -0.709564953120867,
+            "peak_change_pct": -0.15761722819754853
+          },
+          "327/214": {
+            "merged_charge_fC": -426.6450560360736,
+            "split_charge_fC": -423.62290979816134,
+            "merged_peak_pA": -33.037106052141795,
+            "split_peak_pA": -32.98828919161177,
+            "charge_change_pct": -0.7083514024493254,
+            "peak_change_pct": -0.1477637310392077
+          },
+          "327/222": {
+            "merged_charge_fC": -402.8457181548389,
+            "split_charge_fC": -426.3205499091467,
+            "merged_peak_pA": -30.186897760103786,
+            "split_peak_pA": -33.083486443524265,
+            "charge_change_pct": 5.827251152582669,
+            "peak_change_pct": 9.595516261524327
+          },
+          "327/223": {
+            "merged_charge_fC": -439.480852407283,
+            "split_charge_fC": -522.4171136031126,
+            "merged_peak_pA": -29.759178173773023,
+            "split_peak_pA": -36.138749297422805,
+            "charge_change_pct": 18.871416295281396,
+            "peak_change_pct": 21.437322920671733
+          },
+          "328/213": {
+            "merged_charge_fC": -424.05414005450297,
+            "split_charge_fC": -423.60965735549354,
+            "merged_peak_pA": -32.8040628982098,
+            "split_peak_pA": -32.98825418712792,
+            "charge_change_pct": -0.10481744122395886,
+            "peak_change_pct": 0.5614892566498941
+          },
+          "328/214": {
+            "merged_charge_fC": -464.20903238194506,
+            "split_charge_fC": -522.6661236179624,
+            "merged_peak_pA": -32.98275716174078,
+            "split_peak_pA": -43.75371510927834,
+            "charge_change_pct": 12.592837958378954,
+            "peak_change_pct": 32.656329774733386
+          },
+          "328/222": {
+            "merged_charge_fC": -424.9941344146849,
+            "split_charge_fC": -423.54481572737825,
+            "merged_peak_pA": -32.9357892367513,
+            "split_peak_pA": -32.98632936914224,
+            "charge_change_pct": -0.3410208682768534,
+            "peak_change_pct": 0.15345049735302485
+          },
+          "328/223": {
+            "merged_charge_fC": -385.69758648321766,
+            "split_charge_fC": -439.5314976810407,
+            "merged_peak_pA": -27.622154464266206,
+            "split_peak_pA": -34.18471335252425,
+            "charge_change_pct": 13.957544222321827,
+            "peak_change_pct": 23.7583165235999
+          },
+          "stress/4": {
+            "merged_charge_fC": -408.5643791458201,
+            "split_charge_fC": -465.38838431804373,
+            "merged_peak_pA": -32.98275718400315,
+            "split_peak_pA": -40.77164162806529,
+            "charge_change_pct": 13.908213263971936,
+            "peak_change_pct": 23.615019207186847
+          },
+          "stress/10": {
+            "merged_charge_fC": -392.29402325126995,
+            "split_charge_fC": -440.3782537425612,
+            "merged_peak_pA": -28.326622664680492,
+            "split_peak_pA": -34.74828979163902,
+            "charge_change_pct": 12.257191708600823,
+            "peak_change_pct": 22.670076849526733
+          },
+          "stress/20": {
+            "merged_charge_fC": -392.0704432342002,
+            "split_charge_fC": -430.9094778389874,
+            "merged_peak_pA": -28.832763145159216,
+            "split_peak_pA": -33.408800730063184,
+            "charge_change_pct": 9.90613683714665,
+            "peak_change_pct": 15.870964436761748
+          },
+          "stress/50": {
+            "merged_charge_fC": -401.5753361862003,
+            "split_charge_fC": -425.5774355677867,
+            "merged_peak_pA": -30.204028218620685,
+            "split_peak_pA": -33.06349513285263,
+            "charge_change_pct": 5.976985441769567,
+            "peak_change_pct": 9.467170714895223
+          },
+          "none": {
+            "merged_charge_fC": -423.41620255656346,
+            "split_charge_fC": -423.41620255656346,
+            "merged_peak_pA": -32.98275716174078,
+            "split_peak_pA": -32.98275716174078,
+            "charge_change_pct": 0.0,
+            "peak_change_pct": 0.0
+          }
+        },
+        "stimulated_MF_charge_change_pct": {
+          "mean": 6.893557615494828,
+          "SD": 10.42943068110763,
+          "n": 40
+        },
+        "range_pct": [
+          -0.7150874394913576,
+          43.144609377103315
+        ],
+        "hold_error_mV": 1.5169108706913903e-06
+      },
+      "gl_gr_nmda": {
+        "trials": {
+          "318/213": {
+            "merged_charge_fC": -21.608335428509356,
+            "split_charge_fC": -25.781670619038007,
+            "merged_peak_pA": -0.6781428472180037,
+            "split_peak_pA": -0.8333486722696666,
+            "charge_change_pct": 19.31354316641385,
+            "peak_change_pct": 22.886892590311227
+          },
+          "318/214": {
+            "merged_charge_fC": -23.508967118168382,
+            "split_charge_fC": -24.289652663353664,
+            "merged_peak_pA": -0.7609992577514735,
+            "split_peak_pA": -0.7925679904518564,
+            "charge_change_pct": 3.3207990009137545,
+            "peak_change_pct": 4.148326345765319
+          },
+          "318/222": {
+            "merged_charge_fC": -24.605891080852405,
+            "split_charge_fC": -41.71028531040506,
+            "merged_peak_pA": -0.7553585711333265,
+            "split_peak_pA": -1.347029944171111,
+            "charge_change_pct": 69.51341113129939,
+            "peak_change_pct": 78.32986817771214
+          },
+          "318/223": {
+            "merged_charge_fC": -23.94191539198505,
+            "split_charge_fC": -23.972019125987984,
+            "merged_peak_pA": -0.781583139229205,
+            "split_peak_pA": -0.7842227127948916,
+            "charge_change_pct": 0.12573653156009446,
+            "peak_change_pct": 0.33772140584940047
+          },
+          "319/213": {
+            "merged_charge_fC": -20.468013335873742,
+            "split_charge_fC": -28.326968694699538,
+            "merged_peak_pA": -0.6179577448859191,
+            "split_peak_pA": -0.904408184482839,
+            "charge_change_pct": 38.396278279981445,
+            "peak_change_pct": 46.35437325084442
+          },
+          "319/214": {
+            "merged_charge_fC": -22.456453076667195,
+            "split_charge_fC": -36.03245055895569,
+            "merged_peak_pA": -0.7059673506537194,
+            "split_peak_pA": -1.2397913104576432,
+            "charge_change_pct": 60.45477189091044,
+            "peak_change_pct": 75.61595579591713
+          },
+          "319/222": {
+            "merged_charge_fC": -23.817810522629955,
+            "split_charge_fC": -24.02920239747968,
+            "merged_peak_pA": -0.7760231883042045,
+            "split_peak_pA": -0.7857401589851287,
+            "charge_change_pct": 0.8875369742692207,
+            "peak_change_pct": 1.2521495268921212
+          },
+          "319/223": {
+            "merged_charge_fC": -23.67324544578653,
+            "split_charge_fC": -24.202765844862117,
+            "merged_peak_pA": -0.7679915541261781,
+            "split_peak_pA": -0.7902582783153023,
+            "charge_change_pct": 2.2367883621543516,
+            "peak_change_pct": 2.8993449302263885
+          },
+          "321/213": {
+            "merged_charge_fC": -24.413731618440405,
+            "split_charge_fC": -36.60158303540532,
+            "merged_peak_pA": -0.7361102031711022,
+            "split_peak_pA": -1.2209522036282872,
+            "charge_change_pct": 49.922115993767505,
+            "peak_change_pct": 65.86540960423119
+          },
+          "321/214": {
+            "merged_charge_fC": -22.09451404544082,
+            "split_charge_fC": -25.60819135977601,
+            "merged_peak_pA": -0.6976118441577237,
+            "split_peak_pA": -0.8271660187724079,
+            "charge_change_pct": 15.902940010849576,
+            "peak_change_pct": 18.57109733724549
+          },
+          "321/222": {
+            "merged_charge_fC": -23.8774524944725,
+            "split_charge_fC": -24.00335548501142,
+            "merged_peak_pA": -0.7786278648847385,
+            "split_peak_pA": -0.7850525438226588,
+            "charge_change_pct": 0.5272882045019855,
+            "peak_change_pct": 0.8251283093845263
+          },
+          "321/223": {
+            "merged_charge_fC": -20.84452500123043,
+            "split_charge_fC": -28.23089735754007,
+            "merged_peak_pA": -0.6320229226732998,
+            "split_peak_pA": -0.9022196157649762,
+            "charge_change_pct": 35.435551330018946,
+            "peak_change_pct": 42.75109072766088
+          },
+          "322/213": {
+            "merged_charge_fC": -22.978097011542417,
+            "split_charge_fC": -29.129370999429348,
+            "merged_peak_pA": -0.6971190453401447,
+            "split_peak_pA": -0.9367410311122524,
+            "charge_change_pct": 26.770162841583467,
+            "peak_change_pct": 34.37318021560998
+          },
+          "322/214": {
+            "merged_charge_fC": -23.628282640133015,
+            "split_charge_fC": -27.826654455454253,
+            "merged_peak_pA": -0.7355150631121188,
+            "split_peak_pA": -0.9824427582003757,
+            "charge_change_pct": 17.76841710954582,
+            "peak_change_pct": 33.5720785980173
+          },
+          "322/222": {
+            "merged_charge_fC": -25.13157820167963,
+            "split_charge_fC": -34.02099026785432,
+            "merged_peak_pA": -0.7856989163055071,
+            "split_peak_pA": -1.1840842005384429,
+            "charge_change_pct": 35.37148361649882,
+            "peak_change_pct": 50.70457346514012
+          },
+          "322/223": {
+            "merged_charge_fC": -22.851597234976754,
+            "split_charge_fC": -24.83635676475717,
+            "merged_peak_pA": -0.7314776186408202,
+            "split_peak_pA": -0.8070085425597823,
+            "charge_change_pct": 8.68543021028978,
+            "peak_change_pct": 10.325801090033115
+          },
+          "323/213": {
+            "merged_charge_fC": -23.92987868154981,
+            "split_charge_fC": -23.92987868154981,
+            "merged_peak_pA": -0.783127163665521,
+            "split_peak_pA": -0.783127163665521,
+            "charge_change_pct": 0.0,
+            "peak_change_pct": 0.0
+          },
+          "323/214": {
+            "merged_charge_fC": -21.946278313229268,
+            "split_charge_fC": -25.846736712069514,
+            "merged_peak_pA": -0.690115084849625,
+            "split_peak_pA": -0.8341235293623961,
+            "charge_change_pct": 17.772755558690978,
+            "peak_change_pct": 20.867308608990953
+          },
+          "323/222": {
+            "merged_charge_fC": -23.763688371406516,
+            "split_charge_fC": -24.051999345033853,
+            "merged_peak_pA": -0.7736985708302287,
+            "split_peak_pA": -0.7863483406408732,
+            "charge_change_pct": 1.2132416867334683,
+            "peak_change_pct": 1.6349739145918862
+          },
+          "323/223": {
+            "merged_charge_fC": -23.861611906910937,
+            "split_charge_fC": -24.010357805079302,
+            "merged_peak_pA": -0.7779294901262479,
+            "split_peak_pA": -0.7852386000754251,
+            "charge_change_pct": 0.6233690278286907,
+            "peak_change_pct": 0.9395594384770112
+          },
+          "324/213": {
+            "merged_charge_fC": -21.718763134682856,
+            "split_charge_fC": -25.71002706870472,
+            "merged_peak_pA": -0.6827283611874424,
+            "split_peak_pA": -0.8313668512933499,
+            "charge_change_pct": 18.377031460176397,
+            "peak_change_pct": 21.77124879467236
+          },
+          "324/214": {
+            "merged_charge_fC": -22.684595226239605,
+            "split_charge_fC": -24.770740845975123,
+            "merged_peak_pA": -0.7257688122721521,
+            "split_peak_pA": -0.8062323772653396,
+            "charge_change_pct": 9.196309649477197,
+            "peak_change_pct": 11.086666116346544
+          },
+          "324/222": {
+            "merged_charge_fC": -23.92987868154981,
+            "split_charge_fC": -23.92987868154981,
+            "merged_peak_pA": -0.783127163665521,
+            "split_peak_pA": -0.783127163665521,
+            "charge_change_pct": 0.0,
+            "peak_change_pct": 0.0
+          },
+          "324/223": {
+            "merged_charge_fC": -21.633161103590158,
+            "split_charge_fC": -26.152019905116187,
+            "merged_peak_pA": -0.6765054864911145,
+            "split_peak_pA": -0.8422668160560572,
+            "charge_change_pct": 20.88857370352637,
+            "peak_change_pct": 24.502584661169614
+          },
+          "325/213": {
+            "merged_charge_fC": -23.36274905370654,
+            "split_charge_fC": -24.3691883530287,
+            "merged_peak_pA": -0.7547994959324383,
+            "split_peak_pA": -0.7946864400508177,
+            "charge_change_pct": 4.307880451091384,
+            "peak_change_pct": 5.284442336451911
+          },
+          "325/214": {
+            "merged_charge_fC": -23.202354666648297,
+            "split_charge_fC": -24.316273872842803,
+            "merged_peak_pA": -0.7497964805689916,
+            "split_peak_pA": -0.7934923620514267,
+            "charge_change_pct": 4.8008886261689865,
+            "peak_change_pct": 5.82769893095203
+          },
+          "325/222": {
+            "merged_charge_fC": -23.008247232025468,
+            "split_charge_fC": -24.730178729448916,
+            "merged_peak_pA": -0.7381545998975254,
+            "split_peak_pA": -0.8041458610760659,
+            "charge_change_pct": 7.483975115786601,
+            "peak_change_pct": 8.940032506429096
+          },
+          "325/223": {
+            "merged_charge_fC": -20.527123888117785,
+            "split_charge_fC": -27.422521010961358,
+            "merged_peak_pA": -0.6271305876900044,
+            "split_peak_pA": -0.8778363711058277,
+            "charge_change_pct": 33.591637875947164,
+            "peak_change_pct": 39.97664734218787
+          },
+          "326/213": {
+            "merged_charge_fC": -23.92987868154981,
+            "split_charge_fC": -23.92987868154981,
+            "merged_peak_pA": -0.783127163665521,
+            "split_peak_pA": -0.783127163665521,
+            "charge_change_pct": 0.0,
+            "peak_change_pct": 0.0
+          },
+          "326/214": {
+            "merged_charge_fC": -25.167077835000512,
+            "split_charge_fC": -41.627941452524446,
+            "merged_peak_pA": -0.7502446016947002,
+            "split_peak_pA": -1.3490169495585356,
+            "charge_change_pct": 65.40633650614527,
+            "peak_change_pct": 79.81028407419264
+          },
+          "326/222": {
+            "merged_charge_fC": -23.282118607681,
+            "split_charge_fC": -33.80691781387758,
+            "merged_peak_pA": -0.7513214594620877,
+            "split_peak_pA": -1.2069778671706128,
+            "charge_change_pct": 45.205504634463736,
+            "peak_change_pct": 60.6473303763684
+          },
+          "326/223": {
+            "merged_charge_fC": -23.818732333367592,
+            "split_charge_fC": -24.12305223929393,
+            "merged_peak_pA": -0.7742985981662616,
+            "split_peak_pA": -0.7881494589250898,
+            "charge_change_pct": 1.2776494637374736,
+            "peak_change_pct": 1.788826790030451
+          },
+          "327/213": {
+            "merged_charge_fC": -23.821138181131136,
+            "split_charge_fC": -24.121288361924446,
+            "merged_peak_pA": -0.7744110251720216,
+            "split_peak_pA": -0.7881032047365113,
+            "charge_change_pct": 1.2600161189235681,
+            "peak_change_pct": 1.7680765277648502
+          },
+          "327/214": {
+            "merged_charge_fC": -23.80830425741158,
+            "split_charge_fC": -24.12761547414757,
+            "merged_peak_pA": -0.7738617403016829,
+            "split_peak_pA": -0.7882710384240518,
+            "charge_change_pct": 1.3411758069102664,
+            "peak_change_pct": 1.86199903315436
+          },
+          "327/222": {
+            "merged_charge_fC": -22.276952077586955,
+            "split_charge_fC": -26.428754634882406,
+            "merged_peak_pA": -0.6952541311952374,
+            "split_peak_pA": -0.8539594490727596,
+            "charge_change_pct": 18.637210974083906,
+            "peak_change_pct": 22.82695071580314
+          },
+          "327/223": {
+            "merged_charge_fC": -22.935250669664573,
+            "split_charge_fC": -31.104349577679166,
+            "merged_peak_pA": -0.6893303601684114,
+            "split_peak_pA": -1.0286462134198344,
+            "charge_change_pct": 35.618092976936566,
+            "peak_change_pct": 49.2239821220879
+          },
+          "328/213": {
+            "merged_charge_fC": -23.448401583632617,
+            "split_charge_fC": -24.189639715440848,
+            "merged_peak_pA": -0.7603263338352659,
+            "split_peak_pA": -0.7900477320402332,
+            "charge_change_pct": 3.16114567197463,
+            "peak_change_pct": 3.9090318041524963
+          },
+          "328/214": {
+            "merged_charge_fC": -24.702403252152262,
+            "split_charge_fC": -29.88317135189325,
+            "merged_peak_pA": -0.783127163665521,
+            "split_peak_pA": -1.073957664049352,
+            "charge_change_pct": 20.972729037162008,
+            "peak_change_pct": 37.137072224970936
+          },
+          "328/222": {
+            "merged_charge_fC": -23.65049134211612,
+            "split_charge_fC": -24.099698318689008,
+            "merged_peak_pA": -0.7688856977482902,
+            "split_peak_pA": -0.7876252255095125,
+            "charge_change_pct": 1.899355789589685,
+            "peak_change_pct": 2.437231933966477
+          },
+          "328/223": {
+            "merged_charge_fC": -24.096136243476515,
+            "split_charge_fC": -32.7421192114443,
+            "merged_peak_pA": -0.7099476542563911,
+            "split_peak_pA": -1.0566430111228553,
+            "charge_change_pct": 35.881200540225564,
+            "peak_change_pct": 48.83393230302278
+          },
+          "stress/4": {
+            "merged_charge_fC": -26.365449053335386,
+            "split_charge_fC": -35.06087877642167,
+            "merged_peak_pA": -0.7925192479414206,
+            "split_peak_pA": -1.1720276044255602,
+            "charge_change_pct": 32.98039682728735,
+            "peak_change_pct": 47.8863267321163
+          },
+          "stress/10": {
+            "merged_charge_fC": -25.808103189933878,
+            "split_charge_fC": -33.16689398252993,
+            "merged_peak_pA": -0.7668084301827522,
+            "split_peak_pA": -1.0842541676315243,
+            "charge_change_pct": 28.513489497617385,
+            "peak_change_pct": 41.398310836660436
+          },
+          "stress/20": {
+            "merged_charge_fC": -24.394521118057437,
+            "split_charge_fC": -30.031598364311357,
+            "merged_peak_pA": -0.736937816476385,
+            "split_peak_pA": -0.973973003633504,
+            "charge_change_pct": 23.107964362051824,
+            "peak_change_pct": 32.164883095630195
+          },
+          "stress/50": {
+            "merged_charge_fC": -22.68032035297837,
+            "split_charge_fC": -26.096190626714954,
+            "merged_peak_pA": -0.7114708887868616,
+            "split_peak_pA": -0.8461506758316606,
+            "charge_change_pct": 15.060943675286387,
+            "peak_change_pct": 18.929767776506388
+          },
+          "none": {
+            "merged_charge_fC": -23.92987868154981,
+            "split_charge_fC": -23.92987868154981,
+            "merged_peak_pA": -0.783127163665521,
+            "split_peak_pA": -0.783127163665521,
+            "charge_change_pct": 0.0,
+            "peak_change_pct": 0.0
+          }
+        },
+        "stimulated_MF_charge_change_pct": {
+          "mean": 18.338708383253458,
+          "SD": 19.586042304337003,
+          "n": 40
+        },
+        "range_pct": [
+          0.0,
+          69.51341113129939
+        ],
+        "hold_error_mV": 3.808574433605827e-08
+      },
+      "gl_go_ampa": {
+        "trials": {
+          "318/213": {
+            "merged_charge_fC": -347.185630798301,
+            "split_charge_fC": -361.27135341100404,
+            "merged_peak_pA": -26.233560735067226,
+            "split_peak_pA": -28.105644892562292,
+            "charge_change_pct": 4.057115664699329,
+            "peak_change_pct": 7.136218283142148
+          },
+          "318/214": {
+            "merged_charge_fC": -362.19813511116763,
+            "split_charge_fC": -359.8095245312406,
+            "merged_peak_pA": -28.02799481861359,
+            "split_peak_pA": -28.059572641828485,
+            "charge_change_pct": -0.6594762226464712,
+            "peak_change_pct": 0.11266529560625127
+          },
+          "318/222": {
+            "merged_charge_fC": -425.36676360335207,
+            "split_charge_fC": -604.3344704659849,
+            "merged_peak_pA": -35.192567783808656,
+            "split_peak_pA": -51.17652089466211,
+            "charge_change_pct": 42.07374016403347,
+            "peak_change_pct": 45.418547487197934
+          },
+          "318/223": {
+            "merged_charge_fC": -360.87331728442564,
+            "split_charge_fC": -359.5536733246746,
+            "merged_peak_pA": -28.084665733420092,
+            "split_peak_pA": -28.052548817970706,
+            "charge_change_pct": -0.3656806686848868,
+            "peak_change_pct": -0.11435747804242613
+          },
+          "319/213": {
+            "merged_charge_fC": -328.296834503159,
+            "split_charge_fC": -365.3444827230833,
+            "merged_peak_pA": -23.962002742617397,
+            "split_peak_pA": -28.24463976628857,
+            "charge_change_pct": 11.284802144373952,
+            "peak_change_pct": 17.87261720012381
+          },
+          "319/214": {
+            "merged_charge_fC": -376.9938643624326,
+            "split_charge_fC": -454.9179191789797,
+            "merged_peak_pA": -29.92568622722529,
+            "split_peak_pA": -40.78879759161454,
+            "charge_change_pct": 20.66984696112528,
+            "peak_change_pct": 36.30029160202311
+          },
+          "319/222": {
+            "merged_charge_fC": -361.1191726891748,
+            "split_charge_fC": -359.5863142646623,
+            "merged_peak_pA": -28.070155858373653,
+            "split_peak_pA": -28.053457702893056,
+            "charge_change_pct": -0.42447439527999453,
+            "peak_change_pct": -0.05948722039467169
+          },
+          "319/223": {
+            "merged_charge_fC": -362.3803272258404,
+            "split_charge_fC": -359.7452644531236,
+            "merged_peak_pA": -28.077110584691052,
+            "split_peak_pA": -28.057746392896046,
+            "charge_change_pct": -0.7271539249630976,
+            "peak_change_pct": -0.0689678937460303
+          },
+          "321/213": {
+            "merged_charge_fC": -358.44483124182943,
+            "split_charge_fC": -426.5756199243273,
+            "merged_peak_pA": -33.16219475763281,
+            "split_peak_pA": -40.72457784118532,
+            "charge_change_pct": 19.00732909063281,
+            "peak_change_pct": 22.804229752652017
+          },
+          "321/214": {
+            "merged_charge_fC": -360.25458611399245,
+            "split_charge_fC": -361.3362435260779,
+            "merged_peak_pA": -27.43658869562887,
+            "split_peak_pA": -28.102428189328947,
+            "charge_change_pct": 0.3002480617257719,
+            "peak_change_pct": 2.4268304674704533
+          },
+          "321/222": {
+            "merged_charge_fC": -361.0727483518786,
+            "split_charge_fC": -359.5719510646972,
+            "merged_peak_pA": -28.08079612811821,
+            "split_peak_pA": -28.053053914423305,
+            "charge_change_pct": -0.4156495592735343,
+            "peak_change_pct": -0.09879425628934735
+          },
+          "321/223": {
+            "merged_charge_fC": -327.429860264692,
+            "split_charge_fC": -365.0681020454298,
+            "merged_peak_pA": -23.90916980893382,
+            "split_peak_pA": -28.23649193687105,
+            "charge_change_pct": 11.495054773047064,
+            "peak_change_pct": 18.099006207736657
+          },
+          "322/213": {
+            "merged_charge_fC": -336.6334226904508,
+            "split_charge_fC": -365.40013291741883,
+            "merged_peak_pA": -24.818012286973534,
+            "split_peak_pA": -28.288140906158265,
+            "charge_change_pct": 8.545411206367426,
+            "peak_change_pct": 13.98229873955752
+          },
+          "322/214": {
+            "merged_charge_fC": -398.2680781234197,
+            "split_charge_fC": -438.32658507857553,
+            "merged_peak_pA": -27.7674667054339,
+            "split_peak_pA": -30.91120910613627,
+            "charge_change_pct": 10.058176679362706,
+            "peak_change_pct": 11.321675232574101
+          },
+          "322/222": {
+            "merged_charge_fC": -422.86807205347714,
+            "split_charge_fC": -516.086668302016,
+            "merged_peak_pA": -28.084628052164287,
+            "split_peak_pA": -39.63548670538179,
+            "charge_change_pct": 22.04436854167371,
+            "peak_change_pct": 41.12875780930043
+          },
+          "322/223": {
+            "merged_charge_fC": -360.8190456866955,
+            "split_charge_fC": -360.3474878791632,
+            "merged_peak_pA": -27.71027349928768,
+            "split_peak_pA": -28.0747793985827,
+            "charge_change_pct": -0.1306909413927526,
+            "peak_change_pct": 1.315417905580718
+          },
+          "323/213": {
+            "merged_charge_fC": -359.5203596485092,
+            "split_charge_fC": -359.5203596485092,
+            "merged_peak_pA": -28.051664453612016,
+            "split_peak_pA": -28.051664453612016,
+            "charge_change_pct": 0.0,
+            "peak_change_pct": 0.0
+          },
+          "323/214": {
+            "merged_charge_fC": -354.5659229765338,
+            "split_charge_fC": -361.5807305123048,
+            "merged_peak_pA": -26.863528861452583,
+            "split_peak_pA": -28.111570836141134,
+            "charge_change_pct": 1.9784212416361635,
+            "peak_change_pct": 4.645860121822687
+          },
+          "323/222": {
+            "merged_charge_fC": -361.09647220329566,
+            "split_charge_fC": -359.59889064643,
+            "merged_peak_pA": -28.05619773277073,
+            "split_peak_pA": -28.053815599060233,
+            "charge_change_pct": -0.4147317052775157,
+            "peak_change_pct": -0.008490579276587695
+          },
+          "323/223": {
+            "merged_charge_fC": -361.0940177360809,
+            "split_charge_fC": -359.57587159107726,
+            "merged_peak_pA": -28.07850981412423,
+            "split_peak_pA": -28.053163574031732,
+            "charge_change_pct": -0.42042960293882103,
+            "peak_change_pct": -0.09026917831568282
+          },
+          "324/213": {
+            "merged_charge_fC": -346.5043643232701,
+            "split_charge_fC": -361.1939891266836,
+            "merged_peak_pA": -26.18246814374283,
+            "split_peak_pA": -28.103042769214937,
+            "charge_change_pct": 4.239376560841501,
+            "peak_change_pct": 7.33534598391592
+          },
+          "324/214": {
+            "merged_charge_fC": -352.0940251485249,
+            "split_charge_fC": -360.11821206717644,
+            "merged_peak_pA": -26.969156332849167,
+            "split_peak_pA": -28.070685836856217,
+            "charge_change_pct": 2.2789897997464337,
+            "peak_change_pct": 4.0844047563525665
+          },
+          "324/222": {
+            "merged_charge_fC": -359.5203596485092,
+            "split_charge_fC": -359.5203596485092,
+            "merged_peak_pA": -28.051664453612016,
+            "split_peak_pA": -28.051664453612016,
+            "charge_change_pct": 0.0,
+            "peak_change_pct": 0.0
+          },
+          "324/223": {
+            "merged_charge_fC": -353.0212267246804,
+            "split_charge_fC": -362.01393670017563,
+            "merged_peak_pA": -26.648226744766596,
+            "split_peak_pA": -28.124529047063337,
+            "charge_change_pct": 2.5473567294888477,
+            "peak_change_pct": 5.5399645028413325
+          },
+          "325/213": {
+            "merged_charge_fC": -361.9358705265179,
+            "split_charge_fC": -359.8706889579671,
+            "merged_peak_pA": -27.97610611119914,
+            "split_peak_pA": -28.061327392500328,
+            "charge_change_pct": -0.5705932284485904,
+            "peak_change_pct": 0.304621668799987
+          },
+          "325/214": {
+            "merged_charge_fC": -358.574646040835,
+            "split_charge_fC": -359.7610263146293,
+            "merged_peak_pA": -27.713746982075183,
+            "split_peak_pA": -28.058700051390915,
+            "charge_change_pct": 0.3308600557495156,
+            "peak_change_pct": 1.2447002187717215
+          },
+          "325/222": {
+            "merged_charge_fC": -361.8339961805855,
+            "split_charge_fC": -360.24822313058706,
+            "merged_peak_pA": -27.83359199214427,
+            "split_peak_pA": -28.071803178541288,
+            "charge_change_pct": -0.438259828191212,
+            "peak_change_pct": 0.8558406204425495
+          },
+          "325/223": {
+            "merged_charge_fC": -334.80447510626936,
+            "split_charge_fC": -363.8557315522871,
+            "merged_peak_pA": -24.707811062730233,
+            "split_peak_pA": -28.187364542071222,
+            "charge_change_pct": 8.677081283575049,
+            "peak_change_pct": 14.082807540120857
+          },
+          "326/213": {
+            "merged_charge_fC": -359.5203596485092,
+            "split_charge_fC": -359.5203596485092,
+            "merged_peak_pA": -28.051664453612016,
+            "split_peak_pA": -28.051664453612016,
+            "charge_change_pct": 0.0,
+            "peak_change_pct": 0.0
+          },
+          "326/214": {
+            "merged_charge_fC": -363.3095904875485,
+            "split_charge_fC": -488.43270457704784,
+            "merged_peak_pA": -27.158614881379698,
+            "split_peak_pA": -38.98488668827813,
+            "charge_change_pct": 34.43980488420044,
+            "peak_change_pct": 43.54519499080449
+          },
+          "326/222": {
+            "merged_charge_fC": -383.4539011193243,
+            "split_charge_fC": -450.73884689832676,
+            "merged_peak_pA": -27.54724199043904,
+            "split_peak_pA": -39.173287405489496,
+            "charge_change_pct": 17.547075563084324,
+            "peak_change_pct": 42.20402688256619
+          },
+          "326/223": {
+            "merged_charge_fC": -362.29177255259384,
+            "split_charge_fC": -359.68658022179784,
+            "merged_peak_pA": -28.102389926564467,
+            "split_peak_pA": -28.056108252148928,
+            "charge_change_pct": -0.7190868046604071,
+            "peak_change_pct": -0.1646894607059357
+          },
+          "327/213": {
+            "merged_charge_fC": -362.2817297966412,
+            "split_charge_fC": -359.6851238158808,
+            "merged_peak_pA": -28.102354273142737,
+            "split_peak_pA": -28.056068474268567,
+            "charge_change_pct": -0.7167366629882044,
+            "peak_change_pct": -0.16470434620634578
+          },
+          "327/214": {
+            "merged_charge_fC": -362.2832351865266,
+            "split_charge_fC": -359.6894241286252,
+            "merged_peak_pA": -28.09984371567838,
+            "split_peak_pA": -28.056189117061518,
+            "charge_change_pct": -0.7159622102209551,
+            "peak_change_pct": -0.15535530751903392
+          },
+          "327/222": {
+            "merged_charge_fC": -342.92638039799084,
+            "split_charge_fC": -361.903277573153,
+            "merged_peak_pA": -25.756573582278676,
+            "split_peak_pA": -28.134359508875235,
+            "charge_change_pct": 5.53381082935005,
+            "peak_change_pct": 9.23176337489451
+          },
+          "327/223": {
+            "merged_charge_fC": -374.6066473414436,
+            "split_charge_fC": -442.24591781087184,
+            "merged_peak_pA": -25.404448315636035,
+            "split_peak_pA": -30.5562142080438,
+            "charge_change_pct": 18.056078542508345,
+            "peak_change_pct": 20.278991412842196
+          },
+          "328/213": {
+            "merged_charge_fC": -360.1446173597955,
+            "split_charge_fC": -359.678612277914,
+            "merged_peak_pA": -27.907553465544275,
+            "split_peak_pA": -28.05616146314012,
+            "charge_change_pct": -0.1293938766315006,
+            "peak_change_pct": 0.5325009868003105
+          },
+          "328/214": {
+            "merged_charge_fC": -394.8986514799832,
+            "split_charge_fC": -442.24831959325223,
+            "merged_peak_pA": -28.051664453612016,
+            "split_peak_pA": -36.97216114507983,
+            "charge_change_pct": 11.990334212541388,
+            "peak_change_pct": 31.800240253904732
+          },
+          "328/222": {
+            "merged_charge_fC": -360.90074270136233,
+            "split_charge_fC": -359.62555433876224,
+            "merged_peak_pA": -28.015559426341163,
+            "split_peak_pA": -28.054586298773483,
+            "charge_change_pct": -0.3533349233518446,
+            "peak_change_pct": 0.13930427673567447
+          },
+          "328/223": {
+            "merged_charge_fC": -329.0553902875544,
+            "split_charge_fC": -372.79698113785093,
+            "merged_peak_pA": -23.63589944618217,
+            "split_peak_pA": -28.764570323245398,
+            "charge_change_pct": 13.293078351359554,
+            "peak_change_pct": 21.69864907718435
+          },
+          "stress/4": {
+            "merged_charge_fC": -348.2934985582373,
+            "split_charge_fC": -394.1952597231506,
+            "merged_peak_pA": -28.05166447409895,
+            "split_peak_pA": -34.23713517179613,
+            "charge_change_pct": 13.179046222488777,
+            "peak_change_pct": 22.05028048659443
+          },
+          "stress/10": {
+            "merged_charge_fC": -334.4750765698766,
+            "split_charge_fC": -373.4875461586602,
+            "merged_peak_pA": -24.138567179219468,
+            "split_peak_pA": -29.229072322429232,
+            "charge_change_pct": 11.663789717567607,
+            "peak_change_pct": 21.088679810258594
+          },
+          "stress/20": {
+            "merged_charge_fC": -334.1408490023357,
+            "split_charge_fC": -365.6809205084193,
+            "merged_peak_pA": -24.637288461164758,
+            "split_peak_pA": -28.355393411836957,
+            "charge_change_pct": 9.439154655964611,
+            "peak_change_pct": 15.091372398926817
+          },
+          "stress/50": {
+            "merged_charge_fC": -341.8183812911651,
+            "split_charge_fC": -361.2933157060093,
+            "merged_peak_pA": -25.76859223234835,
+            "split_peak_pA": -28.117935632904103,
+            "charge_change_pct": 5.697450892278155,
+            "peak_change_pct": 9.117080899772745
+          },
+          "none": {
+            "merged_charge_fC": -359.5203596485092,
+            "split_charge_fC": -359.5203596485092,
+            "merged_peak_pA": -28.051664453612016,
+            "split_peak_pA": -28.051664453612016,
+            "charge_change_pct": 0.0,
+            "peak_change_pct": 0.0
+          }
+        },
+        "stimulated_MF_charge_change_pct": {
+          "mean": 6.581167669654333,
+          "SD": 10.058002989440176,
+          "n": 40
+        },
+        "range_pct": [
+          -0.7271539249630976,
+          42.07374016403347
+        ],
+        "hold_error_mV": 1.2918047929133536e-06
+      },
+      "go_nmda": {
+        "trials": {
+          "318/213": {
+            "merged_charge_fC": -20.928376326005022,
+            "split_charge_fC": -61.72127129482491,
+            "merged_peak_pA": -0.583439798711824,
+            "split_peak_pA": -1.9139136580369975,
+            "charge_change_pct": 194.91667357936296,
+            "peak_change_pct": 228.03961304366362
+          },
+          "318/214": {
+            "merged_charge_fC": -21.46192608986334,
+            "split_charge_fC": -56.17822998152924,
+            "merged_peak_pA": -0.6272941008348408,
+            "split_peak_pA": -1.7608122378959885,
+            "charge_change_pct": 161.7576341764718,
+            "peak_change_pct": 180.69963284408277
+          },
+          "318/222": {
+            "merged_charge_fC": -20.989911112190878,
+            "split_charge_fC": -67.79023868823522,
+            "merged_peak_pA": -0.6063543015272024,
+            "split_peak_pA": -2.0803042270973617,
+            "charge_change_pct": 222.96582070260817,
+            "peak_change_pct": 243.08393984470396
+          },
+          "318/223": {
+            "merged_charge_fC": -31.561735144394426,
+            "split_charge_fC": -53.02872522273145,
+            "merged_peak_pA": -0.9786009097589715,
+            "split_peak_pA": -1.6810716249464093,
+            "charge_change_pct": 68.01587422277609,
+            "peak_change_pct": 71.78316596501588
+          },
+          "319/213": {
+            "merged_charge_fC": -18.83368127084433,
+            "split_charge_fC": -63.96669941139566,
+            "merged_peak_pA": -0.5055965397383971,
+            "split_peak_pA": -1.9730924255951998,
+            "charge_change_pct": 239.6399168675534,
+            "peak_change_pct": 290.25038158214176
+          },
+          "319/214": {
+            "merged_charge_fC": -17.020765134115493,
+            "split_charge_fC": -64.51169766593515,
+            "merged_peak_pA": -0.4608723768362163,
+            "split_peak_pA": -1.9998338910294233,
+            "charge_change_pct": 279.01761264910124,
+            "peak_change_pct": 333.92357440856546
+          },
+          "319/222": {
+            "merged_charge_fC": -28.619964446506106,
+            "split_charge_fC": -53.91881905211069,
+            "merged_peak_pA": -0.8762095394676153,
+            "split_peak_pA": -1.7037381309477364,
+            "charge_change_pct": 88.39582820897962,
+            "peak_change_pct": 94.4441431193419
+          },
+          "319/223": {
+            "merged_charge_fC": -22.70625931563819,
+            "split_charge_fC": -55.72646376476249,
+            "merged_peak_pA": -0.6708100538916959,
+            "split_peak_pA": -1.7492339866360467,
+            "charge_change_pct": 145.42335657367715,
+            "peak_change_pct": 160.76442600821025
+          },
+          "321/213": {
+            "merged_charge_fC": -35.435043027721726,
+            "split_charge_fC": -81.09007182047456,
+            "merged_peak_pA": -1.0402770410725672,
+            "split_peak_pA": -2.487649680801965,
+            "charge_change_pct": 128.84146565600543,
+            "peak_change_pct": 139.13338299162098
+          },
+          "321/214": {
+            "merged_charge_fC": -16.67329198784901,
+            "split_charge_fC": -58.824031736247775,
+            "merged_peak_pA": -0.4566373198289335,
+            "split_peak_pA": -1.8275595229830028,
+            "charge_change_pct": 252.80394405086267,
+            "peak_change_pct": 300.2212354582948
+          },
+          "321/222": {
+            "merged_charge_fC": -29.58659342622541,
+            "split_charge_fC": -53.599863402977796,
+            "merged_peak_pA": -0.9099879067783553,
+            "split_peak_pA": -1.695576610127115,
+            "charge_change_pct": 81.16267267007204,
+            "peak_change_pct": 86.32957619513779
+          },
+          "321/223": {
+            "merged_charge_fC": -18.44337863174838,
+            "split_charge_fC": -63.60475581483816,
+            "merged_peak_pA": -0.4940449943694259,
+            "split_peak_pA": -1.9629308312177365,
+            "charge_change_pct": 244.86498967900116,
+            "peak_change_pct": 297.3182308471969
+          },
+          "322/213": {
+            "merged_charge_fC": -19.77907731859385,
+            "split_charge_fC": -64.8841260622877,
+            "merged_peak_pA": -0.5336640732168236,
+            "split_peak_pA": -2.002186176493954,
+            "charge_change_pct": 228.04425108997202,
+            "peak_change_pct": 275.1772466947538
+          },
+          "322/214": {
+            "merged_charge_fC": -18.31348005001891,
+            "split_charge_fC": -59.31570882520821,
+            "merged_peak_pA": -0.5140175230336171,
+            "split_peak_pA": -1.7990846159056952,
+            "charge_change_pct": 223.89097355173058,
+            "peak_change_pct": 250.00453005724356
+          },
+          "322/222": {
+            "merged_charge_fC": -31.758275274892583,
+            "split_charge_fC": -67.4790327493158,
+            "merged_peak_pA": -0.9802928474907885,
+            "split_peak_pA": -2.125499881394167,
+            "charge_change_pct": 112.47700690680547,
+            "peak_change_pct": 116.82295110432696
+          },
+          "322/223": {
+            "merged_charge_fC": -18.026858919302143,
+            "split_charge_fC": -57.830050543704346,
+            "merged_peak_pA": -0.5055883579054276,
+            "split_peak_pA": -1.803080212382783,
+            "charge_change_pct": 220.79937388195336,
+            "peak_change_pct": 256.63008931864226
+          },
+          "323/213": {
+            "merged_charge_fC": -48.810301144042946,
+            "split_charge_fC": -48.810301144042946,
+            "merged_peak_pA": -1.5745154035230555,
+            "split_peak_pA": -1.5745154035230555,
+            "charge_change_pct": 0.0,
+            "peak_change_pct": 0.0
+          },
+          "323/214": {
+            "merged_charge_fC": -16.224065225655966,
+            "split_charge_fC": -59.43481789283699,
+            "merged_peak_pA": -0.43856654810370405,
+            "split_peak_pA": -1.8452613855828721,
+            "charge_change_pct": 266.3373948894731,
+            "peak_change_pct": 320.748320536873
+          },
+          "323/222": {
+            "merged_charge_fC": -28.00349428888343,
+            "split_charge_fC": -54.15154228010961,
+            "merged_peak_pA": -0.8545174868591123,
+            "split_peak_pA": -1.709744725375835,
+            "charge_change_pct": 93.37423294922947,
+            "peak_change_pct": 100.08305876339864
+          },
+          "323/223": {
+            "merged_charge_fC": -29.28682966742091,
+            "split_charge_fC": -53.69456135356623,
+            "merged_peak_pA": -0.8995342427593893,
+            "split_peak_pA": -1.697993126690563,
+            "charge_change_pct": 83.3402999345362,
+            "peak_change_pct": 88.7635896418841
+          },
+          "324/213": {
+            "merged_charge_fC": -22.46189818688981,
+            "split_charge_fC": -62.14625435259404,
+            "merged_peak_pA": -0.6323941873315703,
+            "split_peak_pA": -1.926714920513159,
+            "charge_change_pct": 176.67409866930362,
+            "peak_change_pct": 204.66992883711694
+          },
+          "324/214": {
+            "merged_charge_fC": -28.04560595034731,
+            "split_charge_fC": -61.20815952442074,
+            "merged_peak_pA": -0.8203316900326216,
+            "split_peak_pA": -1.9087381734090783,
+            "charge_change_pct": 118.2450956231265,
+            "peak_change_pct": 132.6788293809757
+          },
+          "324/222": {
+            "merged_charge_fC": -48.810301144042946,
+            "split_charge_fC": -48.810301144042946,
+            "merged_peak_pA": -1.5745154035230555,
+            "split_peak_pA": -1.5745154035230555,
+            "charge_change_pct": 0.0,
+            "peak_change_pct": 0.0
+          },
+          "324/223": {
+            "merged_charge_fC": -15.919740089883106,
+            "split_charge_fC": -59.66575681649,
+            "merged_peak_pA": -0.42756440445237803,
+            "split_peak_pA": -1.8510064297267763,
+            "charge_change_pct": 274.7910234690779,
+            "peak_change_pct": 332.91873936454897
+          },
+          "325/213": {
+            "merged_charge_fC": -20.81932946235156,
+            "split_charge_fC": -56.49553409944273,
+            "merged_peak_pA": -0.6044285354257629,
+            "split_peak_pA": -1.7690240570545617,
+            "charge_change_pct": 171.36096866907215,
+            "peak_change_pct": 192.6771244856021
+          },
+          "325/214": {
+            "merged_charge_fC": -25.939996429616055,
+            "split_charge_fC": -56.42196601539795,
+            "merged_peak_pA": -0.7742276171537658,
+            "split_peak_pA": -1.771581832311607,
+            "charge_change_pct": 117.50953655097733,
+            "peak_change_pct": 128.81925070360302
+          },
+          "325/222": {
+            "merged_charge_fC": -18.380781853649825,
+            "split_charge_fC": -57.549190871524615,
+            "merged_peak_pA": -0.518672782471303,
+            "split_peak_pA": -1.795562784757677,
+            "charge_change_pct": 213.09435762710618,
+            "peak_change_pct": 246.18411558100627
+          },
+          "325/223": {
+            "merged_charge_fC": -18.514636323736674,
+            "split_charge_fC": -62.79646727268488,
+            "merged_peak_pA": -0.49981558241004587,
+            "split_peak_pA": -1.9396128990885708,
+            "charge_change_pct": 239.1720267936169,
+            "peak_change_pct": 288.06571210445446
+          },
+          "326/213": {
+            "merged_charge_fC": -48.810301144042946,
+            "split_charge_fC": -48.810301144042946,
+            "merged_peak_pA": -1.5745154035230555,
+            "split_peak_pA": -1.5745154035230555,
+            "charge_change_pct": 0.0,
+            "peak_change_pct": 0.0
+          },
+          "326/214": {
+            "merged_charge_fC": -29.325267800583767,
+            "split_charge_fC": -76.64817704003103,
+            "merged_peak_pA": -0.837074949955062,
+            "split_peak_pA": -2.3259716036130738,
+            "charge_change_pct": 161.37247087136654,
+            "peak_change_pct": 177.86897741211135
+          },
+          "326/222": {
+            "merged_charge_fC": -19.195863022071862,
+            "split_charge_fC": -64.12931481391378,
+            "merged_peak_pA": -0.5426262046979761,
+            "split_peak_pA": -1.9396113088666873,
+            "charge_change_pct": 234.07883115323526,
+            "peak_change_pct": 257.4488832411381
+          },
+          "326/223": {
+            "merged_charge_fC": -24.694639124353937,
+            "split_charge_fC": -55.12776834272329,
+            "merged_peak_pA": -0.7397782549525785,
+            "split_peak_pA": -1.7340291404483559,
+            "charge_change_pct": 123.23779693689106,
+            "peak_change_pct": 134.39850101562004
+          },
+          "327/213": {
+            "merged_charge_fC": -24.55365411222118,
+            "split_charge_fC": -55.14691041597567,
+            "merged_peak_pA": -0.7350038679895489,
+            "split_peak_pA": -1.7345068463558158,
+            "charge_change_pct": 124.59756973006795,
+            "peak_change_pct": 135.98608414132576
+          },
+          "327/214": {
+            "merged_charge_fC": -24.116606316941628,
+            "split_charge_fC": -55.246528362595654,
+            "merged_peak_pA": -0.7200005009214445,
+            "split_peak_pA": -1.7370251050261807,
+            "charge_change_pct": 129.08085671981812,
+            "peak_change_pct": 141.25331896341257
+          },
+          "327/222": {
+            "merged_charge_fC": -21.44232544962173,
+            "split_charge_fC": -63.88729716266141,
+            "merged_peak_pA": -0.5906155426129607,
+            "split_peak_pA": -1.977106175992122,
+            "charge_change_pct": 197.94947993287022,
+            "peak_change_pct": 234.75349586046192
+          },
+          "327/223": {
+            "merged_charge_fC": -21.832775348897286,
+            "split_charge_fC": -66.47021897953974,
+            "merged_peak_pA": -0.5976786992037743,
+            "split_peak_pA": -2.00515381163381,
+            "charge_change_pct": 204.45153177878953,
+            "peak_change_pct": 235.49025827841442
+          },
+          "328/213": {
+            "merged_charge_fC": -26.25161883485958,
+            "split_charge_fC": -55.3072825385344,
+            "merged_peak_pA": -0.7903243057210978,
+            "split_peak_pA": -1.7405711808146358,
+            "charge_change_pct": 110.68141696881466,
+            "peak_change_pct": 120.23505644641989
+          },
+          "328/214": {
+            "merged_charge_fC": -48.9604730482248,
+            "split_charge_fC": -65.11645432485611,
+            "merged_peak_pA": -1.5745154035230555,
+            "split_peak_pA": -2.4125063539455587,
+            "charge_change_pct": 32.99800894635572,
+            "peak_change_pct": 53.22215003724049
+          },
+          "328/222": {
+            "merged_charge_fC": -27.118411278611525,
+            "split_charge_fC": -54.57241705379452,
+            "merged_peak_pA": -0.8229270419004613,
+            "split_peak_pA": -1.7207674355258429,
+            "charge_change_pct": 101.23751532906411,
+            "peak_change_pct": 109.10327986693886
+          },
+          "328/223": {
+            "merged_charge_fC": -26.270198648209114,
+            "split_charge_fC": -71.33008647817205,
+            "merged_peak_pA": -0.7332077079941295,
+            "split_peak_pA": -2.1884858859372933,
+            "charge_change_pct": 171.5247320104858,
+            "peak_change_pct": 198.48102550973397
+          },
+          "stress/4": {
+            "merged_charge_fC": -52.260434178099025,
+            "split_charge_fC": -90.94852246557053,
+            "merged_peak_pA": -1.5745154033303976,
+            "split_peak_pA": -2.7858503142023814,
+            "charge_change_pct": 74.0294046460193,
+            "peak_change_pct": 76.93382410294505
+          },
+          "stress/10": {
+            "merged_charge_fC": -50.48407804019169,
+            "split_charge_fC": -89.38696920134319,
+            "merged_peak_pA": -1.4845889492513622,
+            "split_peak_pA": -2.7210371432778366,
+            "charge_change_pct": 77.05972391964828,
+            "peak_change_pct": 83.28555824492574
+          },
+          "stress/20": {
+            "merged_charge_fC": -45.994594145072085,
+            "split_charge_fC": -84.36271969043165,
+            "merged_peak_pA": -1.3387603964115538,
+            "split_peak_pA": -2.578329563849632,
+            "charge_change_pct": 83.41877183292934,
+            "peak_change_pct": 92.59081541108101
+          },
+          "stress/50": {
+            "merged_charge_fC": -35.66309696459162,
+            "split_charge_fC": -71.71855160876005,
+            "merged_peak_pA": -1.0273858422097037,
+            "split_peak_pA": -2.21381834234493,
+            "charge_change_pct": 101.10017837196352,
+            "peak_change_pct": 115.48071341760408
+          },
+          "none": {
+            "merged_charge_fC": -48.810301144042946,
+            "split_charge_fC": -48.810301144042946,
+            "merged_peak_pA": -1.5745154035230555,
+            "split_peak_pA": -1.5745154035230555,
+            "charge_change_pct": 0.0,
+            "peak_change_pct": 0.0
+          }
+        },
+        "stimulated_MF_charge_change_pct": {
+          "mean": 155.9531660005053,
+          "SD": 76.77334709134735,
+          "n": 40
+        },
+        "range_pct": [
+          0.0,
+          279.01761264910124
+        ],
+        "hold_error_mV": 5.3597432270180434e-08
+      }
+    },
+    "0.0125": {
+      "gl_gr_ampa": {
+        "trials": {
+          "318/213": {
+            "merged_charge_fC": -408.37253766220664,
+            "split_charge_fC": -425.89510658791306,
+            "merged_peak_pA": -31.005611062665515,
+            "split_peak_pA": -33.33962482181846,
+            "charge_change_pct": 4.29082940444947,
+            "peak_change_pct": 7.5277141109577395
+          },
+          "318/214": {
+            "merged_charge_fC": -426.8379433857476,
+            "split_charge_fC": -424.1137677167235,
+            "merged_peak_pA": -33.208752354517195,
+            "split_peak_pA": -33.2794501023589,
+            "charge_change_pct": -0.6382224709020834,
+            "peak_change_pct": 0.21288890075417122
+          },
+          "318/222": {
+            "merged_charge_fC": -499.7202988126951,
+            "split_charge_fC": -715.6073785975879,
+            "merged_peak_pA": -41.48911673770295,
+            "split_peak_pA": -60.98475087942432,
+            "charge_change_pct": 43.2015830251097,
+            "peak_change_pct": 46.98975460233128
+          },
+          "318/223": {
+            "merged_charge_fC": -425.3469922080844,
+            "split_charge_fC": -423.8010563391135,
+            "merged_peak_pA": -33.291555545756474,
+            "split_peak_pA": -33.27064217254957,
+            "charge_change_pct": -0.3634528743098775,
+            "peak_change_pct": -0.06281885260109865
+          },
+          "319/213": {
+            "merged_charge_fC": -385.19774440126855,
+            "split_charge_fC": -430.83714049487446,
+            "merged_peak_pA": -28.224166553177287,
+            "split_peak_pA": -33.52713197377055,
+            "charge_change_pct": 11.848303048748487,
+            "peak_change_pct": 18.788740530573044
+          },
+          "319/214": {
+            "merged_charge_fC": -441.7604579581857,
+            "split_charge_fC": -538.1961410043054,
+            "merged_peak_pA": -35.29513068574978,
+            "split_peak_pA": -48.45882674745375,
+            "charge_change_pct": 21.829858537326974,
+            "peak_change_pct": 37.296068341287466
+          },
+          "319/222": {
+            "merged_charge_fC": -425.62121614996795,
+            "split_charge_fC": -423.84095801102524,
+            "merged_peak_pA": -33.26491334936474,
+            "split_peak_pA": -33.27178645721869,
+            "charge_change_pct": -0.4182728847603956,
+            "peak_change_pct": 0.020661733826754514
+          },
+          "319/223": {
+            "merged_charge_fC": -427.081512664671,
+            "split_charge_fC": -424.035252708719,
+            "merged_peak_pA": -33.269946394821496,
+            "split_peak_pA": -33.27713828200192,
+            "charge_change_pct": -0.7132736645390159,
+            "peak_change_pct": 0.021616768163901234
+          },
+          "321/213": {
+            "merged_charge_fC": -419.3778989592553,
+            "split_charge_fC": -503.9713894418299,
+            "merged_peak_pA": -39.10733426756315,
+            "split_peak_pA": -48.82893716918055,
+            "charge_change_pct": 20.17118467437249,
+            "peak_change_pct": 24.858771592828322
+          },
+          "321/214": {
+            "merged_charge_fC": -424.2188533197735,
+            "split_charge_fC": -425.97516832541424,
+            "merged_peak_pA": -32.47439277956697,
+            "split_peak_pA": -33.33340396248498,
+            "charge_change_pct": 0.41401153953826153,
+            "peak_change_pct": 2.645195519894372
+          },
+          "321/222": {
+            "merged_charge_fC": -425.5747067655035,
+            "split_charge_fC": -423.8234008375329,
+            "merged_peak_pA": -33.28135299399342,
+            "split_peak_pA": -33.27127671191969,
+            "charge_change_pct": -0.4115155107034085,
+            "peak_change_pct": -0.030276059015843515
+          },
+          "321/223": {
+            "merged_charge_fC": -384.18366944320974,
+            "split_charge_fC": -430.4968738386505,
+            "merged_peak_pA": -28.162711786796354,
+            "split_peak_pA": -33.516368925245864,
+            "charge_change_pct": 12.05496435144202,
+            "peak_change_pct": 19.009735919534165
+          },
+          "322/213": {
+            "merged_charge_fC": -395.2046609880809,
+            "split_charge_fC": -430.9054756587952,
+            "merged_peak_pA": -29.255660255191806,
+            "split_peak_pA": -33.62225199211157,
+            "charge_change_pct": 9.03350041000428,
+            "peak_change_pct": 14.925630455203475
+          },
+          "322/214": {
+            "merged_charge_fC": -468.9034235436919,
+            "split_charge_fC": -518.4373833271802,
+            "merged_peak_pA": -32.88419985091937,
+            "split_peak_pA": -37.02458873979779,
+            "charge_change_pct": 10.563787188658225,
+            "peak_change_pct": 12.590815369231677
+          },
+          "322/222": {
+            "merged_charge_fC": -497.09362923611974,
+            "split_charge_fC": -611.2524325013298,
+            "merged_peak_pA": -33.29161186956421,
+            "split_peak_pA": -47.24805844661286,
+            "charge_change_pct": 22.96525172544197,
+            "peak_change_pct": 41.92181091059724
+          },
+          "322/223": {
+            "merged_charge_fC": -425.030745005093,
+            "split_charge_fC": -424.7706287587472,
+            "merged_peak_pA": -32.81361981661565,
+            "split_peak_pA": -33.298673168039755,
+            "charge_change_pct": -0.06119939543260955,
+            "peak_change_pct": 1.4782073850276412
+          },
+          "323/213": {
+            "merged_charge_fC": -423.76032429150456,
+            "split_charge_fC": -423.76032429150456,
+            "merged_peak_pA": -33.269543340138725,
+            "split_peak_pA": -33.269543340138725,
+            "charge_change_pct": 0.0,
+            "peak_change_pct": 0.0
+          },
+          "323/214": {
+            "merged_charge_fC": -417.2508700940082,
+            "split_charge_fC": -426.27232045229323,
+            "merged_peak_pA": -31.769634825966232,
+            "split_peak_pA": -33.34591508422463,
+            "charge_change_pct": 2.162116607750275,
+            "peak_change_pct": 4.961593883257542
+          },
+          "323/222": {
+            "merged_charge_fC": -425.5857263762413,
+            "split_charge_fC": -423.8563296033292,
+            "merged_peak_pA": -33.24744826485276,
+            "split_peak_pA": -33.27223985429883,
+            "charge_change_pct": -0.4063568549719787,
+            "peak_change_pct": 0.07456689382168147
+          },
+          "323/223": {
+            "merged_charge_fC": -425.5977391950732,
+            "split_charge_fC": -423.828193344892,
+            "merged_peak_pA": -33.277389426017514,
+            "split_peak_pA": -33.27141494623311,
+            "charge_change_pct": -0.4157789591476502,
+            "peak_change_pct": -0.017953571140816305
+          },
+          "324/213": {
+            "merged_charge_fC": -407.61795024791036,
+            "split_charge_fC": -425.79518096517006,
+            "merged_peak_pA": -30.950750913838487,
+            "split_peak_pA": -33.335942803727704,
+            "charge_change_pct": 4.459379354173287,
+            "peak_change_pct": 7.706410408358666
+          },
+          "324/214": {
+            "merged_charge_fC": -414.4774740046653,
+            "split_charge_fC": -424.4899816780053,
+            "merged_peak_pA": -31.909496245951097,
+            "split_peak_pA": -33.294547478793014,
+            "charge_change_pct": 2.4156940488465173,
+            "peak_change_pct": 4.340561261657849
+          },
+          "324/222": {
+            "merged_charge_fC": -423.76032429150456,
+            "split_charge_fC": -423.76032429150456,
+            "merged_peak_pA": -33.269543340138725,
+            "split_peak_pA": -33.269543340138725,
+            "charge_change_pct": 0.0,
+            "peak_change_pct": 0.0
+          },
+          "324/223": {
+            "merged_charge_fC": -415.33479597205405,
+            "split_charge_fC": -426.8012889723439,
+            "merged_peak_pA": -31.50474397361419,
+            "split_peak_pA": -33.362597799149384,
+            "charge_change_pct": 2.760783134833078,
+            "peak_change_pct": 5.897060541393961
+          },
+          "325/213": {
+            "merged_charge_fC": -426.50069462307533,
+            "split_charge_fC": -424.18848600281154,
+            "merged_peak_pA": -33.14437154866772,
+            "split_peak_pA": -33.28167728607753,
+            "charge_change_pct": -0.5421347841665702,
+            "peak_change_pct": 0.4142656233749875
+          },
+          "325/214": {
+            "merged_charge_fC": -422.44848824939066,
+            "split_charge_fC": -424.05437319325114,
+            "merged_peak_pA": -32.82495897648385,
+            "split_peak_pA": -33.27853480450338,
+            "charge_change_pct": 0.3801374578271455,
+            "peak_change_pct": 1.3818016599639327
+          },
+          "325/222": {
+            "merged_charge_fC": -426.28438828443217,
+            "split_charge_fC": -424.649580717875,
+            "merged_peak_pA": -32.965447833794826,
+            "split_peak_pA": -33.29484962287354,
+            "charge_change_pct": -0.38350162743149285,
+            "peak_change_pct": 0.9992334723905261
+          },
+          "325/223": {
+            "merged_charge_fC": -393.20913843973545,
+            "split_charge_fC": -429.03402572313456,
+            "merged_peak_pA": -29.14134228983153,
+            "split_peak_pA": -33.44635509529763,
+            "charge_change_pct": 9.110898954574974,
+            "peak_change_pct": 14.772870661377446
+          },
+          "326/213": {
+            "merged_charge_fC": -423.76032429150456,
+            "split_charge_fC": -423.76032429150456,
+            "merged_peak_pA": -33.269543340138725,
+            "split_peak_pA": -33.269543340138725,
+            "charge_change_pct": 0.0,
+            "peak_change_pct": 0.0
+          },
+          "326/214": {
+            "merged_charge_fC": -424.64693253380324,
+            "split_charge_fC": -577.524631123387,
+            "merged_peak_pA": -32.12258475352063,
+            "split_peak_pA": -46.08892228249607,
+            "charge_change_pct": 36.00113102840188,
+            "peak_change_pct": 43.478249450162124
+          },
+          "326/222": {
+            "merged_charge_fC": -450.50400628080456,
+            "split_charge_fC": -533.4103546950065,
+            "merged_peak_pA": -32.616128388849475,
+            "split_peak_pA": -46.673809425858174,
+            "charge_change_pct": 18.403021340175485,
+            "peak_change_pct": 43.100397660363086
+          },
+          "326/223": {
+            "merged_charge_fC": -426.996808948651,
+            "split_charge_fC": -423.9635276038073,
+            "merged_peak_pA": -33.302021437504564,
+            "split_peak_pA": -33.27507484890929,
+            "charge_change_pct": -0.710375647141781,
+            "peak_change_pct": -0.08091577457495225
+          },
+          "327/213": {
+            "merged_charge_fC": -426.98518612194584,
+            "split_charge_fC": -423.9617522087758,
+            "merged_peak_pA": -33.30200254771282,
+            "split_peak_pA": -33.27502518813185,
+            "charge_change_pct": -0.7080887139505165,
+            "peak_change_pct": -0.08100822027840016
+          },
+          "327/214": {
+            "merged_charge_fC": -426.9851269268097,
+            "split_charge_fC": -423.96700864415783,
+            "merged_peak_pA": -33.29883261751601,
+            "split_peak_pA": -33.27517737462638,
+            "charge_change_pct": -0.706843890412423,
+            "peak_change_pct": -0.07103925582421233
+          },
+          "327/222": {
+            "merged_charge_fC": -403.0897101246331,
+            "split_charge_fC": -426.66255211914813,
+            "merged_peak_pA": -30.414355606079567,
+            "split_peak_pA": -33.38248536040727,
+            "charge_change_pct": 5.848038638154884,
+            "peak_change_pct": 9.75897629649074
+          },
+          "327/223": {
+            "merged_charge_fC": -439.7346018404638,
+            "split_charge_fC": -522.9644721588911,
+            "merged_peak_pA": -29.981135897547748,
+            "split_peak_pA": -36.47401079622101,
+            "charge_change_pct": 18.92729613955264,
+            "peak_change_pct": 21.656534031468546
+          },
+          "328/213": {
+            "merged_charge_fC": -424.3885525073982,
+            "split_charge_fC": -423.9537365840499,
+            "merged_peak_pA": -33.0636141565368,
+            "split_peak_pA": -33.275241197808406,
+            "charge_change_pct": -0.10245703395609373,
+            "peak_change_pct": 0.6400602192781379
+          },
+          "328/214": {
+            "merged_charge_fC": -464.5586831279709,
+            "split_charge_fC": -523.2288828221529,
+            "merged_peak_pA": -33.269543340138725,
+            "split_peak_pA": -44.113683056348904,
+            "charge_change_pct": 12.62923325405161,
+            "peak_change_pct": 32.59479580270357
+          },
+          "328/222": {
+            "merged_charge_fC": -425.3328141675988,
+            "split_charge_fC": -423.8889148632832,
+            "merged_peak_pA": -33.196990618966446,
+            "split_peak_pA": -33.27322064581404,
+            "charge_change_pct": -0.3394751724344225,
+            "peak_change_pct": 0.22962932912371503
+          },
+          "328/223": {
+            "merged_charge_fC": -385.80446195854506,
+            "split_charge_fC": -439.8381695598878,
+            "merged_peak_pA": -27.807613814072006,
+            "split_peak_pA": -34.56234964476976,
+            "charge_change_pct": 14.005464666489198,
+            "peak_change_pct": 24.290958137801553
+          },
+          "stress/4": {
+            "merged_charge_fC": -408.44720466177233,
+            "split_charge_fC": -465.48736076463956,
+            "merged_peak_pA": -33.246123772751595,
+            "split_peak_pA": -41.13301286045472,
+            "charge_change_pct": 13.965123387268896,
+            "peak_change_pct": 23.72273273604062
+          },
+          "stress/10": {
+            "merged_charge_fC": -392.3900090957993,
+            "split_charge_fC": -440.66621265430445,
+            "merged_peak_pA": -28.615868665142177,
+            "split_peak_pA": -35.12410311736926,
+            "charge_change_pct": 12.30311741875132,
+            "peak_change_pct": 22.743445353294312
+          },
+          "stress/20": {
+            "merged_charge_fC": -392.23888194909387,
+            "split_charge_fC": -431.2393979543732,
+            "merged_peak_pA": -29.038499453831097,
+            "split_peak_pA": -33.78779120304618,
+            "charge_change_pct": 9.943052002259423,
+            "peak_change_pct": 16.355155529871922
+          },
+          "stress/50": {
+            "merged_charge_fC": -401.81815497003504,
+            "split_charge_fC": -425.9196085983974,
+            "merged_peak_pA": -30.432189634994987,
+            "split_peak_pA": -33.36279400316082,
+            "charge_change_pct": 5.998099720048655,
+            "peak_change_pct": 9.629949087842938
+          },
+          "none": {
+            "merged_charge_fC": -423.76032429150456,
+            "split_charge_fC": -423.76032429150456,
+            "merged_peak_pA": -33.269543340138725,
+            "split_peak_pA": -33.269543340138725,
+            "charge_change_pct": 0.0,
+            "peak_change_pct": 0.0
+          }
+        },
+        "stimulated_MF_charge_change_pct": {
+          "mean": 6.913887976141564,
+          "SD": 10.452790416975368,
+          "n": 40
+        },
+        "range_pct": [
+          -0.7132736645390159,
+          43.2015830251097
+        ],
+        "hold_error_mV": 1.5280166678621754e-06
+      },
+      "gl_gr_nmda": {
+        "trials": {
+          "318/213": {
+            "merged_charge_fC": -21.616139230464025,
+            "split_charge_fC": -25.791511853507576,
+            "merged_peak_pA": -0.6784100866533129,
+            "split_peak_pA": -0.8337516996553075,
+            "charge_change_pct": 19.3159961569785,
+            "peak_change_pct": 22.897892595954072
+          },
+          "318/214": {
+            "merged_charge_fC": -23.518813884154486,
+            "split_charge_fC": -24.29983850385056,
+            "merged_peak_pA": -0.7613632092257587,
+            "split_peak_pA": -0.7929683958626302,
+            "charge_change_pct": 3.320850377672646,
+            "peak_change_pct": 4.151131319966361
+          },
+          "318/222": {
+            "merged_charge_fC": -24.617279016537612,
+            "split_charge_fC": -41.73296965565153,
+            "merged_peak_pA": -0.75571045850887,
+            "split_peak_pA": -1.3473623697012593,
+            "charge_change_pct": 69.52714240926379,
+            "peak_change_pct": 78.29081952363175
+          },
+          "318/223": {
+            "merged_charge_fC": -23.95212315473178,
+            "split_charge_fC": -23.98223927719121,
+            "merged_peak_pA": -0.7819752260006031,
+            "split_peak_pA": -0.7846230122152555,
+            "charge_change_pct": 0.1257346677155935,
+            "peak_change_pct": 0.33860231457645273
+          },
+          "319/213": {
+            "merged_charge_fC": -20.47324490622149,
+            "split_charge_fC": -28.335779892782114,
+            "merged_peak_pA": -0.618136380222876,
+            "split_peak_pA": -0.9048068555015508,
+            "charge_change_pct": 38.4039512181644,
+            "peak_change_pct": 46.37657391647334
+          },
+          "319/214": {
+            "merged_charge_fC": -22.46349966024277,
+            "split_charge_fC": -36.04621382733698,
+            "merged_peak_pA": -0.7061285977703522,
+            "split_peak_pA": -1.2404965966156984,
+            "charge_change_pct": 60.46570824907438,
+            "peak_change_pct": 75.67573392901075
+          },
+          "319/222": {
+            "merged_charge_fC": -23.827928562869204,
+            "split_charge_fC": -24.039416244362243,
+            "merged_peak_pA": -0.7764093035833541,
+            "split_peak_pA": -0.7861405139054604,
+            "charge_change_pct": 0.8875621770269904,
+            "peak_change_pct": 1.2533608596901002
+          },
+          "319/223": {
+            "merged_charge_fC": -23.683221339275605,
+            "split_charge_fC": -24.212961752718215,
+            "merged_peak_pA": -0.7683634878688735,
+            "split_peak_pA": -0.7906586025615056,
+            "charge_change_pct": 2.236775166071281,
+            "peak_change_pct": 2.9016364057679933
+          },
+          "321/213": {
+            "merged_charge_fC": -24.420867862147144,
+            "split_charge_fC": -36.614367194914585,
+            "merged_peak_pA": -0.7364576815062074,
+            "split_peak_pA": -1.2215575681328992,
+            "charge_change_pct": 49.93065521503279,
+            "peak_change_pct": 65.8693498361729
+          },
+          "321/214": {
+            "merged_charge_fC": -22.10306876186313,
+            "split_charge_fC": -25.61822217079437,
+            "merged_peak_pA": -0.6979055724504388,
+            "split_peak_pA": -0.8275674217299461,
+            "charge_change_pct": 15.90346321048559,
+            "peak_change_pct": 18.578709555828212
+          },
+          "321/222": {
+            "merged_charge_fC": -23.88761409501862,
+            "split_charge_fC": -24.013572075445254,
+            "merged_peak_pA": -0.7790168824449581,
+            "split_peak_pA": -0.7854528662277195,
+            "charge_change_pct": 0.5272941028166445,
+            "peak_change_pct": 0.8261674333118307
+          },
+          "321/223": {
+            "merged_charge_fC": -20.849933859613827,
+            "split_charge_fC": -28.23968972234322,
+            "merged_peak_pA": -0.6322101177048015,
+            "split_peak_pA": -0.9026182941881736,
+            "charge_change_pct": 35.44258659277233,
+            "peak_change_pct": 42.77188373148342
+          },
+          "322/213": {
+            "merged_charge_fC": -22.982416937609454,
+            "split_charge_fC": -29.13640884687343,
+            "merged_peak_pA": -0.6973087037083943,
+            "split_peak_pA": -0.9371437837359045,
+            "charge_change_pct": 26.776957036199754,
+            "peak_change_pct": 34.3943907127547
+          },
+          "322/214": {
+            "merged_charge_fC": -23.639203066473556,
+            "split_charge_fC": -27.845023278455354,
+            "merged_peak_pA": -0.7358478523439708,
+            "split_peak_pA": -0.9828750681254751,
+            "charge_change_pct": 17.791717428692543,
+            "peak_change_pct": 33.57042016153522
+          },
+          "322/222": {
+            "merged_charge_fC": -25.143818989997627,
+            "split_charge_fC": -34.044208135950946,
+            "merged_peak_pA": -0.7858533045982807,
+            "split_peak_pA": -1.1846627469892366,
+            "charge_change_pct": 35.39792085479918,
+            "peak_change_pct": 50.74858628924679
+          },
+          "322/223": {
+            "merged_charge_fC": -22.86081423711342,
+            "split_charge_fC": -24.846477090010126,
+            "merged_peak_pA": -0.7318058712046649,
+            "split_peak_pA": -0.8074104016669734,
+            "charge_change_pct": 8.685879830443998,
+            "peak_change_pct": 10.331227643453023
+          },
+          "323/213": {
+            "merged_charge_fC": -23.940103058384892,
+            "split_charge_fC": -23.940103058384892,
+            "merged_peak_pA": -0.7835274702558713,
+            "split_peak_pA": -0.7835274702558713,
+            "charge_change_pct": 0.0,
+            "peak_change_pct": 0.0
+          },
+          "323/214": {
+            "merged_charge_fC": -21.954398448290103,
+            "split_charge_fC": -25.856662707855662,
+            "merged_peak_pA": -0.6903925723939266,
+            "split_peak_pA": -0.8345248582581121,
+            "charge_change_pct": 17.774407569201635,
+            "peak_change_pct": 20.876859286653215
+          },
+          "323/222": {
+            "merged_charge_fC": -23.773765835877978,
+            "split_charge_fC": -24.06221084286731,
+            "merged_peak_pA": -0.7740813132561457,
+            "split_peak_pA": -0.7867487307065998,
+            "charge_change_pct": 1.2132911924034762,
+            "peak_change_pct": 1.6364453234465781
+          },
+          "323/223": {
+            "merged_charge_fC": -23.871762049659864,
+            "split_charge_fC": -24.020573639371744,
+            "merged_peak_pA": -0.7783178149262965,
+            "split_peak_pA": -0.7856389303332351,
+            "charge_change_pct": 0.6233791598722727,
+            "peak_change_pct": 0.9406331535186441
+          },
+          "324/213": {
+            "merged_charge_fC": -21.726764508465276,
+            "split_charge_fC": -25.719883850130163,
+            "merged_peak_pA": -0.6830030556017727,
+            "split_peak_pA": -0.831769487700678,
+            "charge_change_pct": 18.378803434395728,
+            "peak_change_pct": 21.781224970923716
+          },
+          "324/214": {
+            "merged_charge_fC": -22.69346132167941,
+            "split_charge_fC": -24.78077532092237,
+            "merged_peak_pA": -0.7260866457438522,
+            "split_peak_pA": -0.8066342650636152,
+            "charge_change_pct": 9.19786527782307,
+            "peak_change_pct": 11.093389444898083
+          },
+          "324/222": {
+            "merged_charge_fC": -23.940103058384892,
+            "split_charge_fC": -23.940103058384892,
+            "merged_peak_pA": -0.7835274702558713,
+            "split_peak_pA": -0.7835274702558713,
+            "charge_change_pct": 0.0,
+            "peak_change_pct": 0.0
+          },
+          "324/223": {
+            "merged_charge_fC": -21.64097502846853,
+            "split_charge_fC": -26.161888501142386,
+            "merged_peak_pA": -0.6767697229213769,
+            "split_peak_pA": -0.8426688380069673,
+            "charge_change_pct": 20.890525804528814,
+            "peak_change_pct": 24.513377219279597
+          },
+          "325/213": {
+            "merged_charge_fC": -23.37248057293546,
+            "split_charge_fC": -24.37936410907265,
+            "merged_peak_pA": -0.7551575862165619,
+            "split_peak_pA": -0.7950870367872231,
+            "charge_change_pct": 4.3079874769609505,
+            "peak_change_pct": 5.287565310799969
+          },
+          "325/214": {
+            "merged_charge_fC": -23.21194219521853,
+            "split_charge_fC": -24.326451528800693,
+            "merged_peak_pA": -0.7501502721833062,
+            "split_peak_pA": -0.7938936460894233,
+            "charge_change_pct": 4.801447996935582,
+            "peak_change_pct": 5.83128148161598
+          },
+          "325/222": {
+            "merged_charge_fC": -23.017619484220173,
+            "split_charge_fC": -24.740315816193803,
+            "merged_peak_pA": -0.738490732506258,
+            "split_peak_pA": -0.8045472566916629,
+            "charge_change_pct": 7.4842506331058045,
+            "peak_change_pct": 8.944800696580879
+          },
+          "325/223": {
+            "merged_charge_fC": -20.533371925964918,
+            "split_charge_fC": -27.431935952804714,
+            "merged_peak_pA": -0.6273365029913431,
+            "split_peak_pA": -0.8782374540831417,
+            "charge_change_pct": 33.59683958247697,
+            "peak_change_pct": 39.99463603591082
+          },
+          "326/213": {
+            "merged_charge_fC": -23.940103058384892,
+            "split_charge_fC": -23.940103058384892,
+            "merged_peak_pA": -0.7835274702558713,
+            "split_peak_pA": -0.7835274702558713,
+            "charge_change_pct": 0.0,
+            "peak_change_pct": 0.0
+          },
+          "326/214": {
+            "merged_charge_fC": -25.17275168241898,
+            "split_charge_fC": -41.64167508674183,
+            "merged_peak_pA": -0.7503876952770165,
+            "split_peak_pA": -1.3495435519862713,
+            "charge_change_pct": 65.42361205519293,
+            "peak_change_pct": 79.84617291573093
+          },
+          "326/222": {
+            "merged_charge_fC": -23.291403619723212,
+            "split_charge_fC": -33.823277141181364,
+            "merged_peak_pA": -0.7515192578045715,
+            "split_peak_pA": -1.2075597112875553,
+            "charge_change_pct": 45.2178567398134,
+            "peak_change_pct": 60.682470708099224
+          },
+          "326/223": {
+            "merged_charge_fC": -23.8288179465598,
+            "split_charge_fC": -24.13325727448464,
+            "merged_peak_pA": -0.7746785303086459,
+            "split_peak_pA": -0.7885497328832077,
+            "charge_change_pct": 1.2776098613351161,
+            "peak_change_pct": 1.790575320195753
+          },
+          "327/213": {
+            "merged_charge_fC": -23.83122492770654,
+            "split_charge_fC": -24.131493727856622,
+            "merged_peak_pA": -0.7747910368011264,
+            "split_peak_pA": -0.7885034821267988,
+            "charge_change_pct": 1.259980555179041,
+            "peak_change_pct": 1.7698249817508005
+          },
+          "327/214": {
+            "merged_charge_fC": -23.818380389981158,
+            "split_charge_fC": -24.137820319771517,
+            "merged_peak_pA": -0.7742411955492869,
+            "split_peak_pA": -0.7886713264887446,
+            "charge_change_pct": 1.341148829433969,
+            "peak_change_pct": 1.863777208240669
+          },
+          "327/222": {
+            "merged_charge_fC": -22.28395930184396,
+            "split_charge_fC": -26.437848080081682,
+            "merged_peak_pA": -0.6955048469637636,
+            "split_peak_pA": -0.8543582369393729,
+            "charge_change_pct": 18.640712460348084,
+            "peak_change_pct": 22.840011923581272
+          },
+          "327/223": {
+            "merged_charge_fC": -22.94265211438001,
+            "split_charge_fC": -31.120615521791798,
+            "merged_peak_pA": -0.6895611381350795,
+            "split_peak_pA": -1.02902511534326,
+            "charge_change_pct": 35.64523999510065,
+            "peak_change_pct": 49.22898905327844
+          },
+          "328/213": {
+            "merged_charge_fC": -23.458221303436115,
+            "split_charge_fC": -24.199836094978323,
+            "merged_peak_pA": -0.7606932638726006,
+            "split_peak_pA": -0.7904483843283675,
+            "charge_change_pct": 3.1614280637448866,
+            "peak_change_pct": 3.9115793275580124
+          },
+          "328/214": {
+            "merged_charge_fC": -24.713531817823736,
+            "split_charge_fC": -29.901809196324535,
+            "merged_peak_pA": -0.7835274702558713,
+            "split_peak_pA": -1.0744485021130252,
+            "charge_change_pct": 20.993670256223538,
+            "peak_change_pct": 37.12965312653935
+          },
+          "328/222": {
+            "merged_charge_fC": -23.660480585477245,
+            "split_charge_fC": -24.10990489993381,
+            "merged_peak_pA": -0.7692625958192433,
+            "split_peak_pA": -0.7880257008920186,
+            "charge_change_pct": 1.8994724677419361,
+            "peak_change_pct": 2.4391027426457823
+          },
+          "328/223": {
+            "merged_charge_fC": -24.09783151111182,
+            "split_charge_fC": -32.7477398978871,
+            "merged_peak_pA": -0.7100820254689599,
+            "split_peak_pA": -1.057095416390619,
+            "charge_change_pct": 35.89496583037646,
+            "peak_change_pct": 48.86947964814077
+          },
+          "stress/4": {
+            "merged_charge_fC": -26.37261826812666,
+            "split_charge_fC": -35.07279188082665,
+            "merged_peak_pA": -0.792690008884542,
+            "split_peak_pA": -1.1726637475367816,
+            "charge_change_pct": 32.98941926905612,
+            "peak_change_pct": 47.934720305978274
+          },
+          "stress/10": {
+            "merged_charge_fC": -25.810704939691636,
+            "split_charge_fC": -33.17317069599382,
+            "merged_peak_pA": -0.766967892388556,
+            "split_peak_pA": -1.0847597053473137,
+            "charge_change_pct": 28.524853441643906,
+            "peak_change_pct": 41.434826165807756
+          },
+          "stress/20": {
+            "merged_charge_fC": -24.39783023883731,
+            "split_charge_fC": -30.037466742015205,
+            "merged_peak_pA": -0.7371218214618135,
+            "split_peak_pA": -0.9743966477423944,
+            "charge_change_pct": 23.115319878734653,
+            "peak_change_pct": 32.18936400635006
+          },
+          "stress/50": {
+            "merged_charge_fC": -22.687468425342004,
+            "split_charge_fC": -26.10514500900077,
+            "merged_peak_pA": -0.7117320967578638,
+            "split_peak_pA": -0.846549414460209,
+            "charge_change_pct": 15.06416017681904,
+            "peak_change_pct": 18.942143865153117
+          },
+          "none": {
+            "merged_charge_fC": -23.940103058384892,
+            "split_charge_fC": -23.940103058384892,
+            "merged_peak_pA": -0.7835274702558713,
+            "split_peak_pA": -0.7835274702558713,
+            "charge_change_pct": 0.0,
+            "peak_change_pct": 0.0
+          }
+        },
+        "stimulated_MF_charge_change_pct": {
+          "mean": 18.344117248385118,
+          "SD": 19.591353829806902,
+          "n": 40
+        },
+        "range_pct": [
+          0.0,
+          69.52714240926379
+        ],
+        "hold_error_mV": 3.8100537835816795e-08
+      },
+      "gl_go_ampa": {
+        "trials": {
+          "318/213": {
+            "merged_charge_fC": -347.4245254713118,
+            "split_charge_fC": -361.56530076024626,
+            "merged_peak_pA": -26.436160321259294,
+            "split_peak_pA": -28.33100122916358,
+            "charge_change_pct": 4.070171865314132,
+            "peak_change_pct": 7.167610140344416
+          },
+          "318/214": {
+            "merged_charge_fC": -362.4866636944775,
+            "split_charge_fC": -360.10418837628185,
+            "merged_peak_pA": -28.25080946171362,
+            "split_peak_pA": -28.284939435579325,
+            "charge_change_pct": -0.657258750960199,
+            "peak_change_pct": 0.12081060513313702
+          },
+          "318/222": {
+            "merged_charge_fC": -425.6655020846486,
+            "split_charge_fC": -605.000905880163,
+            "merged_peak_pA": -35.41125166862938,
+            "split_peak_pA": -51.63481678142125,
+            "charge_change_pct": 42.13059383888043,
+            "peak_change_pct": 45.81471805800139
+          },
+          "318/223": {
+            "merged_charge_fC": -361.1667053962822,
+            "split_charge_fC": -359.84837708748074,
+            "merged_peak_pA": -28.309540677710963,
+            "split_peak_pA": -28.2779159250781,
+            "charge_change_pct": -0.3650193356984466,
+            "peak_change_pct": -0.11171058193027994
+          },
+          "319/213": {
+            "merged_charge_fC": -328.4722674516674,
+            "split_charge_fC": -365.6352465294135,
+            "merged_peak_pA": -24.13884560247728,
+            "split_peak_pA": -28.469932737566225,
+            "charge_change_pct": 11.31388636430759,
+            "peak_change_pct": 17.94239545011409
+          },
+          "319/214": {
+            "merged_charge_fC": -377.17949154422075,
+            "split_charge_fC": -455.35003731014297,
+            "merged_peak_pA": -30.13495239620157,
+            "split_peak_pA": -41.02683255876757,
+            "charge_change_pct": 20.725025490087525,
+            "peak_change_pct": 36.14367801005351
+          },
+          "319/222": {
+            "merged_charge_fC": -361.4114150756098,
+            "split_charge_fC": -359.881012197747,
+            "merged_peak_pA": -28.294563662102654,
+            "split_peak_pA": -28.278824765898236,
+            "charge_change_pct": -0.4234517267648119,
+            "peak_change_pct": -0.05562515963268844
+          },
+          "319/223": {
+            "merged_charge_fC": -362.6705774640115,
+            "split_charge_fC": -360.039942508807,
+            "merged_peak_pA": -28.300657963156933,
+            "split_peak_pA": -28.283113309967007,
+            "charge_change_pct": -0.7253510813034048,
+            "peak_change_pct": -0.061993799623905055
+          },
+          "321/213": {
+            "merged_charge_fC": -358.146150996487,
+            "split_charge_fC": -426.5276026736296,
+            "merged_peak_pA": -33.40233854172575,
+            "split_peak_pA": -41.05924466945541,
+            "charge_change_pct": 19.093169502696483,
+            "peak_change_pct": 22.923263645641946
+          },
+          "321/214": {
+            "merged_charge_fC": -360.52625568094084,
+            "split_charge_fC": -361.6305933122536,
+            "merged_peak_pA": -27.650892254212614,
+            "split_peak_pA": -28.32779195095575,
+            "charge_change_pct": 0.30631267873320045,
+            "peak_change_pct": 2.4480211724090317
+          },
+          "321/222": {
+            "merged_charge_fC": -361.3655612476323,
+            "split_charge_fC": -359.8666518116231,
+            "merged_peak_pA": -28.30543636092658,
+            "split_peak_pA": -28.27842099930256,
+            "charge_change_pct": -0.4147903388563412,
+            "peak_change_pct": -0.09544230754665595
+          },
+          "321/223": {
+            "merged_charge_fC": -327.60415845854345,
+            "split_charge_fC": -365.35896900698805,
+            "merged_peak_pA": -24.085702523035888,
+            "split_peak_pA": -28.461786560556387,
+            "charge_change_pct": 11.5245211556807,
+            "peak_change_pct": 18.168803809376755
+          },
+          "322/213": {
+            "merged_charge_fC": -336.79945469533186,
+            "split_charge_fC": -365.6879523019694,
+            "merged_peak_pA": -24.99932589335143,
+            "split_peak_pA": -28.513365585564728,
+            "charge_change_pct": 8.577358782474874,
+            "peak_change_pct": 14.056537793076473
+          },
+          "322/214": {
+            "merged_charge_fC": -398.594528833129,
+            "split_charge_fC": -438.8343944771262,
+            "merged_peak_pA": -27.98641545276688,
+            "split_peak_pA": -31.219849840305855,
+            "charge_change_pct": 10.095438530427892,
+            "peak_change_pct": 11.553585320692793
+          },
+          "322/222": {
+            "merged_charge_fC": -423.19915327419494,
+            "split_charge_fC": -516.731747877313,
+            "merged_peak_pA": -28.3095067086556,
+            "split_peak_pA": -39.93991668915509,
+            "charge_change_pct": 22.10131893683571,
+            "peak_change_pct": 41.08305418456304
+          },
+          "322/223": {
+            "merged_charge_fC": -361.096591238927,
+            "split_charge_fC": -360.6420309621283,
+            "merged_peak_pA": -27.92852831361171,
+            "split_peak_pA": -28.300144925388125,
+            "charge_change_pct": -0.12588329212389615,
+            "peak_change_pct": 1.3305986180277785
+          },
+          "323/213": {
+            "merged_charge_fC": -359.8150666449962,
+            "split_charge_fC": -359.8150666449962,
+            "merged_peak_pA": -28.277031582991338,
+            "split_peak_pA": -28.277031582991338,
+            "charge_change_pct": 0.0,
+            "peak_change_pct": 0.0
+          },
+          "323/214": {
+            "merged_charge_fC": -354.81774010610025,
+            "split_charge_fC": -361.87481325881265,
+            "merged_peak_pA": -27.071537859024478,
+            "split_peak_pA": -28.336929700814782,
+            "charge_change_pct": 1.9889290627357337,
+            "peak_change_pct": 4.674251785694095
+          },
+          "323/222": {
+            "merged_charge_fC": -361.3881278433762,
+            "split_charge_fC": -359.8935858257191,
+            "merged_peak_pA": -28.280369037528928,
+            "split_peak_pA": -28.279182639665844,
+            "charge_change_pct": -0.4135559257510746,
+            "peak_change_pct": -0.004195128647399571
+          },
+          "323/223": {
+            "merged_charge_fC": -361.386685783931,
+            "split_charge_fC": -359.8705716065567,
+            "merged_peak_pA": -28.30309083466399,
+            "split_peak_pA": -28.278530653327742,
+            "charge_change_pct": -0.41952684949791985,
+            "peak_change_pct": -0.08677561570825665
+          },
+          "324/213": {
+            "merged_charge_fC": -346.7461230647459,
+            "split_charge_fC": -361.4879970748748,
+            "merged_peak_pA": -26.38508978859447,
+            "split_peak_pA": -28.32840031176598,
+            "charge_change_pct": 4.2514892105588675,
+            "peak_change_pct": 7.3651844232554
+          },
+          "324/214": {
+            "merged_charge_fC": -352.35012693877394,
+            "split_charge_fC": -360.4126350349386,
+            "merged_peak_pA": -27.18041618614259,
+            "split_peak_pA": -28.296049246495524,
+            "charge_change_pct": 2.2882092213821092,
+            "peak_change_pct": 4.1045473796744725
+          },
+          "324/222": {
+            "merged_charge_fC": -359.8150666449962,
+            "split_charge_fC": -359.8150666449962,
+            "merged_peak_pA": -28.277031582991338,
+            "split_peak_pA": -28.277031582991338,
+            "charge_change_pct": 0.0,
+            "peak_change_pct": 0.0
+          },
+          "324/223": {
+            "merged_charge_fC": -353.26794538845246,
+            "split_charge_fC": -362.3078531411483,
+            "merged_peak_pA": -26.85374702118634,
+            "split_peak_pA": -28.349885446754342,
+            "charge_change_pct": 2.558938015945822,
+            "peak_change_pct": 5.571432636151741
+          },
+          "325/213": {
+            "merged_charge_fC": -362.2227455072556,
+            "split_charge_fC": -360.1653380332691,
+            "merged_peak_pA": -28.198206989362543,
+            "split_peak_pA": -28.286694050850873,
+            "charge_change_pct": -0.5679951078459533,
+            "peak_change_pct": 0.31380385824428814
+          },
+          "325/214": {
+            "merged_charge_fC": -358.8551219190917,
+            "split_charge_fC": -360.05566628113075,
+            "merged_peak_pA": -27.93367042927966,
+            "split_peak_pA": -28.28406651641799,
+            "charge_change_pct": 0.3345484817435018,
+            "peak_change_pct": 1.2543861288312863
+          },
+          "325/222": {
+            "merged_charge_fC": -362.115147942577,
+            "split_charge_fC": -360.54280205930746,
+            "merged_peak_pA": -28.053263399208817,
+            "split_peak_pA": -28.297169150218537,
+            "charge_change_pct": -0.43421157391594356,
+            "peak_change_pct": 0.8694380669330481
+          },
+          "325/223": {
+            "merged_charge_fC": -335.0083936882774,
+            "split_charge_fC": -364.14823658120235,
+            "merged_peak_pA": -24.89382271305675,
+            "split_peak_pA": -28.41269510294885,
+            "charge_change_pct": 8.698242623747298,
+            "peak_change_pct": 14.135524424886569
+          },
+          "326/213": {
+            "merged_charge_fC": -359.8150666449962,
+            "split_charge_fC": -359.8150666449962,
+            "merged_peak_pA": -28.277031582991338,
+            "split_peak_pA": -28.277031582991338,
+            "charge_change_pct": 0.0,
+            "peak_change_pct": 0.0
+          },
+          "326/214": {
+            "merged_charge_fC": -363.1598572200772,
+            "split_charge_fC": -488.5979175563349,
+            "merged_peak_pA": -27.36818404002291,
+            "split_peak_pA": -39.213558921046385,
+            "charge_change_pct": 34.540728509054745,
+            "peak_change_pct": 43.28155227142925
+          },
+          "326/222": {
+            "merged_charge_fC": -383.7083588519759,
+            "split_charge_fC": -451.199238962043,
+            "merged_peak_pA": -27.764310657765343,
+            "split_peak_pA": -39.46109661548139,
+            "charge_change_pct": 17.58910864282297,
+            "peak_change_pct": 42.12885420385754
+          },
+          "326/223": {
+            "merged_charge_fC": -362.5832186420822,
+            "split_charge_fC": -359.98126912440154,
+            "merged_peak_pA": -28.326459239279778,
+            "split_peak_pA": -28.2814752545621,
+            "charge_change_pct": -0.717614435501257,
+            "peak_change_pct": -0.1588055335038141
+          },
+          "327/213": {
+            "merged_charge_fC": -362.573184994224,
+            "split_charge_fC": -359.97981292588224,
+            "merged_peak_pA": -28.326430245498806,
+            "split_peak_pA": -28.281435478068584,
+            "charge_change_pct": -0.7152685790547619,
+            "peak_change_pct": -0.1588437619575167
+          },
+          "327/214": {
+            "merged_charge_fC": -362.5745744724862,
+            "split_charge_fC": -359.9841124021041,
+            "merged_peak_pA": -28.323872595879784,
+            "split_peak_pA": -28.28155611416087,
+            "charge_change_pct": -0.7144632450168387,
+            "peak_change_pct": -0.14940217505804432
+          },
+          "327/222": {
+            "merged_charge_fC": -343.13779001550074,
+            "split_charge_fC": -362.19625137044545,
+            "merged_peak_pA": -25.95216279171375,
+            "split_peak_pA": -28.359697003845998,
+            "charge_change_pct": 5.554171504713512,
+            "peak_change_pct": 9.276815313831754
+          },
+          "327/223": {
+            "merged_charge_fC": -374.8270615845893,
+            "split_charge_fC": -442.7111323877696,
+            "merged_peak_pA": -25.595458248139938,
+            "split_peak_pA": -30.837024883999344,
+            "charge_change_pct": 18.110771008955197,
+            "peak_change_pct": 20.47850280719361
+          },
+          "328/213": {
+            "merged_charge_fC": -360.4312520576334,
+            "split_charge_fC": -359.97328452001875,
+            "merged_peak_pA": -28.129774925515054,
+            "split_peak_pA": -28.28152828797969,
+            "charge_change_pct": -0.12706099568231544,
+            "peak_change_pct": 0.5394759213909861
+          },
+          "328/214": {
+            "merged_charge_fC": -395.1985520263729,
+            "split_charge_fC": -442.72564285046604,
+            "merged_peak_pA": -28.277031582991338,
+            "split_peak_pA": -37.27259459743523,
+            "charge_change_pct": 12.026129797388908,
+            "peak_change_pct": 31.812260731974185
+          },
+          "328/222": {
+            "merged_charge_fC": -361.190924885547,
+            "split_charge_fC": -359.9202428547702,
+            "merged_peak_pA": -28.239147013220038,
+            "split_peak_pA": -28.27995328157757,
+            "charge_change_pct": -0.35180342119045527,
+            "peak_change_pct": 0.14450248209845196
+          },
+          "328/223": {
+            "merged_charge_fC": -329.1524409236609,
+            "split_charge_fC": -373.0608941231666,
+            "merged_peak_pA": -23.796101919659762,
+            "split_peak_pA": -29.080040846967638,
+            "charge_change_pct": 13.33985343577908,
+            "peak_change_pct": 22.205060917739704
+          },
+          "stress/4": {
+            "merged_charge_fC": -348.20420360923293,
+            "split_charge_fC": -394.2866482407312,
+            "merged_peak_pA": -28.277031597941328,
+            "split_peak_pA": -34.53903255579787,
+            "charge_change_pct": 13.234316000163403,
+            "peak_change_pct": 22.14518499287046
+          },
+          "stress/10": {
+            "merged_charge_fC": -334.5634221447629,
+            "split_charge_fC": -373.73603775034655,
+            "merged_peak_pA": -24.29892405025442,
+            "split_peak_pA": -29.543037106495603,
+            "charge_change_pct": 11.708576913298652,
+            "peak_change_pct": 21.58166775366448
+          },
+          "stress/20": {
+            "merged_charge_fC": -334.28943271056175,
+            "split_charge_fC": -365.96398232164375,
+            "merged_peak_pA": -24.814646235372184,
+            "split_peak_pA": -28.58049369417108,
+            "charge_change_pct": 9.475187221519743,
+            "peak_change_pct": 15.17590628969292
+          },
+          "stress/50": {
+            "merged_charge_fC": -342.02886902629325,
+            "split_charge_fC": -361.5864291035189,
+            "merged_peak_pA": -25.964757806135484,
+            "split_peak_pA": -28.3432750480983,
+            "charge_change_pct": 5.718102139419767,
+            "peak_change_pct": 9.16056009350017
+          },
+          "none": {
+            "merged_charge_fC": -359.8150666449962,
+            "split_charge_fC": -359.8150666449962,
+            "merged_peak_pA": -28.277031582991338,
+            "split_peak_pA": -28.277031582991338,
+            "charge_change_pct": 0.0,
+            "peak_change_pct": 0.0
+          }
+        },
+        "stimulated_MF_charge_change_pct": {
+          "mean": 6.601141550027566,
+          "SD": 10.080851991161618,
+          "n": 40
+        },
+        "range_pct": [
+          -0.7253510813034048,
+          42.13059383888043
+        ],
+        "hold_error_mV": 1.30132950459938e-06
+      },
+      "go_nmda": {
+        "trials": {
+          "318/213": {
+            "merged_charge_fC": -20.928155265769675,
+            "split_charge_fC": -61.74152891425901,
+            "merged_peak_pA": -0.583450424797356,
+            "split_peak_pA": -1.9145314724730764,
+            "charge_change_pct": 195.0165847404819,
+            "peak_change_pct": 228.1395284163229
+          },
+          "318/214": {
+            "merged_charge_fC": -21.467160887607207,
+            "split_charge_fC": -56.20130741705722,
+            "merged_peak_pA": -0.6274077379930237,
+            "split_peak_pA": -1.7614534697486477,
+            "charge_change_pct": 161.8013053114151,
+            "peak_change_pct": 180.75099541858592
+          },
+          "318/222": {
+            "merged_charge_fC": -20.994351230422073,
+            "split_charge_fC": -67.81949287289606,
+            "merged_peak_pA": -0.6064394178130501,
+            "split_peak_pA": -2.081076511048703,
+            "charge_change_pct": 223.03685943208168,
+            "peak_change_pct": 243.16313384666
+          },
+          "318/223": {
+            "merged_charge_fC": -31.57218561692886,
+            "split_charge_fC": -53.052285009980984,
+            "merged_peak_pA": -0.978853761027895,
+            "split_peak_pA": -1.681722990641333,
+            "charge_change_pct": 68.03488251866415,
+            "peak_change_pct": 71.80533575059818
+          },
+          "319/213": {
+            "merged_charge_fC": -18.831320850681852,
+            "split_charge_fC": -63.98614855675727,
+            "merged_peak_pA": -0.5055589172715614,
+            "split_peak_pA": -1.9736995436854805,
+            "charge_change_pct": 239.78577001644808,
+            "peak_change_pct": 290.39951156183565
+          },
+          "319/214": {
+            "merged_charge_fC": -17.020047060001556,
+            "split_charge_fC": -64.53436082461779,
+            "merged_peak_pA": -0.4608964370141456,
+            "split_peak_pA": -2.0004906266322546,
+            "charge_change_pct": 279.1667590407467,
+            "peak_change_pct": 334.04341322145143
+          },
+          "319/222": {
+            "merged_charge_fC": -28.627977211112437,
+            "split_charge_fC": -53.94241900812342,
+            "merged_peak_pA": -0.8763896591945864,
+            "split_peak_pA": -1.7043913593080542,
+            "charge_change_pct": 88.42553426088642,
+            "peak_change_pct": 94.47871633656793
+          },
+          "319/223": {
+            "merged_charge_fC": -22.712556447811387,
+            "split_charge_fC": -55.749581770319665,
+            "merged_peak_pA": -0.6709539624758675,
+            "split_peak_pA": -1.7498757084163636,
+            "charge_change_pct": 145.45709725992455,
+            "peak_change_pct": 160.80413952086948
+          },
+          "321/213": {
+            "merged_charge_fC": -35.43071611602967,
+            "split_charge_fC": -81.11014734565242,
+            "merged_peak_pA": -1.0403908858636843,
+            "split_peak_pA": -2.4883972669116745,
+            "charge_change_pct": 128.92607386209824,
+            "peak_change_pct": 139.1790720894217
+          },
+          "321/214": {
+            "merged_charge_fC": -16.675914863503785,
+            "split_charge_fC": -58.8467382048917,
+            "merged_peak_pA": -0.45669361879413717,
+            "split_peak_pA": -1.8281934419274644,
+            "charge_change_pct": 252.88461644572936,
+            "peak_change_pct": 300.3107043086484
+          },
+          "321/222": {
+            "merged_charge_fC": -29.595443922689014,
+            "split_charge_fC": -53.62346242596985,
+            "merged_peak_pA": -0.9101929132652669,
+            "split_peak_pA": -1.6962294381029546,
+            "charge_change_pct": 81.18823480414166,
+            "peak_change_pct": 86.35933255268107
+          },
+          "321/223": {
+            "merged_charge_fC": -18.440994005985633,
+            "split_charge_fC": -63.62417691600929,
+            "merged_peak_pA": -0.49400305853719834,
+            "split_peak_pA": -1.9635330819243435,
+            "charge_change_pct": 245.0148993886011,
+            "peak_change_pct": 297.47387146520873
+          },
+          "322/213": {
+            "merged_charge_fC": -19.777267287722566,
+            "split_charge_fC": -64.90526112244486,
+            "merged_peak_pA": -0.5336814645636769,
+            "split_peak_pA": -2.00286655106248,
+            "charge_change_pct": 228.18113937680903,
+            "peak_change_pct": 275.29250761968433
+          },
+          "322/214": {
+            "merged_charge_fC": -18.31714383500667,
+            "split_charge_fC": -59.3431542828898,
+            "merged_peak_pA": -0.5140921234989979,
+            "split_peak_pA": -1.7997210778368748,
+            "charge_change_pct": 223.97602386828765,
+            "peak_change_pct": 250.077543609824
+          },
+          "322/222": {
+            "merged_charge_fC": -31.769004837285706,
+            "split_charge_fC": -67.51907252767099,
+            "merged_peak_pA": -0.9805468504392474,
+            "split_peak_pA": -2.1261212722335974,
+            "charge_change_pct": 112.53127969695544,
+            "peak_change_pct": 116.83015669074624
+          },
+          "322/223": {
+            "merged_charge_fC": -18.030168883692532,
+            "split_charge_fC": -57.852781257810356,
+            "merged_peak_pA": -0.5056575999262399,
+            "split_peak_pA": -1.8037163575221136,
+            "charge_change_pct": 220.86655222700418,
+            "peak_change_pct": 256.7070598336149
+          },
+          "323/213": {
+            "merged_charge_fC": -48.83339427175585,
+            "split_charge_fC": -48.83339427175585,
+            "merged_peak_pA": -1.5751509154165482,
+            "split_peak_pA": -1.5751509154165482,
+            "charge_change_pct": 0.0,
+            "peak_change_pct": 0.0
+          },
+          "323/214": {
+            "merged_charge_fC": -16.225684325571375,
+            "split_charge_fC": -59.45718271543249,
+            "merged_peak_pA": -0.4386002165970263,
+            "split_peak_pA": -1.8458952834543387,
+            "charge_change_pct": 266.43867538905016,
+            "peak_change_pct": 320.86054990490254
+          },
+          "323/222": {
+            "merged_charge_fC": -28.01093356271129,
+            "split_charge_fC": -54.175127005381,
+            "merged_peak_pA": -0.8546810227969422,
+            "split_peak_pA": -1.7103979449270255,
+            "charge_change_pct": 93.40707400591603,
+            "peak_change_pct": 100.1212030342912
+          },
+          "323/223": {
+            "merged_charge_fC": -29.295426115918147,
+            "split_charge_fC": -53.71816282459213,
+            "merged_peak_pA": -0.899731682215273,
+            "split_peak_pA": -1.6986461157723327,
+            "charge_change_pct": 83.36706423738786,
+            "peak_change_pct": 88.79474284933634
+          },
+          "324/213": {
+            "merged_charge_fC": -22.462967939712794,
+            "split_charge_fC": -62.16661739209683,
+            "merged_peak_pA": -0.6324520576499921,
+            "split_peak_pA": -1.9273446497163402,
+            "charge_change_pct": 176.75157423071886,
+            "peak_change_pct": 204.74162055504922
+          },
+          "324/214": {
+            "merged_charge_fC": -28.045719507902874,
+            "split_charge_fC": -61.22906821343247,
+            "merged_peak_pA": -0.8203511003547549,
+            "split_peak_pA": -1.9094046035970846,
+            "charge_change_pct": 118.3187641029463,
+            "peak_change_pct": 132.754561159408
+          },
+          "324/222": {
+            "merged_charge_fC": -48.83339427175585,
+            "split_charge_fC": -48.83339427175585,
+            "merged_peak_pA": -1.5751509154165482,
+            "split_peak_pA": -1.5751509154165482,
+            "charge_change_pct": 0.0,
+            "peak_change_pct": 0.0
+          },
+          "324/223": {
+            "merged_charge_fC": -15.921118937343557,
+            "split_charge_fC": -59.688073703958985,
+            "merged_peak_pA": -0.42759274384730295,
+            "split_peak_pA": -1.8516388321285038,
+            "charge_change_pct": 274.8987363190816,
+            "peak_change_pct": 333.0379452813493
+          },
+          "325/213": {
+            "merged_charge_fC": -20.824018958429896,
+            "split_charge_fC": -56.51853969154079,
+            "merged_peak_pA": -0.6045277270909206,
+            "split_peak_pA": -1.7696643447279619,
+            "charge_change_pct": 171.4103353649761,
+            "peak_change_pct": 192.7350170097004
+          },
+          "325/214": {
+            "merged_charge_fC": -25.943759124067867,
+            "split_charge_fC": -56.44474397030431,
+            "merged_peak_pA": -0.774299501885905,
+            "split_peak_pA": -1.7722323989800652,
+            "charge_change_pct": 117.56578798151445,
+            "peak_change_pct": 128.88202751823647
+          },
+          "325/222": {
+            "merged_charge_fC": -18.384553875707322,
+            "split_charge_fC": -57.57201408521717,
+            "merged_peak_pA": -0.5187534940719027,
+            "split_peak_pA": -1.7961992993940676,
+            "charge_change_pct": 213.15426240117108,
+            "peak_change_pct": 246.25295442253008
+          },
+          "325/223": {
+            "merged_charge_fC": -18.513332928798977,
+            "split_charge_fC": -62.8165655864123,
+            "merged_peak_pA": -0.4997987489058438,
+            "split_peak_pA": -1.9402226628489998,
+            "charge_change_pct": 239.30446682939558,
+            "peak_change_pct": 288.20078423495914
+          },
+          "326/213": {
+            "merged_charge_fC": -48.83339427175585,
+            "split_charge_fC": -48.83339427175585,
+            "merged_peak_pA": -1.5751509154165482,
+            "split_peak_pA": -1.5751509154165482,
+            "charge_change_pct": 0.0,
+            "peak_change_pct": 0.0
+          },
+          "326/214": {
+            "merged_charge_fC": -29.32190418441094,
+            "split_charge_fC": -76.66918662289133,
+            "merged_peak_pA": -0.837094101468126,
+            "split_peak_pA": -2.326416460107437,
+            "charge_change_pct": 161.47410529924824,
+            "peak_change_pct": 177.91576311758539
+          },
+          "326/222": {
+            "merged_charge_fC": -19.198008870193593,
+            "split_charge_fC": -64.15648895184633,
+            "merged_peak_pA": -0.5426316842003991,
+            "split_peak_pA": -1.939921924281861,
+            "charge_change_pct": 234.18303630151084,
+            "peak_change_pct": 257.50251612020304
+          },
+          "326/223": {
+            "merged_charge_fC": -24.70257129139936,
+            "split_charge_fC": -55.15086853091374,
+            "merged_peak_pA": -0.7399697565759075,
+            "split_peak_pA": -1.7346699452028416,
+            "charge_change_pct": 123.25962702561051,
+            "peak_change_pct": 134.4244382675518
+          },
+          "327/213": {
+            "merged_charge_fC": -24.56141145588488,
+            "split_charge_fC": -55.17002980434896,
+            "merged_peak_pA": -0.7351898036251058,
+            "split_peak_pA": -1.7351481314713748,
+            "charge_change_pct": 124.62076295346733,
+            "peak_change_pct": 136.01362844202015
+          },
+          "327/214": {
+            "merged_charge_fC": -24.12393919575367,
+            "split_charge_fC": -55.26967449524109,
+            "merged_peak_pA": -0.7201736066313015,
+            "split_peak_pA": -1.7376671184459944,
+            "charge_change_pct": 129.10717046148804,
+            "peak_change_pct": 141.28447674917456
+          },
+          "327/222": {
+            "merged_charge_fC": -21.439449533456713,
+            "split_charge_fC": -63.90714728790603,
+            "merged_peak_pA": -0.5905633097694705,
+            "split_peak_pA": -1.977748254271544,
+            "charge_change_pct": 198.08203418738702,
+            "peak_change_pct": 234.8918264230754
+          },
+          "327/223": {
+            "merged_charge_fC": -21.8292610585136,
+            "split_charge_fC": -66.49231585877958,
+            "merged_peak_pA": -0.5976134013892823,
+            "split_peak_pA": -2.0057943225389,
+            "charge_change_pct": 204.6017713588477,
+            "peak_change_pct": 235.6340935253451
+          },
+          "328/213": {
+            "merged_charge_fC": -26.25681643002345,
+            "split_charge_fC": -55.33055400372808,
+            "merged_peak_pA": -0.7904278596416272,
+            "split_peak_pA": -1.741223617019492,
+            "charge_change_pct": 110.7283422999453,
+            "peak_change_pct": 120.2887456179678
+          },
+          "328/214": {
+            "merged_charge_fC": -48.983757409468744,
+            "split_charge_fC": -65.16737539680153,
+            "merged_peak_pA": -1.5751509154165482,
+            "split_peak_pA": -2.4135425627050617,
+            "charge_change_pct": 33.03874354114866,
+            "peak_change_pct": 53.22611561107471
+          },
+          "328/222": {
+            "merged_charge_fC": -27.124915620842685,
+            "split_charge_fC": -54.59593114698587,
+            "merged_peak_pA": -0.8230646072518828,
+            "split_peak_pA": -1.7214200490146458,
+            "charge_change_pct": 101.27594832049746,
+            "peak_change_pct": 109.14762144399184
+          },
+          "328/223": {
+            "merged_charge_fC": -26.264173866237265,
+            "split_charge_fC": -71.34871159289051,
+            "merged_peak_pA": -0.7331538030093703,
+            "split_peak_pA": -2.1891727668877516,
+            "charge_change_pct": 171.6579320418285,
+            "peak_change_pct": 198.59665978705593
+          },
+          "stress/4": {
+            "merged_charge_fC": -52.27488182641858,
+            "split_charge_fC": -90.99389358070998,
+            "merged_peak_pA": -1.5751509152248027,
+            "split_peak_pA": -2.7872306066214367,
+            "charge_change_pct": 74.06810001572049,
+            "peak_change_pct": 76.95006743043717
+          },
+          "stress/10": {
+            "merged_charge_fC": -50.484953039227754,
+            "split_charge_fC": -89.41723861623727,
+            "merged_peak_pA": -1.4849553351134972,
+            "split_peak_pA": -2.722267466936891,
+            "charge_change_pct": 77.11661244244081,
+            "peak_change_pct": 83.32318841959136
+          },
+          "stress/20": {
+            "merged_charge_fC": -45.990779911398015,
+            "split_charge_fC": -84.38584147857352,
+            "merged_peak_pA": -1.338981399029401,
+            "split_peak_pA": -2.5793776103551767,
+            "charge_change_pct": 83.48425845603016,
+            "peak_change_pct": 92.63729968354394
+          },
+          "stress/50": {
+            "merged_charge_fC": -35.659239783411046,
+            "split_charge_fC": -71.73793395834251,
+            "merged_peak_pA": -1.027401548638073,
+            "split_peak_pA": -2.2146003195166766,
+            "charge_change_pct": 101.17628528838006,
+            "peak_change_pct": 115.55353137751818
+          },
+          "none": {
+            "merged_charge_fC": -48.83339427175585,
+            "split_charge_fC": -48.83339427175585,
+            "merged_peak_pA": -1.5751509154165482,
+            "split_peak_pA": -1.5751509154165482,
+            "charge_change_pct": 0.0,
+            "peak_change_pct": 0.0
+          }
+        },
+        "stimulated_MF_charge_change_pct": {
+          "mean": 156.0234956725853,
+          "SD": 76.81050639279918,
+          "n": 40
+        },
+        "range_pct": [
+          0.0,
+          279.1667590407467
+        ],
+        "hold_error_mV": 5.3606726169164176e-08
+      }
+    }
+  }
+}

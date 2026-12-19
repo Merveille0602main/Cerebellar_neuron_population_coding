@@ -1,0 +1,1181 @@
+{
+  "model": "taper35x9R5177",
+  "pairs": {
+    "dev_0.025_taper35x9R5177": {
+      "reference": "ref",
+      "model": "taper35x9R5177",
+      "cv": 58,
+      "n": 25,
+      "dt_ms": 0.025,
+      "device": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "n_passed": 25,
+      "failures": [],
+      "passed": true,
+      "count_mismatch_cases_sites": {
+        "soma": 0,
+        "aa63": 0,
+        "pf": 0
+      },
+      "reference_events": {
+        "soma": 74,
+        "aa63": 91,
+        "pf": 1183,
+        "other": 461
+      },
+      "matched_count_events": {
+        "soma": 74,
+        "aa63": 91,
+        "pf": 1183,
+        "other": 461
+      },
+      "detector_ticks_when_counts_match": {
+        "total": 1274,
+        "same": 1258,
+        "worst": 1
+      },
+      "maxima": {
+        "max_event_error_ms": 0.009047714101839688,
+        "max_detector_tick_time_error_ms": 0.025,
+        "max_silent_somatic_error_mV": 0.0012529498116506943,
+        "max_first_peak_error_mV": 0.0003997633125862876,
+        "max_first_halfwidth_relative": 8.609559307926062e-06,
+        "max_epsp_relative_above_1mV": 1.3398931020258686e-07,
+        "max_dendrite_calcium_auc_relative": 5.644380761471446e-05
+      },
+      "worst_case": {
+        "max_event_error_ms": "step15",
+        "max_detector_tick_time_error_ms": "step10",
+        "max_silent_somatic_error_mV": "step5",
+        "max_first_peak_error_mV": "burst1",
+        "max_first_halfwidth_relative": "burst1",
+        "max_epsp_relative_above_1mV": "mf1",
+        "max_dendrite_calcium_auc_relative": "step5"
+      },
+      "reference_warm_block_s": 0.6582924344947969,
+      "trial_warm_block_s": 1.1663676494972606,
+      "omit_initial_blocks": 2,
+      "warm_ratio": 0.5643953129003026,
+      "input_sha256": "cc0ff4dff08efbcc9fe8564099be9399f6e83e4dc1d0d53c6b38c9bbe76dea64",
+      "receptor_rows": 2732,
+      "reference_sha256": "53e90465c43344f257edc75f99f43dc12d452eecbc4606b94539bcd9d605528b",
+      "trial_sha256": "22ab6d981950dc12e72ed431d57be9d6c928f7660f10fceac13cc431b09a2b2c",
+      "source_versions_agree": true,
+      "matched_only": "Time errors exclude unmatched counts, which always fail.",
+      "gates_sha256": "71271cf9c61eba6138a76260a28af5a1047322739db87acdfff7987379098730"
+    },
+    "dev_0.0125_taper35x9R5177": {
+      "reference": "ref",
+      "model": "taper35x9R5177",
+      "cv": 58,
+      "n": 25,
+      "dt_ms": 0.0125,
+      "device": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "n_passed": 25,
+      "failures": [],
+      "passed": true,
+      "count_mismatch_cases_sites": {
+        "soma": 0,
+        "aa63": 0,
+        "pf": 0
+      },
+      "reference_events": {
+        "soma": 74,
+        "aa63": 91,
+        "pf": 1183,
+        "other": 461
+      },
+      "matched_count_events": {
+        "soma": 74,
+        "aa63": 91,
+        "pf": 1183,
+        "other": 461
+      },
+      "detector_ticks_when_counts_match": {
+        "total": 1274,
+        "same": 1242,
+        "worst": 1
+      },
+      "maxima": {
+        "max_event_error_ms": 0.006430277178878896,
+        "max_detector_tick_time_error_ms": 0.0125,
+        "max_silent_somatic_error_mV": 0.001253055118191071,
+        "max_first_peak_error_mV": 0.00023542149933319934,
+        "max_first_halfwidth_relative": 9.468802875778337e-06,
+        "max_epsp_relative_above_1mV": 1.3322873027021842e-07,
+        "max_dendrite_calcium_auc_relative": 5.64423804354508e-05
+      },
+      "worst_case": {
+        "max_event_error_ms": "step15",
+        "max_detector_tick_time_error_ms": "step10",
+        "max_silent_somatic_error_mV": "step5",
+        "max_first_peak_error_mV": "burst1",
+        "max_first_halfwidth_relative": "burst1",
+        "max_epsp_relative_above_1mV": "mf1",
+        "max_dendrite_calcium_auc_relative": "step5"
+      },
+      "reference_warm_block_s": 1.293354890003684,
+      "trial_warm_block_s": 2.831495188998815,
+      "omit_initial_blocks": 2,
+      "warm_ratio": 0.45677453206657215,
+      "input_sha256": "cc0ff4dff08efbcc9fe8564099be9399f6e83e4dc1d0d53c6b38c9bbe76dea64",
+      "receptor_rows": 2732,
+      "reference_sha256": "a6358dadba8c1aa35f67106a2ccc1c6972b2b2cfdf1c370f51444882dfcba6d6",
+      "trial_sha256": "667c2d49d83ca7a978fc0c4db775e18173409a667fce2e1f0daf9a2b4ba9caa1",
+      "source_versions_agree": true,
+      "matched_only": "Time errors exclude unmatched counts, which always fail.",
+      "gates_sha256": "71271cf9c61eba6138a76260a28af5a1047322739db87acdfff7987379098730"
+    },
+    "challenge_0.025_taper35x9R5177": {
+      "reference": "ref",
+      "model": "taper35x9R5177",
+      "cv": 58,
+      "n": 60,
+      "dt_ms": 0.025,
+      "device": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "n_passed": 59,
+      "failures": [
+        "long9"
+      ],
+      "passed": false,
+      "count_mismatch_cases_sites": {
+        "soma": 0,
+        "aa63": 0,
+        "pf": 0
+      },
+      "reference_events": {
+        "soma": 350,
+        "aa63": 381,
+        "pf": 4953,
+        "other": 2127
+      },
+      "matched_count_events": {
+        "soma": 350,
+        "aa63": 381,
+        "pf": 4953,
+        "other": 2127
+      },
+      "detector_ticks_when_counts_match": {
+        "total": 5334,
+        "same": 4851,
+        "worst": 5
+      },
+      "maxima": {
+        "max_event_error_ms": 0.12587458325151601,
+        "max_detector_tick_time_error_ms": 0.125,
+        "max_silent_somatic_error_mV": 0.012166012954082817,
+        "max_first_peak_error_mV": 0.05609206880707873,
+        "max_first_halfwidth_relative": 0.0006854891447852784,
+        "max_epsp_relative_above_1mV": 2.7180472445209602e-05,
+        "max_dendrite_calcium_auc_relative": 0.0007424423882023135
+      },
+      "worst_case": {
+        "max_event_error_ms": "long9",
+        "max_detector_tick_time_error_ms": "long9",
+        "max_silent_somatic_error_mV": "long8",
+        "max_first_peak_error_mV": "input05_0",
+        "max_first_halfwidth_relative": "input14_0",
+        "max_epsp_relative_above_1mV": "input00_1",
+        "max_dendrite_calcium_auc_relative": "long8"
+      },
+      "reference_warm_block_s": 0.6582924344947969,
+      "trial_warm_block_s": 1.1663676494972606,
+      "omit_initial_blocks": 2,
+      "warm_ratio": 0.5643953129003026,
+      "input_sha256": "16e5ce6044abd566f810ccbde3574196ff27d579ff1c2c0e258e4597c7feec56",
+      "receptor_rows": 2732,
+      "reference_sha256": "089d374a00d8d54f75e63df9ed49446653ad509a2aa44ba1ddf95d940c79fe62",
+      "trial_sha256": "863fb3bd4d00b9dde80bc34a3d1224bdc996614bffd29ccdedb42f14e722c954",
+      "source_versions_agree": true,
+      "matched_only": "Time errors exclude unmatched counts, which always fail.",
+      "gates_sha256": "71271cf9c61eba6138a76260a28af5a1047322739db87acdfff7987379098730"
+    },
+    "challenge_0.0125_taper35x9R5177": {
+      "reference": "ref",
+      "model": "taper35x9R5177",
+      "cv": 58,
+      "n": 60,
+      "dt_ms": 0.0125,
+      "device": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "n_passed": 59,
+      "failures": [
+        "long9"
+      ],
+      "passed": false,
+      "count_mismatch_cases_sites": {
+        "soma": 0,
+        "aa63": 0,
+        "pf": 0
+      },
+      "reference_events": {
+        "soma": 364,
+        "aa63": 380,
+        "pf": 4940,
+        "other": 2199
+      },
+      "matched_count_events": {
+        "soma": 364,
+        "aa63": 380,
+        "pf": 4940,
+        "other": 2199
+      },
+      "detector_ticks_when_counts_match": {
+        "total": 5320,
+        "same": 4664,
+        "worst": 10
+      },
+      "maxima": {
+        "max_event_error_ms": 0.12102146850040185,
+        "max_detector_tick_time_error_ms": 0.125,
+        "max_silent_somatic_error_mV": 0.012205704511956128,
+        "max_first_peak_error_mV": 0.019510526277336737,
+        "max_first_halfwidth_relative": 0.0002676494562788845,
+        "max_epsp_relative_above_1mV": 2.6606429493147843e-05,
+        "max_dendrite_calcium_auc_relative": 0.0007451499516941684
+      },
+      "worst_case": {
+        "max_event_error_ms": "long9",
+        "max_detector_tick_time_error_ms": "long9",
+        "max_silent_somatic_error_mV": "long8",
+        "max_first_peak_error_mV": "input16_1",
+        "max_first_halfwidth_relative": "long9",
+        "max_epsp_relative_above_1mV": "input00_1",
+        "max_dendrite_calcium_auc_relative": "long8"
+      },
+      "reference_warm_block_s": 1.293354890003684,
+      "trial_warm_block_s": 2.831495188998815,
+      "omit_initial_blocks": 2,
+      "warm_ratio": 0.45677453206657215,
+      "input_sha256": "16e5ce6044abd566f810ccbde3574196ff27d579ff1c2c0e258e4597c7feec56",
+      "receptor_rows": 2732,
+      "reference_sha256": "ec2a8743aab5df997a9a2a56041427cb09e046cba111d547106cd2211f68daac",
+      "trial_sha256": "e4bb99279f1e4b48729d032192eca188f3acd73de91266fbf33a910f9c90e9c9",
+      "source_versions_agree": true,
+      "matched_only": "Time errors exclude unmatched counts, which always fail.",
+      "gates_sha256": "71271cf9c61eba6138a76260a28af5a1047322739db87acdfff7987379098730"
+    },
+    "archive_0.025_taper35x9R5177": {
+      "reference": "ref",
+      "model": "taper35x9R5177",
+      "cv": 58,
+      "n": 150,
+      "dt_ms": 0.025,
+      "device": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "n_passed": 150,
+      "failures": [],
+      "passed": true,
+      "count_mismatch_cases_sites": {
+        "soma": 0,
+        "aa63": 0,
+        "pf": 0
+      },
+      "reference_events": {
+        "soma": 563,
+        "aa63": 563,
+        "pf": 7319,
+        "other": 3378
+      },
+      "matched_count_events": {
+        "soma": 563,
+        "aa63": 563,
+        "pf": 7319,
+        "other": 3378
+      },
+      "detector_ticks_when_counts_match": {
+        "total": 7882,
+        "same": 7695,
+        "worst": 2
+      },
+      "maxima": {
+        "max_event_error_ms": 0.03252858719667984,
+        "max_detector_tick_time_error_ms": 0.05,
+        "max_silent_somatic_error_mV": 0.002971415156721946,
+        "max_first_peak_error_mV": 0.05790251840841165,
+        "max_first_halfwidth_relative": 0.0005455361009198967,
+        "max_epsp_relative_above_1mV": 0.0,
+        "max_dendrite_calcium_auc_relative": 0.0009278579345423088
+      },
+      "worst_case": {
+        "max_event_error_ms": "arc06_3074",
+        "max_detector_tick_time_error_ms": "arc04_24861",
+        "max_silent_somatic_error_mV": "arc05_3076",
+        "max_first_peak_error_mV": "arc01_3076",
+        "max_first_halfwidth_relative": "arc01_3076",
+        "max_epsp_relative_above_1mV": null,
+        "max_dendrite_calcium_auc_relative": "arc08_3076"
+      },
+      "reference_warm_block_s": 0.6582924344947969,
+      "trial_warm_block_s": 1.1663676494972606,
+      "omit_initial_blocks": 2,
+      "warm_ratio": 0.5643953129003026,
+      "input_sha256": "fb7ae6e14079daecf03d5c1faf2e8a0e71502687d4682576e65560fa0f0e1085",
+      "receptor_rows": 2732,
+      "reference_sha256": "7f558908765d571248e64968df7b8ec6d744c5459ec9f3e1b39aa408706b6746",
+      "trial_sha256": "14bd066a6f0b0b1ccbc2804941a8d296363290d208cd90a3fb9d03435212acb0",
+      "source_versions_agree": true,
+      "matched_only": "Time errors exclude unmatched counts, which always fail.",
+      "gates_sha256": "71271cf9c61eba6138a76260a28af5a1047322739db87acdfff7987379098730"
+    },
+    "archive_0.0125_taper35x9R5177": {
+      "reference": "ref",
+      "model": "taper35x9R5177",
+      "cv": 58,
+      "n": 150,
+      "dt_ms": 0.0125,
+      "device": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "n_passed": 149,
+      "failures": [
+        "arc02_4075"
+      ],
+      "passed": false,
+      "count_mismatch_cases_sites": {
+        "soma": 0,
+        "aa63": 0,
+        "pf": 0
+      },
+      "reference_events": {
+        "soma": 569,
+        "aa63": 569,
+        "pf": 7397,
+        "other": 3414
+      },
+      "matched_count_events": {
+        "soma": 569,
+        "aa63": 569,
+        "pf": 7397,
+        "other": 3414
+      },
+      "detector_ticks_when_counts_match": {
+        "total": 7966,
+        "same": 7646,
+        "worst": 6
+      },
+      "maxima": {
+        "max_event_error_ms": 0.07477349788854326,
+        "max_detector_tick_time_error_ms": 0.07500000000000001,
+        "max_silent_somatic_error_mV": 0.0030697642546755333,
+        "max_first_peak_error_mV": 0.01883862062793895,
+        "max_first_halfwidth_relative": 0.001306899650091009,
+        "max_epsp_relative_above_1mV": 0.0,
+        "max_dendrite_calcium_auc_relative": 0.001029469335603328
+      },
+      "worst_case": {
+        "max_event_error_ms": "arc02_4075",
+        "max_detector_tick_time_error_ms": "arc02_4075",
+        "max_silent_somatic_error_mV": "arc05_3076",
+        "max_first_peak_error_mV": "arc02_3076",
+        "max_first_halfwidth_relative": "arc05_3764",
+        "max_epsp_relative_above_1mV": null,
+        "max_dendrite_calcium_auc_relative": "arc02_4075"
+      },
+      "reference_warm_block_s": 1.293354890003684,
+      "trial_warm_block_s": 2.831495188998815,
+      "omit_initial_blocks": 2,
+      "warm_ratio": 0.45677453206657215,
+      "input_sha256": "fb7ae6e14079daecf03d5c1faf2e8a0e71502687d4682576e65560fa0f0e1085",
+      "receptor_rows": 2732,
+      "reference_sha256": "13ef0359b816851c1b13e85ad620823dc2a05ab0b1bf25749c9d33e51db7b9a4",
+      "trial_sha256": "dc01b50d9f3abe7d3386fb50bef994c932c3245435b5fe08ab7e86776630b899",
+      "source_versions_agree": true,
+      "matched_only": "Time errors exclude unmatched counts, which always fail.",
+      "gates_sha256": "71271cf9c61eba6138a76260a28af5a1047322739db87acdfff7987379098730"
+    }
+  },
+  "time_step": {
+    "dev": {
+      "ref": {
+        "n_case_site_count_mismatches": 0,
+        "first_mismatches": [],
+        "matched_count_events": 1348,
+        "max_abs_ms": 2.6754982232758238,
+        "p95_abs_ms": 2.1328969395228268
+      },
+      "trial": {
+        "n_case_site_count_mismatches": 0,
+        "first_mismatches": [],
+        "matched_count_events": 1348,
+        "max_abs_ms": 2.6755246230306255,
+        "p95_abs_ms": 2.1329101708125187
+      }
+    },
+    "challenge": {
+      "ref": {
+        "n_case_site_count_mismatches": 16,
+        "first_mismatches": [
+          [
+            "long65",
+            "soma",
+            7,
+            22
+          ],
+          [
+            "input07_0",
+            "soma",
+            8,
+            7
+          ],
+          [
+            "input07_0",
+            "aa63",
+            9,
+            8
+          ],
+          [
+            "input07_0",
+            "pf10",
+            9,
+            8
+          ],
+          [
+            "input07_0",
+            "pf30",
+            9,
+            8
+          ],
+          [
+            "input07_0",
+            "pf50",
+            9,
+            8
+          ]
+        ],
+        "matched_count_events": 5543,
+        "max_abs_ms": 10.358492400091478,
+        "p95_abs_ms": 1.9892755699757303
+      },
+      "trial": {
+        "n_case_site_count_mismatches": 16,
+        "first_mismatches": [
+          [
+            "long65",
+            "soma",
+            7,
+            22
+          ],
+          [
+            "input07_0",
+            "soma",
+            8,
+            7
+          ],
+          [
+            "input07_0",
+            "aa63",
+            9,
+            8
+          ],
+          [
+            "input07_0",
+            "pf10",
+            9,
+            8
+          ],
+          [
+            "input07_0",
+            "pf30",
+            9,
+            8
+          ],
+          [
+            "input07_0",
+            "pf50",
+            9,
+            8
+          ]
+        ],
+        "matched_count_events": 5543,
+        "max_abs_ms": 10.35504722976242,
+        "p95_abs_ms": 1.9894076234120064
+      }
+    },
+    "archive": {
+      "ref": {
+        "n_case_site_count_mismatches": 90,
+        "first_mismatches": [
+          [
+            "arc00_4075",
+            "soma",
+            4,
+            5
+          ],
+          [
+            "arc00_4075",
+            "aa63",
+            4,
+            5
+          ],
+          [
+            "arc00_4075",
+            "pf10",
+            4,
+            5
+          ],
+          [
+            "arc00_4075",
+            "pf30",
+            4,
+            5
+          ],
+          [
+            "arc00_4075",
+            "pf50",
+            4,
+            5
+          ],
+          [
+            "arc00_4075",
+            "pf70",
+            4,
+            5
+          ]
+        ],
+        "matched_count_events": 8145,
+        "max_abs_ms": 4.888395718557092,
+        "p95_abs_ms": 0.7860336629508418
+      },
+      "trial": {
+        "n_case_site_count_mismatches": 90,
+        "first_mismatches": [
+          [
+            "arc00_4075",
+            "soma",
+            4,
+            5
+          ],
+          [
+            "arc00_4075",
+            "aa63",
+            4,
+            5
+          ],
+          [
+            "arc00_4075",
+            "pf10",
+            4,
+            5
+          ],
+          [
+            "arc00_4075",
+            "pf30",
+            4,
+            5
+          ],
+          [
+            "arc00_4075",
+            "pf50",
+            4,
+            5
+          ],
+          [
+            "arc00_4075",
+            "pf70",
+            4,
+            5
+          ]
+        ],
+        "matched_count_events": 8145,
+        "max_abs_ms": 4.88801120332414,
+        "p95_abs_ms": 0.783508107308171
+      }
+    }
+  },
+  "contrast": {
+    "0.025": {
+      "n_pairs": 20,
+      "sites": [
+        "soma",
+        "AA63",
+        "PF250"
+      ],
+      "nonzero_reference_effects_by_site": [
+        19,
+        20,
+        20
+      ],
+      "max_abs_difference_spikes_by_site": [
+        0,
+        0,
+        0
+      ],
+      "reference_delta_counts": [
+        [
+          -2,
+          -2,
+          -2
+        ],
+        [
+          -2,
+          -2,
+          -2
+        ],
+        [
+          -1,
+          -1,
+          -1
+        ],
+        [
+          -2,
+          -2,
+          -2
+        ],
+        [
+          -2,
+          -2,
+          -2
+        ],
+        [
+          -4,
+          -4,
+          -4
+        ],
+        [
+          -2,
+          -2,
+          -2
+        ],
+        [
+          -2,
+          -3,
+          -3
+        ],
+        [
+          -4,
+          -4,
+          -4
+        ],
+        [
+          -2,
+          -2,
+          -2
+        ],
+        [
+          -4,
+          -4,
+          -4
+        ],
+        [
+          -2,
+          -2,
+          -2
+        ],
+        [
+          -2,
+          -2,
+          -2
+        ],
+        [
+          -2,
+          -2,
+          -2
+        ],
+        [
+          -4,
+          -4,
+          -4
+        ],
+        [
+          0,
+          -1,
+          -1
+        ],
+        [
+          -1,
+          -1,
+          -1
+        ],
+        [
+          -2,
+          -2,
+          -2
+        ],
+        [
+          -2,
+          -2,
+          -2
+        ],
+        [
+          -3,
+          -3,
+          -3
+        ]
+      ],
+      "trial_delta_counts": [
+        [
+          -2,
+          -2,
+          -2
+        ],
+        [
+          -2,
+          -2,
+          -2
+        ],
+        [
+          -1,
+          -1,
+          -1
+        ],
+        [
+          -2,
+          -2,
+          -2
+        ],
+        [
+          -2,
+          -2,
+          -2
+        ],
+        [
+          -4,
+          -4,
+          -4
+        ],
+        [
+          -2,
+          -2,
+          -2
+        ],
+        [
+          -2,
+          -3,
+          -3
+        ],
+        [
+          -4,
+          -4,
+          -4
+        ],
+        [
+          -2,
+          -2,
+          -2
+        ],
+        [
+          -4,
+          -4,
+          -4
+        ],
+        [
+          -2,
+          -2,
+          -2
+        ],
+        [
+          -2,
+          -2,
+          -2
+        ],
+        [
+          -2,
+          -2,
+          -2
+        ],
+        [
+          -4,
+          -4,
+          -4
+        ],
+        [
+          0,
+          -1,
+          -1
+        ],
+        [
+          -1,
+          -1,
+          -1
+        ],
+        [
+          -2,
+          -2,
+          -2
+        ],
+        [
+          -2,
+          -2,
+          -2
+        ],
+        [
+          -3,
+          -3,
+          -3
+        ]
+      ]
+    },
+    "0.0125": {
+      "n_pairs": 20,
+      "sites": [
+        "soma",
+        "AA63",
+        "PF250"
+      ],
+      "nonzero_reference_effects_by_site": [
+        19,
+        20,
+        20
+      ],
+      "max_abs_difference_spikes_by_site": [
+        0,
+        0,
+        0
+      ],
+      "reference_delta_counts": [
+        [
+          -2,
+          -2,
+          -2
+        ],
+        [
+          -2,
+          -2,
+          -2
+        ],
+        [
+          -1,
+          -1,
+          -1
+        ],
+        [
+          -2,
+          -2,
+          -2
+        ],
+        [
+          -2,
+          -2,
+          -2
+        ],
+        [
+          -4,
+          -4,
+          -4
+        ],
+        [
+          -2,
+          -2,
+          -2
+        ],
+        [
+          -1,
+          -2,
+          -2
+        ],
+        [
+          -4,
+          -4,
+          -4
+        ],
+        [
+          -2,
+          -2,
+          -2
+        ],
+        [
+          -4,
+          -4,
+          -4
+        ],
+        [
+          -2,
+          -2,
+          -2
+        ],
+        [
+          -2,
+          -2,
+          -2
+        ],
+        [
+          -2,
+          -2,
+          -2
+        ],
+        [
+          -4,
+          -4,
+          -4
+        ],
+        [
+          0,
+          -1,
+          -1
+        ],
+        [
+          -1,
+          -1,
+          -1
+        ],
+        [
+          -2,
+          -2,
+          -2
+        ],
+        [
+          -2,
+          -2,
+          -2
+        ],
+        [
+          -3,
+          -3,
+          -3
+        ]
+      ],
+      "trial_delta_counts": [
+        [
+          -2,
+          -2,
+          -2
+        ],
+        [
+          -2,
+          -2,
+          -2
+        ],
+        [
+          -1,
+          -1,
+          -1
+        ],
+        [
+          -2,
+          -2,
+          -2
+        ],
+        [
+          -2,
+          -2,
+          -2
+        ],
+        [
+          -4,
+          -4,
+          -4
+        ],
+        [
+          -2,
+          -2,
+          -2
+        ],
+        [
+          -1,
+          -2,
+          -2
+        ],
+        [
+          -4,
+          -4,
+          -4
+        ],
+        [
+          -2,
+          -2,
+          -2
+        ],
+        [
+          -4,
+          -4,
+          -4
+        ],
+        [
+          -2,
+          -2,
+          -2
+        ],
+        [
+          -2,
+          -2,
+          -2
+        ],
+        [
+          -2,
+          -2,
+          -2
+        ],
+        [
+          -4,
+          -4,
+          -4
+        ],
+        [
+          0,
+          -1,
+          -1
+        ],
+        [
+          -1,
+          -1,
+          -1
+        ],
+        [
+          -2,
+          -2,
+          -2
+        ],
+        [
+          -2,
+          -2,
+          -2
+        ],
+        [
+          -3,
+          -3,
+          -3
+        ]
+      ]
+    }
+  },
+  "timing": {
+    "0.025": {
+      "block_ms": 10,
+      "exclude_initial": 2,
+      "ref_seconds": [
+        29.901463876005437,
+        2.4907081220007967,
+        0.717507289002242,
+        0.701376798999263,
+        0.701698373995896,
+        0.6566435290005757,
+        0.6616656659971341,
+        0.6613193320008577,
+        0.6614826549994177,
+        0.6586731599963969,
+        0.6520404580005561,
+        0.6540352580050239,
+        0.6601471280009719,
+        0.659456200999557,
+        0.6532757359964307,
+        0.6537363479947089,
+        0.6644415190021391,
+        0.657911708993197,
+        0.6603192620023037,
+        0.6574670240006526,
+        0.6616434099996695,
+        0.6589081560014165,
+        0.6578150170025765,
+        0.6539399609973771,
+        0.6607121500055655,
+        0.6556339030066738,
+        0.6544031570010702,
+        0.6551864949942683,
+        0.6541331460030051,
+        0.6539614819994313
+      ],
+      "trial_seconds": [
+        90.44214814499719,
+        6.0598461349945865,
+        1.1448849870066624,
+        0.7041268910033978,
+        0.710075135997613,
+        1.2037418830004754,
+        0.7060247850022279,
+        0.7094354739965638,
+        0.8801387780040386,
+        1.086567283993645,
+        0.6881290420060395,
+        0.6898797660032869,
+        0.6810309210050036,
+        0.6933030279978993,
+        0.6852122870041057,
+        0.9474789640007657,
+        1.1504954359988915,
+        1.1822398629956297,
+        1.5229694219960948,
+        1.2219995299965376,
+        1.3174584770022193,
+        1.3782637429976603,
+        1.3648699349942035,
+        1.3782621020000079,
+        1.3658830799977295,
+        1.4115730349949445,
+        1.4130340769988834,
+        1.4457922959991265,
+        1.4873047459986992,
+        1.5240729550059768
+      ],
+      "ratio_medians": 0.5643953129003026
+    },
+    "0.0125": {
+      "block_ms": 10,
+      "exclude_initial": 2,
+      "ref_seconds": [
+        31.546042209003645,
+        3.740412554005161,
+        1.3878490470015095,
+        1.3797566600042046,
+        1.3036313000047812,
+        1.3429038270041929,
+        1.298718819001806,
+        1.2906978209939552,
+        1.2974323369999183,
+        1.2895501230013906,
+        1.291423192997172,
+        1.2933112040045671,
+        1.296654033998493,
+        1.2900041289976798,
+        1.292485031997785,
+        1.2970135279974784,
+        1.2911962409998523,
+        1.2946997269973508,
+        1.2933985760028008,
+        1.2981788679971942,
+        1.3048385479996796,
+        1.3387149080008385,
+        1.281070496996108,
+        1.287194714997895,
+        1.2872715050034458,
+        1.2885241740004858,
+        1.2997062990034465,
+        1.2879511860010098,
+        1.2891041900002165,
+        1.2896163149998756
+      ],
+      "trial_seconds": [
+        173.35627479800314,
+        18.560874048998812,
+        2.873920475001796,
+        2.278048198997567,
+        1.9980929739977,
+        2.0922939000010956,
+        1.6142871120027849,
+        1.8636553039978025,
+        2.8694679499967606,
+        2.485195355002361,
+        3.670731189995422,
+        3.2343375729979016,
+        1.9643844380043447,
+        2.1024740540015046,
+        2.2388808309988235,
+        3.800403241002641,
+        3.5005845400010003,
+        4.583779278997099,
+        4.347173517999181,
+        5.4289980760004255,
+        4.80437494799844,
+        4.827131217003625,
+        3.6512672129974817,
+        4.021724155994889,
+        3.652681413994287,
+        2.7935224280008697,
+        2.2882322169971303,
+        1.7597490240004845,
+        1.377267973999551,
+        1.3389157579949824
+      ],
+      "ratio_medians": 0.45677453206657215
+    }
+  },
+  "cross_kernel": {
+    "ref": {
+      "mismatched_voltage_threshold_ticks": 0,
+      "max_voltage_mV": 3.906505561701579e-06,
+      "max_calcium_mM": 1.1366857628758442e-10
+    }
+  },
+  "passed": false,
+  "timing_scope": "Joint 235 row scan. Single trajectory per grid. Not a full network benchmark.",
+  "analysis_sha256": {
+    "compare.py": "cdcbd2653b4d14a67ce0b4301d3e00a77fe2ca110876ca639ccc333a344f3593",
+    "confirm.py": "f3d8ac46d3506c49b1893aee8c4d0c742a1c22d4c4654ed147e6860cae68116f",
+    "gates.json": "71271cf9c61eba6138a76260a28af5a1047322739db87acdfff7987379098730"
+  }
+}

@@ -6,7 +6,7 @@ import pytest
 
 
 pytest.importorskip("braincell")
-BRAINCELL = Path(__file__).resolve().parents[1] / "assets/braincell"
+BRAINCELL = Path(__file__).resolve().parents[1] / "Simplified-Network/assets/braincell"
 sys.path.append(str(BRAINCELL))
 
 

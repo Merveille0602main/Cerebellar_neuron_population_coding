@@ -13,32 +13,73 @@
 # limitations under the License.
 # ==============================================================================
 
-from .calcium import *
-from .calcium import CalciumFixed
+from .calcium import (
+    Calcium,
+    CalciumFixed,
+    CalciumInitNernst,
+    CalciumDetailed,
+    CalciumFirstOrder,
+    ToyCaBindingKinetic_SU2015_DCN,
+    ToyCaBindingSourceKinetic_SU2015_DCN,
+    ToyCaBindingIcaSourceKinetic_SU2015_DCN,
+    ToyDiamFactorKinetic_SU2015_DCN,
+    ToyCaPumpFactorKinetic_SU2015_DCN,
+    CdpStC_CAMOnly_MA2020_GoC,
+    CdpStC_NoCAM_MA2020_GoC,
+    CdpStC_MA2025_BC,
+    CdpStC_MA2020_GoC,
+    CdpCAM_MA2024_PC,
+    CdpCR_MA2020_GrC,
+    CdpStC_RI2021_SC,
+    CdpHVA_SU2015_DCN,
+    CdpLVA_SU2015_DCN,
+)
 from .calcium import __all__ as _calcium_all
-from .nonspecific import *
-from .nonspecific import NonSpecificFixed
+from .nonspecific import (
+    NonSpecific,
+    NonSpecificFixed,
+)
 from .nonspecific import __all__ as _nonspecific_all
-from .potassium import *
-from .potassium import PotassiumFixed
+from .potassium import (
+    Potassium,
+    PotassiumFixed,
+    PotassiumInitNernst,
+)
 from .potassium import __all__ as _potassium_all
-from .sodium import *
-from .sodium import SodiumFixed
+from .sodium import (
+    Sodium,
+    SodiumFixed,
+    SodiumInitNernst,
+)
 from .sodium import __all__ as _sodium_all
 
-__all__ = _calcium_all + _nonspecific_all + _potassium_all + _sodium_all + ["build_placeholder_ions"]
+# ASCII-sorted; see ``__init___test.IonReExportTest``.
+__all__ = sorted(_calcium_all + _nonspecific_all + _potassium_all + _sodium_all + ["build_placeholder_ions"])
 
 
 def build_placeholder_ions(size=(1,)) -> dict[str, object]:
-    """Return default Na/K/Ca fixed-ion containers for scaffolding.
+    """Return one fixed-ion container per ion family, keyed by family symbol.
 
-    Used by test doubles and by :class:`HHTypedNeuron` construction
-    before the real runtime ion containers are instantiated.
+    Scaffolding for the compute layer: ``braincell._compute.ions`` calls
+    this to obtain a default container for a family a model refers to but
+    never declares. The containers carry only the class-level defaults,
+    so they stand in for a real ion rather than modelling one.
+
+    Not called during :class:`~braincell.HHTypedNeuron` construction --
+    ``braincell/_multi_compartment/cell_test.py`` asserts the opposite,
+    since building four ion containers per cell at ``__init__`` would be
+    wasted work for the common case where every family is declared.
 
     Parameters
     ----------
     size : tuple of int, optional
         Varshape of the ion containers. Defaults to ``(1,)``.
+
+    Returns
+    -------
+    dict
+        Maps each family symbol -- ``"na"``, ``"k"``, ``"ca"``, ``"no"``
+        -- to a freshly constructed fixed-ion container.
     """
     return {
         "na": SodiumFixed(size=size),

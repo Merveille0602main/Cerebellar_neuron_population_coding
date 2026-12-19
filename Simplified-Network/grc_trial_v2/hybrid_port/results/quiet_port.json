@@ -1,0 +1,50 @@
+{
+  "arm": "port",
+  "drive": "6249d87d5c66fb7e3a1a8aff1f558a10f2fcf65d9f9356aea4723ed50df34047",
+  "raw": "3be8db68781413be1a6bf69b2ec3268c129892d522f9ebaa1b66e03fc4c60322",
+  "seed": 514256,
+  "two_volleys_ms": [
+    13,
+    18
+  ],
+  "burst_ms": [
+    19,
+    23,
+    27,
+    31,
+    35
+  ],
+  "dt": 0.025,
+  "duration": 40,
+  "solver": {
+    "kind": "forward_ionic_fp64",
+    "dynamic_per_cell": 1910,
+    "n_cv": 64,
+    "graph_sha256": "1a7b10e8a24c19645e93e7a2fd00062ffe07e69a99773cdc6d27ef179b60f3e8",
+    "header_sha256": "38b4d4471cde3df5a57d26f5b320f92a9162cec923de57f3627db32fb28c6e4b",
+    "binary_sha256": "9c0cb4340a6cf667141f410a01c6c46b52f0d45ab80f52f24c4e677ece34bc23",
+    "dt_ms": 0.025,
+    "port_sha256": "f7a9635954f5bb770b0ed09ac9b0ba9fca88889ebc1a5d259a7d780b987753b4",
+    "endpoint_histogram": [
+      2967,
+      4,
+      10,
+      6,
+      16,
+      19,
+      23,
+      16,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    "guard_fields": 118,
+    "guard_sha256": "c48c387f73667dc7ed3d6871a85131633c2d243192ff4736c4922d8828e1f659"
+  },
+  "script": "3c213e91ad7aa8ba0da1d6bef840973933342043a9c4fd8ff278182e944784e9",
+  "events_sha256": "3918ad41e2523ab0ccc8f6d8f138a36b977bf55105882ba9946b8c576e06c383",
+  "frozen": "aba5bc1e56c7701b7b8371eab8d855e0bb9418480597f815574da8b599d23638"
+}

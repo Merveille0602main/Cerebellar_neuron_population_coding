@@ -1,0 +1,798 @@
+{
+  "scope": "Retained voltage sites and all four claws only. No imputed PF outputs. Detector tick errors are AA63 and retained PF only. Timing requires equal counts at the site. Null maxima denote no valid comparisons. Oracle cases use reference information and are diagnostics only.",
+  "gates_sha256": "71271cf9c61eba6138a76260a28af5a1047322739db87acdfff7987379098730",
+  "banks": {
+    "dev": {
+      "input_sha256": "cc0ff4dff08efbcc9fe8564099be9399f6e83e4dc1d0d53c6b38c9bbe76dea64",
+      "traces_sha256": "da1721f8fac61215432ab1b1fa433e700b323b2b2404ca042db58436524c68d8",
+      "dt_ms": 0.025,
+      "device": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "jax": "0.12.1",
+      "braincell": "0.2.0+reproduction.1",
+      "fits_sha256": "e18e75727fb453954b62197f6efd00d96eafdce85918db77f5e4302c9f31be24",
+      "runner_sha256": "99401a47ee4f47c1e6035c585c5440e5efbd2cb10e309085b6feb1e565606195",
+      "teacher_sha256": "87bb66d6c8caa8692671ff31dd5475abd597857e01ceae77d30b873fd0fa3b46",
+      "isolation_Ra_factor": 1000000000000.0,
+      "max_reference_voltage_difference_mV": 1.2748343664714668e-05,
+      "models": {
+        "oracle_0": {
+          "kind": "oracle",
+          "keep": 0,
+          "n_voltage_sites": 8,
+          "n": 25,
+          "n_passed": 25,
+          "passed": true,
+          "n_nonfinite": 0,
+          "n_count_mismatch_cases": 0,
+          "count_mismatch_cases_sites": 0,
+          "matched_detector_events": 91,
+          "shifted_detector_events": 0,
+          "maxima": {
+            "max_event_error_ms": 8.570239629079879e-09,
+            "max_detector_tick_time_error_ms": 0.0,
+            "max_silent_somatic_error_mV": 3.291944494776544e-11,
+            "max_first_peak_error_mV": 4.1296033259641263e-10,
+            "max_first_halfwidth_relative": 4.123146268852906e-12,
+            "max_epsp_relative_above_1mV": 1.7563728249569976e-12,
+            "max_dendrite_calcium_auc_relative": 1.4730239250582144e-10
+          },
+          "worst_case": {
+            "max_event_error_ms": "step10",
+            "max_detector_tick_time_error_ms": null,
+            "max_silent_somatic_error_mV": "step5",
+            "max_first_peak_error_mV": "step10",
+            "max_first_halfwidth_relative": "burst1",
+            "max_epsp_relative_above_1mV": "mf1",
+            "max_dendrite_calcium_auc_relative": "step10"
+          }
+        },
+        "oracle_3": {
+          "kind": "oracle",
+          "keep": 3,
+          "n_voltage_sites": 11,
+          "n": 25,
+          "n_passed": 25,
+          "passed": true,
+          "n_nonfinite": 0,
+          "n_count_mismatch_cases": 0,
+          "count_mismatch_cases_sites": 0,
+          "matched_detector_events": 364,
+          "shifted_detector_events": 0,
+          "maxima": {
+            "max_event_error_ms": 6.958629228392965e-09,
+            "max_detector_tick_time_error_ms": 0.0,
+            "max_silent_somatic_error_mV": 3.0112801141513046e-11,
+            "max_first_peak_error_mV": 4.163780431554187e-10,
+            "max_first_halfwidth_relative": 2.660538456211725e-12,
+            "max_epsp_relative_above_1mV": 1.5788481633194351e-12,
+            "max_dendrite_calcium_auc_relative": 1.306961205926882e-10
+          },
+          "worst_case": {
+            "max_event_error_ms": "step10",
+            "max_detector_tick_time_error_ms": null,
+            "max_silent_somatic_error_mV": "step5",
+            "max_first_peak_error_mV": "step15",
+            "max_first_halfwidth_relative": "burst1",
+            "max_epsp_relative_above_1mV": "mf1",
+            "max_dendrite_calcium_auc_relative": "step10"
+          }
+        },
+        "oracle_6": {
+          "kind": "oracle",
+          "keep": 6,
+          "n_voltage_sites": 14,
+          "n": 25,
+          "n_passed": 25,
+          "passed": true,
+          "n_nonfinite": 0,
+          "n_count_mismatch_cases": 0,
+          "count_mismatch_cases_sites": 0,
+          "matched_detector_events": 637,
+          "shifted_detector_events": 0,
+          "maxima": {
+            "max_event_error_ms": 6.778705596843793e-09,
+            "max_detector_tick_time_error_ms": 0.0,
+            "max_silent_somatic_error_mV": 3.154099204039085e-11,
+            "max_first_peak_error_mV": 3.3647751251919544e-10,
+            "max_first_halfwidth_relative": 3.748668042646841e-12,
+            "max_epsp_relative_above_1mV": 3.93574062229618e-13,
+            "max_dendrite_calcium_auc_relative": 9.33992883034307e-11
+          },
+          "worst_case": {
+            "max_event_error_ms": "step10",
+            "max_detector_tick_time_error_ms": null,
+            "max_silent_somatic_error_mV": "step5",
+            "max_first_peak_error_mV": "step10",
+            "max_first_halfwidth_relative": "burst1",
+            "max_epsp_relative_above_1mV": "mf1",
+            "max_dendrite_calcium_auc_relative": "step10"
+          }
+        },
+        "oracle_9": {
+          "kind": "oracle",
+          "keep": 9,
+          "n_voltage_sites": 17,
+          "n": 25,
+          "n_passed": 25,
+          "passed": true,
+          "n_nonfinite": 0,
+          "n_count_mismatch_cases": 0,
+          "count_mismatch_cases_sites": 0,
+          "matched_detector_events": 910,
+          "shifted_detector_events": 0,
+          "maxima": {
+            "max_event_error_ms": 6.996671686465561e-09,
+            "max_detector_tick_time_error_ms": 0.0,
+            "max_silent_somatic_error_mV": 3.380762336746557e-11,
+            "max_first_peak_error_mV": 3.4076919064318645e-10,
+            "max_first_halfwidth_relative": 4.367728401177828e-12,
+            "max_epsp_relative_above_1mV": 4.939382236557321e-13,
+            "max_dendrite_calcium_auc_relative": 9.574518955446365e-11
+          },
+          "worst_case": {
+            "max_event_error_ms": "step10",
+            "max_detector_tick_time_error_ms": null,
+            "max_silent_somatic_error_mV": "step5",
+            "max_first_peak_error_mV": "step10",
+            "max_first_halfwidth_relative": "burst1",
+            "max_epsp_relative_above_1mV": "mf1",
+            "max_dendrite_calcium_auc_relative": "step10"
+          }
+        },
+        "oracle_13": {
+          "kind": "oracle",
+          "keep": 13,
+          "n_voltage_sites": 21,
+          "n": 25,
+          "n_passed": 25,
+          "passed": true,
+          "n_nonfinite": 0,
+          "n_count_mismatch_cases": 0,
+          "count_mismatch_cases_sites": 0,
+          "matched_detector_events": 1274,
+          "shifted_detector_events": 0,
+          "maxima": {
+            "max_event_error_ms": 4.694143740380241e-09,
+            "max_detector_tick_time_error_ms": 0.0,
+            "max_silent_somatic_error_mV": 3.597477871153387e-11,
+            "max_first_peak_error_mV": 4.064020231453469e-10,
+            "max_first_halfwidth_relative": 1.688427175849938e-12,
+            "max_epsp_relative_above_1mV": 3.315459018438105e-12,
+            "max_dendrite_calcium_auc_relative": 7.228395659808484e-11
+          },
+          "worst_case": {
+            "max_event_error_ms": "step10",
+            "max_detector_tick_time_error_ms": null,
+            "max_silent_somatic_error_mV": "step5",
+            "max_first_peak_error_mV": "step10",
+            "max_first_halfwidth_relative": "step10",
+            "max_epsp_relative_above_1mV": "mf1",
+            "max_dendrite_calcium_auc_relative": "step10"
+          }
+        },
+        "cut_0": {
+          "kind": "cut",
+          "keep": 0,
+          "n_voltage_sites": 8,
+          "n": 25,
+          "n_passed": 2,
+          "passed": false,
+          "n_nonfinite": 0,
+          "n_count_mismatch_cases": 9,
+          "count_mismatch_cases_sites": 66,
+          "matched_detector_events": 28,
+          "shifted_detector_events": 28,
+          "maxima": {
+            "max_event_error_ms": 5.046570211832105,
+            "max_detector_tick_time_error_ms": 5.0,
+            "max_silent_somatic_error_mV": 1.3365267914928083,
+            "max_first_peak_error_mV": 20.617409338418106,
+            "max_first_halfwidth_relative": 0.04786483771743788,
+            "max_epsp_relative_above_1mV": 0.06810659718817913,
+            "max_dendrite_calcium_auc_relative": 0.772114024656998
+          },
+          "worst_case": {
+            "max_event_error_ms": "burst2_gaba-3",
+            "max_detector_tick_time_error_ms": "burst2_gaba-3",
+            "max_silent_somatic_error_mV": "mf1",
+            "max_first_peak_error_mV": "historical",
+            "max_first_halfwidth_relative": "historical",
+            "max_epsp_relative_above_1mV": "mf1",
+            "max_dendrite_calcium_auc_relative": "burst1"
+          }
+        },
+        "cut_3": {
+          "kind": "cut",
+          "keep": 3,
+          "n_voltage_sites": 11,
+          "n": 25,
+          "n_passed": 3,
+          "passed": false,
+          "n_nonfinite": 0,
+          "n_count_mismatch_cases": 4,
+          "count_mismatch_cases_sites": 38,
+          "matched_detector_events": 232,
+          "shifted_detector_events": 222,
+          "maxima": {
+            "max_event_error_ms": 4.217655816783925,
+            "max_detector_tick_time_error_ms": 4.2250000000000005,
+            "max_silent_somatic_error_mV": 0.8015316651818765,
+            "max_first_peak_error_mV": 1.918876286646828,
+            "max_first_halfwidth_relative": 0.017574316275227098,
+            "max_epsp_relative_above_1mV": 0.020062808401537513,
+            "max_dendrite_calcium_auc_relative": 0.3279610016685406
+          },
+          "worst_case": {
+            "max_event_error_ms": "burst2_gaba-3",
+            "max_detector_tick_time_error_ms": "burst2_gaba-3",
+            "max_silent_somatic_error_mV": "mf1",
+            "max_first_peak_error_mV": "burst1",
+            "max_first_halfwidth_relative": "step10",
+            "max_epsp_relative_above_1mV": "mf1",
+            "max_dendrite_calcium_auc_relative": "step10"
+          }
+        },
+        "cut_6": {
+          "kind": "cut",
+          "keep": 6,
+          "n_voltage_sites": 14,
+          "n": 25,
+          "n_passed": 3,
+          "passed": false,
+          "n_nonfinite": 0,
+          "n_count_mismatch_cases": 1,
+          "count_mismatch_cases_sites": 14,
+          "matched_detector_events": 602,
+          "shifted_detector_events": 541,
+          "maxima": {
+            "max_event_error_ms": 20.367337751543687,
+            "max_detector_tick_time_error_ms": 20.35,
+            "max_silent_somatic_error_mV": 0.5189337815744892,
+            "max_first_peak_error_mV": 1.2209922391690782,
+            "max_first_halfwidth_relative": 0.010708084554496455,
+            "max_epsp_relative_above_1mV": 0.005158978908325951,
+            "max_dendrite_calcium_auc_relative": 0.17093707491330767
+          },
+          "worst_case": {
+            "max_event_error_ms": "step10",
+            "max_detector_tick_time_error_ms": "step10",
+            "max_silent_somatic_error_mV": "step5",
+            "max_first_peak_error_mV": "burst1",
+            "max_first_halfwidth_relative": "step10",
+            "max_epsp_relative_above_1mV": "mf1",
+            "max_dendrite_calcium_auc_relative": "step15"
+          }
+        },
+        "cut_9": {
+          "kind": "cut",
+          "keep": 9,
+          "n_voltage_sites": 17,
+          "n": 25,
+          "n_passed": 3,
+          "passed": false,
+          "n_nonfinite": 0,
+          "n_count_mismatch_cases": 0,
+          "count_mismatch_cases_sites": 0,
+          "matched_detector_events": 910,
+          "shifted_detector_events": 757,
+          "maxima": {
+            "max_event_error_ms": 15.114624469376182,
+            "max_detector_tick_time_error_ms": 15.100000000000001,
+            "max_silent_somatic_error_mV": 0.35622166525936194,
+            "max_first_peak_error_mV": 0.7547965606232623,
+            "max_first_halfwidth_relative": 0.006309186360181962,
+            "max_epsp_relative_above_1mV": 0.0018475946154465905,
+            "max_dendrite_calcium_auc_relative": 0.06373341883901973
+          },
+          "worst_case": {
+            "max_event_error_ms": "step10",
+            "max_detector_tick_time_error_ms": "step10",
+            "max_silent_somatic_error_mV": "step5",
+            "max_first_peak_error_mV": "burst1",
+            "max_first_halfwidth_relative": "step10",
+            "max_epsp_relative_above_1mV": "mf1",
+            "max_dendrite_calcium_auc_relative": "step10"
+          }
+        },
+        "cut_13": {
+          "kind": "cut",
+          "keep": 13,
+          "n_voltage_sites": 21,
+          "n": 25,
+          "n_passed": 4,
+          "passed": false,
+          "n_nonfinite": 0,
+          "n_count_mismatch_cases": 0,
+          "count_mismatch_cases_sites": 0,
+          "matched_detector_events": 1274,
+          "shifted_detector_events": 1003,
+          "maxima": {
+            "max_event_error_ms": 9.236870546926426,
+            "max_detector_tick_time_error_ms": 9.25,
+            "max_silent_somatic_error_mV": 0.22648077531049893,
+            "max_first_peak_error_mV": 0.41314855516365157,
+            "max_first_halfwidth_relative": 0.00303201297011102,
+            "max_epsp_relative_above_1mV": 0.0006828537938741164,
+            "max_dendrite_calcium_auc_relative": 0.05005198483982176
+          },
+          "worst_case": {
+            "max_event_error_ms": "step10",
+            "max_detector_tick_time_error_ms": "step10",
+            "max_silent_somatic_error_mV": "step5",
+            "max_first_peak_error_mV": "burst1",
+            "max_first_halfwidth_relative": "step10",
+            "max_epsp_relative_above_1mV": "mf1",
+            "max_dendrite_calcium_auc_relative": "step10"
+          }
+        },
+        "rc_fit_0": {
+          "kind": "rc_fit",
+          "keep": 0,
+          "n_voltage_sites": 8,
+          "n": 25,
+          "n_passed": 7,
+          "passed": false,
+          "n_nonfinite": 0,
+          "n_count_mismatch_cases": 1,
+          "count_mismatch_cases_sites": 8,
+          "matched_detector_events": 88,
+          "shifted_detector_events": 87,
+          "maxima": {
+            "max_event_error_ms": 4.099272310245468,
+            "max_detector_tick_time_error_ms": 4.1000000000000005,
+            "max_silent_somatic_error_mV": 1.1487333760334622,
+            "max_first_peak_error_mV": 5.229440601665885,
+            "max_first_halfwidth_relative": 0.038871783968256635,
+            "max_epsp_relative_above_1mV": 0.0011289803044985947,
+            "max_dendrite_calcium_auc_relative": 0.6038928918082983
+          },
+          "worst_case": {
+            "max_event_error_ms": "step30",
+            "max_detector_tick_time_error_ms": "step30",
+            "max_silent_somatic_error_mV": "step5",
+            "max_first_peak_error_mV": "burst2_gaba+3",
+            "max_first_halfwidth_relative": "step10",
+            "max_epsp_relative_above_1mV": "mf1",
+            "max_dendrite_calcium_auc_relative": "step10"
+          }
+        },
+        "rc_fit_3": {
+          "kind": "rc_fit",
+          "keep": 3,
+          "n_voltage_sites": 11,
+          "n": 25,
+          "n_passed": 9,
+          "passed": false,
+          "n_nonfinite": 0,
+          "n_count_mismatch_cases": 0,
+          "count_mismatch_cases_sites": 0,
+          "matched_detector_events": 364,
+          "shifted_detector_events": 336,
+          "maxima": {
+            "max_event_error_ms": 9.029463306777728,
+            "max_detector_tick_time_error_ms": 9.05,
+            "max_silent_somatic_error_mV": 0.6091412334999831,
+            "max_first_peak_error_mV": 3.5577828974753984,
+            "max_first_halfwidth_relative": 0.014975178224913455,
+            "max_epsp_relative_above_1mV": 0.0026893907355636237,
+            "max_dendrite_calcium_auc_relative": 0.04461849925399619
+          },
+          "worst_case": {
+            "max_event_error_ms": "step10",
+            "max_detector_tick_time_error_ms": "step10",
+            "max_silent_somatic_error_mV": "mf1",
+            "max_first_peak_error_mV": "burst2_gaba+3",
+            "max_first_halfwidth_relative": "burst2_gaba+3",
+            "max_epsp_relative_above_1mV": "mf1",
+            "max_dendrite_calcium_auc_relative": "step10"
+          }
+        },
+        "rc_fit_6": {
+          "kind": "rc_fit",
+          "keep": 6,
+          "n_voltage_sites": 14,
+          "n": 25,
+          "n_passed": 9,
+          "passed": false,
+          "n_nonfinite": 0,
+          "n_count_mismatch_cases": 0,
+          "count_mismatch_cases_sites": 0,
+          "matched_detector_events": 637,
+          "shifted_detector_events": 575,
+          "maxima": {
+            "max_event_error_ms": 9.16218004500358,
+            "max_detector_tick_time_error_ms": 9.175,
+            "max_silent_somatic_error_mV": 0.3379517342236511,
+            "max_first_peak_error_mV": 1.4959709492186164,
+            "max_first_halfwidth_relative": 0.006432085471881788,
+            "max_epsp_relative_above_1mV": 0.0021083160997398265,
+            "max_dendrite_calcium_auc_relative": 0.04627182019662679
+          },
+          "worst_case": {
+            "max_event_error_ms": "step10",
+            "max_detector_tick_time_error_ms": "step10",
+            "max_silent_somatic_error_mV": "mf1",
+            "max_first_peak_error_mV": "burst2_gaba+3",
+            "max_first_halfwidth_relative": "burst2_gaba+3",
+            "max_epsp_relative_above_1mV": "mf1",
+            "max_dendrite_calcium_auc_relative": "step10"
+          }
+        },
+        "rc_fit_9": {
+          "kind": "rc_fit",
+          "keep": 9,
+          "n_voltage_sites": 17,
+          "n": 25,
+          "n_passed": 9,
+          "passed": false,
+          "n_nonfinite": 0,
+          "n_count_mismatch_cases": 0,
+          "count_mismatch_cases_sites": 0,
+          "matched_detector_events": 910,
+          "shifted_detector_events": 815,
+          "maxima": {
+            "max_event_error_ms": 6.670898159656701,
+            "max_detector_tick_time_error_ms": 6.675000000000001,
+            "max_silent_somatic_error_mV": 0.23396133607946723,
+            "max_first_peak_error_mV": 0.8584046782017367,
+            "max_first_halfwidth_relative": 0.005999405296787996,
+            "max_epsp_relative_above_1mV": 0.0020997500641365408,
+            "max_dendrite_calcium_auc_relative": 0.04132726749582738
+          },
+          "worst_case": {
+            "max_event_error_ms": "step10",
+            "max_detector_tick_time_error_ms": "step10",
+            "max_silent_somatic_error_mV": "mf1",
+            "max_first_peak_error_mV": "burst2_gaba+3",
+            "max_first_halfwidth_relative": "burst1",
+            "max_epsp_relative_above_1mV": "mf1",
+            "max_dendrite_calcium_auc_relative": "step10"
+          }
+        },
+        "rc_fit_13": {
+          "kind": "rc_fit",
+          "keep": 13,
+          "n_voltage_sites": 21,
+          "n": 25,
+          "n_passed": 11,
+          "passed": false,
+          "n_nonfinite": 0,
+          "n_count_mismatch_cases": 0,
+          "count_mismatch_cases_sites": 0,
+          "matched_detector_events": 1274,
+          "shifted_detector_events": 1058,
+          "maxima": {
+            "max_event_error_ms": 3.6353204137903674,
+            "max_detector_tick_time_error_ms": 3.6500000000000004,
+            "max_silent_somatic_error_mV": 0.1475578695935127,
+            "max_first_peak_error_mV": 0.5522981062915662,
+            "max_first_halfwidth_relative": 0.005187664386794966,
+            "max_epsp_relative_above_1mV": 0.001390813756412812,
+            "max_dendrite_calcium_auc_relative": 0.03390621886305922
+          },
+          "worst_case": {
+            "max_event_error_ms": "step10",
+            "max_detector_tick_time_error_ms": "step10",
+            "max_silent_somatic_error_mV": "mf1",
+            "max_first_peak_error_mV": "burst1",
+            "max_first_halfwidth_relative": "burst1",
+            "max_epsp_relative_above_1mV": "mf1",
+            "max_dendrite_calcium_auc_relative": "step10"
+          }
+        },
+        "linear_0": {
+          "kind": "linear",
+          "keep": 0,
+          "n_voltage_sites": 8,
+          "n": 25,
+          "n_passed": 11,
+          "passed": false,
+          "n_nonfinite": 0,
+          "n_count_mismatch_cases": 1,
+          "count_mismatch_cases_sites": 8,
+          "matched_detector_events": 88,
+          "shifted_detector_events": 80,
+          "maxima": {
+            "max_event_error_ms": 1.8213818720262651,
+            "max_detector_tick_time_error_ms": 1.8250000000000002,
+            "max_silent_somatic_error_mV": 0.7633216848345228,
+            "max_first_peak_error_mV": 4.535548262662093,
+            "max_first_halfwidth_relative": 0.046904150795737065,
+            "max_epsp_relative_above_1mV": 0.0020613837049190398,
+            "max_dendrite_calcium_auc_relative": 0.6091166936556004
+          },
+          "worst_case": {
+            "max_event_error_ms": "step70",
+            "max_detector_tick_time_error_ms": "step70",
+            "max_silent_somatic_error_mV": "step5",
+            "max_first_peak_error_mV": "step10",
+            "max_first_halfwidth_relative": "step10",
+            "max_epsp_relative_above_1mV": "mf1",
+            "max_dendrite_calcium_auc_relative": "step10"
+          }
+        },
+        "linear_3": {
+          "kind": "linear",
+          "keep": 3,
+          "n_voltage_sites": 11,
+          "n": 25,
+          "n_passed": 9,
+          "passed": false,
+          "n_nonfinite": 0,
+          "n_count_mismatch_cases": 0,
+          "count_mismatch_cases_sites": 0,
+          "matched_detector_events": 364,
+          "shifted_detector_events": 340,
+          "maxima": {
+            "max_event_error_ms": 8.225439380403046,
+            "max_detector_tick_time_error_ms": 8.225,
+            "max_silent_somatic_error_mV": 0.606035122822469,
+            "max_first_peak_error_mV": 2.561913657081327,
+            "max_first_halfwidth_relative": 0.010461834456194419,
+            "max_epsp_relative_above_1mV": 0.003974299847094631,
+            "max_dendrite_calcium_auc_relative": 0.04374156110995142
+          },
+          "worst_case": {
+            "max_event_error_ms": "step10",
+            "max_detector_tick_time_error_ms": "step10",
+            "max_silent_somatic_error_mV": "step5",
+            "max_first_peak_error_mV": "burst2_gaba+3",
+            "max_first_halfwidth_relative": "burst2_gaba+3",
+            "max_epsp_relative_above_1mV": "mf1",
+            "max_dendrite_calcium_auc_relative": "step10"
+          }
+        },
+        "linear_6": {
+          "kind": "linear",
+          "keep": 6,
+          "n_voltage_sites": 14,
+          "n": 25,
+          "n_passed": 9,
+          "passed": false,
+          "n_nonfinite": 0,
+          "n_count_mismatch_cases": 0,
+          "count_mismatch_cases_sites": 0,
+          "matched_detector_events": 637,
+          "shifted_detector_events": 564,
+          "maxima": {
+            "max_event_error_ms": 8.023166248997356,
+            "max_detector_tick_time_error_ms": 8.025,
+            "max_silent_somatic_error_mV": 0.46500816264546785,
+            "max_first_peak_error_mV": 2.1967478375698803,
+            "max_first_halfwidth_relative": 0.009028918798877461,
+            "max_epsp_relative_above_1mV": 0.00293372814084647,
+            "max_dendrite_calcium_auc_relative": 0.04715624447791922
+          },
+          "worst_case": {
+            "max_event_error_ms": "step10",
+            "max_detector_tick_time_error_ms": "step10",
+            "max_silent_somatic_error_mV": "mf1",
+            "max_first_peak_error_mV": "burst2_gaba+3",
+            "max_first_halfwidth_relative": "burst2_gaba+3",
+            "max_epsp_relative_above_1mV": "mf1",
+            "max_dendrite_calcium_auc_relative": "step10"
+          }
+        },
+        "linear_9": {
+          "kind": "linear",
+          "keep": 9,
+          "n_voltage_sites": 17,
+          "n": 25,
+          "n_passed": 13,
+          "passed": false,
+          "n_nonfinite": 0,
+          "n_count_mismatch_cases": 0,
+          "count_mismatch_cases_sites": 0,
+          "matched_detector_events": 910,
+          "shifted_detector_events": 682,
+          "maxima": {
+            "max_event_error_ms": 5.038878078759623,
+            "max_detector_tick_time_error_ms": 5.050000000000001,
+            "max_silent_somatic_error_mV": 0.24186626396453903,
+            "max_first_peak_error_mV": 0.6919579185003499,
+            "max_first_halfwidth_relative": 0.005966046018240023,
+            "max_epsp_relative_above_1mV": 0.0016717015242466715,
+            "max_dendrite_calcium_auc_relative": 0.04033441196999488
+          },
+          "worst_case": {
+            "max_event_error_ms": "step10",
+            "max_detector_tick_time_error_ms": "step10",
+            "max_silent_somatic_error_mV": "rest",
+            "max_first_peak_error_mV": "burst1",
+            "max_first_halfwidth_relative": "burst1",
+            "max_epsp_relative_above_1mV": "mf1",
+            "max_dendrite_calcium_auc_relative": "step10"
+          }
+        },
+        "linear_13": {
+          "kind": "linear",
+          "keep": 13,
+          "n_voltage_sites": 21,
+          "n": 25,
+          "n_passed": 21,
+          "passed": false,
+          "n_nonfinite": 0,
+          "n_count_mismatch_cases": 0,
+          "count_mismatch_cases_sites": 0,
+          "matched_detector_events": 1274,
+          "shifted_detector_events": 496,
+          "maxima": {
+            "max_event_error_ms": 2.2215552777445993,
+            "max_detector_tick_time_error_ms": 2.225,
+            "max_silent_somatic_error_mV": 0.11244292757093888,
+            "max_first_peak_error_mV": 0.21221844380066557,
+            "max_first_halfwidth_relative": 0.001808864894217832,
+            "max_epsp_relative_above_1mV": 0.0004262073155431034,
+            "max_dendrite_calcium_auc_relative": 0.029271249065710325
+          },
+          "worst_case": {
+            "max_event_error_ms": "step10",
+            "max_detector_tick_time_error_ms": "step10",
+            "max_silent_somatic_error_mV": "step5",
+            "max_first_peak_error_mV": "burst1",
+            "max_first_halfwidth_relative": "burst1",
+            "max_epsp_relative_above_1mV": "mf1",
+            "max_dendrite_calcium_auc_relative": "step10"
+          }
+        },
+        "quadratic_0": {
+          "kind": "quadratic",
+          "keep": 0,
+          "n_voltage_sites": 8,
+          "n": 25,
+          "n_passed": 13,
+          "passed": false,
+          "n_nonfinite": 0,
+          "n_count_mismatch_cases": 0,
+          "count_mismatch_cases_sites": 0,
+          "matched_detector_events": 91,
+          "shifted_detector_events": 83,
+          "maxima": {
+            "max_event_error_ms": 2.5936684983260534,
+            "max_detector_tick_time_error_ms": 2.6,
+            "max_silent_somatic_error_mV": 0.39759950312007675,
+            "max_first_peak_error_mV": 0.8361240974715649,
+            "max_first_halfwidth_relative": 0.008269277413056386,
+            "max_epsp_relative_above_1mV": 0.012248524052037135,
+            "max_dendrite_calcium_auc_relative": 0.027663230003053707
+          },
+          "worst_case": {
+            "max_event_error_ms": "step15",
+            "max_detector_tick_time_error_ms": "step15",
+            "max_silent_somatic_error_mV": "step5",
+            "max_first_peak_error_mV": "step10",
+            "max_first_halfwidth_relative": "step10",
+            "max_epsp_relative_above_1mV": "mf1",
+            "max_dendrite_calcium_auc_relative": "step5"
+          }
+        },
+        "quadratic_3": {
+          "kind": "quadratic",
+          "keep": 3,
+          "n_voltage_sites": 11,
+          "n": 25,
+          "n_passed": 9,
+          "passed": false,
+          "n_nonfinite": 0,
+          "n_count_mismatch_cases": 0,
+          "count_mismatch_cases_sites": 0,
+          "matched_detector_events": 364,
+          "shifted_detector_events": 333,
+          "maxima": {
+            "max_event_error_ms": 8.267041739691493,
+            "max_detector_tick_time_error_ms": 8.275,
+            "max_silent_somatic_error_mV": 0.590036007310303,
+            "max_first_peak_error_mV": 3.0332480668844397,
+            "max_first_halfwidth_relative": 0.012246769170858096,
+            "max_epsp_relative_above_1mV": 0.0005829866684909923,
+            "max_dendrite_calcium_auc_relative": 0.053255120639951414
+          },
+          "worst_case": {
+            "max_event_error_ms": "step10",
+            "max_detector_tick_time_error_ms": "step10",
+            "max_silent_somatic_error_mV": "rest",
+            "max_first_peak_error_mV": "burst2_gaba+3",
+            "max_first_halfwidth_relative": "burst2_gaba+3",
+            "max_epsp_relative_above_1mV": "mf1",
+            "max_dendrite_calcium_auc_relative": "step10"
+          }
+        },
+        "quadratic_6": {
+          "kind": "quadratic",
+          "keep": 6,
+          "n_voltage_sites": 14,
+          "n": 25,
+          "n_passed": 10,
+          "passed": false,
+          "n_nonfinite": 0,
+          "n_count_mismatch_cases": 0,
+          "count_mismatch_cases_sites": 0,
+          "matched_detector_events": 637,
+          "shifted_detector_events": 542,
+          "maxima": {
+            "max_event_error_ms": 8.150057705055431,
+            "max_detector_tick_time_error_ms": 8.15,
+            "max_silent_somatic_error_mV": 0.4513479468505608,
+            "max_first_peak_error_mV": 0.960307357899481,
+            "max_first_halfwidth_relative": 0.0061281642342641,
+            "max_epsp_relative_above_1mV": 0.001552642777984281,
+            "max_dendrite_calcium_auc_relative": 0.052635306409458016
+          },
+          "worst_case": {
+            "max_event_error_ms": "step10",
+            "max_detector_tick_time_error_ms": "step10",
+            "max_silent_somatic_error_mV": "rest",
+            "max_first_peak_error_mV": "burst2_gaba+3",
+            "max_first_halfwidth_relative": "step10",
+            "max_epsp_relative_above_1mV": "mf1",
+            "max_dendrite_calcium_auc_relative": "step10"
+          }
+        },
+        "quadratic_9": {
+          "kind": "quadratic",
+          "keep": 9,
+          "n_voltage_sites": 17,
+          "n": 25,
+          "n_passed": 18,
+          "passed": false,
+          "n_nonfinite": 0,
+          "n_count_mismatch_cases": 0,
+          "count_mismatch_cases_sites": 0,
+          "matched_detector_events": 910,
+          "shifted_detector_events": 522,
+          "maxima": {
+            "max_event_error_ms": 5.277578072594082,
+            "max_detector_tick_time_error_ms": 5.275,
+            "max_silent_somatic_error_mV": 0.32090644576328486,
+            "max_first_peak_error_mV": 0.42834292508938177,
+            "max_first_halfwidth_relative": 0.0036848261626373224,
+            "max_epsp_relative_above_1mV": 0.001043617862136026,
+            "max_dendrite_calcium_auc_relative": 0.043245596425066646
+          },
+          "worst_case": {
+            "max_event_error_ms": "step10",
+            "max_detector_tick_time_error_ms": "step10",
+            "max_silent_somatic_error_mV": "step5",
+            "max_first_peak_error_mV": "step10",
+            "max_first_halfwidth_relative": "step10",
+            "max_epsp_relative_above_1mV": "mf1",
+            "max_dendrite_calcium_auc_relative": "step10"
+          }
+        },
+        "quadratic_13": {
+          "kind": "quadratic",
+          "keep": 13,
+          "n_voltage_sites": 21,
+          "n": 25,
+          "n_passed": 23,
+          "passed": false,
+          "n_nonfinite": 0,
+          "n_count_mismatch_cases": 0,
+          "count_mismatch_cases_sites": 0,
+          "matched_detector_events": 1274,
+          "shifted_detector_events": 364,
+          "maxima": {
+            "max_event_error_ms": 2.4490512114242904,
+            "max_detector_tick_time_error_ms": 2.45,
+            "max_silent_somatic_error_mV": 0.17561714948398333,
+            "max_first_peak_error_mV": 0.20072053773329657,
+            "max_first_halfwidth_relative": 0.001541546330646737,
+            "max_epsp_relative_above_1mV": 0.0003107392494862138,
+            "max_dendrite_calcium_auc_relative": 0.03063262310431325
+          },
+          "worst_case": {
+            "max_event_error_ms": "step10",
+            "max_detector_tick_time_error_ms": "step10",
+            "max_silent_somatic_error_mV": "step5",
+            "max_first_peak_error_mV": "step10",
+            "max_first_halfwidth_relative": "mf3",
+            "max_epsp_relative_above_1mV": "mf1",
+            "max_dendrite_calcium_auc_relative": "step10"
+          }
+        }
+      },
+      "oracle_pass": true,
+      "passing_predictive_models": []
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "golgi_spike_example": {
+    "record": 7231161,
+    "file": "golgi_spike_example.hdf5",
+    "checked_against": "sensory_burst_control.hdf5",
+    "size": 1658954576,
+    "md5": "md5:69ec02386eb65162d3583b20e97aa1d9",
+    "event_sha256": "0d90a3855130813438351d57e775d9ed62ecad26ab697af59f4b5b3b797a866a",
+    "n_GoC": 70,
+    "events": 4746,
+    "matching_local_ranges": 196,
+    "all_events_equal": true,
+    "config_equal": true
+  },
+  "sensory_burst_gabazine": {
+    "record": 7235095,
+    "file": "sensory_burst_gabazine.hdf5",
+    "checked_against": "sensory_burst_gabazine.hdf5",
+    "size": 1657531600,
+    "md5": "md5:c974a3b4369336d5bfe71a04c4b392a0",
+    "event_sha256": "b36ed5f0e9aaa4b25b4772d731ba538dc83818078ed2d95cd1c0707a40ba48d3",
+    "n_GoC": 70,
+    "events": 7924,
+    "matching_local_ranges": 173,
+    "all_events_equal": true,
+    "config_equal": true
+  },
+  "sensory_burst_gabazine_nogap": {
+    "record": 7235095,
+    "file": "sensory_burst_gabazine_nogap.hdf5",
+    "checked_against": "sensory_burst_gabazine_nogap.hdf5",
+    "size": 1651898584,
+    "md5": "md5:d8e07ac9be72ccd3e4703837afdf075d",
+    "event_sha256": "20319db84e230e6b2c5c5c503bd39368b4ffb195e10d96e3ef5ffd85e1d7ca9b",
+    "n_GoC": 70,
+    "events": 8104,
+    "matching_local_ranges": 176,
+    "all_events_equal": true,
+    "config_equal": true
+  },
+  "results_gap_knockout": {
+    "record": 7231161,
+    "file": "results_gap_knockout.hdf5",
+    "checked_against": "results_gap_knockout.hdf5",
+    "size": 1651215184,
+    "md5": "md5:c0fa83055a2a1dbde05c1a8479414437",
+    "event_sha256": "858774d303d31aca61148db67c1937299595634aa4f1931be9d4f22cbe08a8f2",
+    "n_GoC": 70,
+    "events": 4160,
+    "matching_local_ranges": 269,
+    "all_events_equal": true,
+    "config_equal": true
+  }
+}

@@ -1,0 +1,1304 @@
+{
+  "braincell": "0.2.0+reproduction.1",
+  "h5_sha256": "0ac442fe48b7f5b269f5792476525195561cfea766c9a2fb8eafd49a4f89babd",
+  "notes": [
+    "No dynamics. One cell of each type per morphology, native contact placement on representatives spanning every distinct endpoint segment. Statistics weight all original contact rows.",
+    "GoC regions use the imported dendritic ordinal and verified regional calcium channels, pump and Nav instance names on every dendritic CV. Gap target counts include mirrored rows.",
+    "Route convention assumes PF apical and all other modeled GoC dendritic contacts basal. Exceptions are original zero-based table rows, not automatically mapping errors.",
+    "Same CV compares the actual presynaptic branch-midpoint detector with the CV of the BSB segment midpoint on that same branch. Same CV need not mean same electrical point or exact coordinate.",
+    "Distances are Euclidean in published xyz coordinates with no wrapping. Tips are raw HDF5 GrC dendrite endpoints translated by the GrC position. No cell rotation or template deformation. These reference coordinates do not imply physical apposition or cable path length."
+  ],
+  "original": {
+    "templates": {
+      "granule_cell": {
+        "transform": "identity",
+        "branches": 108,
+        "mapped_segments": 149,
+        "cv_count": 114
+      },
+      "golgi_cell": {
+        "transform": "rotate_z_minus_90",
+        "branches": 227,
+        "mapped_segments": 4860,
+        "cv_count": 317
+      }
+    },
+    "go_regions": {
+      "branch_counts": {
+        "dend_basal_to_dend_basal": 62,
+        "dend_apical_to_dend_apical": 89
+      },
+      "disagreements": [],
+      "dendritic_CVs_checked": 207
+    },
+    "placement": {
+      "glomerulus_to_granule": {
+        "rows_tested": 4,
+        "distinct_post_segments": 4,
+        "receptors": [
+          "ampa",
+          "nmda"
+        ],
+        "native_target_cv_verified": true
+      },
+      "glomerulus_to_golgi": {
+        "rows_tested": 787,
+        "distinct_post_segments": 787,
+        "receptors": [
+          "ampa",
+          "nmda"
+        ],
+        "native_target_cv_verified": true
+      },
+      "ascending_axon_to_golgi": {
+        "rows_tested": 1163,
+        "distinct_post_segments": 1163,
+        "receptors": [
+          "ampa",
+          "nmda"
+        ],
+        "native_target_cv_verified": true,
+        "distinct_pre_segments": 10,
+        "native_midpoint_detector_verified": true
+      },
+      "parallel_fiber_to_golgi": {
+        "rows_tested": 1755,
+        "distinct_post_segments": 1750,
+        "receptors": [
+          "ampa"
+        ],
+        "native_target_cv_verified": true,
+        "distinct_pre_segments": 24,
+        "native_midpoint_detector_verified": true
+      },
+      "golgi_to_granule": {
+        "rows_tested": 1926,
+        "distinct_post_segments": 4,
+        "receptors": [
+          "gaba"
+        ],
+        "native_target_cv_verified": true,
+        "distinct_pre_segments": 1926,
+        "native_midpoint_detector_verified": true
+      },
+      "golgi_to_golgi": {
+        "rows_tested": 2797,
+        "distinct_post_segments": 1164,
+        "receptors": [
+          "gaba"
+        ],
+        "native_target_cv_verified": true,
+        "distinct_pre_segments": 1926,
+        "native_midpoint_detector_verified": true
+      }
+    }
+  },
+  "folded": {
+    "templates": {
+      "granule_cell": {
+        "transform": "identity",
+        "branches": 58,
+        "mapped_segments": 149,
+        "cv_count": 64
+      },
+      "golgi_cell": {
+        "transform": "rotate_z_minus_90",
+        "branches": 227,
+        "mapped_segments": 4860,
+        "cv_count": 317
+      }
+    },
+    "go_regions": {
+      "branch_counts": {
+        "dend_basal_to_dend_basal": 62,
+        "dend_apical_to_dend_apical": 89
+      },
+      "disagreements": [],
+      "dendritic_CVs_checked": 207
+    },
+    "placement": {
+      "glomerulus_to_granule": {
+        "rows_tested": 4,
+        "distinct_post_segments": 4,
+        "receptors": [
+          "ampa",
+          "nmda"
+        ],
+        "native_target_cv_verified": true
+      },
+      "glomerulus_to_golgi": {
+        "rows_tested": 787,
+        "distinct_post_segments": 787,
+        "receptors": [
+          "ampa",
+          "nmda"
+        ],
+        "native_target_cv_verified": true
+      },
+      "ascending_axon_to_golgi": {
+        "rows_tested": 1163,
+        "distinct_post_segments": 1163,
+        "receptors": [
+          "ampa",
+          "nmda"
+        ],
+        "native_target_cv_verified": true,
+        "distinct_pre_segments": 10,
+        "native_midpoint_detector_verified": true
+      },
+      "parallel_fiber_to_golgi": {
+        "rows_tested": 1755,
+        "distinct_post_segments": 1750,
+        "receptors": [
+          "ampa"
+        ],
+        "native_target_cv_verified": true,
+        "distinct_pre_segments": 24,
+        "native_midpoint_detector_verified": true
+      },
+      "golgi_to_granule": {
+        "rows_tested": 1926,
+        "distinct_post_segments": 4,
+        "receptors": [
+          "gaba"
+        ],
+        "native_target_cv_verified": true,
+        "distinct_pre_segments": 1926,
+        "native_midpoint_detector_verified": true
+      },
+      "golgi_to_golgi": {
+        "rows_tested": 2797,
+        "distinct_post_segments": 1164,
+        "receptors": [
+          "gaba"
+        ],
+        "native_target_cv_verified": true,
+        "distinct_pre_segments": 1926,
+        "native_midpoint_detector_verified": true
+      }
+    }
+  },
+  "zero_length_bsb_goc_segments": [
+    {
+      "segment": 4094,
+      "bsb_branch": 190,
+      "braincell_branch": 44,
+      "x": 0.5246034015237818,
+      "branch_CVs": 1,
+      "cv_lengths_um": [
+        15.035941027935339
+      ]
+    }
+  ],
+  "same_cv_classification_matches_both_templates": true,
+  "cases": {
+    "full-v2": {
+      "granule_geometry": {
+        "all": {
+          "soma_to_glomerulus_um": {
+            "n": 114460,
+            "min": 0.2495670165505946,
+            "p10": 12.55469994739984,
+            "median": 21.901480007448974,
+            "p90": 28.60685857692783,
+            "max": 39.59493543169055
+          },
+          "tip_to_glomerulus_um": {
+            "n": 114460,
+            "min": 0.37639761878217254,
+            "p10": 13.094242368328981,
+            "median": 24.67107370620316,
+            "p90": 35.55453555497672,
+            "max": 51.596966242761944
+          },
+          "soma_distance_over_13_5_um": 100294
+        },
+        "core": {
+          "soma_to_glomerulus_um": {
+            "n": 114460,
+            "min": 0.2495670165505946,
+            "p10": 12.55469994739984,
+            "median": 21.901480007448974,
+            "p90": 28.60685857692783,
+            "max": 39.59493543169055
+          },
+          "tip_to_glomerulus_um": {
+            "n": 114460,
+            "min": 0.37639761878217254,
+            "p10": 13.094242368328981,
+            "median": 24.67107370620316,
+            "p90": 35.55453555497672,
+            "max": 51.596966242761944
+          },
+          "soma_distance_over_13_5_um": 100294
+        }
+      },
+      "goc_targets": {
+        "ascending_axon_to_golgi": {
+          "rows": 22431,
+          "h5_labels": {
+            "dend_basal": 22431
+          },
+          "painted": {
+            "dend_basal": 22431
+          },
+          "h5_vs_paint": 0,
+          "h5_vs_route": 0,
+          "paint_vs_route": 0,
+          "exceptions": []
+        },
+        "parallel_fiber_to_golgi": {
+          "rows": 63552,
+          "h5_labels": {
+            "dend_apical": 63552
+          },
+          "painted": {
+            "dend_apical": 63552
+          },
+          "h5_vs_paint": 0,
+          "h5_vs_route": 0,
+          "paint_vs_route": 0,
+          "exceptions": []
+        },
+        "glomerulus_to_golgi": {
+          "rows": 3939,
+          "h5_labels": {
+            "dend_basal": 3938,
+            "dend_apical": 1
+          },
+          "painted": {
+            "dend_basal": 3938,
+            "dend_apical": 1
+          },
+          "h5_vs_paint": 0,
+          "h5_vs_route": 1,
+          "paint_vs_route": 1,
+          "exceptions": [
+            {
+              "row_index": 3360,
+              "cells": [
+                2246,
+                60
+              ],
+              "post_segment": 2925,
+              "bsb_branch": 149,
+              "braincell_branch": 82
+            }
+          ]
+        },
+        "golgi_to_golgi": {
+          "rows": 181476,
+          "h5_labels": {
+            "dend_basal": 181476
+          },
+          "painted": {
+            "dend_basal": 181476
+          },
+          "h5_vs_paint": 0,
+          "h5_vs_route": 0,
+          "paint_vs_route": 0,
+          "exceptions": []
+        },
+        "gap_goc": {
+          "rows": 2082,
+          "h5_labels": {
+            "dend_basal": 2082
+          },
+          "painted": {
+            "dend_basal": 2082
+          },
+          "h5_vs_paint": 0,
+          "h5_vs_route": 0,
+          "paint_vs_route": 0,
+          "exceptions": []
+        }
+      },
+      "detectors": {
+        "ascending_axon_to_golgi": {
+          "rows": 22431,
+          "same_cv": 4200,
+          "fraction": 0.18724087200748962,
+          "midpoint_detector_cvs_per_template": 1,
+          "segment_matched_cvs_per_template": 7
+        },
+        "parallel_fiber_to_golgi": {
+          "rows": 63552,
+          "same_cv": 63552,
+          "fraction": 1.0,
+          "midpoint_detector_cvs_per_template": 13,
+          "segment_matched_cvs_per_template": 13
+        },
+        "golgi_to_granule": {
+          "rows": 96887,
+          "same_cv": 65392,
+          "fraction": 0.6749305892431389,
+          "midpoint_detector_cvs_per_template": 75,
+          "segment_matched_cvs_per_template": 109,
+          "zero_length_bsb_rows": 43
+        },
+        "golgi_to_golgi": {
+          "rows": 181476,
+          "same_cv": 111238,
+          "fraction": 0.6129625956049285,
+          "midpoint_detector_cvs_per_template": 75,
+          "segment_matched_cvs_per_template": 109,
+          "zero_length_bsb_rows": 21
+        }
+      },
+      "gap": {
+        "physical": 1041,
+        "same_cell": 57,
+        "same_cell_same_cv": 3,
+        "either_end_mismatched": 0,
+        "same_cell_same_cv_endpoints": [
+          [
+            [
+              7,
+              365
+            ],
+            [
+              7,
+              370
+            ]
+          ],
+          [
+            [
+              16,
+              102
+            ],
+            [
+              16,
+              103
+            ]
+          ],
+          [
+            [
+              51,
+              1563
+            ],
+            [
+              51,
+              1566
+            ]
+          ]
+        ]
+      }
+    },
+    "feedback-v1": {
+      "granule_geometry": {
+        "all": {
+          "soma_to_glomerulus_um": {
+            "n": 61684,
+            "min": 0.2495670165505946,
+            "p10": 12.588121335689802,
+            "median": 21.887529801773738,
+            "p90": 28.512703228066062,
+            "max": 38.721304155443036
+          },
+          "tip_to_glomerulus_um": {
+            "n": 61684,
+            "min": 0.44933530725259074,
+            "p10": 13.414821059764723,
+            "median": 25.035040919916064,
+            "p90": 35.7661789198503,
+            "max": 49.45487260829737
+          },
+          "soma_distance_over_13_5_um": 54025
+        },
+        "core": {
+          "soma_to_glomerulus_um": {
+            "n": 1024,
+            "min": 2.5027035927569763,
+            "p10": 13.346922410385314,
+            "median": 21.570796382021634,
+            "p90": 27.43671897843519,
+            "max": 33.57567732392168
+          },
+          "tip_to_glomerulus_um": {
+            "n": 1024,
+            "min": 2.3915674848433643,
+            "p10": 13.64142966913656,
+            "median": 24.984556990217516,
+            "p90": 34.86040336574073,
+            "max": 44.92948322673229
+          },
+          "soma_distance_over_13_5_um": 917
+        }
+      },
+      "goc_targets": {
+        "ascending_axon_to_golgi": {
+          "rows": 14642,
+          "h5_labels": {
+            "dend_basal": 14642
+          },
+          "painted": {
+            "dend_basal": 14642
+          },
+          "h5_vs_paint": 0,
+          "h5_vs_route": 0,
+          "paint_vs_route": 0,
+          "exceptions": []
+        },
+        "parallel_fiber_to_golgi": {
+          "rows": 41476,
+          "h5_labels": {
+            "dend_apical": 41476
+          },
+          "painted": {
+            "dend_apical": 41476
+          },
+          "h5_vs_paint": 0,
+          "h5_vs_route": 0,
+          "paint_vs_route": 0,
+          "exceptions": []
+        },
+        "glomerulus_to_golgi": {
+          "rows": 3428,
+          "h5_labels": {
+            "dend_basal": 3427,
+            "dend_apical": 1
+          },
+          "painted": {
+            "dend_basal": 3427,
+            "dend_apical": 1
+          },
+          "h5_vs_paint": 0,
+          "h5_vs_route": 1,
+          "paint_vs_route": 1,
+          "exceptions": [
+            {
+              "row_index": 2849,
+              "cells": [
+                2246,
+                60
+              ],
+              "post_segment": 2925,
+              "bsb_branch": 149,
+              "braincell_branch": 82
+            }
+          ]
+        },
+        "golgi_to_golgi": {
+          "rows": 136886,
+          "h5_labels": {
+            "dend_basal": 136886
+          },
+          "painted": {
+            "dend_basal": 136886
+          },
+          "h5_vs_paint": 0,
+          "h5_vs_route": 0,
+          "paint_vs_route": 0,
+          "exceptions": []
+        },
+        "gap_goc": {
+          "rows": 1582,
+          "h5_labels": {
+            "dend_basal": 1582
+          },
+          "painted": {
+            "dend_basal": 1582
+          },
+          "h5_vs_paint": 0,
+          "h5_vs_route": 0,
+          "paint_vs_route": 0,
+          "exceptions": []
+        }
+      },
+      "detectors": {
+        "ascending_axon_to_golgi": {
+          "rows": 14642,
+          "same_cv": 2869,
+          "fraction": 0.19594317716158996,
+          "midpoint_detector_cvs_per_template": 1,
+          "segment_matched_cvs_per_template": 7
+        },
+        "parallel_fiber_to_golgi": {
+          "rows": 41476,
+          "same_cv": 41476,
+          "fraction": 1.0,
+          "midpoint_detector_cvs_per_template": 13,
+          "segment_matched_cvs_per_template": 13
+        },
+        "golgi_to_granule": {
+          "rows": 49071,
+          "same_cv": 33158,
+          "fraction": 0.6757147806239938,
+          "midpoint_detector_cvs_per_template": 75,
+          "segment_matched_cvs_per_template": 109,
+          "zero_length_bsb_rows": 23
+        },
+        "golgi_to_golgi": {
+          "rows": 136886,
+          "same_cv": 83661,
+          "fraction": 0.6111728007246906,
+          "midpoint_detector_cvs_per_template": 75,
+          "segment_matched_cvs_per_template": 109,
+          "zero_length_bsb_rows": 16
+        }
+      },
+      "gap": {
+        "physical": 791,
+        "same_cell": 52,
+        "same_cell_same_cv": 3,
+        "either_end_mismatched": 0,
+        "same_cell_same_cv_endpoints": [
+          [
+            [
+              7,
+              365
+            ],
+            [
+              7,
+              370
+            ]
+          ],
+          [
+            [
+              16,
+              102
+            ],
+            [
+              16,
+              103
+            ]
+          ],
+          [
+            [
+              51,
+              1563
+            ],
+            [
+              51,
+              1566
+            ]
+          ]
+        ]
+      }
+    },
+    "local-v1": {
+      "granule_geometry": {
+        "all": {
+          "soma_to_glomerulus_um": {
+            "n": 9404,
+            "min": 0.75302155137891,
+            "p10": 13.000576560163754,
+            "median": 22.115241904631215,
+            "p90": 28.35751899241661,
+            "max": 35.9367899944358
+          },
+          "tip_to_glomerulus_um": {
+            "n": 9404,
+            "min": 1.3090360882266028,
+            "p10": 13.957733078087054,
+            "median": 25.533838568260045,
+            "p90": 35.78893958599001,
+            "max": 49.30479502837171
+          },
+          "soma_distance_over_13_5_um": 8335
+        },
+        "core": {
+          "soma_to_glomerulus_um": {
+            "n": 1024,
+            "min": 2.5027035927569763,
+            "p10": 13.346922410385314,
+            "median": 21.570796382021634,
+            "p90": 27.43671897843519,
+            "max": 33.57567732392168
+          },
+          "tip_to_glomerulus_um": {
+            "n": 1024,
+            "min": 2.3915674848433643,
+            "p10": 13.64142966913656,
+            "median": 24.984556990217516,
+            "p90": 34.86040336574073,
+            "max": 44.92948322673229
+          },
+          "soma_distance_over_13_5_um": 917
+        }
+      },
+      "goc_targets": {
+        "ascending_axon_to_golgi": {
+          "rows": 2504,
+          "h5_labels": {
+            "dend_basal": 2504
+          },
+          "painted": {
+            "dend_basal": 2504
+          },
+          "h5_vs_paint": 0,
+          "h5_vs_route": 0,
+          "paint_vs_route": 0,
+          "exceptions": []
+        },
+        "parallel_fiber_to_golgi": {
+          "rows": 7109,
+          "h5_labels": {
+            "dend_apical": 7109
+          },
+          "painted": {
+            "dend_apical": 7109
+          },
+          "h5_vs_paint": 0,
+          "h5_vs_route": 0,
+          "paint_vs_route": 0,
+          "exceptions": []
+        },
+        "glomerulus_to_golgi": {
+          "rows": 3428,
+          "h5_labels": {
+            "dend_basal": 3427,
+            "dend_apical": 1
+          },
+          "painted": {
+            "dend_basal": 3427,
+            "dend_apical": 1
+          },
+          "h5_vs_paint": 0,
+          "h5_vs_route": 1,
+          "paint_vs_route": 1,
+          "exceptions": [
+            {
+              "row_index": 2849,
+              "cells": [
+                2246,
+                60
+              ],
+              "post_segment": 2925,
+              "bsb_branch": 149,
+              "braincell_branch": 82
+            }
+          ]
+        },
+        "golgi_to_golgi": {
+          "rows": 136886,
+          "h5_labels": {
+            "dend_basal": 136886
+          },
+          "painted": {
+            "dend_basal": 136886
+          },
+          "h5_vs_paint": 0,
+          "h5_vs_route": 0,
+          "paint_vs_route": 0,
+          "exceptions": []
+        },
+        "gap_goc": {
+          "rows": 1582,
+          "h5_labels": {
+            "dend_basal": 1582
+          },
+          "painted": {
+            "dend_basal": 1582
+          },
+          "h5_vs_paint": 0,
+          "h5_vs_route": 0,
+          "paint_vs_route": 0,
+          "exceptions": []
+        }
+      },
+      "detectors": {
+        "ascending_axon_to_golgi": {
+          "rows": 2504,
+          "same_cv": 482,
+          "fraction": 0.19249201277955272,
+          "midpoint_detector_cvs_per_template": 1,
+          "segment_matched_cvs_per_template": 7
+        },
+        "parallel_fiber_to_golgi": {
+          "rows": 7109,
+          "same_cv": 7109,
+          "fraction": 1.0,
+          "midpoint_detector_cvs_per_template": 12,
+          "segment_matched_cvs_per_template": 12
+        },
+        "golgi_to_granule": {
+          "rows": 8131,
+          "same_cv": 5436,
+          "fraction": 0.6685524535727463,
+          "midpoint_detector_cvs_per_template": 75,
+          "segment_matched_cvs_per_template": 109,
+          "zero_length_bsb_rows": 5
+        },
+        "golgi_to_golgi": {
+          "rows": 136886,
+          "same_cv": 83661,
+          "fraction": 0.6111728007246906,
+          "midpoint_detector_cvs_per_template": 75,
+          "segment_matched_cvs_per_template": 109,
+          "zero_length_bsb_rows": 16
+        }
+      },
+      "gap": {
+        "physical": 791,
+        "same_cell": 52,
+        "same_cell_same_cv": 3,
+        "either_end_mismatched": 0,
+        "same_cell_same_cv_endpoints": [
+          [
+            [
+              7,
+              365
+            ],
+            [
+              7,
+              370
+            ]
+          ],
+          [
+            [
+              16,
+              102
+            ],
+            [
+              16,
+              103
+            ]
+          ],
+          [
+            [
+              51,
+              1563
+            ],
+            [
+              51,
+              1566
+            ]
+          ]
+        ]
+      }
+    },
+    "legacy-v1": {
+      "granule_geometry": {
+        "all": {
+          "soma_to_glomerulus_um": {
+            "n": 67716,
+            "min": 0.2495670165505946,
+            "p10": 12.618911596950547,
+            "median": 21.991502172119567,
+            "p90": 28.660040683067223,
+            "max": 39.59493543169055
+          },
+          "tip_to_glomerulus_um": {
+            "n": 67716,
+            "min": 0.37639761878217254,
+            "p10": 13.33702681882776,
+            "median": 25.021281156242026,
+            "p90": 35.83721235258388,
+            "max": 51.596966242761944
+          },
+          "soma_distance_over_13_5_um": 59485
+        },
+        "core": {
+          "soma_to_glomerulus_um": {
+            "n": 1024,
+            "min": 2.553144711141329,
+            "p10": 12.652658162779867,
+            "median": 22.040570314150436,
+            "p90": 28.233713737330888,
+            "max": 35.72480922675298
+          },
+          "tip_to_glomerulus_um": {
+            "n": 1024,
+            "min": 1.9188551978726804,
+            "p10": 13.296829976207095,
+            "median": 24.869011687760846,
+            "p90": 35.140600243983265,
+            "max": 46.096079209081054
+          },
+          "soma_distance_over_13_5_um": 902
+        }
+      },
+      "goc_targets": {
+        "ascending_axon_to_golgi": {
+          "rows": 16512,
+          "h5_labels": {
+            "dend_basal": 16512
+          },
+          "painted": {
+            "dend_basal": 16512
+          },
+          "h5_vs_paint": 0,
+          "h5_vs_route": 0,
+          "paint_vs_route": 0,
+          "exceptions": []
+        },
+        "parallel_fiber_to_golgi": {
+          "rows": 42447,
+          "h5_labels": {
+            "dend_apical": 42447
+          },
+          "painted": {
+            "dend_apical": 42447
+          },
+          "h5_vs_paint": 0,
+          "h5_vs_route": 0,
+          "paint_vs_route": 0,
+          "exceptions": []
+        },
+        "glomerulus_to_golgi": {
+          "rows": 3939,
+          "h5_labels": {
+            "dend_basal": 3938,
+            "dend_apical": 1
+          },
+          "painted": {
+            "dend_basal": 3938,
+            "dend_apical": 1
+          },
+          "h5_vs_paint": 0,
+          "h5_vs_route": 1,
+          "paint_vs_route": 1,
+          "exceptions": [
+            {
+              "row_index": 3360,
+              "cells": [
+                2246,
+                60
+              ],
+              "post_segment": 2925,
+              "bsb_branch": 149,
+              "braincell_branch": 82
+            }
+          ]
+        },
+        "golgi_to_golgi": {
+          "rows": 181476,
+          "h5_labels": {
+            "dend_basal": 181476
+          },
+          "painted": {
+            "dend_basal": 181476
+          },
+          "h5_vs_paint": 0,
+          "h5_vs_route": 0,
+          "paint_vs_route": 0,
+          "exceptions": []
+        },
+        "gap_goc": {
+          "rows": 2082,
+          "h5_labels": {
+            "dend_basal": 2082
+          },
+          "painted": {
+            "dend_basal": 2082
+          },
+          "h5_vs_paint": 0,
+          "h5_vs_route": 0,
+          "paint_vs_route": 0,
+          "exceptions": []
+        }
+      },
+      "detectors": {
+        "ascending_axon_to_golgi": {
+          "rows": 16512,
+          "same_cv": 3311,
+          "fraction": 0.20052083333333334,
+          "midpoint_detector_cvs_per_template": 1,
+          "segment_matched_cvs_per_template": 7
+        },
+        "parallel_fiber_to_golgi": {
+          "rows": 42447,
+          "same_cv": 42447,
+          "fraction": 1.0,
+          "midpoint_detector_cvs_per_template": 13,
+          "segment_matched_cvs_per_template": 13
+        },
+        "golgi_to_granule": {
+          "rows": 59483,
+          "same_cv": 40108,
+          "fraction": 0.6742766840946153,
+          "midpoint_detector_cvs_per_template": 75,
+          "segment_matched_cvs_per_template": 109,
+          "zero_length_bsb_rows": 32
+        },
+        "golgi_to_golgi": {
+          "rows": 181476,
+          "same_cv": 111238,
+          "fraction": 0.6129625956049285,
+          "midpoint_detector_cvs_per_template": 75,
+          "segment_matched_cvs_per_template": 109,
+          "zero_length_bsb_rows": 21
+        }
+      },
+      "gap": {
+        "physical": 1041,
+        "same_cell": 57,
+        "same_cell_same_cv": 3,
+        "either_end_mismatched": 0,
+        "same_cell_same_cv_endpoints": [
+          [
+            [
+              7,
+              365
+            ],
+            [
+              7,
+              370
+            ]
+          ],
+          [
+            [
+              16,
+              102
+            ],
+            [
+              16,
+              103
+            ]
+          ],
+          [
+            [
+              51,
+              1563
+            ],
+            [
+              51,
+              1566
+            ]
+          ]
+        ]
+      }
+    },
+    "legacy-feedback-v1": {
+      "granule_geometry": {
+        "all": {
+          "soma_to_glomerulus_um": {
+            "n": 105184,
+            "min": 0.2495670165505946,
+            "p10": 12.577143662713853,
+            "median": 21.9331274728247,
+            "p90": 28.615896437301593,
+            "max": 39.59493543169055
+          },
+          "tip_to_glomerulus_um": {
+            "n": 105184,
+            "min": 0.37639761878217254,
+            "p10": 13.195871865278704,
+            "median": 24.8197587307585,
+            "p90": 35.689314238041945,
+            "max": 51.596966242761944
+          },
+          "soma_distance_over_13_5_um": 92233
+        },
+        "core": {
+          "soma_to_glomerulus_um": {
+            "n": 1024,
+            "min": 2.553144711141329,
+            "p10": 12.652658162779867,
+            "median": 22.040570314150436,
+            "p90": 28.233713737330888,
+            "max": 35.72480922675298
+          },
+          "tip_to_glomerulus_um": {
+            "n": 1024,
+            "min": 1.9188551978726804,
+            "p10": 13.296829976207095,
+            "median": 24.869011687760846,
+            "p90": 35.140600243983265,
+            "max": 46.096079209081054
+          },
+          "soma_distance_over_13_5_um": 902
+        }
+      },
+      "goc_targets": {
+        "ascending_axon_to_golgi": {
+          "rows": 22351,
+          "h5_labels": {
+            "dend_basal": 22351
+          },
+          "painted": {
+            "dend_basal": 22351
+          },
+          "h5_vs_paint": 0,
+          "h5_vs_route": 0,
+          "paint_vs_route": 0,
+          "exceptions": []
+        },
+        "parallel_fiber_to_golgi": {
+          "rows": 63136,
+          "h5_labels": {
+            "dend_apical": 63136
+          },
+          "painted": {
+            "dend_apical": 63136
+          },
+          "h5_vs_paint": 0,
+          "h5_vs_route": 0,
+          "paint_vs_route": 0,
+          "exceptions": []
+        },
+        "glomerulus_to_golgi": {
+          "rows": 3939,
+          "h5_labels": {
+            "dend_basal": 3938,
+            "dend_apical": 1
+          },
+          "painted": {
+            "dend_basal": 3938,
+            "dend_apical": 1
+          },
+          "h5_vs_paint": 0,
+          "h5_vs_route": 1,
+          "paint_vs_route": 1,
+          "exceptions": [
+            {
+              "row_index": 3360,
+              "cells": [
+                2246,
+                60
+              ],
+              "post_segment": 2925,
+              "bsb_branch": 149,
+              "braincell_branch": 82
+            }
+          ]
+        },
+        "golgi_to_golgi": {
+          "rows": 181476,
+          "h5_labels": {
+            "dend_basal": 181476
+          },
+          "painted": {
+            "dend_basal": 181476
+          },
+          "h5_vs_paint": 0,
+          "h5_vs_route": 0,
+          "paint_vs_route": 0,
+          "exceptions": []
+        },
+        "gap_goc": {
+          "rows": 2082,
+          "h5_labels": {
+            "dend_basal": 2082
+          },
+          "painted": {
+            "dend_basal": 2082
+          },
+          "h5_vs_paint": 0,
+          "h5_vs_route": 0,
+          "paint_vs_route": 0,
+          "exceptions": []
+        }
+      },
+      "detectors": {
+        "ascending_axon_to_golgi": {
+          "rows": 22351,
+          "same_cv": 4193,
+          "fraction": 0.18759787034137176,
+          "midpoint_detector_cvs_per_template": 1,
+          "segment_matched_cvs_per_template": 7
+        },
+        "parallel_fiber_to_golgi": {
+          "rows": 63136,
+          "same_cv": 63136,
+          "fraction": 1.0,
+          "midpoint_detector_cvs_per_template": 13,
+          "segment_matched_cvs_per_template": 13
+        },
+        "golgi_to_granule": {
+          "rows": 89970,
+          "same_cv": 60748,
+          "fraction": 0.6752028453929088,
+          "midpoint_detector_cvs_per_template": 75,
+          "segment_matched_cvs_per_template": 109,
+          "zero_length_bsb_rows": 39
+        },
+        "golgi_to_golgi": {
+          "rows": 181476,
+          "same_cv": 111238,
+          "fraction": 0.6129625956049285,
+          "midpoint_detector_cvs_per_template": 75,
+          "segment_matched_cvs_per_template": 109,
+          "zero_length_bsb_rows": 21
+        }
+      },
+      "gap": {
+        "physical": 1041,
+        "same_cell": 57,
+        "same_cell_same_cv": 3,
+        "either_end_mismatched": 0,
+        "same_cell_same_cv_endpoints": [
+          [
+            [
+              7,
+              365
+            ],
+            [
+              7,
+              370
+            ]
+          ],
+          [
+            [
+              16,
+              102
+            ],
+            [
+              16,
+              103
+            ]
+          ],
+          [
+            [
+              51,
+              1563
+            ],
+            [
+              51,
+              1566
+            ]
+          ]
+        ]
+      }
+    },
+    "spec": {
+      "granule_geometry": {
+        "all": {
+          "soma_to_glomerulus_um": {
+            "n": 1024,
+            "min": 2.553144711141329,
+            "p10": 12.652658162779867,
+            "median": 22.040570314150436,
+            "p90": 28.233713737330888,
+            "max": 35.72480922675298
+          },
+          "tip_to_glomerulus_um": {
+            "n": 1024,
+            "min": 1.9188551978726804,
+            "p10": 13.296829976207095,
+            "median": 24.869011687760846,
+            "p90": 35.140600243983265,
+            "max": 46.096079209081054
+          },
+          "soma_distance_over_13_5_um": 902
+        },
+        "core": {
+          "soma_to_glomerulus_um": {
+            "n": 1024,
+            "min": 2.553144711141329,
+            "p10": 12.652658162779867,
+            "median": 22.040570314150436,
+            "p90": 28.233713737330888,
+            "max": 35.72480922675298
+          },
+          "tip_to_glomerulus_um": {
+            "n": 1024,
+            "min": 1.9188551978726804,
+            "p10": 13.296829976207095,
+            "median": 24.869011687760846,
+            "p90": 35.140600243983265,
+            "max": 46.096079209081054
+          },
+          "soma_distance_over_13_5_um": 902
+        }
+      },
+      "goc_targets": {
+        "ascending_axon_to_golgi": {
+          "rows": 37,
+          "h5_labels": {
+            "dend_basal": 37
+          },
+          "painted": {
+            "dend_basal": 37
+          },
+          "h5_vs_paint": 0,
+          "h5_vs_route": 0,
+          "paint_vs_route": 0,
+          "exceptions": []
+        },
+        "parallel_fiber_to_golgi": {
+          "rows": 97,
+          "h5_labels": {
+            "dend_apical": 97
+          },
+          "painted": {
+            "dend_apical": 97
+          },
+          "h5_vs_paint": 0,
+          "h5_vs_route": 0,
+          "paint_vs_route": 0,
+          "exceptions": []
+        },
+        "glomerulus_to_golgi": {
+          "rows": 631,
+          "h5_labels": {
+            "dend_basal": 631
+          },
+          "painted": {
+            "dend_basal": 631
+          },
+          "h5_vs_paint": 0,
+          "h5_vs_route": 0,
+          "paint_vs_route": 0,
+          "exceptions": []
+        },
+        "golgi_to_golgi": {
+          "rows": 3870,
+          "h5_labels": {
+            "dend_basal": 3870
+          },
+          "painted": {
+            "dend_basal": 3870
+          },
+          "h5_vs_paint": 0,
+          "h5_vs_route": 0,
+          "paint_vs_route": 0,
+          "exceptions": []
+        },
+        "gap_goc": {
+          "rows": 74,
+          "h5_labels": {
+            "dend_basal": 74
+          },
+          "painted": {
+            "dend_basal": 74
+          },
+          "h5_vs_paint": 0,
+          "h5_vs_route": 0,
+          "paint_vs_route": 0,
+          "exceptions": []
+        }
+      },
+      "detectors": {
+        "ascending_axon_to_golgi": {
+          "rows": 37,
+          "same_cv": 6,
+          "fraction": 0.16216216216216217,
+          "midpoint_detector_cvs_per_template": 1,
+          "segment_matched_cvs_per_template": 6
+        },
+        "parallel_fiber_to_golgi": {
+          "rows": 97,
+          "same_cv": 97,
+          "fraction": 1.0,
+          "midpoint_detector_cvs_per_template": 9,
+          "segment_matched_cvs_per_template": 9
+        },
+        "golgi_to_granule": {
+          "rows": 170,
+          "same_cv": 109,
+          "fraction": 0.6411764705882353,
+          "midpoint_detector_cvs_per_template": 54,
+          "segment_matched_cvs_per_template": 80,
+          "zero_length_bsb_rows": 0
+        },
+        "golgi_to_golgi": {
+          "rows": 3870,
+          "same_cv": 2373,
+          "fraction": 0.6131782945736434,
+          "midpoint_detector_cvs_per_template": 48,
+          "segment_matched_cvs_per_template": 72,
+          "zero_length_bsb_rows": 4
+        }
+      },
+      "gap": {
+        "physical": 37,
+        "same_cell": 12,
+        "same_cell_same_cv": 0,
+        "either_end_mismatched": 0,
+        "same_cell_same_cv_endpoints": []
+      }
+    }
+  }
+}

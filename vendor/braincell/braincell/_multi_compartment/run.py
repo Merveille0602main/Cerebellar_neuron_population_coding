@@ -31,8 +31,16 @@ import jax
 import jax.numpy as jnp
 import numpy as np
 
-from braincell._misc import is_traced_value
-from braincell.recording import SampleBlock
+from braincell._misc import (
+    concat_values as _concat_values,
+    is_traced_value,
+    normalize_loop_outputs as _normalize_loop_outputs,
+    scalar_decimal as _scalar_decimal,
+    same_time_quantity as _same_time_quantity,
+    validate_time_quantity,
+)
+from braincell._multi_compartment import probes
+from braincell.network.recording import SampleBlock, concat_sample_blocks
 
 if TYPE_CHECKING:
     from .cell import Cell
@@ -93,7 +101,7 @@ class RunResult:
             for name in previous.samples:
                 if previous.samples[name].schema != current.samples[name].schema:
                     raise ValueError(f"Recording schema changed for {name!r}.")
-        samples = {name: _concat_sample_blocks(tuple(part.samples[name] for part in parts)) for name in first.samples}
+        samples = {name: concat_sample_blocks(tuple(part.samples[name] for part in parts)) for name in first.samples}
         common_traces = set(first.traces)
         for part in parts[1:]:
             common_traces.intersection_update(part.traces)
@@ -120,9 +128,8 @@ def run(rcell: "Cell", *, dt, duration) -> RunResult:
     rcell.connections.prepare_runtime(dt)
 
     compiled_recordings = rcell._compiled_recordings(dt)
-    probe_samples = rcell.sample_probes()
-    ordered_probe_names = tuple(sorted(probe_samples))
-    schedule_issues = _differentiable_schedule_issues(compiled_recordings, n_steps=n_steps)
+    ordered_probe_names = () if rcell._uses_reduction else tuple(sorted(probes.probe_names(rcell)))
+    schedule_issues = _differentiable_schedule_issues(compiled_recordings, dt=dt, n_steps=n_steps)
 
     with brainstate.environ.context(dt=dt):
         relative_times = u.math.arange(n_steps) * brainstate.environ.get_dt()
@@ -144,10 +151,15 @@ def run(rcell: "Cell", *, dt, duration) -> RunResult:
             f"incompatible recordings: {details}. Adjust start, period, or duration."
         )
     if not traced:
-        _warn_for_variable_length_schedules(compiled_recordings, n_steps=n_steps, duration=duration)
+        _warn_for_variable_length_schedules(compiled_recordings, dt=dt, n_steps=n_steps, duration=duration)
 
     n_output = len(compiled_recordings) + len(ordered_probe_names)
-    values_tuple = _normalize_run_traces(traces_over_time, n_traces=n_output)
+    values_tuple = _normalize_loop_outputs(
+        traces_over_time,
+        count=n_output,
+        prefix="Cell.run(...)",
+        noun="trace arrays",
+    )
     recording_values = values_tuple[: len(compiled_recordings)]
     probe_values = values_tuple[len(compiled_recordings) :]
     start_time = rcell.current_time - duration
@@ -155,11 +167,12 @@ def run(rcell: "Cell", *, dt, duration) -> RunResult:
 
     samples = {}
     for compiled, values in zip(compiled_recordings, recording_values):
-        if _has_fixed_shape_schedule(compiled, n_steps=n_steps):
+        period_steps = _recording_steps(compiled.schema.period, dt)
+        if _has_fixed_shape_schedule(compiled, dt=dt, n_steps=n_steps):
             indices = _fixed_recording_indices(
                 start_time,
                 dt=dt,
-                period_steps=compiled.period_steps,
+                period_steps=period_steps,
                 n_steps=n_steps,
             )
             selected = values[indices]
@@ -204,15 +217,7 @@ def _cached_run_loop(
     paying XLA compile time on repeated ``Cell.run`` calls with the same
     timestep, step count, and probe layout.
     """
-    cache = getattr(rcell, "_run_loop_cache", None)
-    if cache is None:
-        return _make_run_loop(
-            rcell,
-            dt=dt,
-            compiled_recordings=compiled_recordings,
-            ordered_probe_names=ordered_probe_names,
-        )
-
+    cache = rcell._run_loop_cache
     key = (
         _time_quantity_cache_value(dt),
         int(n_steps),
@@ -244,16 +249,28 @@ def _make_run_loop(rcell: "Cell", *, dt, compiled_recordings: tuple, ordered_pro
 
             def _step(t):
                 with brainstate.environ.context(t=t):
+                    with jax.named_scope("braincell:cell_run:prepare_clamps"):
+                        rcell._prepare_step_clamps(t=t, dt=brainstate.environ.get_dt())
                     with jax.named_scope("braincell:cell_run:sample_recordings"):
-                        recording_snapshot = tuple(item.sample() for item in compiled_recordings)
+                        pre_recording_snapshot = {
+                            index: item.sample()
+                            for index, item in enumerate(compiled_recordings)
+                            if item.phase == "pre"
+                        }
                     with jax.named_scope("braincell:cell_run:begin_step"):
                         rcell._begin_step()
                     with jax.named_scope("braincell:cell_run:update_dynamics"):
-                        rcell._update_dynamics()
+                        with brainstate.environ.context(_braincell_step_clamps_prepared=True):
+                            rcell._update_dynamics()
                     with jax.named_scope("braincell:cell_run:route_live_connections"):
                         rcell._apply_direct_live_connection_events()
                     with jax.named_scope("braincell:cell_run:prepare_next_synapse_inputs"):
                         rcell._prepare_next_synapse_inputs(t=t + brainstate.environ.get_dt())
+                    with jax.named_scope("braincell:cell_run:sample_outputs"):
+                        recording_snapshot = tuple(
+                            pre_recording_snapshot[index] if item.phase == "pre" else item.sample()
+                            for index, item in enumerate(compiled_recordings)
+                        )
                     # Placed Probe objects keep their legacy post-step sampling
                     # contract during the transition to layout-free recordings.
                     with jax.named_scope("braincell:cell_run:sample_legacy_probes"):
@@ -269,36 +286,17 @@ def _make_run_loop(rcell: "Cell", *, dt, compiled_recordings: tuple, ordered_pro
 
 def _validate_time_quantity(value, *, name: str) -> None:
     """Require ``value`` to be a positive scalar time :class:`Quantity`."""
-    if not hasattr(value, "to_decimal"):
-        raise TypeError(f"Cell.run(...) {name} must be a time quantity, got {value!r}.")
-    decimal = np.asarray(value.to_decimal(u.ms), dtype=float)
-    if decimal.shape not in ((), (1,)):
-        raise ValueError(f"Cell.run(...) {name} must be scalar, got shape {decimal.shape!r}.")
-    if float(decimal.reshape(())) <= 0.0:
-        raise ValueError(f"Cell.run(...) {name} must be > 0, got {value!r}.")
-
-
-def _normalize_run_traces(values, *, n_traces: int) -> tuple:
-    """Wrap scalar ``for_loop`` output when a single trace is collected."""
-    if n_traces == 0:
-        return ()
-    if n_traces == 1:
-        return values if isinstance(values, tuple) else (values,)
-    if not isinstance(values, tuple):
-        raise TypeError(f"Cell.run(...) expected {n_traces} trace arrays, got {type(values).__name__!s}.")
-    if len(values) != n_traces:
-        raise ValueError(f"Cell.run(...) expected {n_traces} trace arrays, got {len(values)!r}.")
-    return values
+    validate_time_quantity(value, name=name, prefix="Cell.run(...)")
 
 
 def _time_quantity_cache_value(value) -> tuple[float, str]:
     """Return a stable cache token for a scalar time quantity."""
-    return (float(np.asarray(value.to_decimal(u.ms), dtype=float).reshape(())), "ms")
+    return (_scalar_decimal(value, u.ms), "ms")
 
 
 def _duration_steps(duration, dt) -> int:
-    duration_ms = float(np.asarray(duration.to_decimal(u.ms), dtype=float).reshape(()))
-    dt_ms = float(np.asarray(dt.to_decimal(u.ms), dtype=float).reshape(()))
+    duration_ms = _scalar_decimal(duration, u.ms)
+    dt_ms = _scalar_decimal(dt, u.ms)
     ratio = duration_ms / dt_ms
     steps = int(round(ratio))
     if steps <= 0 or not np.isclose(ratio, steps, rtol=1e-10, atol=1e-12):
@@ -308,31 +306,40 @@ def _duration_steps(duration, dt) -> int:
 
 def _recording_time_mask(times, schema) -> np.ndarray:
     time_ms = np.asarray(times.to_decimal(u.ms), dtype=float)
-    start_ms = float(np.asarray(schema.schedule_start.to_decimal(u.ms)).reshape(()))
-    period_ms = float(np.asarray(schema.period.to_decimal(u.ms)).reshape(()))
+    start_ms = _scalar_decimal(schema.schedule_start, u.ms)
+    period_ms = _scalar_decimal(schema.period, u.ms)
     relative = (time_ms - start_ms) / period_ms
     return (time_ms >= start_ms - 1e-9) & np.isclose(relative, np.rint(relative), rtol=1e-6, atol=1e-6)
 
 
-def _has_fixed_shape_schedule(compiled, *, n_steps: int) -> bool:
-    return compiled.start_steps == 0 and n_steps % compiled.period_steps == 0
+def _recording_steps(value, dt) -> int:
+    return int(round(_scalar_decimal(value, u.ms) / _scalar_decimal(dt, u.ms)))
 
 
-def _differentiable_schedule_issues(compiled_recordings, *, n_steps: int) -> tuple[str, ...]:
+def _has_fixed_shape_schedule(compiled, *, dt, n_steps: int) -> bool:
+    start_steps = _recording_steps(compiled.schema.schedule_start, dt)
+    period_steps = _recording_steps(compiled.schema.period, dt)
+    return start_steps == 0 and n_steps % period_steps == 0
+
+
+def _differentiable_schedule_issues(compiled_recordings, *, dt, n_steps: int) -> tuple[str, ...]:
     issues = []
     for compiled in compiled_recordings:
         reasons = []
-        if compiled.start_steps != 0:
+        period_steps = _recording_steps(compiled.schema.period, dt)
+        if _recording_steps(compiled.schema.schedule_start, dt) != 0:
             reasons.append(f"start={compiled.schema.schedule_start!r}")
-        if n_steps % compiled.period_steps != 0:
+        if n_steps % period_steps != 0:
             reasons.append(f"period={compiled.schema.period!r} does not divide duration")
         if reasons:
             issues.append(f"{compiled.spec.name!r} ({', '.join(reasons)})")
     return tuple(issues)
 
 
-def _warn_for_variable_length_schedules(compiled_recordings, *, n_steps: int, duration) -> None:
-    unaligned = tuple(compiled for compiled in compiled_recordings if n_steps % compiled.period_steps != 0)
+def _warn_for_variable_length_schedules(compiled_recordings, *, dt, n_steps: int, duration) -> None:
+    unaligned = tuple(
+        compiled for compiled in compiled_recordings if n_steps % _recording_steps(compiled.schema.period, dt) != 0
+    )
     if not unaligned:
         return
     names = ", ".join(repr(compiled.spec.name) for compiled in unaligned)
@@ -351,36 +358,3 @@ def _fixed_recording_indices(start_time, *, dt, period_steps: int, n_steps: int)
     start_step = jnp.rint(start_time.to_decimal(u.ms) / dt_ms).astype(jnp.int32)
     offset = jnp.mod(-start_step, period_steps)
     return offset + jnp.arange(n_steps // period_steps, dtype=jnp.int32) * period_steps
-
-
-def _same_time_quantity(left, right) -> bool:
-    if left is None or right is None:
-        return left is right
-    return bool(
-        np.allclose(
-            np.asarray(left.to_decimal(u.ms), dtype=float),
-            np.asarray(right.to_decimal(u.ms), dtype=float),
-            rtol=1e-7,
-            atol=1e-9,
-        )
-    )
-
-
-def _concat_values(values):
-    first = values[0]
-    if isinstance(first, u.Quantity):
-        unit = first.unit
-        return u.Quantity(u.math.concatenate(tuple(value.to_decimal(unit) for value in values), axis=0), unit)
-    return u.math.concatenate(values, axis=0)
-
-
-def _concat_sample_blocks(blocks):
-    first = blocks[0]
-    first_time = next((block.first_time for block in blocks if block.first_time is not None), None)
-    return SampleBlock(
-        values=_concat_values(tuple(block.values for block in blocks)),
-        schema=first.schema,
-        segment_start=first.segment_start,
-        segment_stop=blocks[-1].segment_stop,
-        first_time=first_time,
-    )

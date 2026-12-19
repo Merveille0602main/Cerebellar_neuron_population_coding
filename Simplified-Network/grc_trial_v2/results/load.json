@@ -1,0 +1,473 @@
+{
+  "scope": "Legacy grc20_paired traces only. This does not test calibrated_v1.",
+  "method": "Impose archived full_pf30 voltage on each tail. Infer active current from archived full_pf30 minus full_pf50 times the axial conductance of both arms. Positive current flows distally. Passive tails use implicit Euler.",
+  "primary": "RMS current differences over all protocol-time samples with equal weight. Compare active48 to passive48 at fixed grid and passive48 to passive4 at fixed channel inventory. The ratio is descriptive.",
+  "limits": "Clamping prevents feedback onto the source. Current differences need not add in RMS. This cannot apportion spike errors, identify individual channels, establish equilibrium or validate network function.",
+  "parameters": {
+    "diameter_um": 0.15,
+    "cm_uF_cm2": 1.0,
+    "leak_S_cm2": 3.5301616e-07,
+    "leak_reversal_mV": -60.0,
+    "folded_cv_length_um_ra_ohm_cm": [
+      40.0,
+      25.0
+    ],
+    "tail_cvs": 48,
+    "driver_um": 30,
+    "next_original_um": 50
+  },
+  "script_sha256": "dac319b5451e1cd646be0d53f8d781e6332eec6e5a85addb3a706c7782ca3765",
+  "numpy": "2.4.3",
+  "runs": [
+    {
+      "dt_ms": 0.025,
+      "initial_mV": -65.0,
+      "temperature_C": 32.0,
+      "duration_ms": 120.0,
+      "n_times": 4800,
+      "n_cases": 25,
+      "input_sha256": {
+        "protocol_0.025.json": "243dc94313f27624691d4be133f5b9d91db8ad96328921462a718550b15f7564",
+        "traces_0.025.npz": "44f6b2f09510d8b1f4120bdf43a50cd0a08e31697bc0ea4691866c290b3362b4"
+      },
+      "legacy_sources_sha256": {
+        "grc20.py": "ac89584715f312f022e6132b5546950fca9632c307a18d97b9b3add717fcbd85",
+        "run_pair.py": "c84e74e3f797754709fff3ef87ccf2a6cd2e398bf622bf9b9d4aaba8b3f17d54",
+        "paper_granule_cell.py": "a7589ab3a9ddefb46de7756f672fa884bad3556cead66c9c83f1ed200b37cdc0",
+        "paper_synapses.py": "d2304b1f22023a960d2ae58f0f35c4310a08c2ae1632af05807c81383eb9f00c",
+        "grc_full_parameters.py": "0b13082833b338ae7c5399333c209d6eebb2450eac1d938953399d2fc37460be"
+      },
+      "passive4_length_um_ra_ohm_cm": [
+        [
+          52.92999375928383,
+          21.27709364936162
+        ],
+        [
+          136.8858998417681,
+          21.489317976298064
+        ],
+        [
+          412.07381150276285,
+          21.600595399673406
+        ],
+        [
+          1318.1102948961852,
+          20.398447947779236
+        ]
+      ],
+      "checks": {
+        "port_symmetry_max_mV": 0.0,
+        "passive4_own_drive_max_error_per_cv_mV": [
+          1.0658141036401503e-12,
+          3.0269120543380268e-12,
+          7.979394922585925e-12,
+          2.1927348825556692e-11
+        ],
+        "tolerance_mV": 1e-08
+      },
+      "axial_g_nS": {
+        "original_folded": 1.7671458676442584,
+        "compressed": 1.6622602120127095
+      },
+      "pooled": {
+        "active48_vs_passive48_rms_pA": 6.5302119829883924,
+        "passive48_vs_passive4_rms_pA": 0.17454348058007682,
+        "active48_vs_passive4_rms_pA": 6.5351962703664706,
+        "rms_ratio": 37.41309593051498
+      },
+      "last_rest_sample": {
+        "time_ms": 119.97500000000001,
+        "port_pA": {
+          "active48": 0.797563425450093,
+          "passive48": -0.04250574560275044,
+          "passive4": -0.04306639049787361
+        },
+        "old20_minus_old114_unclamped_mV": {
+          "soma": 0.7586449833649525,
+          "ais": 0.7653971262532195,
+          "aa63": 1.2624739166593884,
+          "aa117": 1.7433371940522946,
+          "pf10": 2.0275548320147863,
+          "pf30": 2.4378954040347836
+        }
+      },
+      "by_case": {
+        "rest": {
+          "active48_vs_passive48_rms_pA": 0.7776095266428823,
+          "passive48_vs_passive4_rms_pA": 0.00045834922940323505,
+          "active48_vs_passive4_rms_pA": 0.777827886754998,
+          "rms_ratio": 1696.543763486458
+        },
+        "step5": {
+          "active48_vs_passive48_rms_pA": 3.5668071250691984,
+          "passive48_vs_passive4_rms_pA": 0.08757612747845847,
+          "active48_vs_passive4_rms_pA": 3.5589649429623127,
+          "rms_ratio": 40.7280754215416
+        },
+        "step10": {
+          "active48_vs_passive48_rms_pA": 6.8047827743143054,
+          "passive48_vs_passive4_rms_pA": 0.17932877917165926,
+          "active48_vs_passive4_rms_pA": 6.791540995114675,
+          "rms_ratio": 37.945848991703386
+        },
+        "step15": {
+          "active48_vs_passive48_rms_pA": 8.883770125695435,
+          "passive48_vs_passive4_rms_pA": 0.2403217609372365,
+          "active48_vs_passive4_rms_pA": 8.867382620528778,
+          "rms_ratio": 36.96614942837224
+        },
+        "step20": {
+          "active48_vs_passive48_rms_pA": 9.982426769854044,
+          "passive48_vs_passive4_rms_pA": 0.2735396264120276,
+          "active48_vs_passive4_rms_pA": 9.967049446893713,
+          "rms_ratio": 36.49353075746949
+        },
+        "step30": {
+          "active48_vs_passive48_rms_pA": 11.29352385266285,
+          "passive48_vs_passive4_rms_pA": 0.3111427365305109,
+          "active48_vs_passive4_rms_pA": 11.296708746785097,
+          "rms_ratio": 36.29692268762121
+        },
+        "step45": {
+          "active48_vs_passive48_rms_pA": 12.98789951973939,
+          "passive48_vs_passive4_rms_pA": 0.3515331708852745,
+          "active48_vs_passive4_rms_pA": 13.039399066267078,
+          "rms_ratio": 36.946440892140124
+        },
+        "step70": {
+          "active48_vs_passive48_rms_pA": 12.913193808873611,
+          "passive48_vs_passive4_rms_pA": 0.33285848028647597,
+          "active48_vs_passive4_rms_pA": 12.963345348886639,
+          "rms_ratio": 38.79484698049399
+        },
+        "historical": {
+          "active48_vs_passive48_rms_pA": 4.788397580486589,
+          "passive48_vs_passive4_rms_pA": 0.12933005901310665,
+          "active48_vs_passive4_rms_pA": 4.785514879803509,
+          "rms_ratio": 37.02462998181513
+        },
+        "isi4": {
+          "active48_vs_passive48_rms_pA": 4.530397298970597,
+          "passive48_vs_passive4_rms_pA": 0.12128978017586171,
+          "active48_vs_passive4_rms_pA": 4.546346324915799,
+          "rms_ratio": 37.351846894287696
+        },
+        "isi6": {
+          "active48_vs_passive48_rms_pA": 4.697298733774876,
+          "passive48_vs_passive4_rms_pA": 0.12771966255539055,
+          "active48_vs_passive4_rms_pA": 4.700628382924925,
+          "rms_ratio": 36.77819561837404
+        },
+        "isi9": {
+          "active48_vs_passive48_rms_pA": 4.783464691133989,
+          "passive48_vs_passive4_rms_pA": 0.1306007293577079,
+          "active48_vs_passive4_rms_pA": 4.779528316539638,
+          "rms_ratio": 36.626630759713095
+        },
+        "isi15": {
+          "active48_vs_passive48_rms_pA": 4.833669401629377,
+          "passive48_vs_passive4_rms_pA": 0.13123572988933374,
+          "active48_vs_passive4_rms_pA": 4.828559275718166,
+          "rms_ratio": 36.831961888011996
+        },
+        "isi30": {
+          "active48_vs_passive48_rms_pA": 4.86046532046868,
+          "passive48_vs_passive4_rms_pA": 0.1306939207083184,
+          "active48_vs_passive4_rms_pA": 4.855175219433704,
+          "rms_ratio": 37.189681770403276
+        },
+        "mf1": {
+          "active48_vs_passive48_rms_pA": 0.8385181329376947,
+          "passive48_vs_passive4_rms_pA": 0.0035531880868683464,
+          "active48_vs_passive4_rms_pA": 0.8382383153840156,
+          "rms_ratio": 235.99035920351034
+        },
+        "mf2": {
+          "active48_vs_passive48_rms_pA": 3.5295236460495225,
+          "passive48_vs_passive4_rms_pA": 0.09041078747393204,
+          "active48_vs_passive4_rms_pA": 3.5227592566493025,
+          "rms_ratio": 39.038744652757096
+        },
+        "mf3": {
+          "active48_vs_passive48_rms_pA": 3.539594539500258,
+          "passive48_vs_passive4_rms_pA": 0.09094213404894953,
+          "active48_vs_passive4_rms_pA": 3.534219201019023,
+          "rms_ratio": 38.92139299914684
+        },
+        "mf4": {
+          "active48_vs_passive48_rms_pA": 3.5511298469718566,
+          "passive48_vs_passive4_rms_pA": 0.09117185031463328,
+          "active48_vs_passive4_rms_pA": 3.546197802129545,
+          "rms_ratio": 38.949849484428995
+        },
+        "spread4": {
+          "active48_vs_passive48_rms_pA": 3.5470070709333865,
+          "passive48_vs_passive4_rms_pA": 0.09016284263338359,
+          "active48_vs_passive4_rms_pA": 3.54012257371892,
+          "rms_ratio": 39.340009335731345
+        },
+        "burst1": {
+          "active48_vs_passive48_rms_pA": 3.5531943707731544,
+          "passive48_vs_passive4_rms_pA": 0.08944334513135607,
+          "active48_vs_passive4_rms_pA": 3.545919647566265,
+          "rms_ratio": 39.72564270214794
+        },
+        "burst2": {
+          "active48_vs_passive48_rms_pA": 5.812573164544497,
+          "passive48_vs_passive4_rms_pA": 0.15686636896248224,
+          "active48_vs_passive4_rms_pA": 5.804642734553445,
+          "rms_ratio": 37.054297890548426
+        },
+        "burst4": {
+          "active48_vs_passive48_rms_pA": 7.8460379962300175,
+          "passive48_vs_passive4_rms_pA": 0.2121725403376794,
+          "active48_vs_passive4_rms_pA": 7.867295580935019,
+          "rms_ratio": 36.979516688365024
+        },
+        "burst2_gaba-3": {
+          "active48_vs_passive48_rms_pA": 4.8563076594783725,
+          "passive48_vs_passive4_rms_pA": 0.12679933725752404,
+          "active48_vs_passive4_rms_pA": 4.846515690782478,
+          "rms_ratio": 38.299156482304156
+        },
+        "burst2_gaba+0": {
+          "active48_vs_passive48_rms_pA": 4.854502636104728,
+          "passive48_vs_passive4_rms_pA": 0.1268155417860847,
+          "active48_vs_passive4_rms_pA": 4.844670034014775,
+          "rms_ratio": 38.2800291488989
+        },
+        "burst2_gaba+3": {
+          "active48_vs_passive48_rms_pA": 4.849677860707593,
+          "passive48_vs_passive4_rms_pA": 0.12749483168903653,
+          "active48_vs_passive4_rms_pA": 4.840521853405504,
+          "rms_ratio": 38.038231012658564
+        }
+      }
+    },
+    {
+      "dt_ms": 0.0125,
+      "initial_mV": -65.0,
+      "temperature_C": 32.0,
+      "duration_ms": 120.0,
+      "n_times": 9600,
+      "n_cases": 25,
+      "input_sha256": {
+        "protocol_0.0125.json": "ad66f0f9ad88bf41fb05e487989e6ffde6a15128846a310a3b97de027f8346c7",
+        "traces_0.0125.npz": "9c501438802372c35ffa2804d87c0d2edd840b67b59305d24997a72946d043da"
+      },
+      "legacy_sources_sha256": {
+        "grc20.py": "ac89584715f312f022e6132b5546950fca9632c307a18d97b9b3add717fcbd85",
+        "run_pair.py": "c84e74e3f797754709fff3ef87ccf2a6cd2e398bf622bf9b9d4aaba8b3f17d54",
+        "paper_granule_cell.py": "a7589ab3a9ddefb46de7756f672fa884bad3556cead66c9c83f1ed200b37cdc0",
+        "paper_synapses.py": "d2304b1f22023a960d2ae58f0f35c4310a08c2ae1632af05807c81383eb9f00c",
+        "grc_full_parameters.py": "0b13082833b338ae7c5399333c209d6eebb2450eac1d938953399d2fc37460be"
+      },
+      "passive4_length_um_ra_ohm_cm": [
+        [
+          52.92999375928383,
+          21.27709364936162
+        ],
+        [
+          136.8858998417681,
+          21.489317976298064
+        ],
+        [
+          412.07381150276285,
+          21.600595399673406
+        ],
+        [
+          1318.1102948961852,
+          20.398447947779236
+        ]
+      ],
+      "checks": {
+        "port_symmetry_max_mV": 0.0,
+        "passive4_own_drive_max_error_per_cv_mV": [
+          1.9042545318370685e-12,
+          5.300648808770347e-12,
+          1.4914292023604503e-11,
+          2.7704061267286306e-11
+        ],
+        "tolerance_mV": 1e-08
+      },
+      "axial_g_nS": {
+        "original_folded": 1.7671458676442584,
+        "compressed": 1.6622602120127095
+      },
+      "pooled": {
+        "active48_vs_passive48_rms_pA": 6.702080430377134,
+        "passive48_vs_passive4_rms_pA": 0.18805584670748426,
+        "active48_vs_passive4_rms_pA": 6.698337022563781,
+        "rms_ratio": 35.63877724473006
+      },
+      "last_rest_sample": {
+        "time_ms": 119.98750000000001,
+        "port_pA": {
+          "active48": 0.7975688473739736,
+          "passive48": -0.042503571269555174,
+          "passive4": -0.04306428587752622
+        },
+        "old20_minus_old114_unclamped_mV": {
+          "soma": 0.7586620772552308,
+          "ais": 0.765414339388343,
+          "aa63": 1.2624992959349655,
+          "aa117": 1.743370556789543,
+          "pf10": 2.0275929242641766,
+          "pf30": 2.4379403981987977
+        }
+      },
+      "by_case": {
+        "rest": {
+          "active48_vs_passive48_rms_pA": 0.7776536006450949,
+          "passive48_vs_passive4_rms_pA": 0.0004593054505139835,
+          "active48_vs_passive4_rms_pA": 0.7778720229517306,
+          "rms_ratio": 1693.1077124707872
+        },
+        "step5": {
+          "active48_vs_passive48_rms_pA": 3.6395987879441085,
+          "passive48_vs_passive4_rms_pA": 0.09380445266595049,
+          "active48_vs_passive4_rms_pA": 3.6278139806203527,
+          "rms_ratio": 38.79985101459074
+        },
+        "step10": {
+          "active48_vs_passive48_rms_pA": 6.958356321280917,
+          "passive48_vs_passive4_rms_pA": 0.19211006664873773,
+          "active48_vs_passive4_rms_pA": 6.936296817734603,
+          "rms_ratio": 36.22067517161333
+        },
+        "step15": {
+          "active48_vs_passive48_rms_pA": 9.088399205156154,
+          "passive48_vs_passive4_rms_pA": 0.2573571910522347,
+          "active48_vs_passive4_rms_pA": 9.05990933723375,
+          "rms_ratio": 35.31433945170594
+        },
+        "step20": {
+          "active48_vs_passive48_rms_pA": 10.212994283272465,
+          "passive48_vs_passive4_rms_pA": 0.2928628851882758,
+          "active48_vs_passive4_rms_pA": 10.183730018883688,
+          "rms_ratio": 34.872955228542295
+        },
+        "step30": {
+          "active48_vs_passive48_rms_pA": 11.552891780090329,
+          "passive48_vs_passive4_rms_pA": 0.33333487105825055,
+          "active48_vs_passive4_rms_pA": 11.539996383351783,
+          "rms_ratio": 34.65851545448256
+        },
+        "step45": {
+          "active48_vs_passive48_rms_pA": 13.289476952918632,
+          "passive48_vs_passive4_rms_pA": 0.3776992316058146,
+          "active48_vs_passive4_rms_pA": 13.321074030014376,
+          "rms_ratio": 35.1853428359319
+        },
+        "step70": {
+          "active48_vs_passive48_rms_pA": 13.503143457015948,
+          "passive48_vs_passive4_rms_pA": 0.36842098924177613,
+          "active48_vs_passive4_rms_pA": 13.54169686036233,
+          "rms_ratio": 36.65139568949617
+        },
+        "historical": {
+          "active48_vs_passive48_rms_pA": 4.896812107409698,
+          "passive48_vs_passive4_rms_pA": 0.1386161454493169,
+          "active48_vs_passive4_rms_pA": 4.886856005536517,
+          "rms_ratio": 35.326419527371364
+        },
+        "isi4": {
+          "active48_vs_passive48_rms_pA": 4.63694210859868,
+          "passive48_vs_passive4_rms_pA": 0.13061125704490847,
+          "active48_vs_passive4_rms_pA": 4.644765861604237,
+          "rms_ratio": 35.50185652837217
+        },
+        "isi6": {
+          "active48_vs_passive48_rms_pA": 4.8023551699678695,
+          "passive48_vs_passive4_rms_pA": 0.13705360677013023,
+          "active48_vs_passive4_rms_pA": 4.798053120125891,
+          "rms_ratio": 35.039976569332474
+        },
+        "isi9": {
+          "active48_vs_passive48_rms_pA": 4.889117124462207,
+          "passive48_vs_passive4_rms_pA": 0.13991239267016123,
+          "active48_vs_passive4_rms_pA": 4.877873315566016,
+          "rms_ratio": 34.94413204688835
+        },
+        "isi15": {
+          "active48_vs_passive48_rms_pA": 4.939999738831328,
+          "passive48_vs_passive4_rms_pA": 0.14058414077547585,
+          "active48_vs_passive4_rms_pA": 4.927618670598509,
+          "rms_ratio": 35.13909685389694
+        },
+        "isi30": {
+          "active48_vs_passive48_rms_pA": 4.96670325562306,
+          "passive48_vs_passive4_rms_pA": 0.14004831029463255,
+          "active48_vs_passive4_rms_pA": 4.954206239209589,
+          "rms_ratio": 35.46421406423361
+        },
+        "mf1": {
+          "active48_vs_passive48_rms_pA": 0.8387481195696943,
+          "passive48_vs_passive4_rms_pA": 0.00358583637462405,
+          "active48_vs_passive4_rms_pA": 0.8384674645193144,
+          "rms_ratio": 233.9058540164514
+        },
+        "mf2": {
+          "active48_vs_passive48_rms_pA": 3.6043167227346458,
+          "passive48_vs_passive4_rms_pA": 0.09690868735185536,
+          "active48_vs_passive4_rms_pA": 3.5932616056505977,
+          "rms_ratio": 37.19291656121725
+        },
+        "mf3": {
+          "active48_vs_passive48_rms_pA": 3.614036159487241,
+          "passive48_vs_passive4_rms_pA": 0.09751451110233747,
+          "active48_vs_passive4_rms_pA": 3.6041923374242923,
+          "rms_ratio": 37.06152159953362
+        },
+        "mf4": {
+          "active48_vs_passive48_rms_pA": 3.625438443101665,
+          "passive48_vs_passive4_rms_pA": 0.09777689294096334,
+          "active48_vs_passive4_rms_pA": 3.6158878856484145,
+          "rms_ratio": 37.07868325587587
+        },
+        "spread4": {
+          "active48_vs_passive48_rms_pA": 3.621356362289386,
+          "passive48_vs_passive4_rms_pA": 0.09664971532567113,
+          "active48_vs_passive4_rms_pA": 3.6101386470363668,
+          "rms_ratio": 37.46887768977751
+        },
+        "burst1": {
+          "active48_vs_passive48_rms_pA": 3.6275881492862956,
+          "passive48_vs_passive4_rms_pA": 0.09585513965618928,
+          "active48_vs_passive4_rms_pA": 3.616117731898779,
+          "rms_ratio": 37.844482437745484
+        },
+        "burst2": {
+          "active48_vs_passive48_rms_pA": 5.942597718330957,
+          "passive48_vs_passive4_rms_pA": 0.1680010881528252,
+          "active48_vs_passive4_rms_pA": 5.92666141620447,
+          "rms_ratio": 35.3723763558315
+        },
+        "burst4": {
+          "active48_vs_passive48_rms_pA": 8.03350196197802,
+          "passive48_vs_passive4_rms_pA": 0.2282489824436207,
+          "active48_vs_passive4_rms_pA": 8.041788433229131,
+          "rms_ratio": 35.19622245835141
+        },
+        "burst2_gaba-3": {
+          "active48_vs_passive48_rms_pA": 4.963361372960323,
+          "passive48_vs_passive4_rms_pA": 0.13583943872362933,
+          "active48_vs_passive4_rms_pA": 4.947289607973719,
+          "rms_ratio": 36.53844140992423
+        },
+        "burst2_gaba+0": {
+          "active48_vs_passive48_rms_pA": 4.961312856539756,
+          "passive48_vs_passive4_rms_pA": 0.13586714814147846,
+          "active48_vs_passive4_rms_pA": 4.945198418222694,
+          "rms_ratio": 36.515912230479294
+        },
+        "burst2_gaba+3": {
+          "active48_vs_passive48_rms_pA": 4.956406287948868,
+          "passive48_vs_passive4_rms_pA": 0.1366292326355193,
+          "active48_vs_passive4_rms_pA": 4.940984825455283,
+          "rms_ratio": 36.27632383159823
+        }
+      }
+    }
+  ]
+}

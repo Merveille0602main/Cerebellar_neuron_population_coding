@@ -1,0 +1,13 @@
+{
+  "raw_files": 126,
+  "max_abs_prediction_errors": {
+    "GrC": 1.5765166949677223e-14,
+    "MF": 5.6465929996229395e-14,
+    "no_grc_gaba": 6.772360450213455e-14
+  },
+  "events": {
+    "control": 79643,
+    "no_grc_gaba": 137144
+  },
+  "first_ms_paired": true
+}

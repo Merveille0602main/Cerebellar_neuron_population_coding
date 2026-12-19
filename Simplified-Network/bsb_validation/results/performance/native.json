@@ -1,0 +1,165 @@
+{
+  "identity": {
+    "source_sha256": {
+      "low_memory.py": "3664dfbb1efa0e2f2e935d470cc614c3d9783c6a481b1b623a83a1479dffbab3",
+      "network.py": "9a56ad662d98aee4bac041e1a18f82586287b398f51397712a54133f76a957d1",
+      "protocol.py": "72c817e6495ff6444b11b46ef0b68360e6e01d1aaef53606c538b94c4965841b",
+      "record.py": "f5ca1b74ba29169da1e35a422c7ebf4c5438636343ac0cb89da5d59647d9883d",
+      "simulate.py": "f8917c944c881d7ebd5c1401735a3cfd0a142cf59c63a3f270fac0c784ba8212",
+      "snapshot.py": "416788cbc7e1227941f7b24eb148a9e672c0b3bd7a5516c11e2babfc13ab7a64",
+      "sparse_kinetics.py": "6a277594920747870b538d510649085c2c9532cb1c7b9408896eacd0b5be727f"
+    },
+    "simulator": {
+      "runtime": "3a838af0a2bda0e7736eaf381e6659aecf8540b2c4149a84dfb830fceb516ce6",
+      "spec": "f8c244f1ed22dd6070025f743c71d172dfb2d666e8dbfc77e6a4292eb8a67112",
+      "source": "6b815447c0d4597f7917257e7b4e08b6c955763fd4b2c474b33ce16f75bb851c"
+    },
+    "device": "NVIDIA GeForce RTX 5090",
+    "precision": 64,
+    "dt_ms": 0.025,
+    "jax": "0.12.1",
+    "braincell": "0.2.0+reproduction.1"
+  },
+  "conditions": {
+    "control": {
+      "phase": "paused",
+      "jobs": [
+        "2005997"
+      ],
+      "elapsed_s": 4850.940244086087,
+      "allocator_peak_GiB": 14.367997407913208,
+      "current_job_build_s": 221.01725010201335,
+      "current_job_prepare_s": 43.82302434742451,
+      "measured_block_time_s": 4544.200316645205,
+      "other_elapsed_s": 306.73992744088173,
+      "median_block_s_excluding_first": 342.72178588807583,
+      "first_quiet_chunks_s": [
+        121.33591224625707,
+        36.72621903941035,
+        34.17197726294398
+      ],
+      "integrated_ms": 1300,
+      "planned_ms": 26000,
+      "rest_complete": false,
+      "rest_background_ms": 0,
+      "complete_trials": 0,
+      "stages": {
+        "quiet": {
+          "integrated_ms": 200,
+          "complete": true,
+          "block_time_s": 774.1821411326528
+        },
+        "rest": {
+          "integrated_ms": 1100,
+          "complete": false,
+          "block_time_s": 3770.0181755125523
+        }
+      }
+    },
+    "no_gap": {
+      "phase": "paused",
+      "jobs": [
+        "2006333"
+      ],
+      "elapsed_s": 3148.210549524054,
+      "allocator_peak_GiB": 14.367981910705566,
+      "current_job_build_s": 214.04058883711696,
+      "current_job_prepare_s": 41.93093859963119,
+      "measured_block_time_s": 2855.8096728287637,
+      "other_elapsed_s": 292.4008766952902,
+      "median_block_s_excluding_first": 346.7991226501763,
+      "first_quiet_chunks_s": [
+        114.55499302782118,
+        36.87724203616381,
+        34.66557436436415
+      ],
+      "integrated_ms": 800,
+      "planned_ms": 26000,
+      "rest_complete": false,
+      "rest_background_ms": 0,
+      "complete_trials": 0,
+      "stages": {
+        "quiet": {
+          "integrated_ms": 200,
+          "complete": true,
+          "block_time_s": 774.9983412604779
+        },
+        "rest": {
+          "integrated_ms": 600,
+          "complete": false,
+          "block_time_s": 2080.811331568286
+        }
+      }
+    },
+    "no_grc_gaba": {
+      "phase": "paused",
+      "jobs": [
+        "2006408"
+      ],
+      "elapsed_s": 4804.004152428359,
+      "allocator_peak_GiB": 11.324355840682983,
+      "current_job_build_s": 201.7781792394817,
+      "current_job_prepare_s": 42.88716832175851,
+      "measured_block_time_s": 4520.572677657008,
+      "other_elapsed_s": 283.4314747713506,
+      "median_block_s_excluding_first": 346.14280982501805,
+      "first_quiet_chunks_s": [
+        53.25271964818239,
+        36.8784037232399,
+        34.61515386030078
+      ],
+      "integrated_ms": 1300,
+      "planned_ms": 18200,
+      "rest_complete": false,
+      "rest_background_ms": 0,
+      "complete_trials": 0,
+      "stages": {
+        "quiet": {
+          "integrated_ms": 200,
+          "complete": true,
+          "block_time_s": 713.1870495714247
+        },
+        "warm": {
+          "integrated_ms": 1100,
+          "complete": false,
+          "block_time_s": 3807.3856280855834
+        }
+      }
+    },
+    "no_goc_inhibition": {
+      "phase": "paused",
+      "jobs": [
+        "2005641"
+      ],
+      "elapsed_s": 2986.75174530223,
+      "allocator_peak_GiB": 11.386182069778442,
+      "current_job_build_s": 146.35626496002078,
+      "current_job_prepare_s": 49.19833177700639,
+      "measured_block_time_s": 2753.6976021379232,
+      "other_elapsed_s": 233.05414316430688,
+      "median_block_s_excluding_first": 336.0551890954375,
+      "first_quiet_chunks_s": [
+        97.50916619598866,
+        35.25141066685319,
+        33.562617760151625
+      ],
+      "integrated_ms": 800,
+      "planned_ms": 18200,
+      "rest_complete": false,
+      "rest_background_ms": 0,
+      "complete_trials": 0,
+      "stages": {
+        "quiet": {
+          "integrated_ms": 200,
+          "complete": true,
+          "block_time_s": 737.6486238949001
+        },
+        "warm": {
+          "integrated_ms": 600,
+          "complete": false,
+          "block_time_s": 2016.0489782430232
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "policies": {
+    "s3": [
+      3,
+      3,
+      0.3,
+      1.0,
+      -57.0,
+      1
+    ]
+  },
+  "pilot_sha256": "a3e06648406779242e8cbf0ca33c26c538ef68060cf7df4957faa775e8c60a7e",
+  "rule": "After viewing the nominal development screen, require strict pass and zero detector shifts on all five cuts. Among corrected quadratic policies choose largest mean skip fraction. Use the same physical thresholds on both grids.",
+  "passing": {
+    "s1": 0.14631666666666668,
+    "s2": 0.23410000000000003,
+    "s3": 0.2926083333333333
+  },
+  "columns": [
+    "explicit_anchors",
+    "prediction_slots",
+    "max_slope_mV_per_ms",
+    "max_curvature_mV_per_ms2",
+    "max_voltage_mV",
+    "mode"
+  ],
+  "test": "Freeze before running challenge, archive or independent candidate trials. Original strict criteria unchanged. Check all 13 PF sites in addition to the true retained prefix, report all nonfinite states as failures.",
+  "independent_sha256": "ab46917687e702d0bd2b9d637064b89861e40f066545dd39f1f0f17762e813d5",
+  "solver_sha256": "840a5953772b315c1ae240781ce9213074b373a88a69c9106b1d17e13fff531c"
+}

@@ -1,0 +1,15 @@
+{
+  "neuron": "9.0.1",
+  "nrn_patch": "3.0.0b1",
+  "setter_only": true,
+  "objects_py_sha256": "2eec539bf20b5874ab0e1b53d3f1eb757a92e625895041671e93758ae06b9430",
+  "native_before_pS": 918.807,
+  "wrapper_gmax": 3200.0,
+  "native_after_gmax_pS": 918.807,
+  "native_U": 0.42,
+  "native_tau_rec_ms": 38.7,
+  "native_tau_facil_ms": 0.0,
+  "native_tau_1_ms": 1.0,
+  "native_Erev_mV": -65.0,
+  "native_after_gmaxA1_pS": 3200.0
+}

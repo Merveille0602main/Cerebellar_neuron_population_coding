@@ -48,8 +48,8 @@ def current_at_ms(stimulus: StimulusSpec, t_ms: float) -> float:
     raise TypeError(f"Unsupported stimulus type {type(stimulus).__name__!s}.")
 
 
-def build_braincell_stimulus(stimulus: StimulusSpec):
-    """Build a clamp using the bundled runtime's step-start sampling."""
+def build_braincell_stimulus(stimulus: StimulusSpec, *, dt_ms: float | None = None):
+    """Build a clamp, aligning the 0.2.0 midpoint sample when a step is supplied."""
     import braincell
 
     kind = getattr(stimulus, "kind", None)
@@ -61,11 +61,15 @@ def build_braincell_stimulus(stimulus: StimulusSpec):
         )
 
     if kind == "sine":
-        # The bundled solver and NEURON both sample at the start of the step.
+        phase = float(stimulus.phase_rad)
+        if dt_ms is not None:
+            # 0.2.0 samples clamps at midstep. NEURON's played current holds the
+            # step-start value.
+            phase -= math.pi * stimulus.frequency_hz * dt_ms / 1000.0
         return braincell.SineClamp(
             amplitude=stimulus.amplitude_nA * u.nA,
             frequency=stimulus.frequency_hz * u.Hz,
-            phase=stimulus.phase_rad,
+            phase=phase,
             offset=stimulus.offset_nA * u.nA,
             delay=stimulus.start_ms * u.ms,
             duration=stimulus.duration_ms * u.ms,

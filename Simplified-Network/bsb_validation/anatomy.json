@@ -1,0 +1,506 @@
+{
+  "populations": {
+    "mossy_fibers": 117,
+    "glomerulus": 2336,
+    "granule_cell": 28615,
+    "golgi_cell": 70
+  },
+  "routes": {
+    "mossy_to_glomerulus": {
+      "records": 2336,
+      "ordered_pairs": 2336,
+      "autaptic_rows": 0,
+      "contacts_per_pair": {
+        "n": 2336,
+        "mean": 1.0,
+        "SD": 0.0,
+        "min": 1.0,
+        "median": 1.0,
+        "max": 1.0,
+        "zeros": 0
+      },
+      "convergence": {
+        "n": 2336,
+        "mean": 1.0,
+        "SD": 0.0,
+        "min": 1.0,
+        "median": 1.0,
+        "max": 1.0,
+        "zeros": 0
+      },
+      "divergence": {
+        "n": 117,
+        "mean": 19.965811965811966,
+        "SD": 8.015936715988257,
+        "min": 5.0,
+        "median": 20.0,
+        "max": 42.0,
+        "zeros": 0
+      },
+      "contact_in": {
+        "n": 2336,
+        "mean": 1.0,
+        "SD": 0.0,
+        "min": 1.0,
+        "median": 1.0,
+        "max": 1.0,
+        "zeros": 0
+      },
+      "contact_out": {
+        "n": 117,
+        "mean": 19.965811965811966,
+        "SD": 8.015936715988257,
+        "min": 5.0,
+        "median": 20.0,
+        "max": 42.0,
+        "zeros": 0
+      },
+      "receptor_rows": 0
+    },
+    "glomerulus_to_granule": {
+      "records": 114460,
+      "ordered_pairs": 114460,
+      "autaptic_rows": 0,
+      "contacts_per_pair": {
+        "n": 114460,
+        "mean": 1.0,
+        "SD": 0.0,
+        "min": 1.0,
+        "median": 1.0,
+        "max": 1.0,
+        "zeros": 0
+      },
+      "convergence": {
+        "n": 28615,
+        "mean": 4.0,
+        "SD": 0.0,
+        "min": 4.0,
+        "median": 4.0,
+        "max": 4.0,
+        "zeros": 0
+      },
+      "divergence": {
+        "n": 2336,
+        "mean": 48.99828767123287,
+        "SD": 25.86594452381405,
+        "min": 4.0,
+        "median": 43.0,
+        "max": 206.0,
+        "zeros": 0
+      },
+      "contact_in": {
+        "n": 28615,
+        "mean": 4.0,
+        "SD": 0.0,
+        "min": 4.0,
+        "median": 4.0,
+        "max": 4.0,
+        "zeros": 0
+      },
+      "contact_out": {
+        "n": 2336,
+        "mean": 48.99828767123287,
+        "SD": 25.86594452381405,
+        "min": 4.0,
+        "median": 43.0,
+        "max": 206.0,
+        "zeros": 0
+      },
+      "receptor_rows": 228920
+    },
+    "glomerulus_to_golgi": {
+      "records": 3939,
+      "ordered_pairs": 3939,
+      "autaptic_rows": 0,
+      "contacts_per_pair": {
+        "n": 3939,
+        "mean": 1.0,
+        "SD": 0.0,
+        "min": 1.0,
+        "median": 1.0,
+        "max": 1.0,
+        "zeros": 0
+      },
+      "convergence": {
+        "n": 70,
+        "mean": 56.27142857142857,
+        "SD": 21.413561409651077,
+        "min": 0.0,
+        "median": 62.0,
+        "max": 90.0,
+        "zeros": 1
+      },
+      "divergence": {
+        "n": 2336,
+        "mean": 1.6862157534246576,
+        "SD": 1.4469790429410971,
+        "min": 0.0,
+        "median": 1.0,
+        "max": 8.0,
+        "zeros": 528
+      },
+      "contact_in": {
+        "n": 70,
+        "mean": 56.27142857142857,
+        "SD": 21.413561409651077,
+        "min": 0.0,
+        "median": 62.0,
+        "max": 90.0,
+        "zeros": 1
+      },
+      "contact_out": {
+        "n": 2336,
+        "mean": 1.6862157534246576,
+        "SD": 1.4469790429410971,
+        "min": 0.0,
+        "median": 1.0,
+        "max": 8.0,
+        "zeros": 528
+      },
+      "receptor_rows": 7878
+    },
+    "ascending_axon_to_golgi": {
+      "records": 22431,
+      "ordered_pairs": 22431,
+      "autaptic_rows": 0,
+      "contacts_per_pair": {
+        "n": 22431,
+        "mean": 1.0,
+        "SD": 0.0,
+        "min": 1.0,
+        "median": 1.0,
+        "max": 1.0,
+        "zeros": 0
+      },
+      "convergence": {
+        "n": 70,
+        "mean": 320.4428571428571,
+        "SD": 234.87283098454338,
+        "min": 7.0,
+        "median": 272.0,
+        "max": 748.0,
+        "zeros": 0
+      },
+      "divergence": {
+        "n": 28615,
+        "mean": 0.7838895684081776,
+        "SD": 1.0765814141001864,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 9.0,
+        "zeros": 15084
+      },
+      "contact_in": {
+        "n": 70,
+        "mean": 320.4428571428571,
+        "SD": 234.87283098454338,
+        "min": 7.0,
+        "median": 272.0,
+        "max": 748.0,
+        "zeros": 0
+      },
+      "contact_out": {
+        "n": 28615,
+        "mean": 0.7838895684081776,
+        "SD": 1.0765814141001864,
+        "min": 0.0,
+        "median": 0.0,
+        "max": 9.0,
+        "zeros": 15084
+      },
+      "receptor_rows": 44862
+    },
+    "parallel_fiber_to_golgi": {
+      "records": 63552,
+      "ordered_pairs": 63552,
+      "autaptic_rows": 0,
+      "contacts_per_pair": {
+        "n": 63552,
+        "mean": 1.0,
+        "SD": 0.0,
+        "min": 1.0,
+        "median": 1.0,
+        "max": 1.0,
+        "zeros": 0
+      },
+      "convergence": {
+        "n": 70,
+        "mean": 907.8857142857142,
+        "SD": 363.0255615894656,
+        "min": 92.0,
+        "median": 953.0,
+        "max": 1521.0,
+        "zeros": 0
+      },
+      "divergence": {
+        "n": 28615,
+        "mean": 2.2209330770574875,
+        "SD": 1.6440900261901135,
+        "min": 0.0,
+        "median": 2.0,
+        "max": 10.0,
+        "zeros": 4150
+      },
+      "contact_in": {
+        "n": 70,
+        "mean": 907.8857142857142,
+        "SD": 363.0255615894656,
+        "min": 92.0,
+        "median": 953.0,
+        "max": 1521.0,
+        "zeros": 0
+      },
+      "contact_out": {
+        "n": 28615,
+        "mean": 2.2209330770574875,
+        "SD": 1.6440900261901135,
+        "min": 0.0,
+        "median": 2.0,
+        "max": 10.0,
+        "zeros": 4150
+      },
+      "receptor_rows": 63552
+    },
+    "golgi_to_granule": {
+      "records": 96887,
+      "ordered_pairs": 69686,
+      "autaptic_rows": 0,
+      "contacts_per_pair": {
+        "n": 69686,
+        "mean": 1.3903366529862526,
+        "SD": 0.6600242544818583,
+        "min": 1.0,
+        "median": 1.0,
+        "max": 4.0,
+        "zeros": 0
+      },
+      "convergence": {
+        "n": 28615,
+        "mean": 2.4352961733356633,
+        "SD": 0.877862773798907,
+        "min": 0.0,
+        "median": 2.0,
+        "max": 4.0,
+        "zeros": 227
+      },
+      "divergence": {
+        "n": 70,
+        "mean": 995.5142857142857,
+        "SD": 460.3794007696926,
+        "min": 0.0,
+        "median": 1134.5,
+        "max": 1807.0,
+        "zeros": 3
+      },
+      "contact_in": {
+        "n": 28615,
+        "mean": 3.385881530665735,
+        "SD": 0.8663854013984684,
+        "min": 0.0,
+        "median": 4.0,
+        "max": 4.0,
+        "zeros": 227
+      },
+      "contact_out": {
+        "n": 70,
+        "mean": 1384.1,
+        "SD": 699.2487427845075,
+        "min": 0.0,
+        "median": 1674.0,
+        "max": 2546.0,
+        "zeros": 3
+      },
+      "receptor_rows": 96887
+    },
+    "golgi_to_golgi": {
+      "records": 181476,
+      "ordered_pairs": 1134,
+      "autaptic_rows": 5441,
+      "contacts_per_pair": {
+        "n": 1134,
+        "mean": 160.03174603174602,
+        "SD": 5.008181766439207,
+        "min": 142.0,
+        "median": 160.0,
+        "max": 176.0,
+        "zeros": 0
+      },
+      "convergence": {
+        "n": 70,
+        "mean": 16.2,
+        "SD": 6.4621977685614045,
+        "min": 4.0,
+        "median": 15.0,
+        "max": 32.0,
+        "zeros": 0
+      },
+      "divergence": {
+        "n": 70,
+        "mean": 16.2,
+        "SD": 7.146627576296789,
+        "min": 1.0,
+        "median": 16.5,
+        "max": 35.0,
+        "zeros": 0
+      },
+      "contact_in": {
+        "n": 70,
+        "mean": 2592.5142857142855,
+        "SD": 1032.1529889764702,
+        "min": 631.0,
+        "median": 2421.0,
+        "max": 5124.0,
+        "zeros": 0
+      },
+      "contact_out": {
+        "n": 70,
+        "mean": 2592.5142857142855,
+        "SD": 1144.7870886620565,
+        "min": 165.0,
+        "median": 2601.0,
+        "max": 5631.0,
+        "zeros": 0
+      },
+      "receptor_rows": 181476
+    },
+    "gap_goc": {
+      "records": 2082,
+      "ordered_pairs": 591,
+      "autaptic_rows": 114,
+      "contacts_per_pair": {
+        "n": 591,
+        "mean": 3.5228426395939088,
+        "SD": 1.6316671761986463,
+        "min": 1.0,
+        "median": 3.0,
+        "max": 12.0,
+        "zeros": 0
+      },
+      "convergence": {
+        "n": 70,
+        "mean": 8.442857142857143,
+        "SD": 3.450199639299211,
+        "min": 2.0,
+        "median": 8.0,
+        "max": 19.0,
+        "zeros": 0
+      },
+      "divergence": {
+        "n": 70,
+        "mean": 8.442857142857143,
+        "SD": 3.450199639299211,
+        "min": 2.0,
+        "median": 8.0,
+        "max": 19.0,
+        "zeros": 0
+      },
+      "contact_in": {
+        "n": 70,
+        "mean": 29.742857142857144,
+        "SD": 13.523192474185878,
+        "min": 7.0,
+        "median": 27.0,
+        "max": 70.0,
+        "zeros": 0
+      },
+      "contact_out": {
+        "n": 70,
+        "mean": 29.742857142857144,
+        "SD": 13.523192474185878,
+        "min": 7.0,
+        "median": 27.0,
+        "max": 70.0,
+        "zeros": 0
+      },
+      "receptor_rows": 0
+    }
+  },
+  "dt_ms": 0.025,
+  "SD_definition": "population across all IDs, ddof=0, silent sources retained",
+  "receptor_rows": 623575,
+  "chemical_contacts": 482745,
+  "GrC_distinct_MF": 4,
+  "stimulus": {
+    "MF": [
+      213,
+      214,
+      222,
+      223
+    ],
+    "pulses_ms": [
+      6000.0,
+      6004.0,
+      6008.0,
+      6014.0,
+      6020.0
+    ],
+    "glomeruli": 87,
+    "all_claw_groups": [
+      25192,
+      2361,
+      892,
+      164,
+      6
+    ],
+    "interior_claw_groups": [
+      21068,
+      2361,
+      892,
+      164,
+      6
+    ]
+  },
+  "electrical": {
+    "ordered_pairs_lt100um": 1226,
+    "direct": 384,
+    "indirect": 842,
+    "contacts_per_direct": {
+      "n": 384,
+      "mean": 3.4739583333333335,
+      "SD": 1.5543450383566348,
+      "min": 1.0,
+      "median": 3.0,
+      "max": 9.0,
+      "zeros": 0
+    },
+    "between_cells": 984,
+    "same_cell": 57,
+    "within_cell_rows_excluded_from_pair_analysis": 114
+  },
+  "rest_input": {
+    "hash": "b6770b1f3301a5b6914333b1f51a870b6f9fdbfb9f8a467ceb2e5664eef998a3",
+    "background_start_ms": 4000,
+    "windows": {
+      "500ms": {
+        "n": 117,
+        "mean": 4.3931623931623935,
+        "SD": 2.9841669511660838,
+        "min": 0.0,
+        "median": 4.0,
+        "max": 12.0,
+        "zeros": 13
+      },
+      "4000ms": {
+        "n": 117,
+        "mean": 4.066239316239316,
+        "SD": 0.963208426376279,
+        "min": 1.75,
+        "median": 4.0,
+        "max": 6.75,
+        "zeros": 0
+      }
+    }
+  },
+  "paired_inputs": {
+    "318": "f08f4b54ec5365af6749d59dcc146d3829d27fc6f8035bab5ad31ccb965b5d3f",
+    "319": "6c417d9d997b9894378cdfffcd10a6a86c6096b385d917683f55d5facf560478",
+    "321": "cedf30b0e8ff09f89a86b568cb953080f600d1a6db1ab83a7c665330b05714d0",
+    "322": "c0a74f775b6168c4a9d17fe959a91be7bd2dadb59d03525150cc73557817d8e9",
+    "323": "2e254a957617c67d4a8cc12e94698c8d5655ece77e0bd46be6b511b24beab65d",
+    "324": "5f13be675de67d533b723ea2ce5ca4839e822b6d3c2ef3782d3d0b14e05464bf",
+    "325": "6b0a0530e38415250e1d5cd947da6e5c1938e4f9dc9a2eb256dd19d59be41896",
+    "326": "8d9535a84b1c6b0ceefc9287a0360112dd26df610290e69b167f99c0fca45a52",
+    "327": "0210e1cd4d99e39ebf9444bff1285a0aa89702720a023894961445741604d4ed",
+    "328": "1a0e98d3c47a987f4a5a49fef4d75c2e142acebe5167e73328058d7436b6831a"
+  }
+}

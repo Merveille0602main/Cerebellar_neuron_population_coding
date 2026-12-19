@@ -39,6 +39,7 @@ import math
 import numpy as np
 
 from braincell.morph import MorphoBranch
+from braincell.vis._arclength import segment_index_at
 
 from ._common import LayoutBranch2D, _LayoutSpec2D
 
@@ -62,9 +63,15 @@ def sample_layout_branch(layout: LayoutBranch2D, x: float) -> tuple[np.ndarray, 
     if layout.total_length_um <= 0.0:
         return np.asarray(layout.segment_points_um[0], dtype=float), np.asarray(layout.direction_um, dtype=float)
 
-    arc_length_um = float(np.clip(x, 0.0, 1.0)) * layout.total_length_um
-    segment_index = int(np.searchsorted(layout.cumulative_lengths_um[1:], arc_length_um, side="right"))
-    segment_index = min(max(segment_index, 0), len(layout.segment_directions_um) - 1)
+    # Segment lookup is the shared arc-length parameterisation; the walk
+    # itself stays direction-based here because a layout branch carries
+    # unit segment directions that the scene builders do not.
+    segment_index, arc_length_um = segment_index_at(
+        layout.cumulative_lengths_um,
+        total_um=layout.total_length_um,
+        n_segments=len(layout.segment_directions_um),
+        x=x,
+    )
     start_length_um = float(layout.cumulative_lengths_um[segment_index])
     segment_length_um = float(layout.cumulative_lengths_um[segment_index + 1] - start_length_um)
     direction_um = np.asarray(layout.segment_directions_um[segment_index], dtype=float)
@@ -146,11 +153,15 @@ def _layout_branch_from_angles(
     segment_directions_um = np.column_stack((np.cos(segment_angles_rad), np.sin(segment_angles_rad)))
     segment_normals_um = np.column_stack((-segment_directions_um[:, 1], segment_directions_um[:, 0]))
     cumulative_lengths_um = np.concatenate(([0.0], np.cumsum(spec.segment_lengths_um)))
+    # Walking the segments in Python is a plain prefix sum; the stem
+    # family calls this once per placement candidate, so the vectorized
+    # form is worth several-fold on the whole layout build.
     raw_segment_points_um = np.zeros((len(spec.segment_lengths_um) + 1, 2), dtype=float)
-    for segment_index, segment_length_um in enumerate(spec.segment_lengths_um):
-        raw_segment_points_um[segment_index + 1] = raw_segment_points_um[segment_index] + segment_directions_um[
-            segment_index
-        ] * float(segment_length_um)
+    np.cumsum(
+        segment_directions_um * np.asarray(spec.segment_lengths_um, dtype=float)[:, None],
+        axis=0,
+        out=raw_segment_points_um[1:],
+    )
 
     raw_layout = LayoutBranch2D(
         branch_index=branch.index,

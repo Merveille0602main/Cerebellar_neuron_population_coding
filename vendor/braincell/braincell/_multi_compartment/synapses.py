@@ -22,6 +22,7 @@ ids to rows in one runtime SoA node per registered synapse type.
 
 from __future__ import annotations
 
+from collections import Counter
 from dataclasses import dataclass
 
 import brainstate
@@ -29,7 +30,9 @@ import brainunit as u
 import jax.numpy as jnp
 import numpy as np
 
-from braincell.mech import SynapseSpec, get_registry
+from braincell._compute.layouts import _stack_synapse_values
+from braincell._multi_compartment.lifecycle import DiscreteView
+from braincell.mech import Synapse, get_registry
 
 __all__ = ["SynapseView"]
 
@@ -45,7 +48,7 @@ class _SynapseRecord:
     cv_id: int
     branch_id: int
     branch_x: float
-    mechanism: SynapseSpec
+    mechanism: Synapse
 
 
 class _SynapseStore:
@@ -70,13 +73,14 @@ class _SynapseStore:
         "_row_by_id",
         "_layout_by_type",
         "_runtime_row_by_id",
+        "_mechanism_layouts",
     )
 
     def __init__(self, cell) -> None:
         self.cell = cell
         rows = []
         synapse_placements = tuple(
-            placement for placement in cell.point_placements if isinstance(placement.mechanism, SynapseSpec)
+            placement for placement in cell.point_placements if isinstance(placement.mechanism, Synapse)
         )
         if len(cell.pop_size) > 1 and synapse_placements:
             raise ValueError(
@@ -94,7 +98,6 @@ class _SynapseStore:
         # Public logical order is stable and cell-major, independently of how
         # broadcast placements happen to be represented by discretization.
         rows.sort(key=lambda item: (item[0], item[1]))
-        count = len(rows)
         self.population_index = np.asarray([row[0] for row in rows], dtype=np.int64)
         self.placement_id = np.asarray([row[1] for row in rows], dtype=np.int64)
         self.id = self.placement_id * int(population_size) + self.population_index
@@ -103,7 +106,7 @@ class _SynapseStore:
         self.branch_id = np.asarray([row[2].branch_id for row in rows], dtype=np.int64)
         self.branch_x = np.asarray([row[2].branch_x for row in rows], dtype=float)
         self.mechanism = tuple(row[3] for row in rows)
-        origins = getattr(cell, "_synapse_spec_origins", {})
+        origins = getattr(cell, "_synapse_origins", {})
         self.declaration = tuple(origins.get(id(item), item) for item in self.mechanism)
         self.name = np.asarray([item.instance_name for item in self.mechanism], dtype=object)
         self.synapse_type = np.asarray([item.synapse_type for item in self.mechanism], dtype=object)
@@ -113,24 +116,18 @@ class _SynapseStore:
         self._type_local_by_id: dict[int, int] = {}
         self._layout_by_type: dict[str, int] = {}
         self._runtime_row_by_id: dict[int, int] = {}
+        self._mechanism_layouts: dict[int, _MechanismRowLayout] = {}
         self._validate_name_types()
         self._build_parameter_columns()
 
     def _validate_name_types(self) -> None:
-        type_by_name: dict[str, str] = {}
-        for name, synapse_type in zip(self.name.tolist(), self.synapse_type.tolist()):
-            previous = type_by_name.setdefault(str(name), str(synapse_type))
-            if previous != synapse_type:
-                raise ValueError(
-                    f"Synapses with the same name {name!r} cannot use different synapse types "
-                    f"({previous!r} and {synapse_type!r})."
-                )
+        raise_on_name_type_conflict(zip(self.name.tolist(), self.synapse_type.tolist()))
 
     def _build_parameter_columns(self) -> None:
         for raw_type in dict.fromkeys(self.synapse_type.tolist()):
             synapse_type = str(raw_type)
             runtime_cls = get_registry().get("synapse", synapse_type)
-            schema = dict(runtime_cls.parameters)
+            schema = runtime_cls.parameter_info()
             rows = np.flatnonzero(self.synapse_type == synapse_type).astype(np.int64)
             self._type_rows[synapse_type] = rows
             for local_row, store_row in enumerate(rows.tolist()):
@@ -144,14 +141,7 @@ class _SynapseStore:
                 for store_row in rows.tolist():
                     logical_id = int(self.id[store_row])
                     mechanism = self.mechanism[store_row]
-                    key = (
-                        int(self.placement_id[store_row]),
-                        int(self.population_index[store_row]),
-                        str(parameter),
-                    )
-                    if key in self.cell._synapse_parameter_overrides:
-                        value = self.cell._synapse_parameter_overrides[key]
-                    elif parameter in mechanism.params:
+                    if parameter in mechanism.params:
                         value = _select_declared_parameter_value(
                             mechanism.params[parameter],
                             logical_id=logical_id,
@@ -162,7 +152,7 @@ class _SynapseStore:
                         value = spec.default
                     spec.validate(value, parameter)
                     values.append(value)
-                columns[parameter] = _stack_values(values)
+                columns[parameter] = _stack_synapse_values(values, parameter=parameter)
             runtime_cls.validate_parameter_values(columns)
             self.parameter_columns[synapse_type] = columns
 
@@ -174,6 +164,20 @@ class _SynapseStore:
         self._runtime_row_by_id.update(
             (int(logical_id), int(runtime_row)) for runtime_row, logical_id in enumerate(ids.tolist())
         )
+
+    def mechanism_row_layout(self, mechanism: Synapse) -> "_MechanismRowLayout":
+        """Return the cached row layout shared by one declaration's synapses.
+
+        The layout depends only on the declaring ``mechanism``, so it is built
+        once per declaration rather than re-derived for every logical synapse
+        that declaration produced.
+        """
+        key = id(mechanism)
+        cached = self._mechanism_layouts.get(key)
+        if cached is None:
+            cached = _MechanismRowLayout.build(self, mechanism)
+            self._mechanism_layouts[key] = cached
+        return cached
 
     def layout_id(self, synapse_type: str) -> int:
         try:
@@ -188,16 +192,51 @@ class _SynapseStore:
         except KeyError as exc:
             raise RuntimeError("Selected logical synapses have not been materialized.") from exc
 
-    def parameter_value(self, logical_id: int, parameter: str):
-        index = self.row_index(int(logical_id))
-        synapse_type = str(self.synapse_type[index])
-        if parameter not in self.parameter_columns[synapse_type]:
-            raise KeyError(f"Synapse type {synapse_type!r} does not declare parameter {parameter!r}.")
-        local = self._type_local_by_id[int(logical_id)]
-        return _take_vector_item(self.parameter_columns[synapse_type][parameter], local)
+    def parameter_column(self, logical_ids, parameter: str):
+        """Gather one declared parameter across several logical synapses.
 
-    def set_parameter(self, logical_ids: np.ndarray, parameter: str, values) -> None:
-        self.set_parameters(logical_ids, {parameter: values})
+        Parameters
+        ----------
+        logical_ids : array-like of int
+            Stable logical ids, all belonging to the same synapse type.
+        parameter : str
+            Name of a parameter declared by that type.
+
+        Returns
+        -------
+        array-like
+            One vector holding ``parameter`` for each id, in the order given. An
+            empty selection yields an empty dimensionless float array, matching
+            what stacking zero values produced.
+
+        Raises
+        ------
+        TypeError
+            If the ids span more than one synapse type.
+        KeyError
+            If the type does not declare ``parameter``.
+
+        Notes
+        -----
+        Every caller holds a whole selection, so this is the only read
+        accessor. Reading a selection one id at a time would be quadratic:
+        each call re-materializes the entire per-type column through
+        ``to_decimal`` only to take a single element, and the caller then
+        restacks the scalars it just tore apart. Slicing the column once is
+        constant in the number of rows read.
+        """
+        ids = np.asarray(logical_ids, dtype=np.int64).reshape(-1)
+        if ids.size == 0:
+            return np.asarray([], dtype=float)
+        types = {str(self.synapse_type[self.row_index(int(item))]) for item in ids.tolist()}
+        if len(types) != 1:
+            raise TypeError("Cannot read one parameter across multiple synapse types.")
+        synapse_type = types.pop()
+        columns = self.parameter_columns[synapse_type]
+        if parameter not in columns:
+            raise KeyError(f"Synapse type {synapse_type!r} does not declare parameter {parameter!r}.")
+        local_rows = np.asarray([self._type_local_by_id[int(item)] for item in ids.tolist()], dtype=np.int64)
+        return _take_vector_items(columns[parameter], local_rows)
 
     def set_parameters(self, logical_ids: np.ndarray, updates: dict[str, object]) -> None:
         ids = np.asarray(logical_ids, dtype=np.int64).reshape(-1)
@@ -211,7 +250,7 @@ class _SynapseStore:
         local_rows = np.asarray([self._type_local_by_id[int(item)] for item in ids.tolist()], dtype=np.int64)
         columns = dict(self.parameter_columns[synapse_type])
         for parameter, values in updates.items():
-            spec = runtime_cls.parameters[parameter]
+            spec = runtime_cls.parameter_info()[parameter]
             spec.validate(values, parameter)
             columns[parameter] = _set_vector_items(columns[parameter], local_rows, values)
         runtime_cls.validate_parameter_values(columns)
@@ -248,7 +287,7 @@ class _SynapseStore:
         return np.asarray([self.row_index(int(item)) for item in np.asarray(logical_ids).tolist()], dtype=np.int64)
 
 
-class SynapseView:
+class SynapseView(DiscreteView):
     """View a stable ordered selection of logical synapse instances.
 
     A view owns no parameter or state arrays. Before initialization it gathers
@@ -270,6 +309,7 @@ class SynapseView:
         if logical_ids is None:
             logical_ids = cell._get_synapse_store().id
         self._logical_ids = np.asarray(logical_ids, dtype=np.int64).reshape(-1)
+        self._bind_view(cell)
 
     @property
     def cell(self):
@@ -336,7 +376,7 @@ class SynapseView:
         return self._column("synapse_type")
 
     @property
-    def mechanism(self) -> tuple[SynapseSpec, ...]:
+    def mechanism(self) -> tuple[Synapse, ...]:
         """Return immutable declarations associated with selected rows."""
         return tuple(self._store.mechanism[index] for index in self._store.row_indices(self._logical_ids).tolist())
 
@@ -351,10 +391,12 @@ class SynapseView:
         return np.asarray(getattr(self._store, name))[self._store.row_indices(self._logical_ids)]
 
     def __len__(self) -> int:
+        self._check_view()
         return int(self._logical_ids.size)
 
     def __getitem__(self, selector: object) -> "SynapseView":
-        if isinstance(selector, SynapseSpec):
+        self._check_view()
+        if isinstance(selector, Synapse):
             selected = [
                 logical_id
                 for logical_id in self._logical_ids.tolist()
@@ -454,9 +496,7 @@ class SynapseView:
         if not self._cell._initialized:
             if field not in parameter_names:
                 raise KeyError(f"Synapse field {field!r} is unavailable before init_state().")
-            return _stack_values(
-                [self._store.parameter_value(int(index), field) for index in self._logical_ids.tolist()]
-            )
+            return self._store.parameter_column(self._logical_ids, field)
 
         layout_id = self._store.layout_id(synapse_type)
         node = self._cell.runtime.get_runtime_node(layout_id)
@@ -471,8 +511,36 @@ class SynapseView:
             value = value.value
         return _take_last_axis(value, self._store.runtime_rows(self._logical_ids))
 
+    def trainable(self, **fields):
+        """Bind parameter sources to selected logical synapses.
+
+        Parameters
+        ----------
+        **fields
+            Constructor parameter names mapped to trainable sources.
+
+        Returns
+        -------
+        SynapseView
+            This selection.
+        """
+        from braincell.trainable._targets import register_synapse
+
+        register_synapse(self, fields)
+        return self
+
+    def parameter_info(self):
+        """Return signature-derived parameter metadata for this synapse type.
+
+        Returns
+        -------
+        dict
+            Parameter metadata keyed by constructor field.
+        """
+        return get_registry().get("synapse", self._require_homogeneous_type()).parameter_info()
+
     def set(self, **parameters: object) -> "SynapseView":
-        """Set model parameters before or after runtime materialization.
+        """Set existing model parameters after runtime initialization.
 
         Parameters
         ----------
@@ -491,7 +559,12 @@ class SynapseView:
         ValueError
             If a value has an incompatible shape or unit.
         """
+        self._cell._raise_if_not_initialized("SynapseView.set(); use place() declarations before init_state()")
         synapse_type = self._require_homogeneous_type()
+        from braincell.trainable._targets import require_unbound
+
+        for field in parameters:
+            require_unbound(self._cell, "synapse", synapse_type, self.id, field)
         valid = self._parameter_names(synapse_type)
         normalized_updates = {}
         for parameter, value in parameters.items():
@@ -506,20 +579,6 @@ class SynapseView:
                 value, template=self.get(parameter), count=len(self)
             )
 
-        if not self._cell._initialized:
-            self._store.set_parameters(self._logical_ids, normalized_updates)
-            for parameter, normalized in normalized_updates.items():
-                for logical_id, item in zip(self._logical_ids.tolist(), _split_values(normalized)):
-                    index = self._store.row_index(int(logical_id))
-                    self._cell._synapse_parameter_overrides[
-                        (
-                            int(self._store.placement_id[index]),
-                            int(self._store.population_index[index]),
-                            str(parameter),
-                        )
-                    ] = item
-            return self
-
         layout_id = self._store.layout_id(synapse_type)
         node = self._cell.runtime.get_runtime_node(layout_id)
         rows = self._store.runtime_rows(self._logical_ids)
@@ -530,7 +589,7 @@ class SynapseView:
         for parameter, normalized in normalized_updates.items():
             proposed[parameter] = _set_last_axis(proposed[parameter], rows, normalized)
         for parameter in normalized_updates:
-            type(node).parameters[parameter].validate(proposed[parameter], parameter)
+            type(node).parameter_info()[parameter].validate(proposed[parameter], parameter)
         type(node).validate_parameter_values(proposed)
 
         for parameter, updated in proposed.items():
@@ -569,6 +628,7 @@ class SynapseView:
         layout_id = self._store.layout_id(synapse_type)
         node = self._cell.runtime.get_runtime_node(layout_id)
         parameters = self._parameter_names(synapse_type)
+        rows = self._store.runtime_rows(self._logical_ids)
         for state, value in states.items():
             target = getattr(node, state, None)
             if not isinstance(target, brainstate.State):
@@ -576,14 +636,14 @@ class SynapseView:
                     raise KeyError(f"Synapse field {state!r} is a parameter; use set().")
                 raise KeyError(f"Synapse type {synapse_type!r} has no dynamic state {state!r}.")
             current = target.value
-            selected = _take_last_axis(current, self._store.runtime_rows(self._logical_ids))
+            selected = _take_last_axis(current, rows)
             normalized = _normalize_selected_value(value, template=selected, count=len(self))
-            target.value = _set_last_axis(current, self._store.runtime_rows(self._logical_ids), normalized)
+            target.value = _set_last_axis(current, rows, normalized)
         return self
 
     def _parameter_names(self, synapse_type: str) -> set[str]:
         runtime_cls = get_registry().get("synapse", str(synapse_type))
-        return set(runtime_cls.parameters)
+        return set(runtime_cls.parameter_info())
 
     def _require_homogeneous_type(self) -> str:
         types = tuple(dict.fromkeys(str(item) for item in self.synapse_type.tolist()))
@@ -611,7 +671,7 @@ class SynapseView:
             names = _count_labels(self.name)
             parameters = tuple(sorted(self._parameter_names(synapse_type)))
             if len(self) == 1:
-                values = {field: _single_repr_value(self.get(field)) for field in parameters}
+                values = {field: self.get(field)[0] for field in parameters}
                 return (
                     f"SynapseView(target={target}, size=1, synapse_type={synapse_type}, "
                     f"names={names!r}, parameters={values!r})"
@@ -628,17 +688,51 @@ class SynapseView:
         return "\n".join(lines)
 
 
+def raise_on_name_type_conflict(pairs, *, known: dict[str, str] | None = None) -> dict[str, str]:
+    """Reject one synapse name standing for two different synapse types.
+
+    A synapse *name* is the handle a user reads back through
+    ``cell.synapses[name]``, so it has to denote one runtime type. The rule
+    is checked twice against different inputs -- at ``Cell.place()`` time
+    against the declarations, and again when the store materializes its
+    columns -- which is why it is stated here rather than in either caller.
+
+    Parameters
+    ----------
+    pairs : iterable of tuple
+        ``(name, synapse_type)`` pairs, in declaration order.
+    known : dict, optional
+        Names already claimed by an earlier pass. Not mutated.
+
+    Returns
+    -------
+    dict
+        ``name -> synapse_type`` for every pair seen, including ``known``.
+
+    Raises
+    ------
+    ValueError
+        On the first name that claims a second type.
+    """
+    type_by_name = {} if known is None else dict(known)
+    for name, synapse_type in pairs:
+        name, synapse_type = str(name), str(synapse_type)
+        previous = type_by_name.setdefault(name, synapse_type)
+        if previous != synapse_type:
+            raise ValueError(
+                f"Synapses with the same name {name!r} cannot use different synapse types "
+                f"({previous!r} and {synapse_type!r})."
+            )
+    return type_by_name
+
+
 def _count_labels(values) -> dict[str, int]:
-    counts: dict[str, int] = {}
-    for value in np.asarray(values, dtype=object).tolist():
-        label = str(value)
-        counts[label] = counts.get(label, 0) + 1
-    return counts
+    """Count each label, in first-seen order.
 
-
-def _single_repr_value(value):
-    """Return the scalar row from a size-one gathered parameter column."""
-    return value[0]
+    Returned as a plain ``dict`` rather than the ``Counter`` itself
+    because the callers interpolate it with ``{...!r}`` into a repr.
+    """
+    return dict(Counter(str(value) for value in np.asarray(values, dtype=object).tolist()))
 
 
 def _cell_label(cell, population_indices) -> str:
@@ -649,58 +743,82 @@ def _cell_label(cell, population_indices) -> str:
     return f"CellView(name={cell.name!r}, cells={list(owners)!r})"
 
 
-def _select_declared_parameter_value(value, *, logical_id: int, store: _SynapseStore, mechanism: SynapseSpec):
+@dataclass(frozen=True)
+class _MechanismRowLayout:
+    """Row bookkeeping shared by every logical synapse of one declaration.
+
+    Declared parameters broadcast over the ``(owner, local position)`` grid this
+    describes. It depends only on the declaration, so it is built once and
+    reused for each of that declaration's synapses and parameters.
+    """
+
+    size: int
+    owner_count: int
+    common_length: int | None
+    #: logical id -> (flat position, owner position, position within that owner)
+    positions: dict[int, tuple[int, int, int]]
+
+    @classmethod
+    def build(cls, store: "_SynapseStore", mechanism: Synapse) -> "_MechanismRowLayout":
+        matching_rows = np.asarray(
+            [row for row, candidate in enumerate(store.mechanism) if candidate is mechanism],
+            dtype=np.int64,
+        )
+        matching = store.id[matching_rows]
+        owners = store.population_index[matching_rows]
+        owner_order = tuple(dict.fromkeys(int(owner) for owner in owners.tolist()))
+        owner_position_by_owner = {owner: index for index, owner in enumerate(owner_order)}
+        counts = tuple(int(np.sum(owners == item)) for item in owner_order)
+        common_length = counts[0] if counts and all(count == counts[0] for count in counts) else None
+
+        positions: dict[int, tuple[int, int, int]] = {}
+        seen_per_owner: dict[int, int] = {}
+        for position, (logical_id, owner) in enumerate(zip(matching.tolist(), owners.tolist())):
+            local_position = seen_per_owner.get(int(owner), 0)
+            seen_per_owner[int(owner)] = local_position + 1
+            positions[int(logical_id)] = (position, owner_position_by_owner[int(owner)], local_position)
+        return cls(
+            size=int(matching.size),
+            owner_count=len(owner_order),
+            common_length=common_length,
+            positions=positions,
+        )
+
+
+def _select_declared_parameter_value(value, *, logical_id: int, store: _SynapseStore, mechanism: Synapse):
     shape = getattr(value, "shape", ())
     if shape in ((), None):
         return value
-    matching_rows = np.asarray(
-        [row for row, candidate in enumerate(store.mechanism) if candidate is mechanism],
-        dtype=np.int64,
-    )
-    matching = store.id[matching_rows]
+    layout = store.mechanism_row_layout(mechanism)
+    position, owner_position, local_position = layout.positions[int(logical_id)]
+    common_length = layout.common_length
     array = np.asarray(value.to_decimal(value.unit) if isinstance(value, u.Quantity) else value)
-    position = int(np.flatnonzero(matching == int(logical_id))[0])
-    owners = store.population_index[matching_rows]
-    owner_order = tuple(dict.fromkeys(int(owner) for owner in owners.tolist()))
-    owner = int(store.population_index[store.row_index(int(logical_id))])
-    owner_position = owner_order.index(owner)
-    owner_rows = matching[owners == owner]
-    local_position = int(np.flatnonzero(owner_rows == int(logical_id))[0])
-    counts = tuple(int(np.sum(owners == item)) for item in owner_order)
-    common_length = counts[0] if counts and all(count == counts[0] for count in counts) else None
 
     if array.size == 1:
         selected = array.reshape(-1)[0]
     elif common_length is not None and array.shape == (common_length,):
         selected = array[local_position]
-    elif array.shape == (len(owner_order), 1):
+    elif array.shape == (layout.owner_count, 1):
         selected = array[owner_position, 0]
-    elif common_length is not None and array.shape == (len(owner_order), common_length):
+    elif common_length is not None and array.shape == (layout.owner_count, common_length):
         selected = array[owner_position, local_position]
-    elif array.shape == (matching.size,):
+    elif array.shape == (layout.size,):
         selected = array[position]
     else:
-        raise ValueError(f"Synapse parameter shape {shape!r} cannot broadcast to {matching.size!r} logical instances.")
+        raise ValueError(f"Synapse parameter shape {shape!r} cannot broadcast to {layout.size!r} logical instances.")
     return u.Quantity(selected, value.unit) if isinstance(value, u.Quantity) else selected
 
 
-def _stack_values(values: list[object]):
-    if not values:
-        return np.asarray([], dtype=float)
-    first = values[0]
-    if isinstance(first, u.Quantity):
-        unit = first.unit
-        decimal = [np.asarray(item.to_decimal(unit)) for item in values]
-        return u.Quantity(np.asarray(decimal), unit)
-    if any(isinstance(item, u.Quantity) for item in values):
-        raise TypeError("Synapse parameter values mix dimensioned and dimensionless data.")
-    return np.asarray(values)
+def _take_vector_items(value, indices):
+    """Index into one stored parameter column, keeping its unit.
 
-
-def _take_vector_item(value, index: int):
+    ``indices`` may be a scalar row or an array of rows; the result follows
+    numpy indexing, so a scalar index yields a scalar and a row vector yields a
+    vector.
+    """
     if isinstance(value, u.Quantity):
-        return u.Quantity(np.asarray(value.to_decimal(value.unit))[index], value.unit)
-    return np.asarray(value)[index]
+        return u.Quantity(np.asarray(value.to_decimal(value.unit))[indices], value.unit)
+    return np.asarray(value)[indices]
 
 
 def _set_vector_items(value, indices: np.ndarray, selected):

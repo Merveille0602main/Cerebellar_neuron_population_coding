@@ -22,13 +22,11 @@ from typing import Optional
 import braintools
 import brainunit as u
 
-from braincell._base import IonInfo
-from braincell._parameter_schema import ParameterSpec, StateSpec
+from braincell._base_channel import IonInfo
 from braincell._typing import ArrayLike, Initializer, Size
-from braincell.channel._base import Gate, HH, Markov, OhmicHH
+from braincell.channel._base import Gate, OhmicHH, OhmicMarkov, is_disabled, q10_factor
 from braincell.ion import Sodium
-from braincell.mech import register_channel
-from braincell.quad.protocol import IndependentIntegration
+from braincell.mech import StateSpec, register_channel
 
 __all__ = [
     "Na_Ba2002",
@@ -52,14 +50,6 @@ _NA_HH1952_TEMP_DEFAULT = u.celsius2kelvin(36.0)
 _NA_HH1952_Q10_DEFAULT = 3.0
 _NA_HH1952_TEMP_REF_DEFAULT = u.celsius2kelvin(36.0)
 _NA_HH1952_V_SH_DEFAULT = -45.0 * u.mV
-
-
-def _x_over_one_minus_exp_neg_stable(x):
-    return u.math.where(
-        u.math.abs(x) < 1e-6,
-        1.0 + x / 2.0,
-        x / (1.0 - u.math.exp(-x)),
-    )
 
 
 @register_channel("Na_Ba2002")
@@ -370,15 +360,7 @@ class Na_HH1952(OhmicHH):
         Gate("p", power=3, q10="q10", temp_ref="temp_ref"),
         Gate("q", q10="q10", temp_ref="temp_ref"),
     )
-    parameters = {
-        "g_max": ParameterSpec(_NA_HH1952_G_MAX_DEFAULT),
-        "temp": ParameterSpec(_NA_HH1952_TEMP_DEFAULT),
-        "q10": ParameterSpec(_NA_HH1952_Q10_DEFAULT),
-        "temp_ref": ParameterSpec(_NA_HH1952_TEMP_REF_DEFAULT),
-        "V_sh": ParameterSpec(_NA_HH1952_V_SH_DEFAULT),
-    }
     states = {"p": StateSpec(), "q": StateSpec()}
-    derived = {}
 
     def __init__(
         self,
@@ -632,10 +614,9 @@ class Na_ZH2019_IO(OhmicHH):
     :math:`\tau_m = 0.001` ms (effectively instantaneous),
     :math:`h_\infty = \alpha_h / (\alpha_h + \beta_h)`,
     :math:`\tau_h = 250 / (\alpha_h + \beta_h)`. Gating is
-    :math:`m^3 h`. Both :math:`x/(1-\exp(-x))` terms are evaluated by
-    the module-level helper ``_x_over_one_minus_exp_neg_stable``,
-    which substitutes the Taylor form ``1 + x/2`` for
-    ``|x| < 1e-6`` and the closed form otherwise -- this is the
+    :math:`m^3 h`. Both :math:`x/(1-\exp(-x))` terms are evaluated as
+    ``1 / u.math.exprel(-x)``, with
+    :math:`\operatorname{exprel}(x) = (\exp(x) - 1)/x` -- this is the
     numerically stable replacement for the removable singularity at
     :math:`x = 0`, not the naive textbook fraction.
 
@@ -661,7 +642,7 @@ class Na_ZH2019_IO(OhmicHH):
     ``if (fabs(v + 41.0) < 1e-6)`` / ``if (fabs(v + 50.0) < 1e-6)``
     branch that substitutes the perturbed literal ``41.000001`` /
     ``50.000001``. BrainCell replaces both branches with
-    ``_x_over_one_minus_exp_neg_stable`` instead of reproducing the
+    ``1 / u.math.exprel(-x)`` instead of reproducing the
     perturbed-literal branch; this is exact away from the singularity
     and better-behaved at it, but it is a BrainCell substitution, not
     a reproduction of the ``.mod`` file's own guard.
@@ -705,7 +686,7 @@ class Na_ZH2019_IO(OhmicHH):
     def _m_alpha(self, V):
         V = V.to_decimal(u.mV)
         x = (V + 41.0) / 10.0
-        return _x_over_one_minus_exp_neg_stable(x)
+        return 1.0 / u.math.exprel(-x)
 
     def _m_beta(self, V):
         V = V.to_decimal(u.mV)
@@ -718,7 +699,7 @@ class Na_ZH2019_IO(OhmicHH):
     def _h_beta(self, V):
         V = V.to_decimal(u.mV)
         x = (V + 50.0) / 10.0
-        return 10.0 * _x_over_one_minus_exp_neg_stable(x)
+        return 10.0 / u.math.exprel(-x)
 
     def f_m_inf(self, V, Na: IonInfo):
         alpha = self._m_alpha(V)
@@ -740,7 +721,7 @@ class Na_ZH2019_IO(OhmicHH):
 
 
 @register_channel("Nav1p6_MA2020_GoC")
-class Nav1p6_MA2020_GoC(Markov):
+class Nav1p6_MA2020_GoC(OhmicMarkov):
     r"""Resurgent Nav1.6 sodium current, Golgi-cell parameterisation.
 
     The 13-state Raman & Bean [1]_ / Khaliq et al. [2]_ resurgent
@@ -851,6 +832,7 @@ class Nav1p6_MA2020_GoC(Markov):
     """
 
     __module__ = "braincell.channel"
+    reset_to_steady_state = True
     root_type = Sodium
 
     pairs = (
@@ -873,6 +855,7 @@ class Nav1p6_MA2020_GoC(Markov):
         ("O", "I6", "fin", "bin"),
     )
     dependent_state = "I6"
+    open_states = ("O",)
 
     def __init__(
         self,
@@ -886,7 +869,6 @@ class Nav1p6_MA2020_GoC(Markov):
         super().__init__(size=size, name=name, solver=solver, substeps=substeps)
 
         self.temp = braintools.init.param(temp, self.varshape, allow_none=False)
-        self.phi = 3 ** (((self.temp - u.celsius2kelvin(22.0)) / u.kelvin) / 10.0)
         self.g_max = braintools.init.param(g_max, self.varshape, allow_none=False)
 
         self.Con = 0.005
@@ -913,8 +895,10 @@ class Nav1p6_MA2020_GoC(Markov):
         self.alfac = (self.Oon / self.Con) ** (1 / 4)
         self.btfac = (self.Ooff / self.Coff) ** (1 / 4)
 
-    def current(self, V, Na: IonInfo):
-        return self.g_max * self.O.value * (Na.E - V)
+    @property
+    def phi(self):
+        """Return the rate factor at the current temperature."""
+        return q10_factor(3, self.temp, u.celsius2kelvin(22.0))
 
     f01 = lambda self, V: 4 * self.alpha * u.math.exp((V / u.mV) / self.x1) * self.phi
     f02 = lambda self, V: 3 * self.alpha * u.math.exp((V / u.mV) / self.x1) * self.phi
@@ -951,9 +935,6 @@ class Nav1p6_MA2020_GoC(Markov):
     bi4 = lambda self, V: self.Coff * self.btfac**3 * self.phi
     bi5 = lambda self, V: self.Coff * self.btfac**4 * self.phi
     bin = lambda self, V: self.Ooff * self.phi
-
-    def reset_state(self, V, Na: IonInfo, batch_size: int = None):
-        self.reset_steady_state(V, Na, batch_size=batch_size)
 
 
 @register_channel("Nav1p6_MA2024_PC")
@@ -1034,9 +1015,6 @@ class Nav1p6_MA2024_PC(Nav1p6_MA2020_GoC):
 
     __module__ = "braincell.channel"
 
-    def reset_state(self, V, Na: IonInfo, batch_size: int = None):
-        self.reset_steady_state(V, Na, batch_size=batch_size)
-
 
 @register_channel("Nav1p6_MA2025_BC")
 class Nav1p6_MA2025_BC(Nav1p6_MA2020_GoC):
@@ -1115,9 +1093,6 @@ class Nav1p6_MA2025_BC(Nav1p6_MA2020_GoC):
 
     __module__ = "braincell.channel"
 
-    def reset_state(self, V, Na: IonInfo, batch_size: int = None):
-        self.reset_steady_state(V, Na, batch_size=batch_size)
-
 
 @register_channel("Nav1p6_RI2021_SC")
 class Nav1p6_RI2021_SC(Nav1p6_MA2020_GoC):
@@ -1195,9 +1170,6 @@ class Nav1p6_RI2021_SC(Nav1p6_MA2020_GoC):
     """
 
     __module__ = "braincell.channel"
-
-    def reset_state(self, V, Na: IonInfo, batch_size: int = None):
-        self.reset_steady_state(V, Na, batch_size=batch_size)
 
 
 @register_channel("Nav1p1_MA2025_BC")
@@ -1332,7 +1304,6 @@ class Nav1p1_MA2025_BC(Nav1p6_MA2020_GoC):
             solver=solver,
             substeps=substeps,
         )
-        self.phi = 2.7 ** (((self.temp - u.celsius2kelvin(22.0)) / u.kelvin) / 10.0)
         self.gateCurrent = braintools.init.param(gateCurrent, self.varshape, allow_none=False)
         self.Oon = 2.3
         self.epsilon = 1e-12
@@ -1341,11 +1312,17 @@ class Nav1p1_MA2025_BC(Nav1p6_MA2020_GoC):
         self.e0 = 1.60217646e-19 * u.coulomb
         self.alfac = (self.Oon / self.Con) ** (1 / 4)
 
-    def reset_state(self, V, Na: IonInfo, batch_size: int = None):
-        self.reset_steady_state(V, Na, batch_size=batch_size)
+    @property
+    def phi(self):
+        """Return this variant's rate factor at the current temperature."""
+        return q10_factor(2.7, self.temp, u.celsius2kelvin(22.0))
 
     def current(self, V, Na: IonInfo):
-        conductive = self.g_max * self.O.value * (Na.E - V)
+        conductive = super().current(V, Na)
+        if is_disabled(self.gateCurrent):
+            # The shipped default. Tracing the gating-current branch anyway
+            # would emit ~30 equations that the ``where`` then discards.
+            return conductive
         gate_flip = (
             self.f01(V) * self.C1.value
             + (self.f02(V) - self.b01(V)) * self.C2.value
@@ -1435,12 +1412,9 @@ class Nav1p1_RI2021_SC(Nav1p1_MA2025_BC):
 
     __module__ = "braincell.channel"
 
-    def reset_state(self, V, Na: IonInfo, batch_size: int = None):
-        self.reset_steady_state(V, Na, batch_size=batch_size)
-
 
 @register_channel("Nav_MA2020_GrC")
-class Nav_MA2020_GrC(Markov, IndependentIntegration):
+class Nav_MA2020_GrC(OhmicMarkov):
     r"""Resurgent Nav sodium current, granule-cell parameterisation.
 
     A 13-state Raman & Bean (2001) [2]_-style resurgent sodium Markov
@@ -1564,6 +1538,7 @@ class Nav_MA2020_GrC(Markov, IndependentIntegration):
     """
 
     __module__ = "braincell.channel"
+    reset_to_steady_state = True
     root_type = Sodium
 
     pairs = (
@@ -1586,6 +1561,7 @@ class Nav_MA2020_GrC(Markov, IndependentIntegration):
         ("I5", "I6", "f1n", "b1n"),
     )
     dependent_state = "I6"
+    open_states = ("O",)
 
     def __init__(
         self,
@@ -1600,7 +1576,6 @@ class Nav_MA2020_GrC(Markov, IndependentIntegration):
 
         self.temp = braintools.init.param(temp, self.varshape, allow_none=False)
         self.g_max = braintools.init.param(g_max, self.varshape, allow_none=False)
-        self.phi = 3 ** (((self.temp - u.celsius2kelvin(20.0)) / u.kelvin) / 10.0)
 
         self.Aalfa = 353.91
         self.Valfa = 13.99
@@ -1620,15 +1595,14 @@ class Nav_MA2020_GrC(Markov, IndependentIntegration):
         self.n3 = 1.83
         self.n4 = 0.738
 
-    def current(self, V, Na: IonInfo):
-        return self.g_max * self.O.value * (Na.E - V)
-
     def init_state(self, V, Na: IonInfo, batch_size: int = None):
         super().init_state(V, Na, batch_size=batch_size)
         self.reset_steady_state(V, Na, batch_size=batch_size)
 
-    def reset_state(self, V, Na: IonInfo, batch_size: int = None):
-        self.reset_steady_state(V, Na, batch_size=batch_size)
+    @property
+    def phi(self):
+        """Return the rate factor at the current temperature."""
+        return q10_factor(3, self.temp, u.celsius2kelvin(20.0))
 
     alfa = lambda self, V: self.phi * self.Aalfa * u.math.exp((V / u.mV) / self.Valfa)
     beta = lambda self, V: self.phi * self.Abeta * u.math.exp(-(V / u.mV) / self.Vbeta)
@@ -1681,7 +1655,7 @@ class Nav_MA2020_GrC(Markov, IndependentIntegration):
 
 
 @register_channel("NaFHF_MA2020_GrC")
-class NaFHF_MA2020_GrC(Markov, IndependentIntegration):
+class NaFHF_MA2020_GrC(Nav_MA2020_GrC):
     r"""Resurgent Nav sodium current with slow block, granule-cell model.
 
     The same 13-state Raman & Bean (2001) [2]_-style resurgent sodium
@@ -1697,8 +1671,8 @@ class NaFHF_MA2020_GrC(Markov, IndependentIntegration):
     :math:`\theta`, :math:`\gamma`, :math:`\delta`, :math:`\varepsilon`,
     :math:`C_{on}`, :math:`C_{off}`, :math:`O_{on}`, :math:`O_{off}`,
     :math:`a`, :math:`b`) and the ``C1``-``C5``/``I1``-``I5``/``O``/
-    ``OB``/``I6`` transition-rate formulas are exactly as given on
-    :class:`Nav_MA2020_GrC`. The added ``L3``-``L6`` branch uses two
+    ``OB``/``I6`` transition-rate formulas are inherited unchanged
+    from :class:`Nav_MA2020_GrC`. The added ``L3``-``L6`` branch uses two
     further constant rate factors :math:`L_{on} = \phi A_{Lon}` and
     :math:`L_{off} = \phi A_{Loff}` and fixed scale factors
     :math:`c = 20.0`, :math:`d = 0.075`:
@@ -1752,6 +1726,13 @@ class NaFHF_MA2020_GrC(Markov, IndependentIntegration):
     ``Nav_MA20_GrC.mod``'s "Based on Raman 13 state model. Adapted
     from Magistretti et al, 2006." attribution, per the bibliography.
 
+    This class subclasses :class:`Nav_MA2020_GrC` and declares only
+    what the slow-blocked branch adds: its own ``__init__``, the
+    ``L``-branch rate methods, and a complete ``pairs`` tuple. ``pairs``
+    is re-declared in full rather than appended to the parent's,
+    because :class:`Markov` resolves it per class and a partial
+    declaration would silently drop the inherited transitions.
+
     This class ships ``ACon = 0.025`` and ``AOoff = 0.002`` -- unlike
     :class:`Nav_MA2020_GrC`, these values match the bibliography's
     cross-checked fingerprint for the ``MA2020`` granule sodium pair
@@ -1783,8 +1764,6 @@ class NaFHF_MA2020_GrC(Markov, IndependentIntegration):
     """
 
     __module__ = "braincell.channel"
-    root_type = Sodium
-
     pairs = (
         ("C1", "C2", "f01", "b01"),
         ("C2", "C3", "f02", "b02"),
@@ -1811,7 +1790,6 @@ class NaFHF_MA2020_GrC(Markov, IndependentIntegration):
         ("O", "I6", "fin", "bin"),
         ("I5", "I6", "f1n", "b1n"),
     )
-    dependent_state = "I6"
 
     def __init__(
         self,
@@ -1826,7 +1804,6 @@ class NaFHF_MA2020_GrC(Markov, IndependentIntegration):
 
         self.temp = braintools.init.param(temp, self.varshape, allow_none=False)
         self.g_max = braintools.init.param(g_max, self.varshape, allow_none=False)
-        self.phi = 3 ** (((self.temp - u.celsius2kelvin(20.0)) / u.kelvin) / 10.0)
 
         self.Aalfa = 353.91
         self.Valfa = 13.99
@@ -1850,76 +1827,25 @@ class NaFHF_MA2020_GrC(Markov, IndependentIntegration):
         self.c = 20.0
         self.d = 0.075
 
-    def current(self, V, Na: IonInfo):
-        return self.g_max * self.O.value * (Na.E - V)
+    @property
+    def phi(self):
+        """Return the rate factor at the current temperature."""
+        return q10_factor(3, self.temp, u.celsius2kelvin(20.0))
 
-    def init_state(self, V, Na: IonInfo, batch_size: int = None):
-        super().init_state(V, Na, batch_size=batch_size)
-        self.reset_steady_state(V, Na, batch_size=batch_size)
-
-    def reset_state(self, V, Na: IonInfo, batch_size: int = None):
-        self.reset_steady_state(V, Na, batch_size=batch_size)
-
-    alfa = lambda self, V: self.phi * self.Aalfa * u.math.exp((V / u.mV) / self.Valfa)
-    beta = lambda self, V: self.phi * self.Abeta * u.math.exp(-(V / u.mV) / self.Vbeta)
-    teta = lambda self, V: self.phi * self.Ateta * u.math.exp(-(V / u.mV) / self.Vteta)
-    gamma = lambda self, V: self.phi * self.Agamma
-    delta = lambda self, V: self.phi * self.Adelta
-    epsilon = lambda self, V: self.phi * self.Aepsilon
-    Con = lambda self, V: self.phi * self.ACon
-    Coff = lambda self, V: self.phi * self.ACoff
-    Oon = lambda self, V: self.phi * self.AOon
-    Ooff = lambda self, V: self.phi * self.AOoff
-    a_factor = lambda self, V: (self.Oon(V) / self.Con(V)) ** 0.25
-    b_factor = lambda self, V: (self.Ooff(V) / self.Coff(V)) ** 0.25
     Lon = lambda self, V: self.phi * self.ALon
     Loff = lambda self, V: self.phi * self.ALoff
 
-    f01 = lambda self, V: self.n1 * self.alfa(V)
-    f02 = lambda self, V: self.n2 * self.alfa(V)
-    f03 = lambda self, V: self.n3 * self.alfa(V)
-    f04 = lambda self, V: self.n4 * self.alfa(V)
-    f0O = lambda self, V: self.gamma(V)
-    fip = lambda self, V: self.epsilon(V)
-    f11 = lambda self, V: self.n1 * self.alfa(V) * self.a_factor(V)
-    f12 = lambda self, V: self.n2 * self.alfa(V) * self.a_factor(V)
-    f13 = lambda self, V: self.n3 * self.alfa(V) * self.a_factor(V)
-    f14 = lambda self, V: self.n4 * self.alfa(V) * self.a_factor(V)
-    f1n = lambda self, V: self.gamma(V)
     f33 = lambda self, V: self.n3 * self.alfa(V) * self.c
     f34 = lambda self, V: self.n4 * self.alfa(V) * self.c
     f3n = lambda self, V: self.gamma(V)
-    fi1 = lambda self, V: self.Con(V)
-    fi2 = lambda self, V: self.Con(V) * self.a_factor(V)
-    fi3 = lambda self, V: self.Con(V) * self.a_factor(V) ** 2
-    fi4 = lambda self, V: self.Con(V) * self.a_factor(V) ** 3
-    fi5 = lambda self, V: self.Con(V) * self.a_factor(V) ** 4
-    fin = lambda self, V: self.Oon(V)
     fl3 = lambda self, V: self.Lon(V)
     fl4 = lambda self, V: self.Lon(V) * self.c
     fl5 = lambda self, V: self.Lon(V) * self.c**2
     fl6 = lambda self, V: self.Lon(V) * self.c**2
 
-    b01 = lambda self, V: self.n4 * self.beta(V)
-    b02 = lambda self, V: self.n3 * self.beta(V)
-    b03 = lambda self, V: self.n2 * self.beta(V)
-    b04 = lambda self, V: self.n1 * self.beta(V)
-    b0O = lambda self, V: self.delta(V)
-    bip = lambda self, V: self.teta(V)
-    b11 = lambda self, V: self.n4 * self.beta(V) * self.b_factor(V)
-    b12 = lambda self, V: self.n3 * self.beta(V) * self.b_factor(V)
-    b13 = lambda self, V: self.n2 * self.beta(V) * self.b_factor(V)
-    b14 = lambda self, V: self.n1 * self.beta(V) * self.b_factor(V)
-    b1n = lambda self, V: self.delta(V)
     b33 = lambda self, V: self.n2 * self.alfa(V) * self.d
     b34 = lambda self, V: self.n1 * self.alfa(V) * self.d
     b3n = lambda self, V: self.delta(V)
-    bi1 = lambda self, V: self.Coff(V)
-    bi2 = lambda self, V: self.Coff(V) * self.b_factor(V)
-    bi3 = lambda self, V: self.Coff(V) * self.b_factor(V) ** 2
-    bi4 = lambda self, V: self.Coff(V) * self.b_factor(V) ** 3
-    bi5 = lambda self, V: self.Coff(V) * self.b_factor(V) ** 4
-    bin = lambda self, V: self.Ooff(V)
     bl3 = lambda self, V: self.Loff(V)
     bl4 = lambda self, V: self.Loff(V) * self.d
     bl5 = lambda self, V: self.Loff(V) * self.d**2

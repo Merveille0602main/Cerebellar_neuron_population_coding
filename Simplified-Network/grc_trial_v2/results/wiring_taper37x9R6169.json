@@ -1,0 +1,223 @@
+{
+  "model": "taper37x9R6169",
+  "reference_cv": 64,
+  "trial_cv": 60,
+  "full_v2_GrC_contacts": 297330,
+  "routes": {
+    "glomerulus_to_granule": {
+      "rows": 114460,
+      "unique_segments": 4,
+      "distinct_branches": 4,
+      "cv_ids": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "table_sha256": "04f7085f2d375b49896f451190a8d656532b8ecd58bcf8f4d3578581a094008a"
+    },
+    "ascending_axon_to_golgi": {
+      "rows": 22431,
+      "unique_segments": 10,
+      "distinct_branches": 1,
+      "cv_ids": [
+        10
+      ],
+      "table_sha256": "bb35fd79ca6392139857c4edffbd076edc3ea62d12800cce138f7a7a2fd9b677",
+      "detector_indices_exact": true
+    },
+    "parallel_fiber_to_golgi": {
+      "rows": 63552,
+      "unique_segments": 24,
+      "distinct_branches": 13,
+      "cv_ids": [
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26
+      ],
+      "table_sha256": "34f3af5c2c41e4b5d7287fd0b2f79a4c0528db16d6eb5c2020860bb71f5e4b8f",
+      "source_segment_ids": [
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73
+      ],
+      "anatomical_z_um": [
+        -10.0,
+        -30.0,
+        -50.0,
+        -70.0,
+        -90.0,
+        -110.0,
+        -130.0,
+        -150.0,
+        -170.0,
+        -190.0,
+        -210.0,
+        -230.0,
+        -250.0,
+        10.0,
+        30.0,
+        50.0,
+        70.0,
+        90.0,
+        110.0,
+        130.0,
+        150.0,
+        170.0,
+        190.0,
+        210.0
+      ],
+      "contacts_per_segment": [
+        5773,
+        5982,
+        5654,
+        5203,
+        4705,
+        4094,
+        3689,
+        3096,
+        2155,
+        1172,
+        462,
+        135,
+        33,
+        5204,
+        4227,
+        3328,
+        2628,
+        2158,
+        1710,
+        1188,
+        668,
+        242,
+        41,
+        5
+      ],
+      "detector_indices_exact": true
+    },
+    "golgi_to_granule": {
+      "rows": 96887,
+      "unique_segments": 4,
+      "distinct_branches": 4,
+      "cv_ids": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "table_sha256": "5094471c13c194bf0b112b772c1b3165639ea805e5075797c2d241c2f6ecdd77"
+    }
+  },
+  "omitted_or_regridded_bsb_segments": 26,
+  "max_pf_detector_distance_um": 250.0,
+  "chemical_branch_x": 0.5,
+  "scope": "All full-v2 GrC endpoint tables checked. No membrane simulation.",
+  "mini_no_gap": {
+    "exact": true,
+    "contacts": {
+      "mossy_to_glomerulus": 4,
+      "glomerulus_to_granule": 4,
+      "glomerulus_to_golgi": 4,
+      "ascending_axon_to_golgi": 1,
+      "parallel_fiber_to_golgi": 1,
+      "golgi_to_granule": 2,
+      "golgi_to_golgi": 488,
+      "gap_goc": 0
+    },
+    "rows": 513,
+    "goc_cv": 317,
+    "classes": {
+      "glomerulus_to_granule": [
+        "DBBS2GrCAMPA",
+        "DBBS2GrCNMDA"
+      ],
+      "glomerulus_to_golgi": [
+        "GoCAMPA_MF2020",
+        "DBBS2GoCNMDA"
+      ],
+      "ascending_axon_to_golgi": [
+        "CappedAMPAAA",
+        "DBBS2GoCNMDA"
+      ],
+      "parallel_fiber_to_golgi": [
+        "CappedAMPAPF"
+      ],
+      "golgi_to_granule": [
+        "GrCGABA2020"
+      ],
+      "golgi_to_golgi": [
+        "DBBS2GoCGABADefault"
+      ]
+    },
+    "placement_sha256": {
+      "glomerulus_to_granule": "efd34daf96b403a62d6c671e9dfd9a7b903eed440e89a75993e0293d5f598626",
+      "glomerulus_to_golgi": "fd5b4fe071573a66c3f80d3fb7e7c4752ee8cec77b0ba24cc73c449c14803333",
+      "ascending_axon_to_golgi": "751887d585a660ef60551d37bb5ccf17c9496c0cbbf3c9fa39836d1f75e8e6d9",
+      "parallel_fiber_to_golgi": "bd1f2e2aa523aac29f94df7e5eb0e1445845137994a5b176697ec2010322a87f",
+      "golgi_to_granule": "7adef0b4ebf403457514f9315843c4a614e75d98ae40be9083f2d5cbb094bb88",
+      "golgi_to_golgi": "447b54c8a2cce3c1c0145abd38f2f26a3e3f4ac9e34d625ce9155900af59d8d2",
+      "burst_glomerulus_to_granule": "1e84deb5a610afa386ef4891bec5ea3e11ddf5465794f92ecfe86c4e7f470578",
+      "burst_glomerulus_to_golgi": "560b8077cbf9e6a032be2aaf3daf66ecb3bb5f03572c39b5971288a92d165789"
+    },
+    "input": {
+      "seed": 318,
+      "stimulated": false,
+      "archived_rest": false,
+      "mf_hash": "56054c1f7f8944554ae7caeb7d35ecd6f6cff5cf94a5132a4fcdb02cb3a15810",
+      "init_hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "transient_collisions": 0
+    },
+    "ids": {
+      "mossy_fibers": [
+        196,
+        221,
+        222,
+        230
+      ],
+      "glomerulus": [
+        1935,
+        2647,
+        2727,
+        2916
+      ],
+      "granule_cell": [
+        3109
+      ],
+      "golgi_cell": [
+        2,
+        25
+      ]
+    }
+  }
+}

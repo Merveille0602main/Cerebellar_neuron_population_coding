@@ -1,56 +1,48 @@
-# 小脑颗粒层网络的 BrainCell 复现
+# 小脑颗粒层群体编码与抑制回路
 
-本项目用仓库内置的 BrainCell 复现 De Schepper 等人在 2022 年发表的小脑颗粒层回路，包括苔藓纤维、小球中继、全房室颗粒细胞和全房室 Golgi 细胞。颗粒细胞轴突的升支和分叉后的两臂平行纤维均参加电缆求解。
+本仓库用 BrainCell 和 JAX 实现小脑颗粒层的多房室网络，研究 Golgi 细胞如何调节颗粒细胞的募集、同步和群体读出。当前研究模型为 [calibrated_v1](Simplified-Network/calibrated_v1/README.md)。工作依据为 [De Schepper 等，2022](https://www.nature.com/articles/s42003-022-04213-y) 的公开接线与仿真记录。
 
-- [小脑皮层柱结构图](docs/network-structure.html)。下载 HTML 后用浏览器打开，可折叠查看原论文全网络的层次、细胞数量和密度、连接度、形态及通道。该图保留了论文全柱范围，包括浦肯野细胞层和分子层。当前 BrainCell 仿真范围见下表。
-- [可直接运行的 256 颗粒细胞与 12 Golgi 子网](Simplified-Network/README.md)
-- [运行与验证](GRANULAR_LAYER_0_2.md)
-- [与原始 NEURON 网络的差异](docs/neuron-alignment.md)
+[配对研究报告](Simplified-Network/calibrated_v1/PAIRING.md) · [实验索引](Simplified-Network/README.md) · [仓库审计](docs/AUDIT.md) · [环境与重算](ENVIRONMENT.md) · [数据来源](docs/SOURCES.md)
 
-## 当前回路
+![按活跃树突数量分组的感觉响应](Simplified-Network/calibrated_v1/results/paired/encoding.png)
 
-| 通路 | 发布连接记录 | BrainCell 机制 |
-| --- | ---: | --- |
-| 苔藓纤维 → 小球 | 2,336 | 将父纤维的预定发放分发给各小球 |
-| 小球 → 颗粒细胞 | 114,460 | AMPA、NMDA |
-| 小球 → Golgi | 3,939 | AMPA、NMDA |
-| 颗粒细胞升支 → Golgi 基底树突 | 22,431 | Masoli AMPA 替代、DBBS NMDA |
-| 颗粒细胞平行纤维 → Golgi 顶端树突 | 63,552 | AMPA |
-| Golgi → 颗粒细胞 | 96,887 | GABA-A α1 和 α6 |
-| Golgi 轴突 → Golgi 基底树突 | 181,476 | GABA-A α1，参数见对齐说明 |
-| Golgi 基底树突之间 | 2,082 | 全量入口保留解剖端点。256 颗粒细胞与 12 Golgi 子网启用原生双端电耦合 |
+## 先复查结果
 
-全量颗粒层包含 117 条苔藓纤维、2,336 个小球、28,615 个颗粒细胞及 70 个 Golgi 细胞。默认逐接触放置突触，每个化学接触独立保存释放和受体状态。连接数按解剖记录计，一个接触可以挂多种受体。181,476 条 Golgi 化学接触中含发布数据的 5,441 条自接触。
-
-## 快速运行
-
-在 Linux 或 WSL 中进入仓库根目录。用 Python 3.13 创建项目环境并安装固定版本的 CPU 依赖及内置 BrainCell。子网的连接表、细胞参数和形态数据已随仓库提供。
+在仓库根目录用 Python 3.11 或更高版本运行。若已有 NumPy，可跳过安装。使用独立环境可以避免改变已有依赖。
 
 ```bash
-python3.13 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements.txt
-JAX_PLATFORMS=cpu python Simplified-Network/run_forward.py
+python -m pip install "numpy>=1.26"
+python -B run.py verify
 ```
 
-默认运行 18 毫秒，以 0.05 毫秒为步长。结果写到 `Simplified-Network/runs/with_native_junction/`。内置的 `braincell` 安装在项目虚拟环境的 `site-packages` 中，版本为 `0.1.0+reproduction.1`，包含原生 Junction 及经过验证的 `braincell_revised` 改动。 [运行时来源与变更](vendor/braincell/README.md) · [环境与对照检查](ENVIRONMENT.md)
-
-## 使用完整发布数据
-
-在同一环境中下载并导出论文的发布网络，再运行化学闭环诊断。
+该命令只读取随仓库发布的数据。它逐一检查接线、80 次感觉试验与 8 条静息记录的输入序列、放电时间和计数，再读取双通道实验的 126 份原始文件，以独立的奇异值分解重算留出预测。无需 GPU、集群账户或外部数据下载。
 
 ```bash
-python scripts/fetch_reference.py data/reference/balanced.hdf5
-cerebellar-export export data/reference/balanced.hdf5 data/export/balanced --verify-published
-JAX_PLATFORMS=cpu python scripts/run_granular_layer_chemical_subnetwork.py --exercise-circuit
+python -m pip install "scipy>=1.12"
+python -B run.py replay
 ```
 
-发布 HDF5 约 124 MiB，下载脚本会校验原文件的 MD5。已有本地文件时可直接放到上述路径并执行导出。默认运行全房室小回路。全量形态定位和原生接线可分别用 `--full --plan-only` 和 `--full --build-only` 验证。
+第二步从脉冲列复算 theta 局部峰、频段功率占比、近邻同步和刺激响应，对照原有表格与 BSB 作者存档。完整的 BrainCell 安装、CPU 接线检查和单卡配对前向见[运行说明](ENVIRONMENT.md)。
 
-## 来源
+## 网络与实验
 
-- 网络、细胞位置和接触点来自 De Schepper 等（2022）的 BSB 重建。 [原论文](https://doi.org/10.1038/s42003-022-04213-y) · [模拟配置](https://github.com/Helveg/deschepper-etal-2022-source/blob/897eb74e942ce64a90b67090cae0da7e467978f8/configs/balanced.json) · [发布数据](https://doi.org/10.5281/zenodo.7230288)
-- Golgi 的升支 AMPA 替代机制取自 2022 年网络论文所引用的 Masoli 等（2020）单细胞模型。 [Masoli 论文](https://doi.org/10.1371/journal.pcbi.1007937) · [ModelDB 源码](https://github.com/ModelDBRepository/266806/blob/2dedfcd3d6ea0163cee913be6baff2608bd3449b/Morphology_1/Synapses.py#L65-L76)
-- 细胞构建采用 BrainCell 示例的分区膜机制与参数。附带模板和数据取自 BrainCell 提交 `7fe0019fe9756add751926037468b5733d8598b4`，保留原始许可。 [示例资产许可](assets/braincell/LICENSE)
+颗粒层保留 117 根苔藓纤维、2,336 个小球、28,615 个 GrC 和 70 个 GoC。每个 GrC 使用 64 个房室，左右平行纤维的对称位置共享电状态。GoC 使用 317 个房室。主模型保留前馈、上行轴突与平行纤维反馈、GoC 化学互抑、电耦合及 GrC 持续性抑制。网络不含浦肯野细胞、篮状细胞和星形细胞。
 
-迁移过程中的早期记录见 [参数来源审计](PARAMETER_PROVENANCE.md)、[颗粒细胞形态迁移](PAPER_GRANULE_CELL.md) 和 [单突触对照](SYNAPSE_PORT.md)。当前运行入口和结果以本页及链接的验证说明为准。
+| 标准条件 | 原始 full-v2 对照 | calibrated_v1 | BSB 存档复算 |
+|---|---:|---:|---:|
+| GrC 静息平均放电率，Hz | 2.129 | 0.849 | 0.822 |
+| GoC 静息平均放电率，Hz | 7.321 | 19.054 | 18.418 |
+| 刺激后 40 毫秒活跃 GrC 均数 | 5,136.3 | 3,438.3 | 3,389.5 |
+| GoC 近邻原始重合率 | 28.11% | 38.95% | 39.00% |
+| GoC 在 5 至 10 Hz 内的平滑局部峰，Hz | 7.76 | 7.50 | 9.75 |
+
+静息指标取每个条件一条连续四秒记录，感觉响应取十个背景实现。两个本地模型按输入配对，作者使用不同背景。原始数据与计算口径见[静息表](Simplified-Network/calibrated_v1/results/paired/rest.csv)、[逐试次表](Simplified-Network/calibrated_v1/results/paired/trials.csv)和[干预差](Simplified-Network/calibrated_v1/results/paired/rest_contrasts.csv)。
+
+**研究界限**　校准改善了放电水平、近邻同步和感觉响应。去掉电耦合后，GoC 的 theta 功率占比变化方向仍与 BSB 存档相反。十次刺激共享一张接线图，无法估计动物间变异。历史模拟的复现程度和动物电生理有效性应分开评价。
+
+## 从科学问题进入
+
+- [GoC 自主起搏、化学互抑与电耦合](Simplified-Network/bsb_validation/RECURRENCE.md)记录构建参数和电流时序的依据。
+- [图 3c 输入回归](Simplified-Network/calibrated_v1/results/figure3c/README.md)、[图 4 同步](Simplified-Network/calibrated_v1/results/figure4/figure4.pdf)和[图 5 感觉响应](Simplified-Network/calibrated_v1/results/figure5/README.md)提供与 BSB 的比较。
+- [双通道一致性读出](Simplified-Network/calibrated_v1/xor_readout_1219/README.md)比较完整网络与关闭 GoC 至 GrC 突触抑制后的留出预测。两组分别判对 40 和 34 个试次，测试集覆盖十个背景。
+- [GrC 房室降阶](Simplified-Network/grc_trial_v2/README.md)保留失败方案、单细胞检验及后续候选。正式配对数据均来自 64 房室 GrC。

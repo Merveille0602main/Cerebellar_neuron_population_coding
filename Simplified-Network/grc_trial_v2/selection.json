@@ -1,0 +1,16 @@
+{
+  "source": "results/screen/impedance.json",
+  "decision_data": "Only dev on 0.025 ms. The legacy pulse/step/burst panel uses the new calibrated receptors. No challenge or archive outputs used for selection.",
+  "candidates": [
+    {"model": "taper27x12R5490", "grc_cv": 53, "purpose": "Largest saving among families with a signed crossing in the 10 pA development condition. Choose 0.549 inside the bracket, slightly below linear interpolation to allow for local curvature."},
+    {"model": "taper35x9R5177", "grc_cv": 58, "purpose": "Most compact family passing the six-case coarse resistance scan. Interpolate the last PF250 crossing discrepancy within its sign-changing bracket."}
+  ],
+  "backup": {"model":"taper45x4R7500", "grc_cv":63,"purpose":"Only if needed for a near-reference bound. Lowest observed peak timing error in the 63-CV family."},
+  "selection": "Report all tests. Only models passing the gates on every bank at both timesteps are eligible. Prefer lower CV count among eligible choices. If none pass, retain reference. Computational cost is measured separately.",
+  "followup": {
+    "scope": "Exploratory extension after the observed 53, 58 and 63 CV results. Same benchmarks reused. No adjustment to inputs, cutoffs or interpolation.",
+    "proposals_from_development": ["taper37x9R6169", "taper41x6R5691"],
+    "basis": "Two intervening grids with independently computed sign changes in results/screen/proposals.json. Both proposals were calculated from the step10 development bank before examining the formal results."
+  },
+  "qualification": "Equivalent axial resistivity applies to the coarse tail alone. It is a numerical calibration, not a biological measurement or identifiable parameter."
+}

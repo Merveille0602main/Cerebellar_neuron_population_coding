@@ -129,7 +129,7 @@ def _default_schedule(ids: np.ndarray) -> dict[int, np.ndarray]:
     return {int(source): np.arange(1.0, 11.0) for source in ids}
 
 
-def _source_events(network, populations, contacts, schedules):
+def _source_events(network, populations, contacts, schedules, event_sequence_factory):
     mossy = populations[MF]
     unknown = set(schedules).difference(mossy)
     if unknown:
@@ -146,17 +146,17 @@ def _source_events(network, populations, contacts, schedules):
         raise ValueError("Expected exactly one published mossy parent for each retained glomerulus.")
     parent = dict(zip(relay[:, 1], relay[:, 0], strict=True))
     network.add_population(
-        MF, bc.EventSequence.from_times([times[ident] * u.ms for ident in mossy])
+        MF, event_sequence_factory([times[ident] * u.ms for ident in mossy])
     )
     return network.add_population(
         GLOM,
-        bc.EventSequence.from_times(
+        event_sequence_factory(
             [times[parent[ident]] * u.ms for ident in populations[GLOM]]
         ),
     )
 
 
-def _make_cells(braincell_assets, populations, temperature_celsius, v_init_mv):
+def _make_cells(braincell_assets, populations, temperature_celsius, v_init_mv, *, fold_pf=False):
     # The 0.2.0 wheel does not bundle model examples and morphology fixtures.
     # Let the installed package resolve first, and use the checkout for assets.
     assets = str(Path(braincell_assets).resolve())
@@ -183,11 +183,34 @@ def _make_cells(braincell_assets, populations, temperature_celsius, v_init_mv):
             self.regions = {key: branch_in("name", tuple(items)) for key, items in names.items()}
 
     common = {"temperature_celsius": temperature_celsius, "v_init_mV": v_init_mv}
-    grc = PaperGranuleCell(pop_size=(len(populations[GRC]),), name=GRC, **common).build()
+    grc = PaperGranuleCell(pop_size=(len(populations[GRC]),), name=GRC, fold_pf=fold_pf, **common).build()
     goc = PaperGolgiCell(
         params=load_goc20_params(), pop_size=(len(populations[GOC]),), name=GOC, **common
     ).build()
     return {GRC: grc.cell, GOC: goc.cell}, {GRC: grc.morpho, GOC: goc.morph}
+
+
+def _folded_mapping(source_hdf5, folded):
+    """Project BSB sites via the *unmodified* two-arm anatomy, never via cable length."""
+    from dataclasses import replace
+    from .paper_granule_cell import build_paper_granule_morphology
+
+    anatomy = build_paper_granule_morphology()
+    mapping = build_morphology_mapping(source_hdf5, "GranuleCell", anatomy)
+    by_name = {branch.name: int(branch.index) for branch in folded.branches}
+    projected = {}
+    for branch in anatomy.branches:
+        name = branch.name
+        if name.startswith("parallel_fiber_"):
+            name = f"parallel_fiber_{int(name.rsplit('_', 1)[1]) // 2}"
+        projected[int(branch.index)] = (by_name[name], name)
+    locations = {}
+    for key, site in mapping.locations.items():
+        branch_id, name = projected[site.branch_id]
+        mode = "symmetric_pf" if name.startswith("parallel_fiber_") else site.mapping_mode
+        locations[key] = replace(site, branch_id=branch_id, branch_name=name, mapping_mode=mode)
+    return replace(mapping, locations=locations,
+                   branch_matches={k: projected[v][0] for k, v in mapping.branch_matches.items()})
 
 
 @dataclass(frozen=True)
@@ -202,6 +225,7 @@ class PlacedRoute:
 
 def _place_route(
     relay, cells, mapping, populations, route, path, *, temperature_celsius, receiver_mode,
+    grc_gaba_scales,
 ) -> PlacedRoute:
     if not path.cells.size:
         raise ValueError(f"The selection contains no published contacts for {route.name}.")
@@ -255,13 +279,18 @@ def _place_route(
             "gaba" if "GABA" in mechanism.__name__ else "ampa"
         )
         name = f"{route.name}_{suffix}"
-        specs.append(synapse_spec(mechanism.__name__, name=name, temperature_celsius=temperature_celsius))
+        parameters = {"temperature_celsius": temperature_celsius}
+        if mechanism is receptors.GrCGABA2020 and grc_gaba_scales != (1.0, 1.0):
+            fast, slow = grc_gaba_scales
+            parameters["g_max_alpha1"] = fast * receptors.GRC_GABA_ALPHA1_MAX
+            parameters["g_max_alpha6"] = slow * receptors.GRC_GABA_ALPHA6_MAX
+        specs.append(synapse_spec(mechanism.__name__, name=name, **parameters))
         mechanisms[suffix] = name
     target[post_ids].place(locations, *specs)
     return PlacedRoute(target, pre_events, source_index, receiver_index, place_cells, mechanisms)
 
 
-def _connect_route(network, route, placed, *, record_synapses):
+def _connect_route(network, route, placed, *, record_synapses, muted=False):
     connections = {}
     sources = placed.source[placed.source_index]
     for suffix, name in placed.mechanisms.items():
@@ -273,7 +302,10 @@ def _connect_route(network, route, placed, *, record_synapses):
             source=sources,
             synapse=endpoints[placed.receiver_index],
             delay=RELAY_DELAY if route.pre == GLOM else CHEMICAL_DELAY,
+            **({"weight": 0.0 * u.uS} if muted else {}),
         )
+        if muted and np.any(np.asarray(connection.weight.to_decimal(u.uS)) != 0):
+            raise RuntimeError(f"{name}: failed to silence the scheduled input.")
         if not np.array_equal(connection.source_index, sources.source_id):
             raise RuntimeError(f"{name}: event source order differs from the published wiring.")
         if not np.array_equal(connection.synapse_id, endpoints.id[placed.receiver_index]):
@@ -296,24 +328,44 @@ def build_granular_layer(
     v_init_mv: float = -65.0,
     receiver_mode: str = "contact",
     exercise_circuit: bool = False,
+    grc_gaba_scales: tuple[float, float] = (1.0, 1.0),
+    event_sequence_factory=None,
+    fold_pf: bool = False,
+    contact_detectors: dict[str, np.ndarray] | None = None,
+    muted_routes: Sequence[str] = (),
 ):
     """Build the published granular-layer motif or all selected population rows.
 
     Return the native BrainCell network and its provenance summary. A plan
     applies the same selection and maps every selected presynaptic and
     postsynaptic compartment without materializing the runtime connection table.
+    Optional route knockouts keep the placement and detectors but deliver zero
+    payload to every receptor on a selected chemical projection.
     """
+    muted = frozenset(muted_routes)
+    unknown = muted.difference(route.name for route in ROUTES if route.mechanisms)
+    if unknown:
+        raise ValueError(f"Unknown chemical route(s) to silence: {sorted(unknown)}")
     if receiver_mode not in {"section", "contact"}:
         raise ValueError("receiver_mode must be 'section' or 'contact'.")
+    grc_gaba_scales = tuple(float(scale) for scale in grc_gaba_scales)
+    if len(grc_gaba_scales) != 2 or any(not np.isfinite(scale) or scale < 0 for scale in grc_gaba_scales):
+        raise ValueError("grc_gaba_scales must contain two finite, nonnegative alpha1 and alpha6 multipliers.")
     if full and exercise_circuit:
         raise ValueError("The diagnostic current clamps are available only for the pilot.")
     spec_path = Path(spec_path)
     contacts = _load_contacts(spec_path)
     populations = _all_populations(spec_path) if full else _pilot_populations(contacts)
     contacts = _subset(contacts, populations)
-    cells, morphologies = _make_cells(braincell_assets, populations, temperature_celsius, v_init_mv)
+    if fold_pf and receiver_mode != "contact":
+        raise ValueError("PF folding requires separate contact histories.")
+    if contact_detectors is not None and (receiver_mode != "contact" or plan_only):
+        raise ValueError("Contact detector indices require a materialized contact-mode network.")
+    cells, morphologies = _make_cells(braincell_assets, populations, temperature_celsius, v_init_mv,
+                                      fold_pf=fold_pf)
     mapping = {
-        name: build_morphology_mapping(source_hdf5, morphology, morphologies[name])
+        name: (_folded_mapping(source_hdf5, morphologies[name]) if name == GRC and fold_pf
+               else build_morphology_mapping(source_hdf5, morphology, morphologies[name]))
         for name, morphology in [(GRC, "GranuleCell"), (GOC, "GolgiCell")]
     }
     counts = {}
@@ -321,6 +373,11 @@ def build_granular_layer(
         path = contacts[route.name]
         if path.compartments is not None:
             _locations(mapping[route.post], path.compartments[:, 1])
+            if fold_pf and route.post == GRC and any(
+                loc.branch_name.startswith("parallel_fiber_")
+                for loc in mapping[GRC].map_compartments(np.unique(path.compartments[:, 1]))
+            ):
+                raise ValueError("Independent PF inputs break arm symmetry.")
             if route.pre in mapping:
                 _locations(mapping[route.pre], path.compartments[:, 0])
         counts[route.name] = {"anatomical_contacts": len(path.cells)}
@@ -334,6 +391,8 @@ def build_granular_layer(
         "control_volumes_per_cell": {name: cell.n_cv for name, cell in cells.items()},
         "morphology_branches_per_cell": {name: len(morph.branches) for name, morph in morphologies.items()},
         "receiver_mode": receiver_mode,
+        "granule_pf": "symmetric_fold" if fold_pf else "two_arms",
+        "grc_gaba_scales": dict(zip(("alpha1", "alpha6"), grc_gaba_scales, strict=True)),
         "routes": counts,
         "mossy_to_glomerulus": "published device relay expanded to a fixed event table",
         "ascending_axon_ampa": "Masoli et al. (2020) ModelDB 266806 syn_AA2GoC_det substitute",
@@ -344,13 +403,17 @@ def build_granular_layer(
             "gap_goc": "contact endpoints are retained; two-terminal electrical current is not simulated",
         },
     }
+    if muted:
+        info["muted_routes"] = sorted(muted)
     if plan_only:
         return None, info
 
     network = bc.Network("published_granular_layer")
     if mossy_spike_times_ms is None:
         mossy_spike_times_ms = _default_schedule(populations[MF])
-    relay = _source_events(network, populations, contacts, mossy_spike_times_ms)
+    if event_sequence_factory is None:
+        event_sequence_factory = bc.EventSequence.from_times
+    relay = _source_events(network, populations, contacts, mossy_spike_times_ms, event_sequence_factory)
     if not full:
         for cell in cells.values():
             cell.soma.record("soma_v", bc.observe.state("v"))
@@ -369,11 +432,20 @@ def build_granular_layer(
         route.name: _place_route(
             relay, cells, mapping, populations, route, contacts[route.name],
             temperature_celsius=temperature_celsius, receiver_mode=receiver_mode,
+            grc_gaba_scales=grc_gaba_scales,
         )
         for route in chemical_routes
     }
     for route in chemical_routes:
+        if contact_detectors is not None and route.pre in cells:
+            # Undo _place_route's stable sort into target order. The same
+            # detector may legitimately drive several independent contacts.
+            order = np.argsort(contacts[route.name].cells[:, 1], kind="stable")
+            ids = np.empty_like(order)
+            ids[order] = placements[route.name].source_index
+            contact_detectors[route.name] = ids
         counts[route.name]["mechanisms"] = _connect_route(
             network, route, placements[route.name], record_synapses=not full,
+            muted=route.name in muted,
         )
     return network, info

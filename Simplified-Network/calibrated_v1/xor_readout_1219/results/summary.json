@@ -1,0 +1,537 @@
+{
+  "arms": {
+    "control": {
+      "job": "2016668",
+      "source_job": "2009732",
+      "signature": {
+        "arm": "control",
+        "dt_ms": 0.025,
+        "bits": 64,
+        "chunk_ms": 10,
+        "solver": "extended",
+        "hashes": {
+          "runtime": "3a838af0a2bda0e7736eaf381e6659aecf8540b2c4149a84dfb830fceb516ce6",
+          "spec": "f8c244f1ed22dd6070025f743c71d172dfb2d666e8dbfc77e6a4292eb8a67112",
+          "source": "6b815447c0d4597f7917257e7b4e08b6c955763fd4b2c474b33ce16f75bb851c",
+          "accelerator": "9c979ccc43e864accd43ed044feb731954b7ee5ecf18cfd96d6eac069b812c14",
+          "gate_support": "032b556480782385825021fd4dd75664f9c8e01d9b50931a7966080072baf5c0",
+          "startup": "apical_receiver_mask",
+          "kinetics": "compact",
+          "calibration": "190a9c1c02d74dcae7b490faf168a1966be53fb72e29ec8bca8c9a0a94461773"
+        },
+        "jax": "0.12.1",
+        "braincell": "0.2.0+reproduction.1",
+        "device": "NVIDIA GeForce RTX 4090"
+      },
+      "checkpoint_device": "NVIDIA GeForce RTX 5090",
+      "source": "calibrated-v1-1218a/control/recent.zip",
+      "complete": true,
+      "done": [
+        19101,
+        19102,
+        19103,
+        19104,
+        19105,
+        19106,
+        19107,
+        19108,
+        19109,
+        19110
+      ],
+      "neurons": {
+        "mossy_fibers": 117,
+        "glomerulus": 2336,
+        "granule_cell": 28615,
+        "golgi_cell": 70
+      },
+      "muted": [],
+      "rows": 633149,
+      "checkpoint_sha256": "0cbf2777a9c3502470e3638ed2997fbcc3c0279b4c3678ee6c76187cf297368e",
+      "states": 1148,
+      "replay_counts": {
+        "gr": 2,
+        "go": 6
+      },
+      "seconds": 2092.0426762802526,
+      "peak_GiB": 14.189651250839233
+    },
+    "no_grc_gaba": {
+      "job": "2016663",
+      "source_job": "2008901",
+      "signature": {
+        "arm": "no_grc_gaba",
+        "dt_ms": 0.025,
+        "bits": 64,
+        "chunk_ms": 10,
+        "solver": "extended",
+        "hashes": {
+          "runtime": "3a838af0a2bda0e7736eaf381e6659aecf8540b2c4149a84dfb830fceb516ce6",
+          "spec": "f8c244f1ed22dd6070025f743c71d172dfb2d666e8dbfc77e6a4292eb8a67112",
+          "source": "6b815447c0d4597f7917257e7b4e08b6c955763fd4b2c474b33ce16f75bb851c",
+          "accelerator": "9c979ccc43e864accd43ed044feb731954b7ee5ecf18cfd96d6eac069b812c14",
+          "gate_support": "032b556480782385825021fd4dd75664f9c8e01d9b50931a7966080072baf5c0",
+          "startup": "apical_receiver_mask",
+          "kinetics": "compact",
+          "calibration": "190a9c1c02d74dcae7b490faf168a1966be53fb72e29ec8bca8c9a0a94461773"
+        },
+        "jax": "0.12.1",
+        "braincell": "0.2.0+reproduction.1",
+        "device": "NVIDIA GeForce RTX 4090"
+      },
+      "checkpoint_device": "NVIDIA GeForce RTX 5090",
+      "source": "calibrated-v1-1218a/no_grc_gaba/recent.zip",
+      "complete": true,
+      "done": [
+        19101,
+        19102,
+        19103,
+        19104,
+        19105,
+        19106,
+        19107,
+        19108,
+        19109,
+        19110
+      ],
+      "neurons": {
+        "mossy_fibers": 117,
+        "glomerulus": 2336,
+        "granule_cell": 28615,
+        "golgi_cell": 70
+      },
+      "muted": [
+        "golgi_to_granule"
+      ],
+      "rows": 633149,
+      "checkpoint_sha256": "f7794af426bdb88042b717b04cf0daab3a2f07f6fb243db8da86b4e0e8ae5e15",
+      "states": 1148,
+      "replay_counts": {
+        "gr": 123,
+        "go": 16
+      },
+      "seconds": 2111.1379894632846,
+      "peak_GiB": 14.189651250839233
+    }
+  },
+  "seeds": [
+    19101,
+    19102,
+    19103,
+    19104,
+    19105,
+    19106,
+    19107,
+    19108,
+    19109,
+    19110
+  ],
+  "pairs": [
+    [
+      213,
+      214
+    ],
+    [
+      213,
+      222
+    ],
+    [
+      223,
+      214
+    ],
+    [
+      223,
+      222
+    ]
+  ],
+  "common_targets": [
+    265,
+    292,
+    292,
+    222
+  ],
+  "any_dual": 889,
+  "readout": {
+    "MF": {
+      "parity": {
+        "mse": 1.000000000000041,
+        "accuracy": 0.5
+      },
+      "first": {
+        "mse": 0.0075931900197401215,
+        "accuracy": 1.0
+      },
+      "second": {
+        "mse": 7.059725494957243e-07,
+        "accuracy": 1.0
+      }
+    },
+    "GrC": {
+      "parity": {
+        "mse": 0.07971766290621726,
+        "accuracy": 1.0
+      },
+      "first": {
+        "mse": 0.0064529490062068375,
+        "accuracy": 1.0
+      },
+      "second": {
+        "mse": 0.0023006905227113254,
+        "accuracy": 1.0
+      }
+    },
+    "no_grc_gaba": {
+      "parity": {
+        "mse": 0.6265002207627854,
+        "accuracy": 0.85
+      },
+      "first": {
+        "mse": 0.02835596012581399,
+        "accuracy": 1.0
+      },
+      "second": {
+        "mse": 0.004187088274507492,
+        "accuracy": 1.0
+      }
+    },
+    "GrC_total": {
+      "parity": {
+        "mse": 1.0004360167419664,
+        "accuracy": 0.5
+      },
+      "first": {
+        "mse": 1.0722928305235968,
+        "accuracy": 0.55
+      },
+      "second": {
+        "mse": 1.0058191926780151,
+        "accuracy": 0.5
+      }
+    },
+    "GrC_normalized": {
+      "parity": {
+        "mse": 0.1229066929749076,
+        "accuracy": 1.0
+      },
+      "first": {
+        "mse": 0.043398627513887844,
+        "accuracy": 1.0
+      },
+      "second": {
+        "mse": 0.03447513558761564,
+        "accuracy": 1.0
+      }
+    },
+    "off_total": {
+      "parity": {
+        "mse": 1.0003975824263498,
+        "accuracy": 0.5
+      },
+      "first": {
+        "mse": 1.0134708792765812,
+        "accuracy": 0.5
+      },
+      "second": {
+        "mse": 1.0095125612909641,
+        "accuracy": 0.5
+      }
+    },
+    "off_normalized": {
+      "parity": {
+        "mse": 0.6673701422501718,
+        "accuracy": 0.875
+      },
+      "first": {
+        "mse": 0.046053879464936616,
+        "accuracy": 1.0
+      },
+      "second": {
+        "mse": 0.039370239531928676,
+        "accuracy": 1.0
+      }
+    },
+    "MF_product": {
+      "parity": {
+        "mse": 0.006292835114404975,
+        "accuracy": 1.0
+      },
+      "first": {
+        "mse": 1.0,
+        "accuracy": 0.5
+      },
+      "second": {
+        "mse": 1.000684518588924,
+        "accuracy": 0.5
+      }
+    },
+    "GrC_remove_global": {
+      "parity": {
+        "mse": 0.08039191045165443,
+        "accuracy": 1.0
+      },
+      "first": {
+        "mse": 0.006305502602874298,
+        "accuracy": 1.0
+      },
+      "second": {
+        "mse": 0.002285844561311691,
+        "accuracy": 1.0
+      }
+    },
+    "GrC_dual": {
+      "parity": {
+        "mse": 0.07702861485623151,
+        "accuracy": 1.0
+      },
+      "first": {
+        "mse": 0.005477785863537418,
+        "accuracy": 1.0
+      },
+      "second": {
+        "mse": 0.0026048515078960803,
+        "accuracy": 1.0
+      }
+    },
+    "GrC_other": {
+      "parity": {
+        "mse": 0.9693410552942886,
+        "accuracy": 0.65
+      },
+      "first": {
+        "mse": 0.00653496927019741,
+        "accuracy": 1.0
+      },
+      "second": {
+        "mse": 0.0032912328762339403,
+        "accuracy": 1.0
+      }
+    },
+    "anatomical_threshold": {
+      "parity": {
+        "mse": 0.12550207783586234,
+        "accuracy": 1.0
+      },
+      "first": {
+        "mse": 0.06690956480266333,
+        "accuracy": 1.0
+      },
+      "second": {
+        "mse": 0.011176969976790291,
+        "accuracy": 1.0
+      }
+    }
+  },
+  "controls": {
+    "MF": {
+      "polarities": 1024,
+      "as_good": 1024,
+      "median_mse": 0.9999999999999999,
+      "actual_mse": 1.0000000000000409
+    },
+    "GrC": {
+      "polarities": 1024,
+      "as_good": 2,
+      "median_mse": 1.2462086408423456,
+      "actual_mse": 0.07971766290621729
+    },
+    "no_grc_gaba": {
+      "polarities": 1024,
+      "as_good": 12,
+      "median_mse": 1.1282806914108219,
+      "actual_mse": 0.6265002207627854
+    },
+    "GrC_total": {
+      "polarities": 1024,
+      "as_good": 572,
+      "median_mse": 1.000366373369367,
+      "actual_mse": 1.0004360167419661
+    }
+  },
+  "subsampling": {
+    "control_uniform": {
+      "n": 256,
+      "mse_q025_q50_q975": [
+        0.10187963549188254,
+        1.3319000469872389,
+        2.8029421305886735
+      ],
+      "mean_mse": 1.4246257555933026,
+      "mean_accuracy": 0.69794921875,
+      "accuracy_q025_q50_q975": [
+        0.4,
+        0.7,
+        0.990625
+      ]
+    },
+    "control_dual": {
+      "n": 256,
+      "mse_q025_q50_q975": [
+        0.06331160164132979,
+        0.1548822830394802,
+        0.409598542091591
+      ],
+      "mean_mse": 0.1709500807262312,
+      "mean_accuracy": 0.9747070312499999,
+      "accuracy_q025_q50_q975": [
+        0.9,
+        0.975,
+        1.0
+      ]
+    },
+    "no_grc_gaba_uniform": {
+      "n": 256,
+      "mse_q025_q50_q975": [
+        0.8533898593410734,
+        1.138124350590046,
+        2.0585787568359617
+      ],
+      "mean_mse": 1.2166805444440514,
+      "mean_accuracy": 0.58603515625,
+      "accuracy_q025_q50_q975": [
+        0.409375,
+        0.5874999999999999,
+        0.75
+      ]
+    },
+    "no_grc_gaba_dual": {
+      "n": 256,
+      "mse_q025_q50_q975": [
+        0.6130687711985695,
+        0.8390115309719621,
+        1.230444647190365
+      ],
+      "mean_mse": 0.8568602140309296,
+      "mean_accuracy": 0.71875,
+      "accuracy_q025_q50_q975": [
+        0.6,
+        0.725,
+        0.85
+      ]
+    }
+  },
+  "event_counts": {
+    "control": {
+      "mean_grc": 1991.075,
+      "mean_goc": 56.4,
+      "mean_active_grc": 1790.175,
+      "by_pair": [
+        1902.4,
+        1958.2,
+        2029.8,
+        2073.9
+      ]
+    },
+    "no_grc_gaba": {
+      "mean_grc": 3428.6,
+      "mean_goc": 66.125,
+      "mean_active_grc": 3003.8,
+      "by_pair": [
+        3363.4,
+        3429.9,
+        3439.5,
+        3481.6
+      ]
+    }
+  },
+  "sensitivity": {
+    "MF": {
+      "0.0001": {
+        "mse": 1.0000000000017994,
+        "accuracy": 0.5
+      },
+      "0.001": {
+        "mse": 1.0000000000002642,
+        "accuracy": 0.5
+      },
+      "0.01": {
+        "mse": 1.0000000000000409,
+        "accuracy": 0.5
+      },
+      "0.1": {
+        "mse": 1.0000000000000007,
+        "accuracy": 0.5
+      },
+      "1.0": {
+        "mse": 1.0000000000000004,
+        "accuracy": 0.5
+      }
+    },
+    "GrC": {
+      "0.0001": {
+        "mse": 0.07230941297497202,
+        "accuracy": 1.0
+      },
+      "0.001": {
+        "mse": 0.07302107049025726,
+        "accuracy": 1.0
+      },
+      "0.01": {
+        "mse": 0.07971766290621728,
+        "accuracy": 1.0
+      },
+      "0.1": {
+        "mse": 0.1432523966814807,
+        "accuracy": 1.0
+      },
+      "1.0": {
+        "mse": 0.5807403891082844,
+        "accuracy": 1.0
+      }
+    },
+    "no_grc_gaba": {
+      "0.0001": {
+        "mse": 1.6612174332953455,
+        "accuracy": 0.75
+      },
+      "0.001": {
+        "mse": 0.8917838751870779,
+        "accuracy": 0.775
+      },
+      "0.01": {
+        "mse": 0.6265002207627856,
+        "accuracy": 0.85
+      },
+      "0.1": {
+        "mse": 0.7524560080450293,
+        "accuracy": 0.875
+      },
+      "1.0": {
+        "mse": 0.9513540093793672,
+        "accuracy": 0.825
+      }
+    },
+    "GrC_total": {
+      "0.0001": {
+        "mse": 1.0004362406641796,
+        "accuracy": 0.5
+      },
+      "0.001": {
+        "mse": 1.0004362203076054,
+        "accuracy": 0.5
+      },
+      "0.01": {
+        "mse": 1.0004360167419664,
+        "accuracy": 0.5
+      },
+      "0.1": {
+        "mse": 1.0004339892462863,
+        "accuracy": 0.5
+      },
+      "1.0": {
+        "mse": 1.0004145022997815,
+        "accuracy": 0.5
+      }
+    }
+  },
+  "gain": {
+    "mean": 0.9202823370938236,
+    "minimum": 0.7668316452745351,
+    "maximum": 0.9893747639716056,
+    "positive_seeds": 10
+  },
+  "intact_advantage": {
+    "mean": 0.5467825578565682,
+    "minimum": -0.01862813734605137,
+    "maximum": 0.9532760887208996,
+    "positive_seeds": 9
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "label": "unstimulated initialization",
+  "end_ms": 200,
+  "candidate_version": {
+    "runtime": "3a838af0a2bda0e7736eaf381e6659aecf8540b2c4149a84dfb830fceb516ce6",
+    "spec": "f8c244f1ed22dd6070025f743c71d172dfb2d666e8dbfc77e6a4292eb8a67112",
+    "source": "6b815447c0d4597f7917257e7b4e08b6c955763fd4b2c474b33ce16f75bb851c",
+    "accelerator": "9b3b3992f9d3f883208ffe0a327b7e836c5da1e447fdffeb89ed7d12c3824e2f",
+    "startup": "baseline"
+  },
+  "version": {
+    "runtime": "3a838af0a2bda0e7736eaf381e6659aecf8540b2c4149a84dfb830fceb516ce6",
+    "spec": "f8c244f1ed22dd6070025f743c71d172dfb2d666e8dbfc77e6a4292eb8a67112",
+    "source": "6b815447c0d4597f7917257e7b4e08b6c955763fd4b2c474b33ce16f75bb851c"
+  },
+  "device": "NVIDIA GeForce RTX 5090",
+  "jobs": [
+    "2005997",
+    "2006104"
+  ],
+  "at_200ms": {
+    "pop/golgi_cell/V": {
+      "n": 22190,
+      "changed": 21872,
+      "max_abs": 8.058478329076024e-10,
+      "rms": 1.116021805838922e-11
+    },
+    "pop/golgi_cell/ion_channels/ca_axon_ais/Ci": {
+      "n": 22190,
+      "changed": 350,
+      "max_abs": 2.1354445989274495e-15,
+      "rms": 2.914965499956845e-17
+    },
+    "pop/golgi_cell/ion_channels/ca_axon_regular/Ci": {
+      "n": 22190,
+      "changed": 0,
+      "max_abs": 0.0,
+      "rms": 0.0
+    },
+    "pop/golgi_cell/ion_channels/ca_dend_apical/Ci": {
+      "n": 22190,
+      "changed": 8599,
+      "max_abs": 7.440066358138653e-16,
+      "rms": 2.778034296961501e-17
+    },
+    "pop/golgi_cell/ion_channels/ca_dend_basal/Ci": {
+      "n": 22190,
+      "changed": 5860,
+      "max_abs": 5.563366607674869e-15,
+      "rms": 8.487596767798509e-17
+    },
+    "pop/golgi_cell/ion_channels/ca_soma/Ci": {
+      "n": 22190,
+      "changed": 70,
+      "max_abs": 1.0906396228846371e-16,
+      "rms": 7.419537182591678e-19
+    },
+    "pop/granule_cell/V": {
+      "n": 1831360,
+      "changed": 1819475,
+      "max_abs": 6.440359356929548e-11,
+      "rms": 4.484360269902043e-12
+    },
+    "pop/granule_cell/ion_channels/ca/Ci": {
+      "n": 1831360,
+      "changed": 1808952,
+      "max_abs": 2.9465904542724797e-16,
+      "rms": 1.0433199668593427e-17
+    }
+  },
+  "all_events_exact": true,
+  "blocks": {
+    "0": {
+      "gr_mask": [
+        0,
+        0
+      ],
+      "gr_mV": {
+        "n": 5500,
+        "changed": 0,
+        "max_abs": 0.0,
+        "rms": 0.0
+      },
+      "go_mask": [
+        71,
+        71
+      ],
+      "go_mV": {
+        "n": 7000,
+        "changed": 0,
+        "max_abs": 0.0,
+        "rms": 0.0
+      }
+    },
+    "100": {
+      "gr_mask": [
+        0,
+        0
+      ],
+      "gr_mV": {
+        "n": 5500,
+        "changed": 0,
+        "max_abs": 0.0,
+        "rms": 0.0
+      },
+      "go_mask": [
+        15,
+        15
+      ],
+      "go_mV": {
+        "n": 7000,
+        "changed": 0,
+        "max_abs": 0.0,
+        "rms": 0.0
+      }
+    }
+  },
+  "second_100ms_s": [
+    342.4125213585794,
+    349.8458720818162
+  ],
+  "speed_ratio": 0.9787524984102187
+}

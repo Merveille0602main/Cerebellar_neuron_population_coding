@@ -1,0 +1,55 @@
+{
+  "neuron": "8.0.2",
+  "dt_ms": 0.025,
+  "initial_reference_mass": 0.0,
+  "labels": [
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "C5",
+    "O",
+    "B",
+    "I1",
+    "I2",
+    "I3",
+    "I4",
+    "I5",
+    "I6"
+  ],
+  "tests": {
+    "steady": {
+      "first_step_max_abs": 0.6793834516037945,
+      "max_abs": 0.6793834516037945,
+      "open_max_abs": 0.004319935838233868,
+      "open_rms": 0.00028132609579147966,
+      "initial_open": 8.159493656978592e-05,
+      "first_open": 8.159493656978591e-05,
+      "reference_first_open": 6.12659049651351e-05,
+      "min_state": 6.715624699085434e-13,
+      "max_mass_error": 4.440892098500626e-16
+    },
+    "I6_clipped": {
+      "first_step_max_abs": 0.05807572667195805,
+      "max_abs": 0.05807572667195805,
+      "open_max_abs": 2.3108866572555138e-05,
+      "open_rms": 9.333444664275244e-07,
+      "initial_open": 0.0,
+      "first_open": 8.437477153769024e-05,
+      "reference_first_open": 6.12659049651351e-05,
+      "min_state": 0.0,
+      "max_mass_error": 4.440892098500626e-16
+    },
+    "I6_linear": {
+      "first_step_max_abs": 5.551115123125783e-17,
+      "max_abs": 1.2073675392798577e-15,
+      "open_max_abs": 7.771561172376096e-16,
+      "open_rms": 4.677566344940365e-17,
+      "initial_open": 0.0,
+      "first_open": 6.126590496513509e-05,
+      "reference_first_open": 6.12659049651351e-05,
+      "min_state": 0.0,
+      "max_mass_error": 4.440892098500626e-16
+    }
+  }
+}

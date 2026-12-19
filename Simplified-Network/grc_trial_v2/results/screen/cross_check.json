@@ -1,0 +1,17 @@
+{
+  "ref": {
+    "max_abs_mV": 5.562480886123211e-06,
+    "max_abs_mM": 1.6187410700058136e-10,
+    "event_tick_mismatch": 0
+  },
+  "cut21": {
+    "max_abs_mV": 6.728151298318608e-07,
+    "max_abs_mM": 2.5161767634729326e-11,
+    "event_tick_mismatch": 0
+  },
+  "taper13x6": {
+    "max_abs_mV": 3.9139269958354816e-07,
+    "max_abs_mM": 1.2665312375259585e-11,
+    "event_tick_mismatch": 0
+  }
+}

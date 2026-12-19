@@ -1,0 +1,574 @@
+{
+  "start": 4000,
+  "duration_ms": 4000,
+  "rate": {
+    "mossy_fibers": {
+      "mean": 4.066239316239316,
+      "SD": 0.963208426376279,
+      "n": 117,
+      "total": 1903,
+      "silent": 0,
+      "median": 4.0,
+      "p95": 5.75,
+      "stability_r": 0.0135009459098676,
+      "both_active": 117,
+      "rate_first": 4.02991452991453,
+      "rate_last": 4.102564102564102
+    },
+    "granule_cell": {
+      "mean": 0.8734492399091386,
+      "SD": 0.7191689186846097,
+      "n": 28615,
+      "total": 99975,
+      "silent": 3674,
+      "median": 0.75,
+      "p95": 2.25,
+      "stability_r": 0.4280111464221703,
+      "both_active": 16532,
+      "rate_first": 0.8058885200069893,
+      "rate_last": 0.9410099598112878
+    },
+    "golgi_cell": {
+      "mean": 17.982142857142858,
+      "SD": 12.77625597883569,
+      "n": 70,
+      "total": 5035,
+      "silent": 3,
+      "median": 19.375,
+      "p95": 35.824999999999996,
+      "stability_r": 0.9625054823495207,
+      "both_active": 66,
+      "rate_first": 18.607142857142858,
+      "rate_last": 17.357142857142858
+    }
+  },
+  "initial500": {
+    "mossy_fibers": {
+      "mean": 4.3931623931623935,
+      "SD": 2.9841669511660838,
+      "n": 117,
+      "total": 257,
+      "silent": 13,
+      "median": 4.0,
+      "p95": 10.0
+    },
+    "granule_cell": {
+      "mean": 1.0201642495194827,
+      "SD": 1.5374112144401924,
+      "n": 28615,
+      "total": 14596,
+      "silent": 17793,
+      "median": 0.0,
+      "p95": 4.0
+    },
+    "golgi_cell": {
+      "mean": 20.571428571428573,
+      "SD": 15.388837725137407,
+      "n": 70,
+      "total": 720,
+      "silent": 8,
+      "median": 19.0,
+      "p95": 44.0
+    }
+  },
+  "oscillations": {
+    "granule_cell": {
+      "author_bins": 1600,
+      "author_smooth_max_3_30": {
+        "Hz": 14.75,
+        "power": 15112.622741754367
+      },
+      "author_smooth_local_3_15_Hz_power": [
+        [
+          7.0,
+          12651.586016148045
+        ],
+        [
+          11.75,
+          9407.042499843334
+        ],
+        [
+          12.75,
+          11804.909924616131
+        ],
+        [
+          13.75,
+          13409.15955715685
+        ],
+        [
+          14.75,
+          15112.622741754367
+        ]
+      ],
+      "author_smooth_theta_local": {
+        "Hz": 7.0,
+        "power": 12651.586016148045
+      },
+      "author_smooth_local_peaks_Hz_power": [
+        [
+          33.0,
+          15262.783898819509
+        ],
+        [
+          14.75,
+          15112.622741754367
+        ],
+        [
+          13.75,
+          13409.15955715685
+        ],
+        [
+          26.0,
+          13358.856343572807
+        ],
+        [
+          7.0,
+          12651.586016148045
+        ],
+        [
+          27.25,
+          12048.759417394456
+        ],
+        [
+          12.75,
+          11804.909924616131
+        ],
+        [
+          31.25,
+          10027.577176876892
+        ]
+      ],
+      "fixed_bins": 1600,
+      "fixed_peak_3_30": {
+        "Hz": 25.5,
+        "power": 34067.04681056372
+      },
+      "fixed_peak_5_10": {
+        "Hz": 9.5,
+        "power": 27025.186897841828
+      },
+      "fixed_ratio_5_10_over_3_30": 0.22627568746757723,
+      "null": "independent circular shifts of binned cell trains",
+      "null_seed": 706,
+      "null_reps": 199,
+      "p_theta_max": 0.005,
+      "half_sec_rates_Hz": [
+        1.0201642495194827,
+        0.6605626419709942,
+        0.8204787698759392,
+        0.7223484186615412,
+        0.7766556002096803,
+        0.9647387733706099,
+        0.8719902149222436,
+        1.1506552507426175
+      ]
+    },
+    "golgi_cell": {
+      "author_bins": 1600,
+      "author_smooth_max_3_30": {
+        "Hz": 27.25,
+        "power": 11.715662013305295
+      },
+      "author_smooth_local_3_15_Hz_power": [
+        [
+          7.5,
+          9.948239390037076
+        ],
+        [
+          11.5,
+          8.607360593342843
+        ],
+        [
+          12.5,
+          8.206263625032063
+        ],
+        [
+          15.0,
+          5.871193207824531
+        ]
+      ],
+      "author_smooth_theta_local": {
+        "Hz": 7.5,
+        "power": 9.948239390037076
+      },
+      "author_smooth_local_peaks_Hz_power": [
+        [
+          33.5,
+          17.511528450927184
+        ],
+        [
+          27.25,
+          11.715662013305295
+        ],
+        [
+          7.5,
+          9.948239390037076
+        ],
+        [
+          26.25,
+          9.542268659854383
+        ],
+        [
+          11.5,
+          8.607360593342843
+        ],
+        [
+          12.5,
+          8.206263625032063
+        ],
+        [
+          38.0,
+          7.264061279680165
+        ],
+        [
+          20.25,
+          6.985449071123964
+        ]
+      ],
+      "fixed_bins": 1600,
+      "fixed_peak_3_30": {
+        "Hz": 9.5,
+        "power": 23.933801772551288
+      },
+      "fixed_peak_5_10": {
+        "Hz": 9.5,
+        "power": 23.933801772551288
+      },
+      "fixed_ratio_5_10_over_3_30": 0.2371715941912145,
+      "null": "independent circular shifts of binned cell trains",
+      "null_seed": 706,
+      "null_reps": 199,
+      "p_theta_max": 0.005,
+      "half_sec_rates_Hz": [
+        20.571428571428573,
+        18.0,
+        18.142857142857142,
+        17.714285714285715,
+        16.82857142857143,
+        17.085714285714285,
+        16.885714285714286,
+        18.62857142857143
+      ]
+    },
+    "mossy_fibers": {
+      "author_bins": 1600,
+      "author_smooth_max_3_30": {
+        "Hz": 12.5,
+        "power": 1.7554938851058584
+      },
+      "author_smooth_local_3_15_Hz_power": [
+        [
+          6.75,
+          0.7394785271255316
+        ],
+        [
+          12.5,
+          1.7554938851058584
+        ]
+      ],
+      "author_smooth_theta_local": {
+        "Hz": 6.75,
+        "power": 0.7394785271255316
+      },
+      "author_smooth_local_peaks_Hz_power": [
+        [
+          32.5,
+          1.7722584511208304
+        ],
+        [
+          12.5,
+          1.7554938851058584
+        ],
+        [
+          31.25,
+          1.5238321528777474
+        ],
+        [
+          26.0,
+          1.4779766629029947
+        ],
+        [
+          27.0,
+          1.406804967012559
+        ],
+        [
+          38.25,
+          1.0706217376303324
+        ],
+        [
+          20.0,
+          0.8757954678805503
+        ],
+        [
+          6.75,
+          0.7394785271255316
+        ]
+      ],
+      "fixed_bins": 1600,
+      "fixed_peak_3_30": {
+        "Hz": 12.0,
+        "power": 4.224789910068433
+      },
+      "fixed_peak_5_10": {
+        "Hz": 5.75,
+        "power": 2.0242326036338376
+      },
+      "fixed_ratio_5_10_over_3_30": 0.16077633092608615,
+      "null": "independent circular shifts of binned cell trains",
+      "null_seed": 706,
+      "null_reps": 199,
+      "p_theta_max": 0.59,
+      "half_sec_rates_Hz": [
+        4.3931623931623935,
+        3.7264957264957266,
+        3.8803418803418803,
+        4.119658119658119,
+        3.8803418803418803,
+        4.085470085470085,
+        3.8119658119658117,
+        4.632478632478633
+      ]
+    }
+  },
+  "GrC_GoC_coherence": {
+    "bin_width_Hz": 1.0,
+    "segments": 7,
+    "overlap_fraction": 0.5,
+    "estimate": "descriptive magnitude-squared coherence, CSD = conj(GrC)*GoC",
+    "theta_max_Hz": 6.0,
+    "theta_max": 0.9555505807851634,
+    "at_10_Hz": 0.9422884318981735,
+    "theta_mean": 0.9134503656214562,
+    "phase_at_max_rad": -0.006617013573643216
+  },
+  "observed": {
+    "coincidence5": {
+      "ordered_pairs": 1179,
+      "nonfiring_sources": 3,
+      "mean_fraction": 0.3500186481766587,
+      "weighted_fraction": 0.3327238880393591,
+      "weighted_denominator": 90246,
+      "weighted_numerator": 30027,
+      "all_pairs_per_source": 0.34984164343976104,
+      "all_pairs_weighted": 0.33238038251002816,
+      "sem_descriptive": 0.00658297371094816
+    },
+    "spearman_electrotonic_vs_central_peak": -0.31876441867321964,
+    "all_pairs_mean_fraction": 0.25765547920949033,
+    "valid_distance_pairs": 4384,
+    "direct": {
+      "n_used": 346,
+      "n_available": 384,
+      "negative_ms_z": [
+        -0.6,
+        0.4647405451107943
+      ],
+      "positive_ms_z": [
+        0.5,
+        0.42303700146675893
+      ],
+      "zero_z": 0.23701618196758717
+    },
+    "indirect": {
+      "n_used": 751,
+      "n_available": 842,
+      "negative_ms_z": [
+        -0.5,
+        0.2579429316857857
+      ],
+      "positive_ms_z": [
+        0.6,
+        0.2641651997650744
+      ],
+      "zero_z": 0.2850175709650158
+    },
+    "all_near": {
+      "n_used": 1097,
+      "n_available": 1226,
+      "negative_ms_z": [
+        -0.5,
+        0.3105097707478931
+      ],
+      "positive_ms_z": [
+        0.5,
+        0.312811913595961
+      ],
+      "zero_z": 0.26987766158205373
+    }
+  },
+  "uniform": {
+    "coincidence5": {
+      "ordered_pairs": 1179,
+      "nonfiring_sources": 3,
+      "mean_fraction": 0.16743181927497394,
+      "weighted_fraction": 0.18357600336857036,
+      "weighted_denominator": 90246,
+      "weighted_numerator": 16567,
+      "all_pairs_per_source": 0.19118398056001354,
+      "all_pairs_weighted": 0.20960485783303415,
+      "sem_descriptive": 0.0038571193569522967
+    },
+    "spearman_electrotonic_vs_central_peak": -0.020880294907642816,
+    "all_pairs_mean_fraction": 0.15927801536847014,
+    "valid_distance_pairs": 4380,
+    "direct": {
+      "n_used": 303,
+      "n_available": 384,
+      "negative_ms_z": [
+        -2.2,
+        0.08326145796683594
+      ],
+      "positive_ms_z": [
+        2.1,
+        0.17819003957465984
+      ],
+      "zero_z": -0.09932682154828783
+    },
+    "indirect": {
+      "n_used": 686,
+      "n_available": 842,
+      "negative_ms_z": [
+        -2.0,
+        0.07466737548701681
+      ],
+      "positive_ms_z": [
+        2.0,
+        0.06901550425111223
+      ],
+      "zero_z": -0.03818419664817892
+    },
+    "all_near": {
+      "n_used": 989,
+      "n_available": 1226,
+      "negative_ms_z": [
+        -2.0,
+        0.07300880614290764
+      ],
+      "positive_ms_z": [
+        2.1,
+        0.0774579677153491
+      ],
+      "zero_z": -0.05691646696641248
+    }
+  },
+  "coincidence": {
+    "radius_ms": 5.0,
+    "spans_ms": [
+      [
+        4000,
+        8000
+      ]
+    ],
+    "source_spikes": 5035,
+    "width_ms": {
+      "100": {
+        "near": {
+          "opportunities": 90246,
+          "hits": 30027,
+          "expected_hits": 19872.176,
+          "observed": 0.3327238880393591,
+          "expected": 0.22020007534959998,
+          "excess": 0.11252381268975911
+        },
+        "direct": {
+          "opportunities": 27944,
+          "hits": 9131,
+          "expected_hits": 5818.36925,
+          "observed": 0.32676066418551386,
+          "expected": 0.20821533245061552,
+          "excess": 0.11854533173489838
+        },
+        "indirect": {
+          "opportunities": 62302,
+          "hits": 20896,
+          "expected_hits": 14053.80675,
+          "observed": 0.33539854258290264,
+          "expected": 0.22557553128310487,
+          "excess": 0.10982301129979777
+        },
+        "same_source_direct_minus_indirect": {
+          "n_sources": 66,
+          "excess_mean": 0.027194388055595948
+        }
+      },
+      "50": {
+        "near": {
+          "opportunities": 90246,
+          "hits": 30027,
+          "expected_hits": 21126.275999999998,
+          "observed": 0.3327238880393591,
+          "expected": 0.2340965361345655,
+          "excess": 0.09862735190479359
+        },
+        "direct": {
+          "opportunities": 27944,
+          "hits": 9131,
+          "expected_hits": 6212.781999999999,
+          "observed": 0.32676066418551386,
+          "expected": 0.2223297308903521,
+          "excess": 0.10443093329516177
+        },
+        "indirect": {
+          "opportunities": 62302,
+          "hits": 20896,
+          "expected_hits": 14913.493999999999,
+          "observed": 0.33539854258290264,
+          "expected": 0.2393742415973805,
+          "excess": 0.09602430098552216
+        },
+        "same_source_direct_minus_indirect": {
+          "n_sources": 66,
+          "excess_mean": 0.026239731878247855
+        }
+      },
+      "25": {
+        "near": {
+          "opportunities": 90246,
+          "hits": 30027,
+          "expected_hits": 22714.617999999988,
+          "observed": 0.3327238880393591,
+          "expected": 0.2516966735367771,
+          "excess": 0.08102721450258196
+        },
+        "direct": {
+          "opportunities": 27944,
+          "hits": 9131,
+          "expected_hits": 6728.593999999997,
+          "observed": 0.32676066418551386,
+          "expected": 0.24078850558259365,
+          "excess": 0.08597215860292022
+        },
+        "indirect": {
+          "opportunities": 62302,
+          "hits": 20896,
+          "expected_hits": 15986.02399999999,
+          "observed": 0.33539854258290264,
+          "expected": 0.2565892587717889,
+          "excess": 0.07880928381111377
+        },
+        "same_source_direct_minus_indirect": {
+          "n_sources": 66,
+          "excess_mean": 0.022420093034381354
+        }
+      }
+    }
+  },
+  "source": "calibrated/no_gap",
+  "mf_ticks": "e09504203ddf7fbeff232d1481ef0c5cb0668eec9eb506a964d39d9abfca90ea",
+  "origin": "main",
+  "jobs": [
+    "2008900",
+    "2009797"
+  ],
+  "source_hashes": {
+    "runtime": "3a838af0a2bda0e7736eaf381e6659aecf8540b2c4149a84dfb830fceb516ce6",
+    "spec": "f8c244f1ed22dd6070025f743c71d172dfb2d666e8dbfc77e6a4292eb8a67112",
+    "source": "6b815447c0d4597f7917257e7b4e08b6c955763fd4b2c474b33ce16f75bb851c",
+    "accelerator": "9c979ccc43e864accd43ed044feb731954b7ee5ecf18cfd96d6eac069b812c14",
+    "gate_support": "032b556480782385825021fd4dd75664f9c8e01d9b50931a7966080072baf5c0",
+    "startup": "apical_receiver_mask",
+    "kinetics": "compact",
+    "calibration": "190a9c1c02d74dcae7b490faf168a1966be53fb72e29ec8bca8c9a0a94461773"
+  },
+  "input_sha256": "cef3c37c3d7dcbb59e5b9c4c3f352d52e2ffb4dd7d9cae211df0f4c1f18ecce8"
+}

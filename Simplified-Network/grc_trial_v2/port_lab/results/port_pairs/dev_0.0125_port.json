@@ -1,0 +1,62 @@
+{
+  "reference": "ref",
+  "model": "port",
+  "cv": 64,
+  "n": 25,
+  "dt_ms": 0.0125,
+  "device": "NVIDIA GeForce RTX 5060 Laptop GPU",
+  "n_passed": 25,
+  "failures": [],
+  "passed": true,
+  "count_mismatch_cases_sites": {
+    "soma": 0,
+    "aa63": 0,
+    "pf": 0
+  },
+  "reference_events": {
+    "soma": 74,
+    "aa63": 91,
+    "pf": 1183,
+    "other": 461
+  },
+  "matched_count_events": {
+    "soma": 74,
+    "aa63": 91,
+    "pf": 1183,
+    "other": 461
+  },
+  "detector_ticks_when_counts_match": {
+    "total": 1274,
+    "same": 1274,
+    "worst": 0
+  },
+  "maxima": {
+    "max_event_error_ms": 1.6834178495628294e-10,
+    "max_detector_tick_time_error_ms": 0.0,
+    "max_silent_somatic_error_mV": 4.418865273692063e-11,
+    "max_first_peak_error_mV": 8.031975085032173e-11,
+    "max_first_halfwidth_relative": 3.439026841078885e-12,
+    "max_epsp_relative_above_1mV": 9.838796444228137e-13,
+    "max_dendrite_calcium_auc_relative": 6.84674539286334e-13
+  },
+  "worst_case": {
+    "max_event_error_ms": "step10",
+    "max_detector_tick_time_error_ms": null,
+    "max_silent_somatic_error_mV": "step5",
+    "max_first_peak_error_mV": "burst1",
+    "max_first_halfwidth_relative": "burst1",
+    "max_epsp_relative_above_1mV": "mf1",
+    "max_dendrite_calcium_auc_relative": "burst2_gaba-3"
+  },
+  "reference_warm_block_s": 1.4050047685000209,
+  "trial_warm_block_s": 1.0771618934995786,
+  "omit_initial_blocks": 2,
+  "warm_ratio": 1.3043580328814988,
+  "input_sha256": "cc0ff4dff08efbcc9fe8564099be9399f6e83e4dc1d0d53c6b38c9bbe76dea64",
+  "receptor_rows": 2732,
+  "reference_sha256": "1f8798e5641e7a1de0514e0cea50ba215136bec42604549edd89b80bc0935777",
+  "trial_sha256": "4ff006584770aa34c0343a3acb81122b72dbd2d53c89a7baeffbcb6553b53b74",
+  "source_versions_agree": true,
+  "matched_only": "Time errors exclude unmatched counts, which always fail.",
+  "gates_sha256": "71271cf9c61eba6138a76260a28af5a1047322739db87acdfff7987379098730"
+}

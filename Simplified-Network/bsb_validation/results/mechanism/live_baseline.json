@@ -1,0 +1,208 @@
+{
+  "neurons": {
+    "mossy_fibers": 4,
+    "glomerulus": 4,
+    "granule_cell": 1,
+    "golgi_cell": 3
+  },
+  "n_cv": {
+    "granule_cell": 64,
+    "golgi_cell": 317
+  },
+  "receptor_rows": 843,
+  "muted": [],
+  "gap": {
+    "physical_contacts": 3,
+    "conductance_nS_per_contact": 1.0
+  },
+  "contacts": {
+    "mossy_to_glomerulus": 4,
+    "glomerulus_to_granule": 4,
+    "glomerulus_to_golgi": 4,
+    "ascending_axon_to_golgi": 1,
+    "parallel_fiber_to_golgi": 1,
+    "golgi_to_granule": 2,
+    "golgi_to_golgi": 822,
+    "gap_goc": 6
+  },
+  "id": "baseline",
+  "ids": {
+    "mossy_fibers": [
+      196,
+      221,
+      222,
+      230
+    ],
+    "glomerulus": [
+      1935,
+      2647,
+      2727,
+      2916
+    ],
+    "granule_cell": [
+      3109
+    ],
+    "golgi_cell": [
+      2,
+      15,
+      25
+    ]
+  },
+  "stimulation_ms": [
+    2.0,
+    6.0,
+    10.0,
+    16.0,
+    22.0
+  ],
+  "dt_ms": 0.025,
+  "elapsed_s": 768.8645001229997,
+  "receptor_classes": {
+    "glomerulus_to_granule": [
+      "GrCAMPA2020",
+      "GrCNMDA2020"
+    ],
+    "glomerulus_to_golgi": [
+      "GoCAMPA_MF2020",
+      "GoCNMDA2020"
+    ],
+    "ascending_axon_to_golgi": [
+      "GoCAMPA_AA2020",
+      "GoCNMDA2020"
+    ],
+    "parallel_fiber_to_golgi": [
+      "GoCAMPAPF2020"
+    ],
+    "golgi_to_granule": [
+      "GrCGABA2020"
+    ],
+    "golgi_to_golgi": [
+      "GoCGABAAlpha1"
+    ]
+  },
+  "recordings": {
+    "glomerulus_to_granule_ampa": {
+      "n": 4,
+      "activated": 4,
+      "total_peak_nS": 1.615005061353132,
+      "total_area_nS_ms": 21.39539978391218,
+      "first_positive_sample_ms": 2.025,
+      "min_nS": 0.0
+    },
+    "glomerulus_to_granule_nmda": {
+      "n": 4,
+      "activated": 4,
+      "total_peak_nS": 1.8072228703535673,
+      "total_area_nS_ms": 63.47164201106787,
+      "first_positive_sample_ms": 2.2,
+      "min_nS": 0.0
+    },
+    "golgi_to_granule_gaba": {
+      "n": 2,
+      "activated": 2,
+      "total_peak_nS": 0.43636629155887896,
+      "total_area_nS_ms": 10.70902685863341,
+      "first_positive_sample_ms": 10.8,
+      "min_nS": 0.0
+    },
+    "glomerulus_to_golgi_ampa": {
+      "n": 4,
+      "activated": 4,
+      "total_peak_nS": 1.6024443783116313,
+      "total_area_nS_ms": 21.191593934772158,
+      "first_positive_sample_ms": 2.025,
+      "min_nS": 0.0
+    },
+    "glomerulus_to_golgi_nmda": {
+      "n": 4,
+      "activated": 4,
+      "total_peak_nS": 1.7997042382925805,
+      "total_area_nS_ms": 63.15962673820814,
+      "first_positive_sample_ms": 2.2,
+      "min_nS": 0.0
+    },
+    "ascending_axon_to_golgi_ampa": {
+      "n": 1,
+      "activated": 1,
+      "total_peak_nS": 0.5551944841449165,
+      "total_area_nS_ms": 2.790231870093155,
+      "first_positive_sample_ms": 4.675,
+      "min_nS": 0.0
+    },
+    "ascending_axon_to_golgi_nmda": {
+      "n": 1,
+      "activated": 1,
+      "total_peak_nS": 0.4509768629777177,
+      "total_area_nS_ms": 15.207071480483865,
+      "first_positive_sample_ms": 4.8500000000000005,
+      "min_nS": 0.0
+    },
+    "parallel_fiber_to_golgi_ampa": {
+      "n": 1,
+      "activated": 1,
+      "total_peak_nS": 0.554834300675891,
+      "total_area_nS_ms": 2.7609006666601776,
+      "first_positive_sample_ms": 4.8500000000000005,
+      "min_nS": 0.0
+    },
+    "golgi_to_golgi_gaba": {
+      "n": 822,
+      "activated": 496,
+      "total_peak_nS": 246.71159000362184,
+      "total_area_nS_ms": 3902.518882169429,
+      "first_positive_sample_ms": 10.025,
+      "min_nS": 0.0
+    }
+  },
+  "soma_spikes_ms": {
+    "granule_cell": [
+      [
+        3.575,
+        7.175000000000001,
+        11.200000000000001,
+        17.325,
+        24.025000000000002,
+        47.800000000000004
+      ]
+    ],
+    "golgi_cell": [
+      [],
+      [
+        16.525000000000002
+      ],
+      [
+        9.05
+      ]
+    ]
+  },
+  "gap_cells": [
+    [
+      15,
+      25
+    ],
+    [
+      15,
+      25
+    ],
+    [
+      15,
+      25
+    ]
+  ],
+  "gap_cvs": [
+    [
+      128,
+      259
+    ],
+    [
+      115,
+      262
+    ],
+    [
+      115,
+      293
+    ]
+  ],
+  "gap_max_abs_pA": 66.31982820335253,
+  "all_chemical_types_active": true
+}

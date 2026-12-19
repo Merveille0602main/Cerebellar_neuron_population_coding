@@ -32,14 +32,12 @@ from braincell.mech import (
     Density,
     MechanismProbe,
     StateProbe,
-    Synapse,
 )
-from braincell._compute import bridge
 
 if TYPE_CHECKING:
     from .cell import Cell
 
-__all__ = ["sample_probe", "sample_probes"]
+__all__ = ["probe_names", "sample_probe", "sample_probes"]
 
 
 def sample_probe(rcell: "Cell", name: str) -> object:
@@ -48,7 +46,7 @@ def sample_probe(rcell: "Cell", name: str) -> object:
     matches: list[tuple[object, object]] = []
     for layout in runtime.layouts:
         declaration = runtime.get_layout_mechanism(layout.id)
-        if isinstance(declaration, (StateProbe, MechanismProbe, CurrentProbe)) and _probe_name(declaration) == name:
+        if isinstance(declaration, _PROBE_TYPES) and _probe_name(declaration) == name:
             matches.append((layout, declaration))
     if len(matches) == 0:
         raise KeyError(f"No probe is registered with name {name!r}.")
@@ -58,24 +56,46 @@ def sample_probe(rcell: "Cell", name: str) -> object:
     return _sample_probe_layout(rcell, runtime, layout=layout, declaration=declaration)
 
 
+def iter_probe_layouts(runtime: CellRuntimeState):
+    """Yield ``(probe_name, layout, declaration)`` for every placed probe.
+
+    Names are checked for uniqueness here so that callers needing only the
+    names do not have to evaluate the probes to discover a collision.
+
+    Raises
+    ------
+    ValueError
+        If two placed probes resolve to the same name.
+    """
+    seen: set[str] = set()
+    for layout in runtime.layouts:
+        declaration = runtime.get_layout_mechanism(layout.id)
+        if not isinstance(declaration, _PROBE_TYPES):
+            continue
+        probe_name = _probe_name(declaration)
+        if probe_name in seen:
+            raise ValueError(f"Multiple probes share the same name {probe_name!r}; probe names must be unique.")
+        seen.add(probe_name)
+        yield probe_name, layout, declaration
+
+
+def probe_names(rcell: "Cell") -> tuple[str, ...]:
+    """Return every placed probe's name without evaluating the probes.
+
+    ``run()`` needs the output ordering before it builds the compiled loop;
+    sampling the probes just to read their keys runs real gathers outside
+    ``jit`` on every call.
+    """
+    return tuple(name for name, _, _ in iter_probe_layouts(rcell.runtime))
+
+
 def sample_probes(rcell: "Cell") -> dict[str, object]:
     """Return a ``{probe_name: sample}`` dict for every placed probe."""
     runtime = rcell.runtime
-    sampled: dict[str, object] = {}
-    for layout in runtime.layouts:
-        declaration = runtime.get_layout_mechanism(layout.id)
-        if not isinstance(declaration, (StateProbe, MechanismProbe, CurrentProbe)):
-            continue
-        probe_name = _probe_name(declaration)
-        if probe_name in sampled:
-            raise ValueError(f"Multiple probes share the same name {probe_name!r}; probe names must be unique.")
-        sampled[probe_name] = _sample_probe_layout(
-            rcell,
-            runtime,
-            layout=layout,
-            declaration=declaration,
-        )
-    return sampled
+    return {
+        probe_name: _sample_probe_layout(rcell, runtime, layout=layout, declaration=declaration)
+        for probe_name, layout, declaration in iter_probe_layouts(runtime)
+    }
 
 
 def _sample_probe_layout(
@@ -88,38 +108,59 @@ def _sample_probe_layout(
     point_ids = getattr(layout, "point_index", None)
     if point_ids is None:
         raise ValueError(f"Probe layout {getattr(layout, 'id', None)!r} is missing point_index.")
-    samples = []
-    for point_id in point_ids.tolist():
-        if isinstance(declaration, StateProbe):
-            samples.append(
-                _sample_state_probe_point(
-                    rcell,
-                    runtime,
-                    declaration=declaration,
-                    point_id=int(point_id),
-                )
-            )
-        elif isinstance(declaration, MechanismProbe):
-            samples.append(
-                _sample_mechanism_probe_point(
-                    rcell,
-                    runtime,
-                    declaration=declaration,
-                    point_id=int(point_id),
-                )
-            )
-        elif isinstance(declaration, CurrentProbe):
-            samples.append(
-                _sample_current_probe_point(
-                    rcell,
-                    runtime,
-                    declaration=declaration,
-                    point_id=int(point_id),
-                )
-            )
-        else:  # pragma: no cover
-            raise TypeError(f"Unsupported probe declaration type {type(declaration).__name__!s}.")
-    return _pack_probe_samples(samples)
+    sampler = _POINT_SAMPLERS.get(type(declaration))
+    if sampler is None:  # pragma: no cover
+        raise TypeError(f"Unsupported probe declaration type {type(declaration).__name__!s}.")
+    return _pack_probe_samples(
+        [sampler(rcell, runtime, declaration=declaration, point_id=int(point_id)) for point_id in point_ids.tolist()]
+    )
+
+
+def _matched_density_layout(
+    runtime: CellRuntimeState,
+    *,
+    declaration: object,
+    point_id: int,
+) -> object | None:
+    """Return the one ``Density`` layout named by ``declaration`` at a point.
+
+    Both probe kinds resolve a mechanism name the same way and reject the
+    same ambiguity; they differ only in what a *miss* means, so that is all
+    each caller is left to decide.
+
+    Parameters
+    ----------
+    runtime : braincell._compute.state.CellRuntimeState
+        Runtime holding the point-to-layout map.
+    declaration : braincell.mech.MechanismProbe or braincell.mech.CurrentProbe
+        Probe declaration supplying ``mechanism`` and the probe name.
+    point_id : int
+        Point being sampled.
+
+    Returns
+    -------
+    braincell._compute.layouts.MechanismLayout or None
+        The single match, or ``None`` when nothing at this point carries
+        that name.
+
+    Raises
+    ------
+    ValueError
+        If more than one density mechanism at ``point_id`` claims the name.
+    """
+    cv_id = _representative_cv_id(runtime, point_id=point_id)
+    matched = [
+        layout
+        for layout in runtime.get_cv_layouts(cv_id)
+        if isinstance(mechanism := runtime.get_layout_mechanism(layout.id), Density)
+        and mechanism.instance_name == declaration.mechanism
+    ]
+    if len(matched) > 1:
+        raise ValueError(
+            f"Probe {_probe_name(declaration)!r} matched multiple mechanisms named "
+            f"{declaration.mechanism!r} at point {point_id!r}."
+        )
+    return matched[0] if matched else None
 
 
 def _sample_state_probe_point(
@@ -131,6 +172,8 @@ def _sample_state_probe_point(
 ) -> object:
     if declaration.field != "v":
         raise ValueError(f"Unsupported StateProbe field {declaration.field!r}.")
+    if rcell.solver_name in {"staggered", "dhs_voltage"}:
+        return _select_last_axis(rcell._point_voltage_for_mechanisms(rcell.V.value), point_id)
     cv_id = _representative_cv_id(runtime, point_id=point_id)
     return _select_last_axis(rcell.V.value, cv_id)
 
@@ -152,18 +195,9 @@ def _sample_mechanism_probe_point(
         return _pack_synapse_probe_rows(rcell, synapse_view, selected)
 
     cv_id = _representative_cv_id(runtime, point_id=point_id)
-    matched_layouts = []
-    for layout in runtime.get_cv_layouts(cv_id):
-        mechanism = runtime.get_layout_mechanism(layout.id)
-        if isinstance(mechanism, Density) and mechanism.instance_name == declaration.mechanism:
-            matched_layouts.append(layout)
-    if len(matched_layouts) > 1:
-        raise ValueError(
-            f"Probe {_probe_name(declaration)!r} matched multiple mechanisms named "
-            f"{declaration.mechanism!r} at point {point_id!r}."
-        )
-    if len(matched_layouts) == 1:
-        node = runtime.get_runtime_node(matched_layouts[0].id)
+    matched = _matched_density_layout(runtime, declaration=declaration, point_id=point_id)
+    if matched is not None:
+        node = runtime.get_runtime_node(matched.id)
         raw = _probe_attr_value(
             node,
             declaration.field,
@@ -196,7 +230,8 @@ def _sample_current_probe_point(
     declaration: CurrentProbe,
     point_id: int,
 ) -> object:
-    point_V = bridge.cv_to_point(rcell.V.value, runtime)
+    point_V = rcell._point_voltage_for_mechanisms(rcell.V.value)
+    cv_id = _representative_cv_id(runtime, point_id=point_id)
     if declaration.mechanism is not None:
         synapse_view = _synapse_probe_view(rcell, declaration.mechanism, point_id=point_id)
         if len(synapse_view) > 0:
@@ -204,10 +239,7 @@ def _sample_current_probe_point(
             layout_id = synapse_view._store.layout_id(synapse_type)
             layout = runtime.layouts[layout_id]
             node = runtime.get_runtime_node(layout_id)
-            if layout.population_index is None:
-                local_voltage = point_V[..., layout.point_index]
-            else:
-                local_voltage = point_V[..., layout.population_index, layout.point_index]
+            local_voltage = layout.gather_points(point_V)
             current = _probe_current_value(
                 node,
                 local_voltage,
@@ -217,23 +249,13 @@ def _sample_current_probe_point(
             selected = current[..., synapse_view.runtime_index]
             return _pack_synapse_probe_rows(rcell, synapse_view, selected)
 
-        cv_id = _representative_cv_id(runtime, point_id=point_id)
-        matched_layouts = []
-        for layout in runtime.get_cv_layouts(cv_id):
-            mechanism = runtime.get_layout_mechanism(layout.id)
-            if isinstance(mechanism, Density) and mechanism.instance_name == declaration.mechanism:
-                matched_layouts.append(layout)
-        if len(matched_layouts) > 1:
-            raise ValueError(
-                f"Probe {_probe_name(declaration)!r} matched multiple mechanisms named "
-                f"{declaration.mechanism!r} at point {point_id!r}."
-            )
-        if len(matched_layouts) == 0:
+        matched = _matched_density_layout(runtime, declaration=declaration, point_id=point_id)
+        if matched is None:
             raise KeyError(
                 f"Probe {_probe_name(declaration)!r} could not find a mechanism named "
                 f"{declaration.mechanism!r} at point {point_id!r}."
             )
-        layout_id = matched_layouts[0].id
+        layout_id = matched.id
         node = runtime.get_runtime_node(layout_id)
         bound_ion_keys = runtime.bound_ion_keys.get(layout_id, ())
         if len(bound_ion_keys) > 1:
@@ -263,6 +285,21 @@ def _sample_current_probe_point(
     return _select_last_axis(current, _representative_cv_id(runtime, point_id=point_id))
 
 
+#: The probe declaration types this module can sample, mapped to the
+#: function that samples one point of each. Registering a fourth kind is a
+#: single edit here: the dispatch in :func:`_sample_probe_layout` and the
+#: two membership tests above all read this table.
+_POINT_SAMPLERS = {
+    StateProbe: _sample_state_probe_point,
+    MechanismProbe: _sample_mechanism_probe_point,
+    CurrentProbe: _sample_current_probe_point,
+}
+
+#: Declaration types that count as a probe, for the two membership tests
+#: that scan every layout. Derived from the table so the two cannot drift.
+_PROBE_TYPES = tuple(_POINT_SAMPLERS)
+
+
 def _synapse_probe_view(rcell: "Cell", name: str, *, point_id: int):
     """Return logical rows matching one name at one electrical point."""
     view = rcell.synapses[name]
@@ -282,13 +319,6 @@ def _pack_synapse_probe_rows(rcell: "Cell", view, values):
         return u.Quantity(mantissa.at[..., owners].add(u.get_mantissa(values)), values.unit)
     output = jnp.zeros(output_shape, dtype=jnp.asarray(values).dtype)
     return output.at[..., owners].add(values)
-
-
-def _midpoint_cv_id(runtime: CellRuntimeState, *, point_id: int) -> int:
-    matches = np.flatnonzero(runtime.node_tree.cv_to_mid_node_id == int(point_id))
-    if len(matches) != 1:
-        raise ValueError(f"Point {point_id!r} is not a unique CV midpoint; got CV matches {matches.tolist()!r}.")
-    return int(matches[0])
 
 
 def _representative_cv_id(runtime: CellRuntimeState, *, point_id: int) -> int:
@@ -321,20 +351,19 @@ def _probe_current_ion_info(
     *,
     declaration: CurrentProbe,
     mechanism: object,
-    layout_id: int | None = None,
+    layout_id: int,
 ) -> object | None:
+    # The one caller reaches here only inside its own
+    # ``declaration.mechanism is not None`` branch, and always with a
+    # resolved layout, so neither is re-checked.
     if declaration.ion is not None:
         return runtime.get_ion(declaration.ion).pack_info()
 
-    if layout_id is not None:
-        owner_key = runtime.current_owner_keys.get(int(layout_id))
-        if isinstance(owner_key, str):
-            return runtime.get_ion(owner_key).pack_info()
+    owner_key = runtime.current_owner_keys.get(int(layout_id))
+    if isinstance(owner_key, str):
+        return runtime.get_ion(owner_key).pack_info()
 
     mechanism_name = declaration.mechanism
-    if mechanism_name is None:
-        return None
-
     for ion in runtime.ions.values():
         channels = getattr(ion, "channels", None)
         if isinstance(channels, dict) and mechanism_name in channels and channels[mechanism_name] is mechanism:

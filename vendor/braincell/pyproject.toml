@@ -7,7 +7,7 @@ name = "braincell"
 dynamic = ["version"]
 description = "BrainCell runtime bundled with the cerebellar reproduction"
 readme = "README.md"
-requires-python = ">=3.11"
+requires-python = ">=3.12"
 license = "Apache-2.0"
 license-files = ["LICENSE"]
 authors = [{name = "BrainCell Developers", email = "chao.brain@qq.com"}]
@@ -17,7 +17,7 @@ dependencies = [
   "brainstate>=0.5.4",
   "braintools>=0.1",
   "brainunit>=0.0.8",
-  "jax",
+  "jax>=0.9.0",
   "numpy>=2",
   "scipy",
 ]
@@ -25,6 +25,9 @@ dependencies = [
 [project.urls]
 "Upstream" = "https://github.com/chaobrain/braincell"
 "Reproduction" = "https://github.com/Merveille0602main/Cerebellar_neuron_population_coding"
+
+[project.scripts]
+braincell-neuromorpho = "braincell.io.neuromorpho.cli:main"
 
 [tool.setuptools.packages.find]
 include = ["braincell", "braincell.*"]

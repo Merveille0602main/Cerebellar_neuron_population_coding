@@ -59,15 +59,17 @@ from typing import TYPE_CHECKING
 import braintools
 import brainstate
 import brainunit as u
+import jax.numpy as jnp
 import numpy as np
 
-from braincell._base import Synapse as RuntimeSynapse
+from braincell._base_channel import Synapse as RuntimeSynapse
+from braincell._misc import is_traced_value
 from braincell._discretization.base import NodeTree
-from braincell.event import NoEventInput, ScalarEventInput, TriggerEventInput
+from braincell.mech import NoEventInput, ScalarEventInput, TriggerEventInput
 from braincell.mech import (
     CurrentClamp,
     Density,
-    SynapseSpec as SynapsePlacement,
+    Synapse as SynapsePlacement,
     get_registry,
 )
 from .bindings import (
@@ -76,6 +78,7 @@ from .bindings import (
     _sync_runtime_node_param,
 )
 from .bridge import attach_runtime_ion_geometry
+from .cable import CableArrays
 from .layouts import (
     CLAMP_KINDS,
     MechanismLayout,
@@ -90,8 +93,6 @@ from .layouts import (
     _mechanism_var_names,
     _mechanism_var_value,
     _quantity_sequence_to_decimal_vector,
-    _source_cv_ids_for_point,
-    _stack_synapse_values,
     _write_state_buffer,
     build_clamp_routing_table,
     choose_layout,
@@ -103,7 +104,6 @@ from .parameters import (
     density_parameter_spec,
     make_runtime_parameter_state,
     parameter_state_value,
-    set_parameter_row,
     set_runtime_parameter_value,
 )
 
@@ -137,7 +137,7 @@ class CellRuntimeState:
       :meth:`get_point_state`, :meth:`get_cv_state`
     - runtime object lookup: :meth:`get_runtime_node`, :meth:`get_ion`
     - point-level clamp evaluation: :meth:`evaluate_point_clamps`
-    - table views: :meth:`mechanism_cv_table`, :meth:`mechanism_point_table`
+    - table views: :func:`braincell._compute.table.build_mechanism_object_table`
 
     The main collaboration is upward: :class:`Cell` compiles and caches one
     ``CellRuntimeState`` instance, then uses it to install runtime nodes, bridge
@@ -163,15 +163,23 @@ class CellRuntimeState:
     bound_ion_keys: dict[int, tuple[str, ...]]
     current_owner_keys: dict[int, str | tuple[str, ...] | None]
     midpoint_mask_np: np.ndarray
+    point_to_representative_cv_np: np.ndarray
     merged_channel_layout_groups: dict[int, tuple[int, ...]] | None = None
-    dhs_static_source_np: object | None = None
+    dhs_source: object | None = None
     dhs_static_cache: object | None = None
-    axial_operator_np: np.ndarray | None = None
+    axial_operator_source: object | None = None
     axial_operator_cache: object | None = None
     clamp_routing_table: object | None = None
+    cable: CableArrays | None = None
     cv_area: object | None = None  # (n_cv,) brainunit Quantity, cm^2
     point_area: object | None = None  # (n_point,) brainunit Quantity, cm^2
     pop_size: tuple[int, ...] = ()
+    geometry: dict[str, RuntimeParameterState] | None = None
+    reference_cable: CableArrays | None = None
+    reference_ra: object | None = None
+    reference_length: object | None = None
+    reference_radius_mid: object | None = None
+    reference_diam_arc_mean: object | None = None
 
     @classmethod
     def from_cell(cls, cell: "Cell") -> "CellRuntimeState":
@@ -265,7 +273,6 @@ class CellRuntimeState:
                 continue
             store_rows = synapse_store.row_indices(logical_ids)
             mechanisms = tuple(synapse_store.mechanism[int(row)] for row in store_rows.tolist())
-            names = tuple(dict.fromkeys(item.instance_name for item in mechanisms))
             grouped[("point", "synapse", str(synapse_type))] = {
                 "id": layout_id,
                 "mechanism": mechanisms[0],
@@ -279,7 +286,6 @@ class CellRuntimeState:
                     else []
                 ),
                 "synapse_ids": np.asarray(logical_ids, dtype=np.int64),
-                "runtime_name": names[0] if len(names) == 1 else str(synapse_type),
             }
             layout_id += 1
 
@@ -330,7 +336,6 @@ class CellRuntimeState:
                 placement_index=placement_index,
                 population_index=population_indices,
                 synapse_index=None if synapse_ids is None else np.asarray(synapse_ids, dtype=np.int64),
-                source_rule=None,
             )
             layouts.append(layout_spec)
             layout_mechanisms[layout_spec.id] = mechanism
@@ -356,19 +361,13 @@ class CellRuntimeState:
                     raise TypeError(
                         f"Unsupported event input {type(event_input).__name__!r} for {mechanism.synapse_type!r}."
                     )
-                for var_name in tuple(runtime_cls.parameters):
-                    values = [
-                        synapse_store.parameter_value(int(logical_id), var_name)
-                        for logical_id in np.asarray(synapse_ids, dtype=np.int64).tolist()
-                    ]
-                    buffer = _stack_synapse_values(values, parameter=var_name)
-                    state_buffers[(layout_spec.id, var_name)] = buffer
+                logical_ids = np.asarray(synapse_ids, dtype=np.int64)
+                for var_name in runtime_cls.parameter_info():
+                    state_buffers[(layout_spec.id, var_name)] = RuntimeParameterState(
+                        synapse_store.parameter_column(logical_ids, var_name), axis="row", full_shape=(len(point_ids),)
+                    )
                     state_shapes[(layout_spec.id, var_name)] = (len(point_ids),)
-                synapse_store.bind_runtime(
-                    mechanism.synapse_type,
-                    layout_spec.id,
-                    np.asarray(synapse_ids, dtype=np.int64),
-                )
+                synapse_store.bind_runtime(mechanism.synapse_type, layout_spec.id, logical_ids)
                 continue
 
             for var_name in _mechanism_var_names(mechanism):
@@ -435,13 +434,10 @@ class CellRuntimeState:
                         shape=shape,
                     )
 
-        _apply_density_parameter_overrides(
-            cell=cell,
-            layouts=tuple(layouts),
+        _mark_declared_ion_initializers(
+            layouts=layouts,
             layout_mechanisms=layout_mechanisms,
             state_buffers=state_buffers,
-            node_tree=node_tree,
-            pop_size=pop_size,
         )
 
         (
@@ -465,28 +461,61 @@ class CellRuntimeState:
             cvs=cell.cvs,
         )
 
-        clamp_routing_table = build_clamp_routing_table(
-            layouts=tuple(layouts),
-            cvs=cell.cvs,
-            node_tree=node_tree,
-            n_point=n_point,
-        )
-
+        # Hoisted: ``u.cm**2`` costs ~13 us to construct, and the comprehension
+        # below converts once per CV.
+        area_unit = u.cm**2
         cv_area_decimal = np.asarray(
-            [float(np.asarray(cv.area.to_decimal(u.cm**2), dtype=float)) for cv in cell.cvs],
+            [float(np.asarray(cv.area.to_decimal(area_unit), dtype=float)) for cv in cell.cvs],
             dtype=float,
         )
-        cv_area = u.Quantity(cv_area_decimal, u.cm**2)
+        cable = CableArrays.from_cvs(cell.cvs)
+        reference_ra = u.Quantity(
+            np.asarray([float(np.asarray(cv.ra.to_decimal(u.ohm * u.cm), dtype=float)) for cv in cell.cvs]),
+            u.ohm * u.cm,
+        )
+        reference_length = u.Quantity(
+            jnp.asarray([cv.length.to_decimal(u.um) for cv in cell.cvs]), u.um
+        )
+        reference_radius_mid = u.Quantity(
+            jnp.asarray([cv.radius_mid.to_decimal(u.um) for cv in cell.cvs]), u.um
+        )
+        reference_diam_arc_mean = u.Quantity(
+            jnp.asarray([cv.diam_arc_mean.to_decimal(u.um) for cv in cell.cvs]), u.um
+        )
+        shape = pop_size + (n_cv,)
+        geometry = {
+            "radius_scale": RuntimeParameterState(jnp.ones(shape, dtype=brainstate.environ.dftype())),
+            "length": RuntimeParameterState(
+                u.Quantity(jnp.broadcast_to(
+                    jnp.asarray([cv.length.to_decimal(u.um) for cv in cell.cvs]), shape), u.um)
+            ),
+            "Ra": RuntimeParameterState(
+                u.Quantity(jnp.broadcast_to(reference_ra.to_decimal(u.ohm * u.cm), shape), u.ohm * u.cm)
+            ),
+            "cm": RuntimeParameterState(
+                u.Quantity(jnp.broadcast_to(cable.cm.to_decimal(u.uF / u.cm**2), shape), u.uF / u.cm**2)
+            ),
+        }
+        cv_area = cable.area
         point_area_decimal = np.zeros((n_point,), dtype=float)
+        point_to_representative_cv_np = np.empty((n_point,), dtype=np.int32)
         for point in node_tree.nodes:
             roles = tuple(point.roles)
             if len(roles) == 0:
-                continue
+                raise ValueError(f"Point {point.id!r} is not associated with any CV.")
             cv_id = int(roles[0].cv_id)
+            point_to_representative_cv_np[int(point.id)] = cv_id
             point_area_decimal[int(point.id)] = cv_area_decimal[cv_id]
-        point_area = u.Quantity(point_area_decimal, u.cm**2)
+        point_area = cv_area[point_to_representative_cv_np]
+        midpoint_ids = np.asarray(node_tree.cv_to_mid_node_id, dtype=np.int32)
         midpoint_mask_np = np.zeros((n_point,), dtype=bool)
-        midpoint_mask_np[np.asarray(node_tree.cv_to_mid_node_id, dtype=np.int32)] = True
+        midpoint_mask_np[midpoint_ids] = True
+
+        clamp_routing_table = build_clamp_routing_table(
+            layouts=tuple(layouts),
+            point_area_decimal=point_area_decimal,
+            midpoint_ids=midpoint_ids,
+        )
 
         runtime = cls(
             node_tree=node_tree,
@@ -508,15 +537,19 @@ class CellRuntimeState:
             bound_ion_keys=bound_ion_keys,
             current_owner_keys=current_owner_keys,
             midpoint_mask_np=midpoint_mask_np,
+            point_to_representative_cv_np=point_to_representative_cv_np,
             merged_channel_layout_groups=merged_channel_layout_groups,
-            dhs_static_source_np=None,
-            dhs_static_cache=None,
-            axial_operator_np=None,
-            axial_operator_cache=None,
             clamp_routing_table=clamp_routing_table,
+            cable=cable,
             cv_area=cv_area,
             point_area=point_area,
             pop_size=pop_size,
+            geometry=geometry,
+            reference_cable=cable,
+            reference_ra=reference_ra,
+            reference_length=reference_length,
+            reference_radius_mid=reference_radius_mid,
+            reference_diam_arc_mean=reference_diam_arc_mean,
         )
         _configure_runtime_subsolvers(
             runtime,
@@ -530,6 +563,54 @@ class CellRuntimeState:
             raise IndexError(f"point_id out of range: {point_id!r}.")
         ids = self.point_to_layout_ids[int(point_id)]
         return tuple(self.layouts[layout_id] for layout_id in ids)
+
+    def refresh_geometry(self) -> None:
+        """Materialize fixed-grid cable arrays from current geometry states."""
+        if self.geometry is None or self.reference_cable is None:
+            return
+        rs = self.geometry["radius_scale"].value
+        length = self.geometry["length"].value
+        ra = self.geometry["Ra"].value
+        cm = self.geometry["cm"].value
+        if any(is_traced_value(value.mantissa if isinstance(value, u.Quantity) else value) for value in (length, rs, ra, cm)):
+            return
+        for name, value in self.geometry.items():
+            value = value.value
+            if tuple(getattr(value, "shape", ())) != self.pop_size + (self.n_cv,):
+                raise ValueError(f"Geometry field {name!r} has invalid shape {getattr(value, 'shape', ())!r}.")
+            raw = value.mantissa if isinstance(value, u.Quantity) else value
+            if not np.all(np.isfinite(np.asarray(raw))) or np.any(np.asarray(raw) <= 0):
+                raise ValueError(f"Geometry {name} must be finite and positive.")
+        self.cable = self.current_cable()
+        self.cv_area = self.cable.area
+        self.point_area = self.cv_area[..., self.point_to_representative_cv_np]
+        self.axial_operator_source = None
+        self.axial_operator_cache = None
+        self.dhs_source = None
+        self.dhs_static_cache = None
+
+    def current_cable(self):
+        """Return differentiable cable arrays from current runtime states."""
+        if self.geometry is None or self.reference_cable is None:
+            return self.cable
+        length = self.geometry["length"].value
+        ra = self.geometry["Ra"].value
+        cm = self.geometry["cm"].value
+        rs = self.geometry["radius_scale"].value
+        # Retain the shared-vector representation for a single cell; larger
+        # populations carry independent geometry through the solver batch.
+        if int(np.prod(self.pop_size)) == 1:
+            length, ra, cm, rs = (value.reshape((self.n_cv,)) for value in (length, ra, cm, rs))
+        dtype = u.get_mantissa(length).dtype
+        ls = u.get_mantissa(length.to_decimal(u.um)) / jnp.asarray(self.reference_length.to_decimal(u.um), dtype=dtype)
+        ratio = u.get_mantissa(ra.to_decimal(u.ohm * u.cm)) / jnp.asarray(self.reference_ra.to_decimal(u.ohm * u.cm), dtype=dtype)
+        rs = jnp.asarray(u.get_mantissa(rs), dtype=dtype)
+        return CableArrays(
+            area=self.reference_cable.area * (ls * rs),
+            cm=u.Quantity(cm, u.uF / u.cm**2),
+            resistance_prox=self.reference_cable.resistance_prox * (ls * ratio / (rs * rs)),
+            resistance_dist=self.reference_cable.resistance_dist * (ls * ratio / (rs * rs)),
+        )
 
     def get_cv_layouts(self, cv_id: int) -> tuple[MechanismLayout, ...]:
         if not (0 <= int(cv_id) < self.n_cv):
@@ -744,66 +825,15 @@ class CellRuntimeState:
         return u.Quantity(point_current_decimal, u.nA)
 
 
-def _apply_density_parameter_overrides(
-    *,
-    cell: "Cell",
-    layouts: tuple[MechanismLayout, ...],
-    layout_mechanisms: dict[int, object],
-    state_buffers: dict[tuple[int, str], object],
-    node_tree: NodeTree,
-    pop_size: tuple[int, ...],
-) -> None:
-    """Scatter declaration-time channel and ion view parameter overrides."""
-    overrides = getattr(cell, "_density_parameter_overrides", {})
-    if not overrides:
-        return
-    if len(pop_size) != 1:
-        raise ValueError("Density parameter views currently require one-dimensional Cell.pop_size.")
-    population_size = int(pop_size[0])
-    for (category, name, population_index, cv_id, var_name), value in overrides.items():
-        matches = []
-        for layout in layouts:
-            mechanism = layout_mechanisms[layout.id]
-            if (
-                isinstance(mechanism, Density)
-                and mechanism.category == category
-                and mechanism.instance_name == name
-                and int(cv_id) in layout.source_cv_ids
-            ):
-                matches.append(layout)
-        if len(matches) != 1:
-            raise RuntimeError(
-                f"Expected one density layout for {category} {name!r} on CV {cv_id}, got {len(matches)!r}."
-            )
-        layout = matches[0]
-        key = (int(layout.id), str(var_name))
-        if key not in state_buffers:
-            raise KeyError(f"{category.title()} {name!r} has no parameter {var_name!r}.")
-        buffer = state_buffers[key]
-        point_id = int(cv_id)
-        if isinstance(buffer, RuntimeParameterState):
-            set_parameter_row(
-                buffer,
-                population_index=int(population_index),
-                point_id=point_id,
-                population_size=population_size,
-                point_size=len(cell.cvs),
-                value=value,
-            )
+def _mark_declared_ion_initializers(*, layouts, layout_mechanisms, state_buffers) -> None:
+    """Preserve explicit initializer declarations while leaving defaults live."""
+    for layout in layouts:
+        mechanism = layout_mechanisms[layout.id]
+        if not isinstance(mechanism, Density) or mechanism.category != "ion":
             continue
-        unit = buffer.unit if isinstance(buffer, u.Quantity) else None
-        if unit is not None:
-            if not isinstance(value, u.Quantity):
-                raise TypeError(f"Density parameter {var_name!r} requires a Quantity compatible with {unit}.")
-            decimal = value.to_decimal(unit)
-            mantissa = np.array(buffer.to_decimal(unit), copy=True)
-        else:
-            if isinstance(value, u.Quantity):
-                raise TypeError(f"Density parameter {var_name!r} is dimensionless.")
-            decimal = value
-            mantissa = np.array(buffer, copy=True)
-        if mantissa.ndim >= 2 and mantissa.shape[0] == population_size:
-            mantissa[int(population_index), point_id] = decimal
-        else:
-            mantissa[point_id] = decimal
-        state_buffers[key] = u.Quantity(mantissa, unit) if unit is not None else mantissa
+        for (layout_id, field), state in state_buffers.items():
+            if layout_id == layout.id and field.endswith("_initializer") and isinstance(state, RuntimeParameterState):
+                mask = np.zeros(state.full_shape, dtype=bool)
+                if mechanism.params.get(field) is not None:
+                    mask[..., list(layout.source_cv_ids)] = True
+                state.initial_override_mask = mask

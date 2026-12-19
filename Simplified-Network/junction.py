@@ -58,12 +58,14 @@ class NativeJunction:
     voltage_shape: tuple[int, int]
 
     @classmethod
-    def install(cls, network, cell, spec: Path, morphologies: Path) -> "NativeJunction":
+    def install(
+        cls, network, cell, spec: Path, morphologies: Path, *, record_voltage: bool = True,
+    ) -> "NativeJunction":
         from braincell import mech, observe
-        from braincell.event import _resolve_cell_location_cvs
         from braincell.filter import LocsetMask
+        from braincell.network.event import _resolve_cell_location_cvs
 
-        endpoints, members, branches, x = mapped_contacts(cell.morpho, spec, morphologies)
+        endpoints, members, branches, x = mapped_contacts(cell.morphology, spec, morphologies)
         ends = []
         cv_ids = []
         for side in range(2):
@@ -75,7 +77,8 @@ class NativeJunction:
             "gap_goc", endpoint=ends[0],
             junction=mech.Junction(params={"g": CONDUCTANCE_NS * u.nS}, partner=ends[1]),
         )
-        cell.record(CV_VOLTAGE_RECORDING, observe.state("v"))
+        if record_voltage:
+            cell.record(CV_VOLTAGE_RECORDING, observe.state("v"))
         return cls(endpoints, members, np.stack(cv_ids, axis=-1), (cell.pop_size[0], cell.n_cv))
 
     def endpoint_voltage(self, sample, steps: int) -> np.ndarray:
@@ -93,5 +96,5 @@ class NativeJunction:
             "same_electrical_point_contacts": int(same_cv.sum()),
             "conductance_nS_per_contact": CONDUCTANCE_NS,
             "integration": "native_coupled_implicit_cable_voltage",
-            "current_measurement": "reconstructed_from_post_step_cv_voltages",
+            "current_measurement": "reconstructed_from_pre_step_cv_voltages",
         }

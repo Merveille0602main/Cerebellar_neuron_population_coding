@@ -1,0 +1,192 @@
+{
+  "background_Hz": 4.0,
+  "windows_ms": [
+    4000,
+    8000
+  ],
+  "seed": 318,
+  "n_background_seeds": 1170,
+  "distinct_seeds": 1170,
+  "input_hash": "b6770b1f3301a5b6914333b1f51a870b6f9fdbfb9f8a467ceb2e5664eef998a3",
+  "Glom_sharing_MF_events": 2336,
+  "full-v2_input": {
+    "mean": 4.066239316239316,
+    "SD": 0.963208426376279,
+    "n": 117,
+    "total": 1903,
+    "silent": 0,
+    "median": 4.0,
+    "p95": 5.75,
+    "first_500_ms": {
+      "mean": 4.3931623931623935,
+      "SD": 2.9841669511660838,
+      "n": 117,
+      "total": 257,
+      "silent": 13,
+      "median": 4.0,
+      "p95": 10.0
+    },
+    "fiber_count_Fano_sample": 0.9205247612662404,
+    "nonempty_identical_tracks": 0,
+    "null_seed": 43051,
+    "draws": 1999,
+    "coincident_event_pairs": {
+      "1ms": {
+        "observed": 436,
+        "expected": 448.59,
+        "null_quantiles_025_975": [
+          408.95,
+          490.0
+        ],
+        "upper_tail": 0.727
+      },
+      "10ms": {
+        "observed": 4507,
+        "expected": 4485.9,
+        "null_quantiles_025_975": [
+          4365.0,
+          4627.05
+        ],
+        "upper_tail": 0.358
+      },
+      "25ms": {
+        "observed": 11506,
+        "expected": 11214.75,
+        "null_quantiles_025_975": [
+          11025.9,
+          11432.05
+        ],
+        "upper_tail": 0.0065
+      }
+    },
+    "phase_averaged_25ms": {
+      "observed": 11355.614000000576,
+      "mean_shifted": 11212.931798314783,
+      "shift_quantiles_025_975": [
+        11050.757682383106,
+        11394.287789639508
+      ],
+      "upper_tail": 0.0565
+    }
+  },
+  "archive_control": {
+    "mean": 3.982905982905983,
+    "SD": 0.9950338737772726,
+    "n": 117,
+    "total": 1864,
+    "silent": 0,
+    "median": 4.0,
+    "p95": 5.75,
+    "first_500_ms": {
+      "mean": 4.153846153846154,
+      "SD": 2.655796384866472,
+      "n": 117,
+      "total": 243,
+      "silent": 13,
+      "median": 4.0,
+      "p95": 8.0
+    },
+    "fiber_count_Fano_sample": 1.0029136451087763,
+    "nonempty_identical_tracks": 0,
+    "null_seed": 43051,
+    "draws": 1999,
+    "coincident_event_pairs": {
+      "1ms": {
+        "observed": 439,
+        "expected": 430.36825,
+        "null_quantiles_025_975": [
+          390.95,
+          472.0
+        ],
+        "upper_tail": 0.3535
+      },
+      "10ms": {
+        "observed": 4305,
+        "expected": 4303.6825,
+        "null_quantiles_025_975": [
+          4183.0,
+          4434.0
+        ],
+        "upper_tail": 0.481
+      },
+      "25ms": {
+        "observed": 10799,
+        "expected": 10759.20625,
+        "null_quantiles_025_975": [
+          10570.0,
+          10967.05
+        ],
+        "upper_tail": 0.3205
+      }
+    },
+    "phase_averaged_25ms": {
+      "observed": 10729.057941382396,
+      "mean_shifted": 10754.84275230352,
+      "shift_quantiles_025_975": [
+        10593.483664864409,
+        10924.56440390525
+      ],
+      "upper_tail": 0.616
+    }
+  },
+  "archive_no_gap": {
+    "mean": 3.965811965811966,
+    "SD": 0.9854204181670785,
+    "n": 117,
+    "total": 1856,
+    "silent": 0,
+    "median": 4.0,
+    "p95": 5.549999999999997,
+    "first_500_ms": {
+      "mean": 4.017094017094017,
+      "SD": 2.748683930562978,
+      "n": 117,
+      "total": 235,
+      "silent": 13,
+      "median": 4.0,
+      "p95": 8.0
+    },
+    "fiber_count_Fano_sample": 0.9878678656361474,
+    "nonempty_identical_tracks": 0,
+    "null_seed": 43051,
+    "draws": 1999,
+    "coincident_event_pairs": {
+      "1ms": {
+        "observed": 395,
+        "expected": 426.6845,
+        "null_quantiles_025_975": [
+          387.0,
+          468.0
+        ],
+        "upper_tail": 0.939
+      },
+      "10ms": {
+        "observed": 4144,
+        "expected": 4266.845,
+        "null_quantiles_025_975": [
+          4142.95,
+          4395.05
+        ],
+        "upper_tail": 0.9725
+      },
+      "25ms": {
+        "observed": 10471,
+        "expected": 10667.1125,
+        "null_quantiles_025_975": [
+          10482.0,
+          10885.2
+        ],
+        "upper_tail": 0.9845
+      }
+    },
+    "phase_averaged_25ms": {
+      "observed": 10427.595102440313,
+      "mean_shifted": 10666.689317378807,
+      "shift_quantiles_025_975": [
+        10510.653727886296,
+        10841.604689445872
+      ],
+      "upper_tail": 1.0
+    }
+  }
+}

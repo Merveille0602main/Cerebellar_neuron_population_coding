@@ -1,0 +1,18 @@
+{
+  "chosen": [
+    "bilinear_0",
+    "linear_3",
+    "linear_6",
+    "charge_9",
+    "charge_13"
+  ],
+  "seed": 3187906,
+  "fit": "2649647e9b516b48b037630d2de17323423ed3eff8e5a4fb4b57d124a9de2ba4",
+  "review": "32ff48aff6c07f89c8be0e9b097d6d4e66fd1d0f4be8c1dd6deae478d45a9532",
+  "selector": "Per cut: maximize the number of dev cases with equal counts, then minimize the 95th percentile of absolute shifts in matched AA/PF output ticks, then the maximum, then lexical name.",
+  "challenge_seen_earlier": true,
+  "fresh_cases": 40,
+  "fresh_pairs": 20,
+  "dt_ms": 0.025,
+  "stimulus_hash": "a7ce41a7e5901056bdcba16129bbd0661fe0583c05776ddddfd20f4bbf217ee0"
+}

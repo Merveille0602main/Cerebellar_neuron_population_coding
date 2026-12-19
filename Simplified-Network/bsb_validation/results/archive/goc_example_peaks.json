@@ -1,0 +1,241 @@
+{
+  "golgi_spike_example": {
+    "source": "golgi_spike_example.hdf5",
+    "md5": "md5:69ec02386eb65162d3583b20e97aa1d9",
+    "verified_whole_file": true,
+    "duration": 8000,
+    "target": {
+      "io": "input",
+      "device": "spike_generator",
+      "targetting": "by_id",
+      "targets": [
+        213,
+        214,
+        222,
+        223
+      ],
+      "cell_types": [
+        "mossy_fibers"
+      ],
+      "synapses": [],
+      "spike_times": [
+        6000.0,
+        6004.0,
+        6008.0,
+        6014.0,
+        6020.0
+      ]
+    },
+    "peak40_Hz": {
+      "mean": 78.17458480251096,
+      "SD": 49.45843042095487,
+      "n": 32
+    },
+    "count40": {
+      "mean": 1.4428571428571428,
+      "SD": 1.2379212331937106,
+      "n": 70
+    },
+    "max40": 6,
+    "postburst_ISI_ms": {
+      "mean": 101.41581632505482,
+      "SD": 128.98985046242498,
+      "n": 49
+    },
+    "whole_recording_cell_peaks_Hz": {
+      "mean": 79.5413541695974,
+      "SD": 50.310576507666354,
+      "n": 67
+    },
+    "max_over_file_Hz": 277.77777778181996,
+    "connections": {
+      "glomerulus_to_golgi": {
+        "synapses": [
+          "AMPA_MF",
+          "NMDA"
+        ]
+      },
+      "golgi_to_golgi": {
+        "synapses": [
+          "GABA"
+        ]
+      },
+      "gap_goc": {
+        "synapses": [
+          "gap"
+        ],
+        "source": "vgap"
+      },
+      "ascending_axon_to_golgi": {
+        "synapses": [
+          "AMPA_AA",
+          "NMDA"
+        ]
+      },
+      "parallel_fiber_to_golgi": {
+        "synapses": [
+          "AMPA_PF"
+        ]
+      },
+      "golgi_to_granule": {
+        "synapses": [
+          "GABA"
+        ]
+      }
+    }
+  },
+  "sensory_burst_gabazine": {
+    "source": "sensory_burst_gabazine.hdf5",
+    "md5": "md5:c974a3b4369336d5bfe71a04c4b392a0",
+    "verified_whole_file": true,
+    "duration": 8000,
+    "target": {
+      "io": "input",
+      "device": "spike_generator",
+      "targetting": "by_id",
+      "targets": [
+        213,
+        214,
+        222,
+        223
+      ],
+      "cell_types": [
+        "mossy_fibers"
+      ],
+      "synapses": [],
+      "spike_times": [
+        6000.0,
+        6004.0,
+        6008.0,
+        6014.0,
+        6020.0
+      ]
+    },
+    "peak40_Hz": {
+      "mean": 87.70087579822196,
+      "SD": 56.128221682356575,
+      "n": 44
+    },
+    "count40": {
+      "mean": 2.0285714285714285,
+      "SD": 1.4139249179038427,
+      "n": 70
+    },
+    "max40": 6,
+    "postburst_ISI_ms": {
+      "mean": 33.98070175389148,
+      "SD": 31.13504471055808,
+      "n": 57
+    },
+    "whole_recording_cell_peaks_Hz": {
+      "mean": 132.84678342584726,
+      "SD": 81.28435842969749,
+      "n": 69
+    },
+    "max_over_file_Hz": 380.95238095792456,
+    "connections": {
+      "glomerulus_to_golgi": {
+        "synapses": [
+          "AMPA_MF",
+          "NMDA"
+        ]
+      },
+      "golgi_to_golgi": {
+        "synapses": [
+          "GABA"
+        ]
+      },
+      "gap_goc": {
+        "synapses": [
+          "gap"
+        ],
+        "source": "vgap"
+      },
+      "ascending_axon_to_golgi": {
+        "synapses": [
+          "AMPA_AA",
+          "NMDA"
+        ]
+      },
+      "parallel_fiber_to_golgi": {
+        "synapses": [
+          "AMPA_PF"
+        ]
+      }
+    }
+  },
+  "sensory_burst_gabazine_nogap": {
+    "source": "sensory_burst_gabazine_nogap.hdf5",
+    "md5": "md5:d8e07ac9be72ccd3e4703837afdf075d",
+    "verified_whole_file": true,
+    "duration": 8000,
+    "target": {
+      "io": "input",
+      "device": "spike_generator",
+      "targetting": "by_id",
+      "targets": [
+        213,
+        214,
+        222,
+        223
+      ],
+      "cell_types": [
+        "mossy_fibers"
+      ],
+      "synapses": [],
+      "spike_times": [
+        6000.0,
+        6004.0,
+        6008.0,
+        6014.0,
+        6020.0
+      ]
+    },
+    "peak40_Hz": {
+      "mean": 91.5328301326854,
+      "SD": 41.277435894666716,
+      "n": 58
+    },
+    "count40": {
+      "mean": 2.442857142857143,
+      "SD": 1.129294524226953,
+      "n": 70
+    },
+    "max40": 6,
+    "postburst_ISI_ms": {
+      "mean": 59.52934782522069,
+      "SD": 27.54591554039152,
+      "n": 69
+    },
+    "whole_recording_cell_peaks_Hz": {
+      "mean": 110.11868351344387,
+      "SD": 33.804049424918176,
+      "n": 70
+    },
+    "max_over_file_Hz": 256.41025641398767,
+    "connections": {
+      "glomerulus_to_golgi": {
+        "synapses": [
+          "AMPA_MF",
+          "NMDA"
+        ]
+      },
+      "ascending_axon_to_golgi": {
+        "synapses": [
+          "AMPA_AA",
+          "NMDA"
+        ]
+      },
+      "parallel_fiber_to_golgi": {
+        "synapses": [
+          "AMPA_PF"
+        ]
+      },
+      "golgi_to_granule": {
+        "synapses": [
+          "GABA"
+        ]
+      }
+    }
+  }
+}

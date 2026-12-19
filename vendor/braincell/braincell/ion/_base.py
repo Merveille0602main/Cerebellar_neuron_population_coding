@@ -26,6 +26,7 @@ common ion patterns:
 - fixed ``Ci/Co`` with ``E`` initialized from Nernst
 - dynamic ``Ci`` with Nernst-computed ``E``
 - kinetic ion species with algebraic conservation constraints
+- radial-shell geometry shared by the NMODL ``cdp`` diffusion ions
 """
 
 from __future__ import annotations
@@ -37,7 +38,6 @@ import brainstate
 import braintools
 import brainunit as u
 
-from braincell.quad import get_integrator
 from braincell.quad.protocol import IndependentIntegration
 from braincell.quad.protocol import state, hidden_state
 
@@ -52,6 +52,121 @@ __all__ = [
     "DynamicNernstIon",
     "KineticIon",
 ]
+
+
+def _unwrap(value):
+    """Return a :class:`brainstate.State`'s payload, or ``value`` unchanged.
+
+    Ion fields such as ``Ci``, ``Co``, ``temp``, and ``valence`` are
+    plain quantities on some templates and live states on others, and
+    the Nernst equation reads all four the same way.
+    """
+    return value.value if isinstance(value, brainstate.State) else value
+
+
+def _nernst(*, Ci, Co, temp, valence):
+    r"""Return the Nernst reversal potential for one ion species.
+
+    Parameters
+    ----------
+    Ci : Any
+        Intracellular concentration, as a molar concentration.
+    Co : Any
+        Extracellular concentration, in the same units as ``Ci``.
+    temp : Any
+        Absolute temperature.
+    valence : Any
+        Ionic valence. Dimensionless.
+
+    Returns
+    -------
+    Any
+        The reversal potential, as a voltage.
+
+    Notes
+    -----
+    The transcription is
+
+    .. math::
+
+        E = \frac{R \cdot \mathrm{temp}}{\mathrm{valence} \cdot F}
+            \log\!\left(\frac{C_o}{C_i}\right)
+
+    with :math:`R` the gas constant and :math:`F` the Faraday constant.
+    ``valence`` divides inside the prefactor rather than appearing as a
+    separate multiplicative term, and the logarithm's argument is
+    extracellular over intracellular.
+    """
+    return (u.gas_constant * temp / (valence * u.faraday_constant)) * u.math.log(Co / Ci)
+
+
+def _nernst_of(owner):
+    """Return :func:`_nernst` evaluated on one ion's four live fields.
+
+    The three templates that expose a reversal potential -- the stored
+    one on :class:`InitNernstIon` and the recomputed properties on
+    :class:`DynamicNernstIon` and :class:`KineticIon` -- all read the
+    same ``Ci``/``Co``/``temp``/``valence`` quadruple through
+    :func:`_unwrap`. Naming that once keeps the four keyword arguments
+    from drifting out of alignment in one copy only.
+
+    Parameters
+    ----------
+    owner : Any
+        Ion instance carrying ``Ci``, ``Co``, ``temp``, and ``valence``,
+        each either a plain quantity or a :class:`brainstate.State`.
+
+    Returns
+    -------
+    Any
+        The reversal potential, as a voltage.
+    """
+    return _nernst(
+        Ci=_unwrap(owner.Ci),
+        Co=_unwrap(owner.Co),
+        temp=_unwrap(owner.temp),
+        valence=_unwrap(owner.valence),
+    )
+
+
+def species_initializer_view(name: str) -> property:
+    """Return a property exposing ``species_initializers[name]`` as an attribute.
+
+    A kinetic ion must expose every constructor parameter as an
+    attribute of the same name: ``_compute.ions`` reflects over
+    ``cls.__init__``'s signature and reads each parameter back off a
+    baseline instance with ``getattr`` to build the per-layout runtime
+    values. A ``<species>_initializer`` argument therefore cannot simply
+    be folded into the ``species_initializers`` dict and forgotten.
+
+    Storing it a second time as a plain attribute *does* satisfy that
+    contract, but leaves two copies that no longer move together --
+    writing through ``species_initializers`` leaves the attribute
+    stale, and vice versa. A view satisfies the contract with one
+    source of truth.
+
+    Parameters
+    ----------
+    name : str
+        Species name to expose.
+
+    Returns
+    -------
+    property
+        Readable and writable view onto ``species_initializers[name]``.
+
+    See Also
+    --------
+    KineticIon.Ci_initializer : The reserved species' view.
+    """
+
+    def getter(self):
+        return self.species_initializers[name]
+
+    def setter(self, value):
+        self.species_initializers[name] = value
+
+    return property(getter, setter, doc=f"Initializer for the ``{name}`` species.")
 
 
 @dataclass(frozen=True)
@@ -152,9 +267,13 @@ class Source:
     target : str
         Target diffeq species.
     flux : callable
-        Callable ``flux(owner, V, species_values)`` returning a contribution to
-        the factor-scaled derivative of ``target``. When ``target`` has no
-        factor this reduces to the ordinary visible derivative.
+        Callable ``flux(owner, V, species_values, total_current=None)``
+        returning a contribution to the factor-scaled derivative of
+        ``target``. When ``target`` has no factor this reduces to the
+        ordinary visible derivative. The ``total_current`` keyword is
+        always passed and is ``None`` unless the owning ion sets
+        ``uses_total_current``; a source that ignores it must still
+        accept it.
 
     See Also
     --------
@@ -337,15 +456,16 @@ class InitNernstIon(brainstate.mixin.Mixin):
             allow_none=False,
         )
         self.temp = braintools.init.param(temp, self.varshape, allow_none=False)
-        self.E = None
+        self._E = brainstate.LongTermState(None)
+
+    @property
+    def E(self):
+        """Return the reversal stored at the last initialization or refresh."""
+        return self._E.value
 
     def _update_reversal(self):
         """Recompute and store ``E`` from the current ``Ci/Co/temp/valence``."""
-        Ci = self.Ci.value if isinstance(self.Ci, brainstate.State) else self.Ci
-        Co = self.Co.value if isinstance(self.Co, brainstate.State) else self.Co
-        valence = self.valence.value if isinstance(self.valence, brainstate.State) else self.valence
-        temp = self.temp.value if isinstance(self.temp, brainstate.State) else self.temp
-        self.E = (u.gas_constant * temp / (valence * u.faraday_constant)) * u.math.log(Co / Ci)
+        self._E.value = _nernst_of(self)
 
     def _ion_init_state_hook(self, V, batch_size: int = None):
         """Refresh the stored Nernst reversal during ion initialization."""
@@ -462,11 +582,7 @@ class DynamicNernstIon(brainstate.mixin.Mixin):
     @property
     def E(self):
         """Compute ``E`` from the current dynamic ``Ci`` via Nernst."""
-        Ci = self.Ci.value if isinstance(self.Ci, brainstate.State) else self.Ci
-        Co = self.Co.value if isinstance(self.Co, brainstate.State) else self.Co
-        valence = self.valence.value if isinstance(self.valence, brainstate.State) else self.valence
-        temp = self.temp.value if isinstance(self.temp, brainstate.State) else self.temp
-        return (u.gas_constant * temp / (valence * u.faraday_constant)) * u.math.log(Co / Ci)
+        return _nernst_of(self)
 
     def _ion_init_state_hook(self, V, batch_size: int = None):
         """Create the runtime ``Ci`` state from the stored initializer."""
@@ -505,8 +621,28 @@ class DynamicNernstIon(brainstate.mixin.Mixin):
             total_current=total_current,
         )
 
+    def _drive_current(self, total_current):
+        """Return ``total_current``, or a correctly-united zero when absent.
+
+        :meth:`braincell.Ion.current` returns ``None`` -- not a zero in
+        some unit it would have to guess -- when a pool has no channels of
+        its own. That is the normal state of the calcium pool in a KCa
+        model, where the only channel is owned by potassium. Two of the
+        four concrete ``derivative`` implementations carried this guard and
+        two did not, so those two raised ``TypeError: unsupported operand
+        type(s) for /: 'NoneType' and 'float'`` on exactly that model.
+        """
+        if total_current is None:
+            return braintools.init.param(0.0 * (u.mA / u.cm**2), self.varshape)
+        return total_current
+
     def derivative(self, Ci, V, total_current=None):
-        """Return ``dCi/dt`` for the concrete dynamic ion model."""
+        """Return ``dCi/dt`` for the concrete dynamic ion model.
+
+        Implementations must pass ``total_current`` through
+        :meth:`_drive_current` before using it: ``None`` is a legal value
+        and means "no current-carrying channel of my own".
+        """
         raise NotImplementedError
 
 
@@ -647,13 +783,98 @@ class KineticIon(IndependentIntegration):
         self.temp = braintools.init.param(temp, self.varshape, allow_none=False)
         self.species_initializers = dict(species_initializers or {})
 
+    #: View onto ``species_initializers["Ci"]`` for the reserved species.
+    Ci_initializer = species_initializer_view("Ci")
+
     @property
     def E(self):
         """Nernst reversal potential from the current ``Ci``."""
-        Co = self.Co.value if isinstance(self.Co, brainstate.State) else self.Co
-        temp = self.temp.value if isinstance(self.temp, brainstate.State) else self.temp
-        valence = self.valence.value if isinstance(self.valence, brainstate.State) else self.valence
-        return (u.gas_constant * temp / (valence * u.faraday_constant)) * u.math.log(Co / self.Ci.value)
+        return _nernst_of(self)
+
+    @property
+    def diffeq_species(self) -> tuple[str, ...]:
+        """Names of the species this ion integrates as differential equations.
+
+        Derived from :attr:`species` minus the algebraic species claimed
+        by :attr:`conserves`, and cached per subclass by
+        :meth:`_Specs.for_type`. Subclasses must not restate it: a
+        hand-written copy and the declaration it shadows can disagree,
+        and the only symptom is
+        :meth:`_resolve_species_initializers` rejecting a legitimate
+        override.
+        """
+        return _Specs.for_type(type(self)).diffeq_names
+
+    def _as_initializer(self, value):
+        """Normalize one species initializer, preserving per-point shape.
+
+        A callable is an initializer already. A tuple is a per-point
+        listing that must survive as one array -- with the shared unit
+        factored out when the entries carry one -- rather than being
+        broadcast from its first element. Anything else is a constant.
+        """
+        if callable(value):
+            return value
+        if isinstance(value, tuple):
+            resolved = [item.value if hasattr(item, "value") else item for item in value]
+            first = resolved[0]
+            if hasattr(first, "unit"):
+                unit = first.unit
+                decimals = [u.Quantity(item).to_decimal(unit) for item in resolved]
+                return u.Quantity(u.math.asarray(decimals), unit)
+            return u.math.asarray(resolved)
+        return braintools.init.Constant(value)
+
+    def _resolve_species_initializers(self, *, Ci_initializer, species_initializers) -> dict[str, Any]:
+        """Merge caller overrides onto this ion's declared species defaults.
+
+        Parameters
+        ----------
+        Ci_initializer : Any, optional
+            Override for the reserved ``"Ci"`` species, or ``None`` to
+            take the subclass's own resting default.
+        species_initializers : dict, optional
+            Per-species overrides. Keys must name differential species;
+            an algebraic species is solved from its
+            :class:`Conserve` relation and cannot be seeded.
+
+        Returns
+        -------
+        dict
+            One normalized initializer per declared default, ready to
+            pass to :meth:`_init_kinetic_ion`.
+
+        Raises
+        ------
+        ValueError
+            If ``species_initializers`` names anything outside
+            :attr:`diffeq_species`.
+        """
+        overrides = dict(species_initializers or {})
+        invalid = set(overrides).difference(self.diffeq_species)
+        if invalid:
+            invalid_names = ", ".join(sorted(invalid))
+            raise ValueError(f"{type(self).__name__} only accepts differential-species overrides; got {invalid_names}.")
+
+        defaults = self._default_species_initializers(Ci_initializer)
+        if Ci_initializer is not None:
+            overrides.setdefault("Ci", Ci_initializer)
+        # Keep the recipe, not construction-time equilibrium concentrations.
+        return {
+            name: self._as_initializer(overrides[name])
+            if name in overrides
+            else (lambda shape, name=name: u.math.broadcast_to(self._default_species_initializers(None)[name], shape))
+            for name in defaults
+        }
+
+    def _default_species_initializers(self, Ci_initializer) -> dict[str, Any]:
+        """Return this ion's resting species initializers, before overrides.
+
+        Implemented by subclasses that accept a ``species_initializers``
+        argument; the returned mapping is consumed by
+        :meth:`_resolve_species_initializers`.
+        """
+        raise NotImplementedError
 
     def make_integration(self, V, recursive_child: bool = True):
         """Advance this ion with its own solver and substep schedule."""
@@ -664,7 +885,7 @@ class KineticIon(IndependentIntegration):
             )
 
     def _step_solver(self, V, recursive_child: bool = True):
-        args = (V,) if recursive_child else (V, recursive_child)
+        args = (V, recursive_child)
         try:
             self.solver(self, *args, excluded_paths=(("channels",),))
         except TypeError as exc:
@@ -713,6 +934,126 @@ class KineticIon(IndependentIntegration):
         _Conserve(self, specs, species).writeback(V)
 
 
+class _RadialShellGeometry(brainstate.mixin.Mixin):
+    r"""Radial-shell geometry shared by the NMODL ``cdp`` diffusion ions.
+
+    Every ported ``cdp*`` calcium mechanism discretizes a cylindrical
+    compartment into ``Nannuli`` concentric shells and scales its
+    reaction rates by the resulting per-length volume and surface
+    factors. That geometry, the mass-action equilibrium used to seed a
+    buffer's free/bound split, the current-driven ``Ci`` source term,
+    and the ``diam_arc_mean`` precondition the shells depend on are
+    identical across all of those mechanisms; only the reaction network
+    above them differs. Mix this in ahead of :class:`KineticIon` so the
+    geometry lives in one place.
+
+    See Also
+    --------
+    KineticIon : The template these mechanisms integrate with; this
+        mixin defers to it for the actual species lifecycle.
+
+    Notes
+    -----
+    ``vrat`` follows the mod files' own annulus construction: with
+    ``dr2 = 0.25 / (Nannuli - 1)`` in units of the diameter, the
+    outermost shell's per-diameter-squared volume is
+    :math:`\pi (0.5 - dr_2/2) \cdot 2 dr_2`. ``dsq`` and ``parea`` are
+    the diameter-squared and the shell perimeter that the reaction
+    rates are scaled by, and ``dsqvol = dsq * vrat`` is the combined
+    factor a ``COMPARTMENT`` statement supplies upstream.
+
+    ``diam_arc_mean`` is not a constructor parameter: it is written
+    onto the instance by the compartment layer once the morphology is
+    known. :meth:`_require_diam_arc_mean` therefore raises rather than
+    silently producing a geometry-free result, and both lifecycle
+    hooks check it before any species is materialized.
+    """
+
+    def _require_diam_arc_mean(self):
+        """Return ``diam_arc_mean``, or raise if the geometry is not set yet."""
+        if not hasattr(self, "diam_arc_mean"):
+            raise AttributeError(f"{type(self).__name__} requires 'diam_arc_mean' before kinetic state initialization.")
+        return self.diam_arc_mean
+
+    def _seed_geometry(self):
+        """Derive and cache the diameter-dependent shell factors.
+
+        ``dsq`` and ``parea`` depend only on fixed compartment geometry.
+        ``dsqvol`` additionally reads the live ``Nannuli`` parameter and
+        is deliberately not stored in this cache.
+
+        The cache records the diameter it was built from, so rebinding
+        ``diam_arc_mean`` reseeds on the next read rather than serving a
+        stale factor. Both lifecycle hooks call this eagerly so that a
+        missing geometry still fails before any species is materialized.
+        """
+        diam_arc_mean = self._require_diam_arc_mean()
+        self._dsq = diam_arc_mean * diam_arc_mean
+        self._parea = u.math.pi * diam_arc_mean
+        self._geometry_source = diam_arc_mean
+
+    def _geometry(self, name: str):
+        """Return one cached shell factor, reseeding if the diameter changed."""
+        if getattr(self, "_geometry_source", None) is not self._require_diam_arc_mean():
+            self._seed_geometry()
+        return getattr(self, name)
+
+    @property
+    def vrat(self):
+        """Outermost-shell volume ratio implied by ``Nannuli``.
+
+        Recomputed from the current ``Nannuli``; available before the
+        compartment layer attaches ``diam_arc_mean``.
+        """
+        dr2 = 0.25 / (self.Nannuli - 1.0)
+        return u.math.pi * (0.5 - (dr2 / 2.0)) * 2.0 * dr2
+
+    @property
+    def dsq(self):
+        """Squared arc-mean diameter of the compartment."""
+        return self._geometry("_dsq")
+
+    @property
+    def dsqvol(self):
+        """Combined ``dsq * vrat`` volume factor for the outermost shell."""
+        return self.dsq * self.vrat
+
+    @property
+    def parea(self):
+        """Perimeter of the compartment, the pump's surface scale factor."""
+        return self._geometry("_parea")
+
+    def _ss_buffer_free(self, total, kon, koff, cai):
+        """Return the free fraction of a buffer at mass-action equilibrium."""
+        return total / (1.0 + (kon / koff) * cai)
+
+    def _ss_buffer_bound(self, total, kon, koff, cai):
+        """Return the calcium-bound fraction of a buffer at equilibrium."""
+        return total / (1.0 + koff / (kon * cai))
+
+    def _ci_source_flux(self, total_current):
+        """Return the ``Ci`` source term driven by the aggregate ion current.
+
+        NEURON's raw ``ica`` is efflux-positive, but BrainCell channel
+        currents are inward-positive, so a positive calcium current
+        *increases* the local pool. Returns a correctly-united zero when
+        no current is supplied, so a source declaration need not branch.
+        """
+        if total_current is None:
+            return self.dsqvol * (0.0 * u.mM / u.ms)
+        return (total_current * self.parea) / (2.0 * u.faraday_constant)
+
+    def _ion_init_state_hook(self, V, batch_size: int = None):
+        """Seed the geometry, then initialize species as ``KineticIon`` does."""
+        self._seed_geometry()
+        super()._ion_init_state_hook(V, batch_size=batch_size)
+
+    def _ion_reset_state_hook(self, V, batch_size: int = None):
+        """Seed the geometry, then reset species as ``KineticIon`` does."""
+        self._seed_geometry()
+        super()._ion_reset_state_hook(V, batch_size=batch_size)
+
+
 class _Specs:
     """Validated declarative specifications for one ``KineticIon`` subtype."""
 
@@ -724,26 +1065,11 @@ class _Specs:
         cached = cls._cache.get(ion_type)
         if cached is None:
             cached = cls(
-                factors=tuple(
-                    type_factor if isinstance(type_factor, Factor) else Factor(*type_factor)
-                    for type_factor in getattr(ion_type, "factors", ())
-                ),
-                species=tuple(
-                    type_species if isinstance(type_species, Species) else Species(*type_species)
-                    for type_species in getattr(ion_type, "species", ())
-                ),
-                reactions=tuple(
-                    type_reaction if isinstance(type_reaction, Reaction) else Reaction(*type_reaction)
-                    for type_reaction in getattr(ion_type, "reactions", ())
-                ),
-                sources=tuple(
-                    type_source if isinstance(type_source, Source) else Source(*type_source)
-                    for type_source in getattr(ion_type, "sources", ())
-                ),
-                conserves=tuple(
-                    type_conserve if isinstance(type_conserve, Conserve) else Conserve(*type_conserve)
-                    for type_conserve in getattr(ion_type, "conserves", ())
-                ),
+                factors=tuple(getattr(ion_type, "factors", ())),
+                species=tuple(getattr(ion_type, "species", ())),
+                reactions=tuple(getattr(ion_type, "reactions", ())),
+                sources=tuple(getattr(ion_type, "sources", ())),
+                conserves=tuple(getattr(ion_type, "conserves", ())),
             )
             cls._cache[ion_type] = cached
         return cached
@@ -813,6 +1139,7 @@ class _Species:
     def __init__(self, owner, specs: _Specs):
         self.owner = owner
         self.specs = specs
+        self._factors = {}
 
     def _species_value(self, spec, batch_size: int = None):
         """Materialize one species initializer at the owner's full state shape.
@@ -826,7 +1153,7 @@ class _Species:
         :class:`braincell.Cell`, the grouped hidden-state rank contract.
         Broadcasting here keeps one species set homogeneous from the start.
         """
-        init = self.owner.species_initializers.get(spec.name, spec.init)
+        init = _unwrap(self.owner.species_initializers.get(spec.name, spec.init))
         value = braintools.init.param(init, self.owner.varshape, batch_size)
         target = tuple(self.owner.varshape)
         if batch_size is not None:
@@ -857,29 +1184,6 @@ class _Species:
                 else:
                     setattr(self.owner, spec.name, hidden_state(value))
 
-    def algebraic_state(self, value):
-        """Allocate an algebraic species state matching its siblings' class.
-
-        :meth:`_Conserve.writeback` runs during simulation, *outside* the
-        :func:`~braincell.state_grouping` scope the host establishes around
-        ``init_state``. Reading the ambient scope there would silently
-        produce a plain :class:`brainstate.HiddenState` on a
-        :class:`braincell.Cell`, whose hidden states must all be grouped.
-        Deriving the class from an already-allocated sibling species makes
-        the decision independent of when the allocation happens.
-
-        Falls back to the scoped factory only when no sibling has been
-        allocated yet, which is the genuine initialization path — and that
-        one does run inside the host's scope.
-        """
-        for name in self.specs.species_by_name:
-            sibling = getattr(self.owner, name, None)
-            if isinstance(sibling, brainstate.HiddenState):
-                if isinstance(sibling, brainstate.HiddenGroupState):
-                    return brainstate.HiddenGroupState(value)
-                return brainstate.HiddenState(value)
-        return hidden_state(value)
-
     def value(self, name: str):
         """Return one species' current visible value."""
         raw = getattr(self.owner, name)
@@ -890,11 +1194,22 @@ class _Species:
         getattr(self.owner, name).derivative = value
 
     def factor_value(self, name: str):
-        """Return one species' concrete factor value, defaulting to ``1``."""
+        """Return one species' concrete factor value, defaulting to ``1``.
+
+        Memoized per factor name for the lifetime of this adapter, which
+        is one derivative evaluation: :class:`Factor` documents its value
+        as constant during a single integration step, and a reaction
+        network reads the same factor once per species it touches -- up
+        to 52 times in one ``compute_derivative``.
+        """
         spec = self.specs.species_by_name[name]
         if spec.factor is None:
             return 1.0
-        return self.specs.factors_by_name[spec.factor].value(self.owner)
+        cached = self._factors.get(spec.factor)
+        if cached is None:
+            cached = self.specs.factors_by_name[spec.factor].value(self.owner)
+            self._factors[spec.factor] = cached
+        return cached
 
     def to_scaled(self, name: str, value=None):
         """Convert a visible species value to its factor-scaled form."""
@@ -937,19 +1252,14 @@ class _Conserve:
     def writeback(self, V=None):
         """Update cached algebraic species values on the owner object.
 
-        Runs every simulation step, so the allocation branch below is dead
-        in normal flow — :meth:`_Species.init` has already turned every
-        species into a ``State``. It stays defensive rather than raising,
-        but routes through :meth:`_Species.algebraic_state` so that a late
-        allocation cannot silently pick the wrong hidden-state class.
+        Every algebraic species is already a :class:`brainstate.State`
+        by the time this runs: :meth:`_Species.init` allocates the whole
+        table, and both lifecycle hooks call it before their own
+        writeback.
         """
         values = self.resolve(V)
         for name in self.specs.algebraic_names:
-            raw = getattr(self.owner, name)
-            if isinstance(raw, brainstate.State):
-                raw.value = values[name]
-            else:
-                setattr(self.owner, name, self.species.algebraic_state(values[name]))
+            getattr(self.owner, name).value = values[name]
 
 
 class _Flux:
@@ -982,15 +1292,7 @@ class _Flux:
                     scaled_derivs[name] = scaled_derivs[name] + contrib
 
         for source in self.specs.sources:
-            try:
-                contrib = source.flux(
-                    self.owner,
-                    V,
-                    species_values,
-                    total_current=total_current,
-                )
-            except TypeError:
-                contrib = source.flux(self.owner, V, species_values)
+            contrib = source.flux(self.owner, V, species_values, total_current=total_current)
             scaled_derivs[source.target] = scaled_derivs[source.target] + contrib
 
         for name in self.specs.diffeq_names:

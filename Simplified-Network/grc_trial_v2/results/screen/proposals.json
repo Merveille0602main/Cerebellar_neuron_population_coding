@@ -1,0 +1,124 @@
+[
+  {
+    "family": "taper19x12",
+    "cv": 45,
+    "r": 6500,
+    "nearest_abs_ms": 0.8599559047525531,
+    "nearest_failed": [
+      "step10",
+      "step15"
+    ],
+    "proposed": []
+  },
+  {
+    "family": "taper23x11",
+    "cv": 48,
+    "r": 5000,
+    "nearest_abs_ms": 0.08695133003854494,
+    "nearest_failed": [
+      "step15"
+    ],
+    "proposed": []
+  },
+  {
+    "family": "taper25x10",
+    "cv": 49,
+    "r": 5000,
+    "nearest_abs_ms": 0.4490683528434829,
+    "nearest_failed": [
+      "step10",
+      "step15"
+    ],
+    "proposed": []
+  },
+  {
+    "family": "taper27x12",
+    "cv": 53,
+    "r": 5000,
+    "nearest_abs_ms": 0.22763277441777063,
+    "nearest_failed": [
+      "step10"
+    ],
+    "proposed": [
+      {
+        "r": 5583,
+        "interpolated_peak_ms": 0.013103857083526502
+      }
+    ]
+  },
+  {
+    "family": "taper31x11",
+    "cv": 56,
+    "r": 5000,
+    "nearest_abs_ms": 0.0769508652120976,
+    "nearest_failed": [
+      "step10"
+    ],
+    "proposed": [
+      {
+        "r": 5415,
+        "interpolated_peak_ms": 0.006003882174214602
+      }
+    ]
+  },
+  {
+    "family": "taper35x9",
+    "cv": 58,
+    "r": 5000,
+    "nearest_abs_ms": 0.017970752184723437,
+    "nearest_failed": [],
+    "proposed": [
+      {
+        "r": 5177,
+        "interpolated_peak_ms": 0.0032084425581820073
+      }
+    ]
+  },
+  {
+    "family": "taper37x9",
+    "cv": 60,
+    "r": 6500,
+    "nearest_abs_ms": 0.02085951678252229,
+    "nearest_failed": [],
+    "proposed": [
+      {
+        "r": 6169,
+        "interpolated_peak_ms": 0.0017011816713415583
+      }
+    ]
+  },
+  {
+    "family": "taper41x6",
+    "cv": 61,
+    "r": 5000,
+    "nearest_abs_ms": 0.019393177536514372,
+    "nearest_failed": [],
+    "proposed": [
+      {
+        "r": 5691,
+        "interpolated_peak_ms": 0.0010214765366882907
+      }
+    ]
+  },
+  {
+    "family": "taper45x4",
+    "cv": 63,
+    "r": 7500,
+    "nearest_abs_ms": 0.0010773002895376749,
+    "nearest_failed": [],
+    "proposed": [
+      {
+        "r": 7357,
+        "interpolated_peak_ms": 0.00025484573452837054
+      }
+    ]
+  },
+  {
+    "family": "taper48x1",
+    "cv": 63,
+    "r": 5000,
+    "nearest_abs_ms": 0.0064046168575373486,
+    "nearest_failed": [],
+    "proposed": []
+  }
+]

@@ -17,17 +17,40 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
-from typing import Callable
+import inspect
 
 import brainstate
 import brainunit as u
-import numpy as np
 
-__all__ = ["DerivedSpec", "ParameterSpec", "StateSpec", "positive"]
+from braincell.mech._synapse_schema import ParameterSpec, StateSpec, positive
 
-Validator = Callable[[object, str], None]
-_OWNER_MANAGED = object()
+__all__ = ["ParameterSpec", "RuntimeParameterState", "StateSpec", "positive"]
+
+
+def constructor_parameters(runtime_cls):
+    """Inspect explicit constructor fields, including forwarded inheritance."""
+    parameters = tuple(inspect.signature(runtime_cls.__init__).parameters.values())[1:]
+    result = {}
+    if any(p.kind == inspect.Parameter.VAR_KEYWORD for p in parameters):
+        parent = next((cls for cls in runtime_cls.__mro__[1:] if "__init__" in vars(cls)), None)
+        if parent is not None and parent is not object:
+            result.update(constructor_parameters(parent))
+    result.update(
+        (p.name, p)
+        for p in parameters
+        if p.kind not in (inspect.Parameter.VAR_POSITIONAL, inspect.Parameter.VAR_KEYWORD)
+    )
+    return result
+
+
+class SignatureParameterSpec(ParameterSpec):
+    """Infer a missing unit prototype from the supplied constructor value."""
+
+    def validate(self, value: object, name: str) -> None:
+        default = self.default
+        if default is inspect.Parameter.empty or default is None or callable(default):
+            default = value
+        ParameterSpec(default).validate(value, name)
 
 
 class RuntimeParameterState(brainstate.LongTermState):
@@ -89,74 +112,17 @@ class RuntimeParameterState(brainstate.LongTermState):
     def __getitem__(self, index):
         return self.dense_value()[index]
 
+    def to_decimal(self, unit):
+        """Return the current physical mantissa in the requested unit.
 
-@dataclass(frozen=True)
-class ParameterSpec:
-    """Declare one broadcastable physical runtime parameter."""
+        Parameters
+        ----------
+        unit : brainunit.Unit
+            Unit compatible with the stored physical quantity.
 
-    default: object
-    validator: Validator | None = None
-
-    def validate(self, value: object, name: str) -> None:
-        """Validate one resolved parameter value against this declaration."""
-        _validate_like_default(value, self.default, name=name)
-        if self.validator is not None:
-            self.validator(value, name)
-
-
-@dataclass(frozen=True)
-class StateSpec:
-    """Declare one differential state and its optional generic initial value."""
-
-    initial: object = _OWNER_MANAGED
-
-    @property
-    def owner_managed(self) -> bool:
-        """Whether the mechanism implements initialization itself."""
-        return self.initial is _OWNER_MANAGED
-
-    def validate(self, value: object, name: str) -> None:
-        """Validate a state value when this declaration owns initialization."""
-        if self.owner_managed:
-            return
-        _validate_like_default(value, self.initial, name=name)
-
-
-@dataclass(frozen=True)
-class DerivedSpec:
-    """Mark one public, read-only value computed by a runtime model."""
-
-
-def positive(value: object, name: str) -> None:
-    """Require every canonical value to be finite and strictly positive."""
-    decimal = _decimal(value)
-    if np.any(decimal <= 0.0):
-        raise ValueError(f"Mechanism parameter {name!r} must be > 0.")
-
-
-def _validate_like_default(value: object, default: object, *, name: str) -> None:
-    if isinstance(default, u.Quantity):
-        if not isinstance(value, u.Quantity):
-            raise TypeError(f"Mechanism field {name!r} requires a quantity compatible with {default.unit}.")
-        try:
-            decimal = np.asarray(value.to_decimal(default.unit))
-        except Exception as exc:
-            raise ValueError(f"Mechanism field {name!r} has units incompatible with {default.unit}.") from exc
-    else:
-        if isinstance(value, u.Quantity):
-            raise TypeError(f"Mechanism field {name!r} must be dimensionless.")
-        decimal = np.asarray(value)
-    if decimal.size == 0:
-        raise ValueError(f"Mechanism field {name!r} cannot be empty.")
-    try:
-        finite = np.isfinite(decimal)
-    except TypeError as exc:
-        raise TypeError(f"Mechanism field {name!r} must be numeric.") from exc
-    if not np.all(finite):
-        raise ValueError(f"Mechanism field {name!r} must contain only finite values.")
-
-
-def _decimal(value: object) -> np.ndarray:
-    if isinstance(value, u.Quantity):
-        return np.asarray(value.to_decimal(value.unit))
-    return np.asarray(value)
+        Returns
+        -------
+        array
+            Converted mantissa without copying the optimizer parameter.
+        """
+        return self.dense_value().to_decimal(unit)

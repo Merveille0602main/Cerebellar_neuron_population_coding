@@ -29,10 +29,21 @@ The :mod:`braincell.mech` package is purely declarative: it describes
   :class:`Point` and its concrete subclasses :class:`CurrentClamp`,
   :class:`SineClamp`, :class:`FunctionClamp`, :class:`StateProbe`,
   :class:`MechanismProbe`, :class:`CurrentProbe`, :class:`ProbeMechanism`, and
-  :class:`SynapseSpec`. :class:`Junction` is the gap-junction point
+  :class:`Synapse`. :class:`Junction` is the gap-junction point
   declaration and lives in :mod:`braincell.mech._junction`.
 
 Passive cable properties are recorded via :class:`CableProperty`.
+
+Alongside the declarations, this package owns the two *contract*
+vocabularies a mechanism author writes against: the event-input
+contracts (:class:`EventInput`, :class:`NoEventInput`,
+:class:`TriggerEventInput`, :class:`ScalarEventInput`) that say what
+discrete events a mechanism can consume, and the field schema
+(:class:`ParameterSpec` and :class:`StateSpec`) that
+vectorized runtime synapse models use to declare their parameters and
+states. Both are pure declarations, which keeps this package a leaf:
+:mod:`braincell.mech` imports nothing from :mod:`braincell`. The event
+*sources* that emit these events live in :mod:`braincell.network.event`.
 
 Class lookup by name is handled by :class:`MechanismRegistry`
 (accessed through :func:`get_registry`). Concrete channel / ion /
@@ -53,8 +64,15 @@ from ._base import Mechanism
 from ._cable import CableProperty
 from ._context import CVContext
 from ._density import Channel, Density, Ion
+from ._event_contract import (
+    EventInput,
+    NoEventInput,
+    ScalarEventInput,
+    TriggerEventInput,
+)
 from ._junction import Junction, JunctionEndpoint
 from ._params import Params
+from ._synapse_schema import ParameterSpec, StateSpec, positive
 from ._point import (
     CurrentProbe,
     CurrentClamp,
@@ -65,9 +83,7 @@ from ._point import (
     SineClamp,
     StateProbe,
     Synapse,
-    SynapseSpec,
 )
-from braincell.event import NetStim
 from ._registry import (
     MechanismEntry,
     MechanismRegistry,
@@ -77,6 +93,9 @@ from ._registry import (
     register_synapse,
 )
 
+# Grouped by kind rather than sorted: the headings below are the map of
+# what this package declares. ``__init___test`` checks membership and
+# uniqueness but deliberately does not require ASCII order.
 __all__ = [
     # Base
     "Mechanism",
@@ -89,6 +108,15 @@ __all__ = [
     "Ion",
     # Shared parameter container
     "Params",
+    # Event-input contracts
+    "EventInput",
+    "NoEventInput",
+    "ScalarEventInput",
+    "TriggerEventInput",
+    # Runtime synapse field schema
+    "ParameterSpec",
+    "StateSpec",
+    "positive",
     # Point mechanisms
     "CurrentProbe",
     "CurrentClamp",
@@ -96,13 +124,11 @@ __all__ = [
     "Junction",
     "JunctionEndpoint",
     "MechanismProbe",
-    "NetStim",
     "Point",
     "ProbeMechanism",
     "SineClamp",
     "StateProbe",
     "Synapse",
-    "SynapseSpec",
     # Registry
     "MechanismEntry",
     "MechanismRegistry",

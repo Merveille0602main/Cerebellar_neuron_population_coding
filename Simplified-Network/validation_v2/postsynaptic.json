@@ -1,0 +1,226 @@
+{
+  "braincell": "0.2.0+reproduction.1",
+  "temperature_C": 32,
+  "dt_ms": 0.025,
+  "fold_pf": true,
+  "scope": "Matched isolated GrCs. Direct synaptic arrivals, no tonic current, current injection or failures. Subtract quiet template point-by-point in the 60 ms following nominal excitation. Inhibition starts on first claw, E and I share it in paired trials. Spike times use first sample at or above 0 mV. Do not count action potentials as EPSPs.",
+  "arrivals_ms": 100.0,
+  "responses": {
+    "quiet": {
+      "excited_claws": 0,
+      "inhibited_claws": 0,
+      "inhibitory_offset_ms": null,
+      "baseline_mV": -63.88411263277567,
+      "spikes": 0,
+      "first_crossing_ms_from_excitation": null,
+      "max_delta_mV": 0.0,
+      "min_delta_mV": 0.0,
+      "t_max_ms": 0.0,
+      "t_min_ms": 0.0
+    },
+    "single_E": {
+      "excited_claws": 1,
+      "inhibited_claws": 0,
+      "inhibitory_offset_ms": null,
+      "baseline_mV": -63.88411263277567,
+      "spikes": 0,
+      "first_crossing_ms_from_excitation": null,
+      "max_delta_mV": 5.917205490779118,
+      "min_delta_mV": 0.0,
+      "t_max_ms": 5.625,
+      "t_min_ms": 0.0
+    },
+    "single_I": {
+      "excited_claws": 0,
+      "inhibited_claws": 1,
+      "inhibitory_offset_ms": 0,
+      "baseline_mV": -63.88411263277567,
+      "spikes": 0,
+      "first_crossing_ms_from_excitation": null,
+      "max_delta_mV": 0.0,
+      "min_delta_mV": -0.15862460141263313,
+      "t_max_ms": 0.0,
+      "t_min_ms": 13.325000000000001
+    },
+    "two_E": {
+      "excited_claws": 2,
+      "inhibited_claws": 0,
+      "inhibitory_offset_ms": null,
+      "baseline_mV": -63.88411263277567,
+      "spikes": 1,
+      "first_crossing_ms_from_excitation": 3.6000000000000085
+    },
+    "three_E": {
+      "excited_claws": 3,
+      "inhibited_claws": 0,
+      "inhibitory_offset_ms": null,
+      "baseline_mV": -63.88411263277567,
+      "spikes": 1,
+      "first_crossing_ms_from_excitation": 2.1000000000000085
+    },
+    "four_E": {
+      "excited_claws": 4,
+      "inhibited_claws": 0,
+      "inhibitory_offset_ms": null,
+      "baseline_mV": -63.88411263277567,
+      "spikes": 1,
+      "first_crossing_ms_from_excitation": 1.5250000000000057
+    },
+    "four_I": {
+      "excited_claws": 0,
+      "inhibited_claws": 4,
+      "inhibitory_offset_ms": 0,
+      "baseline_mV": -63.88411263277567,
+      "spikes": 0,
+      "first_crossing_ms_from_excitation": null,
+      "max_delta_mV": 0.0,
+      "min_delta_mV": -0.4602188059222385,
+      "t_max_ms": 0.0,
+      "t_min_ms": 11.350000000000001
+    },
+    "1E_I-5": {
+      "excited_claws": 1,
+      "inhibited_claws": 1,
+      "inhibitory_offset_ms": -5,
+      "baseline_mV": -63.881343511674366,
+      "spikes": 0,
+      "first_crossing_ms_from_excitation": null,
+      "max_delta_mV": 5.217910110088212,
+      "min_delta_mV": -0.11708305826436316,
+      "t_max_ms": 4.9,
+      "t_min_ms": 0.025
+    },
+    "1E_I+0": {
+      "excited_claws": 1,
+      "inhibited_claws": 1,
+      "inhibitory_offset_ms": 0,
+      "baseline_mV": -63.88411263277567,
+      "spikes": 0,
+      "first_crossing_ms_from_excitation": null,
+      "max_delta_mV": 5.192944345001145,
+      "min_delta_mV": 0.0,
+      "t_max_ms": 4.7250000000000005,
+      "t_min_ms": 0.0
+    },
+    "1E_I+2": {
+      "excited_claws": 1,
+      "inhibited_claws": 1,
+      "inhibitory_offset_ms": 2,
+      "baseline_mV": -63.88411263277567,
+      "spikes": 0,
+      "first_crossing_ms_from_excitation": null,
+      "max_delta_mV": 5.369879878407289,
+      "min_delta_mV": 0.0,
+      "t_max_ms": 4.575,
+      "t_min_ms": 0.0
+    },
+    "1E_I+5": {
+      "excited_claws": 1,
+      "inhibited_claws": 1,
+      "inhibitory_offset_ms": 5,
+      "baseline_mV": -63.88411263277567,
+      "spikes": 0,
+      "first_crossing_ms_from_excitation": null,
+      "max_delta_mV": 5.894671013609319,
+      "min_delta_mV": 0.0,
+      "t_max_ms": 5.125,
+      "t_min_ms": 0.0
+    },
+    "2E_I-5": {
+      "excited_claws": 2,
+      "inhibited_claws": 1,
+      "inhibitory_offset_ms": -5,
+      "baseline_mV": -63.881343511674366,
+      "spikes": 1,
+      "first_crossing_ms_from_excitation": 4.075000000000003
+    },
+    "2E_I+0": {
+      "excited_claws": 2,
+      "inhibited_claws": 1,
+      "inhibitory_offset_ms": 0,
+      "baseline_mV": -63.88411263277567,
+      "spikes": 1,
+      "first_crossing_ms_from_excitation": 4.075000000000003
+    },
+    "2E_I+2": {
+      "excited_claws": 2,
+      "inhibited_claws": 1,
+      "inhibitory_offset_ms": 2,
+      "baseline_mV": -63.88411263277567,
+      "spikes": 1,
+      "first_crossing_ms_from_excitation": 3.75
+    },
+    "2E_I+5": {
+      "excited_claws": 2,
+      "inhibited_claws": 1,
+      "inhibitory_offset_ms": 5,
+      "baseline_mV": -63.88411263277567,
+      "spikes": 1,
+      "first_crossing_ms_from_excitation": 3.6000000000000085
+    },
+    "3E_I-5": {
+      "excited_claws": 3,
+      "inhibited_claws": 1,
+      "inhibitory_offset_ms": -5,
+      "baseline_mV": -63.881343511674366,
+      "spikes": 1,
+      "first_crossing_ms_from_excitation": 2.200000000000003
+    },
+    "3E_I+0": {
+      "excited_claws": 3,
+      "inhibited_claws": 1,
+      "inhibitory_offset_ms": 0,
+      "baseline_mV": -63.88411263277567,
+      "spikes": 1,
+      "first_crossing_ms_from_excitation": 2.200000000000003
+    },
+    "3E_I+2": {
+      "excited_claws": 3,
+      "inhibited_claws": 1,
+      "inhibitory_offset_ms": 2,
+      "baseline_mV": -63.88411263277567,
+      "spikes": 1,
+      "first_crossing_ms_from_excitation": 2.1000000000000085
+    },
+    "3E_I+5": {
+      "excited_claws": 3,
+      "inhibited_claws": 1,
+      "inhibitory_offset_ms": 5,
+      "baseline_mV": -63.88411263277567,
+      "spikes": 1,
+      "first_crossing_ms_from_excitation": 2.1000000000000085
+    },
+    "4E_I-5": {
+      "excited_claws": 4,
+      "inhibited_claws": 1,
+      "inhibitory_offset_ms": -5,
+      "baseline_mV": -63.881343511674366,
+      "spikes": 1,
+      "first_crossing_ms_from_excitation": 1.6000000000000085
+    },
+    "4E_I+0": {
+      "excited_claws": 4,
+      "inhibited_claws": 1,
+      "inhibitory_offset_ms": 0,
+      "baseline_mV": -63.88411263277567,
+      "spikes": 1,
+      "first_crossing_ms_from_excitation": 1.5750000000000028
+    },
+    "4E_I+2": {
+      "excited_claws": 4,
+      "inhibited_claws": 1,
+      "inhibitory_offset_ms": 2,
+      "baseline_mV": -63.88411263277567,
+      "spikes": 1,
+      "first_crossing_ms_from_excitation": 1.5250000000000057
+    },
+    "4E_I+5": {
+      "excited_claws": 4,
+      "inhibited_claws": 1,
+      "inhibitory_offset_ms": 5,
+      "baseline_mV": -63.88411263277567,
+      "spikes": 1,
+      "first_crossing_ms_from_excitation": 1.5250000000000057
+    }
+  }
+}

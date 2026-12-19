@@ -1,0 +1,500 @@
+{
+  "cloud_sha256": "07b4dac6dd30248f071aefb896e526124b3cbbb7c816f592d897c733f4a00393",
+  "paired": {
+    "control": "75925b28963bc676ab96172669c6116cafd459063d33d989c87d7c8d9697b09a",
+    "no_gap": "d1a4eaaa202e4405fbca613f960627d8a233265f14a3daf8ef868362a15aee1d",
+    "no_grc_gaba": "5ce73c0a9e68b54725352c734410d8cf788b8671de62b778e46d04c16dbe587f",
+    "no_goc_inhibition": "0686ba751cd67ae8ff1cc5d4ee99153f4dcb3a9ee6baf0fb09d7433b94f9a56b"
+  },
+  "arms": {
+    "control": {
+      "baseline": {
+        "jobs": [
+          "2006764",
+          "2007260",
+          "2007670",
+          "2010233",
+          "2010248",
+          "2011778",
+          "2012326",
+          "2012451"
+        ],
+        "elapsed_s": 72666.57042174683,
+        "input_sha256": {
+          "rest": "cef3c37c3d7dcbb59e5b9c4c3f352d52e2ffb4dd7d9cae211df0f4c1f18ecce8",
+          "burst_318": "3111f43db1e52045f516200ebf4c049933b2176182b3529aece8ccd43f753a28",
+          "burst_319": "7656eede6742a8122e1aa313219c31bd5df34f1ccdf7fb2e63edc04a51f3245d",
+          "burst_321": "74602bfdf6dffeb85a15a4121942e026b0fc3af273394b34e59e2fc8f7e11478",
+          "burst_322": "58972297732e7abf95b2ca0b2e1e134dc802bcde08595119f495628c70c6470f",
+          "burst_323": "c6a74d86c4bc034c16bc56c02051e31fcab55534b5c0668ae8e66b512b18414c",
+          "burst_324": "b1a6036a8a2cdbdabe3df5d02ab4e11bde95ddbd8ea5635849aa508f7fdfa1b7",
+          "burst_325": "a6b212157845160a70dc81ed293c0f28909168c40097a4bb896bc1bda4dd1ce6",
+          "burst_326": "f38b8cf7dc0c59c87b095c879c99ac6c0befa2e28ee94f43aa628a77b9aec82d",
+          "burst_327": "ced42440f03073290e3f55d19c194d3c24fa039124f749da4c13d7530f0e346e",
+          "burst_328": "7e14c144176a39125c7be88685e2d8eaf6e5b74a57d8cb75b986b4982806afe0"
+        },
+        "hashes": {
+          "runtime": "3a838af0a2bda0e7736eaf381e6659aecf8540b2c4149a84dfb830fceb516ce6",
+          "spec": "f8c244f1ed22dd6070025f743c71d172dfb2d666e8dbfc77e6a4292eb8a67112",
+          "source": "6b815447c0d4597f7917257e7b4e08b6c955763fd4b2c474b33ce16f75bb851c",
+          "gate_support": "032b556480782385825021fd4dd75664f9c8e01d9b50931a7966080072baf5c0",
+          "accelerator": "9c979ccc43e864accd43ed044feb731954b7ee5ecf18cfd96d6eac069b812c14",
+          "startup": "baseline",
+          "kinetics": "compact"
+        },
+        "early": {
+          "events": 86,
+          "target_events": 89,
+          "same_tick": 0,
+          "same_count": 63,
+          "first_matched": 70,
+          "first_mae_ms": 6.331785714285715,
+          "first_max_ms": 6.5
+        },
+        "warm": {
+          "spikes": 238,
+          "silent": 42
+        },
+        "rest_jobs": [
+          "2006764",
+          "2007260",
+          "2007670",
+          "2010233",
+          "2010248",
+          "2011778",
+          "2012326",
+          "2012451"
+        ]
+      },
+      "calibrated": {
+        "jobs": [
+          "2008343",
+          "2008888",
+          "2009732"
+        ],
+        "elapsed_s": 27081.72336509126,
+        "input_sha256": {
+          "rest": "cef3c37c3d7dcbb59e5b9c4c3f352d52e2ffb4dd7d9cae211df0f4c1f18ecce8",
+          "burst_318": "3111f43db1e52045f516200ebf4c049933b2176182b3529aece8ccd43f753a28",
+          "burst_319": "7656eede6742a8122e1aa313219c31bd5df34f1ccdf7fb2e63edc04a51f3245d",
+          "burst_321": "74602bfdf6dffeb85a15a4121942e026b0fc3af273394b34e59e2fc8f7e11478",
+          "burst_322": "58972297732e7abf95b2ca0b2e1e134dc802bcde08595119f495628c70c6470f",
+          "burst_323": "c6a74d86c4bc034c16bc56c02051e31fcab55534b5c0668ae8e66b512b18414c",
+          "burst_324": "b1a6036a8a2cdbdabe3df5d02ab4e11bde95ddbd8ea5635849aa508f7fdfa1b7",
+          "burst_325": "a6b212157845160a70dc81ed293c0f28909168c40097a4bb896bc1bda4dd1ce6",
+          "burst_326": "f38b8cf7dc0c59c87b095c879c99ac6c0befa2e28ee94f43aa628a77b9aec82d",
+          "burst_327": "ced42440f03073290e3f55d19c194d3c24fa039124f749da4c13d7530f0e346e",
+          "burst_328": "7e14c144176a39125c7be88685e2d8eaf6e5b74a57d8cb75b986b4982806afe0"
+        },
+        "hashes": {
+          "runtime": "3a838af0a2bda0e7736eaf381e6659aecf8540b2c4149a84dfb830fceb516ce6",
+          "spec": "f8c244f1ed22dd6070025f743c71d172dfb2d666e8dbfc77e6a4292eb8a67112",
+          "source": "6b815447c0d4597f7917257e7b4e08b6c955763fd4b2c474b33ce16f75bb851c",
+          "accelerator": "9c979ccc43e864accd43ed044feb731954b7ee5ecf18cfd96d6eac069b812c14",
+          "gate_support": "032b556480782385825021fd4dd75664f9c8e01d9b50931a7966080072baf5c0",
+          "startup": "apical_receiver_mask",
+          "kinetics": "compact",
+          "calibration": "190a9c1c02d74dcae7b490faf168a1966be53fb72e29ec8bca8c9a0a94461773"
+        },
+        "early": {
+          "events": 89,
+          "target_events": 89,
+          "same_tick": 87,
+          "same_count": 70,
+          "first_matched": 70,
+          "first_mae_ms": 0.0,
+          "first_max_ms": 0.0
+        },
+        "warm": {
+          "spikes": 437,
+          "silent": 21
+        },
+        "rest_jobs": [
+          "2008343",
+          "2008888",
+          "2009732"
+        ]
+      }
+    },
+    "no_gap": {
+      "baseline": {
+        "jobs": [
+          "2006833",
+          "2007258",
+          "2007667",
+          "2008105"
+        ],
+        "elapsed_s": 70064.7398159433,
+        "input_sha256": {
+          "rest": "cef3c37c3d7dcbb59e5b9c4c3f352d52e2ffb4dd7d9cae211df0f4c1f18ecce8",
+          "burst_318": "3111f43db1e52045f516200ebf4c049933b2176182b3529aece8ccd43f753a28",
+          "burst_319": "7656eede6742a8122e1aa313219c31bd5df34f1ccdf7fb2e63edc04a51f3245d",
+          "burst_321": "74602bfdf6dffeb85a15a4121942e026b0fc3af273394b34e59e2fc8f7e11478",
+          "burst_322": "58972297732e7abf95b2ca0b2e1e134dc802bcde08595119f495628c70c6470f",
+          "burst_323": "c6a74d86c4bc034c16bc56c02051e31fcab55534b5c0668ae8e66b512b18414c",
+          "burst_324": "b1a6036a8a2cdbdabe3df5d02ab4e11bde95ddbd8ea5635849aa508f7fdfa1b7",
+          "burst_325": "a6b212157845160a70dc81ed293c0f28909168c40097a4bb896bc1bda4dd1ce6",
+          "burst_326": "f38b8cf7dc0c59c87b095c879c99ac6c0befa2e28ee94f43aa628a77b9aec82d",
+          "burst_327": "ced42440f03073290e3f55d19c194d3c24fa039124f749da4c13d7530f0e346e",
+          "burst_328": "7e14c144176a39125c7be88685e2d8eaf6e5b74a57d8cb75b986b4982806afe0"
+        },
+        "hashes": {
+          "runtime": "3a838af0a2bda0e7736eaf381e6659aecf8540b2c4149a84dfb830fceb516ce6",
+          "spec": "f8c244f1ed22dd6070025f743c71d172dfb2d666e8dbfc77e6a4292eb8a67112",
+          "source": "6b815447c0d4597f7917257e7b4e08b6c955763fd4b2c474b33ce16f75bb851c",
+          "gate_support": "032b556480782385825021fd4dd75664f9c8e01d9b50931a7966080072baf5c0",
+          "accelerator": "9c979ccc43e864accd43ed044feb731954b7ee5ecf18cfd96d6eac069b812c14",
+          "startup": "baseline",
+          "kinetics": "compact"
+        },
+        "early": {
+          "events": 86,
+          "target_events": 93,
+          "same_tick": 0,
+          "same_count": 57,
+          "first_matched": 70,
+          "first_mae_ms": 6.25,
+          "first_max_ms": 6.25
+        },
+        "warm": {
+          "spikes": 293,
+          "silent": 35
+        },
+        "rest_jobs": [
+          "2006833",
+          "2007258",
+          "2007667",
+          "2008105"
+        ]
+      },
+      "calibrated": {
+        "jobs": [
+          "2008900",
+          "2009797"
+        ],
+        "elapsed_s": 26390.56001766026,
+        "input_sha256": {
+          "rest": "cef3c37c3d7dcbb59e5b9c4c3f352d52e2ffb4dd7d9cae211df0f4c1f18ecce8",
+          "burst_318": "3111f43db1e52045f516200ebf4c049933b2176182b3529aece8ccd43f753a28",
+          "burst_319": "7656eede6742a8122e1aa313219c31bd5df34f1ccdf7fb2e63edc04a51f3245d",
+          "burst_321": "74602bfdf6dffeb85a15a4121942e026b0fc3af273394b34e59e2fc8f7e11478",
+          "burst_322": "58972297732e7abf95b2ca0b2e1e134dc802bcde08595119f495628c70c6470f",
+          "burst_323": "c6a74d86c4bc034c16bc56c02051e31fcab55534b5c0668ae8e66b512b18414c",
+          "burst_324": "b1a6036a8a2cdbdabe3df5d02ab4e11bde95ddbd8ea5635849aa508f7fdfa1b7",
+          "burst_325": "a6b212157845160a70dc81ed293c0f28909168c40097a4bb896bc1bda4dd1ce6",
+          "burst_326": "f38b8cf7dc0c59c87b095c879c99ac6c0befa2e28ee94f43aa628a77b9aec82d",
+          "burst_327": "ced42440f03073290e3f55d19c194d3c24fa039124f749da4c13d7530f0e346e",
+          "burst_328": "7e14c144176a39125c7be88685e2d8eaf6e5b74a57d8cb75b986b4982806afe0"
+        },
+        "hashes": {
+          "runtime": "3a838af0a2bda0e7736eaf381e6659aecf8540b2c4149a84dfb830fceb516ce6",
+          "spec": "f8c244f1ed22dd6070025f743c71d172dfb2d666e8dbfc77e6a4292eb8a67112",
+          "source": "6b815447c0d4597f7917257e7b4e08b6c955763fd4b2c474b33ce16f75bb851c",
+          "accelerator": "9c979ccc43e864accd43ed044feb731954b7ee5ecf18cfd96d6eac069b812c14",
+          "gate_support": "032b556480782385825021fd4dd75664f9c8e01d9b50931a7966080072baf5c0",
+          "startup": "apical_receiver_mask",
+          "kinetics": "compact",
+          "calibration": "190a9c1c02d74dcae7b490faf168a1966be53fb72e29ec8bca8c9a0a94461773"
+        },
+        "early": {
+          "events": 93,
+          "target_events": 93,
+          "same_tick": 89,
+          "same_count": 70,
+          "first_matched": 70,
+          "first_mae_ms": 0.0,
+          "first_max_ms": 0.0
+        },
+        "warm": {
+          "spikes": 385,
+          "silent": 18
+        },
+        "rest_jobs": [
+          "2008900",
+          "2009797"
+        ]
+      }
+    },
+    "no_grc_gaba": {
+      "baseline": {
+        "jobs": [
+          "2006834",
+          "2007309",
+          "2007712",
+          "2010232",
+          "2010249",
+          "2011779"
+        ],
+        "elapsed_s": 70796.07383260653,
+        "input_sha256": {
+          "burst_318": "3111f43db1e52045f516200ebf4c049933b2176182b3529aece8ccd43f753a28",
+          "burst_319": "7656eede6742a8122e1aa313219c31bd5df34f1ccdf7fb2e63edc04a51f3245d",
+          "burst_321": "74602bfdf6dffeb85a15a4121942e026b0fc3af273394b34e59e2fc8f7e11478",
+          "burst_322": "58972297732e7abf95b2ca0b2e1e134dc802bcde08595119f495628c70c6470f",
+          "burst_323": "c6a74d86c4bc034c16bc56c02051e31fcab55534b5c0668ae8e66b512b18414c",
+          "burst_324": "b1a6036a8a2cdbdabe3df5d02ab4e11bde95ddbd8ea5635849aa508f7fdfa1b7",
+          "burst_325": "a6b212157845160a70dc81ed293c0f28909168c40097a4bb896bc1bda4dd1ce6",
+          "burst_326": "f38b8cf7dc0c59c87b095c879c99ac6c0befa2e28ee94f43aa628a77b9aec82d",
+          "burst_327": "ced42440f03073290e3f55d19c194d3c24fa039124f749da4c13d7530f0e346e",
+          "burst_328": "7e14c144176a39125c7be88685e2d8eaf6e5b74a57d8cb75b986b4982806afe0"
+        },
+        "hashes": {
+          "runtime": "3a838af0a2bda0e7736eaf381e6659aecf8540b2c4149a84dfb830fceb516ce6",
+          "spec": "f8c244f1ed22dd6070025f743c71d172dfb2d666e8dbfc77e6a4292eb8a67112",
+          "source": "6b815447c0d4597f7917257e7b4e08b6c955763fd4b2c474b33ce16f75bb851c",
+          "gate_support": "032b556480782385825021fd4dd75664f9c8e01d9b50931a7966080072baf5c0",
+          "accelerator": "9c979ccc43e864accd43ed044feb731954b7ee5ecf18cfd96d6eac069b812c14",
+          "startup": "baseline",
+          "kinetics": "compact"
+        },
+        "early": {
+          "events": 86,
+          "target_events": 89,
+          "same_tick": 0,
+          "same_count": 63,
+          "first_matched": 70,
+          "first_mae_ms": 6.331785714285715,
+          "first_max_ms": 6.5
+        },
+        "warm": {
+          "spikes": 238,
+          "silent": 42
+        },
+        "rest_jobs": [
+          "2006834",
+          "2010375",
+          "2011505",
+          "2011971"
+        ],
+        "rest_fork": {
+          "source_run": "bsb-2006764",
+          "arm": "no_grc_gaba",
+          "source_quiet_job": "2006834",
+          "replay_job": "2010261",
+          "replay_elapsed_s": 881.6130167509982,
+          "decision": "Restore original quiet checkpoint. Never use replay values.",
+          "num_states": 1189,
+          "source_sha256": "a17f99cd5810d8269d30853a940e3ac8c0cb8d7e69dc6f71b92b10cd7b46bc60",
+          "replay_sha256": "5a15e31e219a547171a8d0f1cd8dc21e4d9e153d20ba8280d161425fd4752e62",
+          "differing_state_entries": 362,
+          "recorded_voltage_differences": [
+            {
+              "file": "quiet/block_00000.npz",
+              "samples": 7000,
+              "different": 1,
+              "max_abs_mV": 1.4901161193847656e-08
+            },
+            {
+              "file": "quiet/block_00100.npz",
+              "samples": 7000,
+              "different": 0,
+              "max_abs_mV": 0.0
+            }
+          ],
+          "events_exact": true
+        }
+      },
+      "calibrated": {
+        "jobs": [
+          "2008901"
+        ],
+        "elapsed_s": 18524.02134827664,
+        "input_sha256": {
+          "burst_318": "3111f43db1e52045f516200ebf4c049933b2176182b3529aece8ccd43f753a28",
+          "burst_319": "7656eede6742a8122e1aa313219c31bd5df34f1ccdf7fb2e63edc04a51f3245d",
+          "burst_321": "74602bfdf6dffeb85a15a4121942e026b0fc3af273394b34e59e2fc8f7e11478",
+          "burst_322": "58972297732e7abf95b2ca0b2e1e134dc802bcde08595119f495628c70c6470f",
+          "burst_323": "c6a74d86c4bc034c16bc56c02051e31fcab55534b5c0668ae8e66b512b18414c",
+          "burst_324": "b1a6036a8a2cdbdabe3df5d02ab4e11bde95ddbd8ea5635849aa508f7fdfa1b7",
+          "burst_325": "a6b212157845160a70dc81ed293c0f28909168c40097a4bb896bc1bda4dd1ce6",
+          "burst_326": "f38b8cf7dc0c59c87b095c879c99ac6c0befa2e28ee94f43aa628a77b9aec82d",
+          "burst_327": "ced42440f03073290e3f55d19c194d3c24fa039124f749da4c13d7530f0e346e",
+          "burst_328": "7e14c144176a39125c7be88685e2d8eaf6e5b74a57d8cb75b986b4982806afe0"
+        },
+        "hashes": {
+          "runtime": "3a838af0a2bda0e7736eaf381e6659aecf8540b2c4149a84dfb830fceb516ce6",
+          "spec": "f8c244f1ed22dd6070025f743c71d172dfb2d666e8dbfc77e6a4292eb8a67112",
+          "source": "6b815447c0d4597f7917257e7b4e08b6c955763fd4b2c474b33ce16f75bb851c",
+          "accelerator": "9c979ccc43e864accd43ed044feb731954b7ee5ecf18cfd96d6eac069b812c14",
+          "gate_support": "032b556480782385825021fd4dd75664f9c8e01d9b50931a7966080072baf5c0",
+          "startup": "apical_receiver_mask",
+          "kinetics": "compact",
+          "calibration": "190a9c1c02d74dcae7b490faf168a1966be53fb72e29ec8bca8c9a0a94461773"
+        },
+        "early": {
+          "events": 89,
+          "target_events": 89,
+          "same_tick": 87,
+          "same_count": 70,
+          "first_matched": 70,
+          "first_mae_ms": 0.0,
+          "first_max_ms": 0.0
+        },
+        "warm": {
+          "spikes": 437,
+          "silent": 21
+        },
+        "rest_jobs": [
+          "2010264"
+        ]
+      }
+    },
+    "no_goc_inhibition": {
+      "baseline": {
+        "jobs": [
+          "2006885",
+          "2007517",
+          "2008047"
+        ],
+        "elapsed_s": 49136.73844920645,
+        "input_sha256": {
+          "burst_318": "3111f43db1e52045f516200ebf4c049933b2176182b3529aece8ccd43f753a28",
+          "burst_319": "7656eede6742a8122e1aa313219c31bd5df34f1ccdf7fb2e63edc04a51f3245d",
+          "burst_321": "74602bfdf6dffeb85a15a4121942e026b0fc3af273394b34e59e2fc8f7e11478",
+          "burst_322": "58972297732e7abf95b2ca0b2e1e134dc802bcde08595119f495628c70c6470f",
+          "burst_323": "c6a74d86c4bc034c16bc56c02051e31fcab55534b5c0668ae8e66b512b18414c",
+          "burst_324": "b1a6036a8a2cdbdabe3df5d02ab4e11bde95ddbd8ea5635849aa508f7fdfa1b7",
+          "burst_325": "a6b212157845160a70dc81ed293c0f28909168c40097a4bb896bc1bda4dd1ce6",
+          "burst_326": "f38b8cf7dc0c59c87b095c879c99ac6c0befa2e28ee94f43aa628a77b9aec82d",
+          "burst_327": "ced42440f03073290e3f55d19c194d3c24fa039124f749da4c13d7530f0e346e",
+          "burst_328": "7e14c144176a39125c7be88685e2d8eaf6e5b74a57d8cb75b986b4982806afe0"
+        },
+        "hashes": {
+          "runtime": "3a838af0a2bda0e7736eaf381e6659aecf8540b2c4149a84dfb830fceb516ce6",
+          "spec": "f8c244f1ed22dd6070025f743c71d172dfb2d666e8dbfc77e6a4292eb8a67112",
+          "source": "6b815447c0d4597f7917257e7b4e08b6c955763fd4b2c474b33ce16f75bb851c",
+          "gate_support": "032b556480782385825021fd4dd75664f9c8e01d9b50931a7966080072baf5c0",
+          "accelerator": "9c979ccc43e864accd43ed044feb731954b7ee5ecf18cfd96d6eac069b812c14",
+          "startup": "baseline",
+          "kinetics": "compact"
+        },
+        "early": {
+          "events": 280,
+          "target_events": 280,
+          "same_tick": 0,
+          "same_count": 70,
+          "first_matched": 70,
+          "first_mae_ms": 6.25,
+          "first_max_ms": 6.25
+        },
+        "warm": {
+          "spikes": 1680,
+          "silent": 0
+        },
+        "autonomy": {
+          "count": 53,
+          "n": 51,
+          "mae_ms": 108.38480392156875
+        },
+        "rest_jobs": [
+          "2006885",
+          "2010376",
+          "2011492",
+          "2011973"
+        ],
+        "rest_fork": {
+          "source_run": "bsb-2006764",
+          "arm": "no_goc_inhibition",
+          "source_quiet_job": "2006885",
+          "replay_job": "2010262",
+          "replay_elapsed_s": 873.3877309500094,
+          "decision": "Restore original quiet checkpoint. Never use replay values.",
+          "num_states": 1189,
+          "source_sha256": "fd4444e78ae3a776b784e133a44326f531d69cb808ae95554aeac123e52aa2f9",
+          "replay_sha256": "a19c99ccc50b76b7bd62f71ffec714f5bdf9207c77aacb1a4cd6167157d72f2e",
+          "differing_state_entries": 364,
+          "recorded_voltage_differences": [
+            {
+              "file": "quiet/block_00000.npz",
+              "samples": 7000,
+              "different": 0,
+              "max_abs_mV": 0.0
+            },
+            {
+              "file": "quiet/block_00100.npz",
+              "samples": 7000,
+              "different": 18,
+              "max_abs_mV": 9.5367431640625e-07
+            }
+          ],
+          "events_exact": true
+        }
+      },
+      "calibrated": {
+        "jobs": [
+          "2008387"
+        ],
+        "elapsed_s": 18304.850649870932,
+        "input_sha256": {
+          "burst_318": "3111f43db1e52045f516200ebf4c049933b2176182b3529aece8ccd43f753a28",
+          "burst_319": "7656eede6742a8122e1aa313219c31bd5df34f1ccdf7fb2e63edc04a51f3245d",
+          "burst_321": "74602bfdf6dffeb85a15a4121942e026b0fc3af273394b34e59e2fc8f7e11478",
+          "burst_322": "58972297732e7abf95b2ca0b2e1e134dc802bcde08595119f495628c70c6470f",
+          "burst_323": "c6a74d86c4bc034c16bc56c02051e31fcab55534b5c0668ae8e66b512b18414c",
+          "burst_324": "b1a6036a8a2cdbdabe3df5d02ab4e11bde95ddbd8ea5635849aa508f7fdfa1b7",
+          "burst_325": "a6b212157845160a70dc81ed293c0f28909168c40097a4bb896bc1bda4dd1ce6",
+          "burst_326": "f38b8cf7dc0c59c87b095c879c99ac6c0befa2e28ee94f43aa628a77b9aec82d",
+          "burst_327": "ced42440f03073290e3f55d19c194d3c24fa039124f749da4c13d7530f0e346e",
+          "burst_328": "7e14c144176a39125c7be88685e2d8eaf6e5b74a57d8cb75b986b4982806afe0"
+        },
+        "hashes": {
+          "runtime": "3a838af0a2bda0e7736eaf381e6659aecf8540b2c4149a84dfb830fceb516ce6",
+          "spec": "f8c244f1ed22dd6070025f743c71d172dfb2d666e8dbfc77e6a4292eb8a67112",
+          "source": "6b815447c0d4597f7917257e7b4e08b6c955763fd4b2c474b33ce16f75bb851c",
+          "accelerator": "9c979ccc43e864accd43ed044feb731954b7ee5ecf18cfd96d6eac069b812c14",
+          "gate_support": "032b556480782385825021fd4dd75664f9c8e01d9b50931a7966080072baf5c0",
+          "startup": "apical_receiver_mask",
+          "kinetics": "compact",
+          "calibration": "190a9c1c02d74dcae7b490faf168a1966be53fb72e29ec8bca8c9a0a94461773"
+        },
+        "early": {
+          "events": 280,
+          "target_events": 280,
+          "same_tick": 70,
+          "same_count": 70,
+          "first_matched": 70,
+          "first_mae_ms": 0.0,
+          "first_max_ms": 0.0
+        },
+        "warm": {
+          "spikes": 1610,
+          "silent": 0
+        },
+        "autonomy": {
+          "count": 51,
+          "n": 51,
+          "mae_ms": 0.20392156862734304
+        },
+        "rest_jobs": [
+          "2010263"
+        ]
+      }
+    }
+  },
+  "identity": "single connectome, matched inputs in the model only",
+  "bsb_common_mf_windows": {
+    "control": 0,
+    "no_grc_gaba": 0,
+    "no_goc_inhibition": 0
+  },
+  "archive_extract_sha256": {
+    "golgi_spike_example_go.npz": "0d90a3855130813438351d57e775d9ed62ecad26ab697af59f4b5b3b797a866a",
+    "oscillations_4Hz.npz": "e085ce59af6ce785dfa228e953752dd209b9b4322bcfb2a7335c7d78d3c28e6d",
+    "oscillations_4Hz_noGap.npz": "dffc43cd63aee6f8be56ef1b3a0b06277c791c669efaaa722c43f8ad9d7e2a7f",
+    "results_gap_knockout_go.npz": "858774d303d31aca61148db67c1937299595634aa4f1931be9d4f22cbe08a8f2",
+    "results_sensory_burst_16172284097089670601430045.npz": "7c10080d35571f593f487baf80238378f30bdbc4ea91909356e0d0f6430b5be6",
+    "results_sensory_burst_16172314206388741466835377.npz": "2cc708daebfe615e6844c70f9011dbb6b6f5e4e12d297eb269a8fa3c0cdf8234",
+    "results_sensory_burst_161723178905859796348189994.npz": "bf25b17e1ebac62f20e458c8c25512b5314086a284d54bb540471ca1a51950bf",
+    "results_sensory_burst_16172328134628376880242703.npz": "cbf33ff2e6022d06cc896eaccdcf00f7a83380bc19978ab5f5023390437b5a7f",
+    "results_sensory_burst_16172339171794305358244802.npz": "f666ec059187059a0d9bf97eed9ccff5b28d97594d39aa75fa422144e870ab80",
+    "results_sensory_burst_16172339575231095295067723.npz": "2485e41d74a558dfff79b32d0c6eef3fd19babed888a6a3a310850ad9deacac3",
+    "results_sensory_burst_16172339795256045428997281.npz": "2e3a09147aecb06075fa627644d6b77a0e4468b737667412e1da75894c3d7c4a",
+    "results_sensory_burst_16172340515055249447515007.npz": "0964c84644219267f2f8a8038f6018af9d8cce087044420cb2f0eba9cbdbf910",
+    "results_sensory_burst_16172340671341998715643088.npz": "4d5b65e7ffca3b8b4ad1eb35fdc867215647963e9e85edcf588645dd59432dd4",
+    "results_sensory_burst_16172343757937844277015242.npz": "8198ed36166d260db04f12e81ebe881dfc08ea9d25ebd91a38651aef3d1c883e",
+    "sensory_burst_control.npz": "7c10080d35571f593f487baf80238378f30bdbc4ea91909356e0d0f6430b5be6",
+    "sensory_burst_gabazine.npz": "c5908cf93eeca22c52f9665efe3fd6fdc0b8621f0209efc12e664ffca7e1d351",
+    "sensory_burst_gabazine_nogap.npz": "899d8e3ff501b7132c840658d3d6e8c111dd8b6d19716bee58e191c772db2cbb"
+  },
+  "supplement_driver_sha256": "b3a7edd5fe92360234a0bdba7f8b641f26b135b7f58d03b1d464451f4b0075e9"
+}

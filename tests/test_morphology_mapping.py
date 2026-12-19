@@ -15,7 +15,7 @@ from cerebellar_reproduction.morphology_mapping import (
 
 ROOT = Path(__file__).parents[1]
 SOURCE = ROOT / "data/reference/balanced.hdf5"
-BRAINCELL = Path(os.environ.get("BRAINCELL_VALIDATION_ASSETS", ROOT / "assets/braincell"))
+BRAINCELL = Path(os.environ.get("BRAINCELL_VALIDATION_ASSETS", ROOT / "Simplified-Network/assets/braincell"))
 MORPHOLOGIES = BRAINCELL / "examples/neuron_compare/Cerebellum_mod"
 
 

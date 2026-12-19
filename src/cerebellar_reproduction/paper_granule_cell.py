@@ -18,11 +18,11 @@ from typing import Any
 
 import brainunit as u
 import numpy as np
-from braincell import Axon, Cell, CVPerBranchList, Dendrite, Morphology, Soma
+from braincell import Axon, Cell, CVPerBranchList, Dendrite, Morphology, Soma, mech
 from braincell.filter import branch_in
 from examples.neuron_compare.cell.grc_ma2020.grc_full_braincell import GrCFull
 from examples.neuron_compare.cell.grc_ma2020.grc_full_parameters import (
-    GrCFullParameters,
+    FULL_REGION_NAMES, LEAK_E_MV, RA_OHM_CM, GrCFullParameters,
 )
 
 
@@ -51,7 +51,9 @@ class PaperGranuleCell(GrCFull):
     One BrainCell branch corresponds to one NEURON section.  The ascending
     axon therefore remains one branch with 7 control volumes, while each of
     the 100 parallel-fibre sections is one branch with one control volume.
-    This distinction is essential for matching the original model.
+    This distinction is essential for matching the original model. The
+    experimental fold_pf variant represents two identical, output-only
+    arms by one equivalent cable. It requires symmetric states and kinetics.
     """
 
     def __init__(
@@ -60,8 +62,9 @@ class PaperGranuleCell(GrCFull):
         *,
         temperature_celsius: float = 25.0,
         v_init_mV: float = -65.0,
-        pop_size=(),
+        pop_size=(1,),
         name: str | None = None,
+        fold_pf: bool = False,
     ):
         # Do not call GrCFull.__init__: that class requires an ASC path and
         # builds a different, non-paper morphology.
@@ -70,17 +73,18 @@ class PaperGranuleCell(GrCFull):
         self.v_init_mV = float(v_init_mV)
         self.pop_size = pop_size
         self.name = name
+        self.fold_pf = fold_pf
         self.morpho = None
         self.cell = None
         self.regions: dict[str, Any] = {}
 
     def build(self) -> "PaperGranuleCell":
-        self.morpho = build_paper_granule_morphology()
+        self.morpho = build_paper_granule_morphology(fold_pf=self.fold_pf)
         cv_counts = tuple(
             PAPER_ASCENDING_AXON_NSEG if branch.name == "ascending_axon" else 1
             for branch in self.morpho.branches
         )
-        if sum(cv_counts) != PAPER_CV_COUNT:
+        if sum(cv_counts) != PAPER_CV_COUNT - (PAPER_PARALLEL_FIBER_ARM_SECTION_COUNT if self.fold_pf else 0):
             raise RuntimeError(f"Unexpected paper GrC CV count: {sum(cv_counts)}.")
         self.cell = Cell(
             self.morpho,
@@ -102,7 +106,8 @@ class PaperGranuleCell(GrCFull):
         if self.morpho is None:
             raise RuntimeError("Morphology must be built before defining regions.")
         counts = Counter(branch.type for branch in self.morpho.branches)
-        expected = {"soma": 1, "dendrite": 4, "axon": 103}
+        n_pf = PAPER_PARALLEL_FIBER_ARM_SECTION_COUNT if self.fold_pf else PAPER_PARALLEL_FIBER_SECTION_COUNT
+        expected = {"soma": 1, "dendrite": 4, "axon": 3 + n_pf}
         if any(counts.get(kind, 0) != count for kind, count in expected.items()):
             raise RuntimeError(f"Unexpected paper GrC branch counts: {dict(counts)}.")
         self.regions = {
@@ -112,12 +117,25 @@ class PaperGranuleCell(GrCFull):
             "ais": branch_in("name", "axon_initial_segment"),
             "aa": branch_in("name", "ascending_axon"),
             "pf": _branch_names_region(
-                f"parallel_fiber_{index}" for index in range(PAPER_PARALLEL_FIBER_SECTION_COUNT)
+                f"parallel_fiber_{index}" for index in range(n_pf)
             ),
         }
 
+    def _paint_cable(self) -> None:
+        if not self.fold_pf:
+            return super()._paint_cable()
+        # Each symmetric pair of PF segments has twice the membrane area and
+        # twice the axial conductance. Preserve diameter and density kinetics.
+        for region in FULL_REGION_NAMES:
+            ra = RA_OHM_CM / 4 if region == "pf" else RA_OHM_CM
+            self.cell.paint(self.regions[region], mech.CableProperty(
+                resting_potential=LEAK_E_MV * u.mV,
+                membrane_capacitance=self.params.region(region).cm_uF_cm2 * (u.uF / u.cm**2),
+                axial_resistivity=ra * (u.ohm * u.cm),
+            ))
 
-def build_paper_granule_morphology() -> Morphology:
+
+def build_paper_granule_morphology(*, fold_pf: bool = False) -> Morphology:
     """Construct the geometry and section topology in ``GranuleCell.builder``."""
     soma = Soma.from_points(
         points=np.asarray(((0.0, 0.0, 0.0), (0.0, PAPER_SOMA_LENGTH_UM, 0.0))) * u.um,
@@ -179,15 +197,19 @@ def build_paper_granule_morphology() -> Morphology:
     )
 
     pf_y = ais_y + PAPER_ASCENDING_AXON_LENGTH_UM
-    for index in range(PAPER_PARALLEL_FIBER_SECTION_COUNT):
-        sign = 1.0 if index % 2 == 0 else -1.0
-        z = (index // 2) * PAPER_PARALLEL_FIBER_SECTION_LENGTH_UM
+    # The folded coordinate is purely electrical. Map anatomical sites on
+    # the original two arms before projecting them onto this cable.
+    arms = 1 if fold_pf else 2
+    length = PAPER_PARALLEL_FIBER_SECTION_LENGTH_UM * (2 if fold_pf else 1)
+    for index in range(arms * PAPER_PARALLEL_FIBER_ARM_SECTION_COUNT):
+        sign = 1.0 if index % arms == 0 else -1.0
+        z = (index // arms) * length
         pf = _axon_line(
             (0.0, pf_y, sign * z),
-            (0.0, pf_y, sign * (z + PAPER_PARALLEL_FIBER_SECTION_LENGTH_UM)),
+            (0.0, pf_y, sign * (z + length)),
             diameter_um=PAPER_PARALLEL_FIBER_DIAMETER_UM,
         )
-        parent = "ascending_axon" if index < 2 else f"parallel_fiber_{index - 2}"
+        parent = "ascending_axon" if index < arms else f"parallel_fiber_{index - arms}"
         morphology.attach(
             parent=parent,
             child_branch=pf,
@@ -195,7 +217,7 @@ def build_paper_granule_morphology() -> Morphology:
             parent_x=1.0,
         )
 
-    if morphology.n_branches != PAPER_BRANCH_COUNT:
+    if morphology.n_branches != 8 + arms * PAPER_PARALLEL_FIBER_ARM_SECTION_COUNT:
         raise RuntimeError(f"Unexpected paper GrC branch count: {morphology.n_branches}.")
     return morphology
 

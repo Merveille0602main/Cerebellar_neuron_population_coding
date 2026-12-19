@@ -17,12 +17,14 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 import numpy as np
 
-from braincell._discretization.node_build import _EPS_PARAM, _locate_branch_cv_by_x
+from braincell._discretization.base import locate_cv_on_branch
+from braincell._multi_compartment.lifecycle import DiscreteView
 from braincell.filter import LocsetBatch, LocsetExpr, LocsetMask, RegionExpr, RegionMask
+from . import field_resolution
 
 __all__ = ["BranchSelector", "CVSelector"]
 
@@ -58,10 +60,6 @@ class _CellScope:
         return _ordered_unique(cv_id for _, cv_id in self.pairs)
 
     @property
-    def branch_ids(self) -> tuple[int, ...]:
-        return self.exact_branch_ids if self.exact_branch_ids is not None else ()
-
-    @property
     def pair_population_index(self) -> np.ndarray:
         return np.asarray([population for population, _ in self.pairs], dtype=np.int64)
 
@@ -76,23 +74,17 @@ class _CellScope:
     def select_population(self, local_selection) -> "_CellScope":
         local = _normalize_selection(local_selection, size=len(self.population_indices), name="Cell population")
         selected = tuple(self.population_indices[index] for index in local)
-        pairs_by_population = {population: [] for population in selected}
-        locations_by_population = {population: [] for population in selected}
-        for pair in self.pairs:
-            rows = pairs_by_population.get(pair[0])
-            if rows is not None:
-                rows.append(pair)
-        for location in self.locations:
-            rows = locations_by_population.get(location.population_index)
-            if rows is not None:
-                rows.append(location)
-        return _CellScope(
+        order = {population: rank for rank, population in enumerate(selected)}
+        return replace(
+            self,
             population_indices=selected,
-            pairs=tuple(pair for population in selected for pair in pairs_by_population[population]),
-            coverage=self.coverage,
-            locations=tuple(row for population in selected for row in locations_by_population[population]),
-            exact_branch_ids=self.exact_branch_ids,
-            spatially_restricted=self.spatially_restricted,
+            pairs=tuple(sorted((pair for pair in self.pairs if pair[0] in order), key=lambda pair: order[pair[0]])),
+            locations=tuple(
+                sorted(
+                    (row for row in self.locations if row.population_index in order),
+                    key=lambda row: order[row.population_index],
+                )
+            ),
         )
 
     def select_cv_local(self, selection) -> "_CellScope":
@@ -102,16 +94,13 @@ class _CellScope:
 
     def select_cv_ids(self, cv_ids) -> "_CellScope":
         requested = _normalize_global_ids(cv_ids, name="CV")
-        requested_set = set(requested)
         available = set(self.cv_ids)
-        selected = tuple(cv_id for cv_id in requested if cv_id in available)
-        selected_set = set(selected)
-        return _CellScope(
-            population_indices=self.population_indices,
+        selected_set = {cv_id for cv_id in requested if cv_id in available}
+        return replace(
+            self,
             pairs=tuple(pair for pair in self.pairs if pair[1] in selected_set),
             coverage=tuple((cv_id, fraction) for cv_id, fraction in self.coverage if cv_id in selected_set),
             locations=tuple(row for row in self.locations if row.cv_id in selected_set),
-            exact_branch_ids=self.exact_branch_ids,
             spatially_restricted=True,
         )
 
@@ -119,41 +108,32 @@ class _CellScope:
         selected = _normalize_global_ids(branch_ids, name="branch")
         if any(branch_id < 0 or branch_id >= len(cell.morpho.branches) for branch_id in selected):
             raise IndexError("Branch index is out of range.")
-        cv_ids = tuple(cv.id for cv in cell.cvs if cv.branch_id in set(selected))
-        result = self.select_cv_ids(cv_ids)
-        return _CellScope(
-            population_indices=result.population_indices,
-            pairs=result.pairs,
-            coverage=result.coverage,
-            locations=result.locations,
-            exact_branch_ids=selected,
-            spatially_restricted=True,
-        )
+        selected_branches = set(selected)
+        cv_ids = tuple(cv.id for cv in cell.cvs if cv.branch_id in selected_branches)
+        return replace(self.select_cv_ids(cv_ids), exact_branch_ids=selected)
 
     def select_region(self, cell, region: RegionExpr | RegionMask) -> "_CellScope":
         if not isinstance(region, (RegionExpr, RegionMask)):
             raise TypeError(f"Cell.on(...) expects RegionExpr or RegionMask, got {type(region).__name__!s}.")
-        fractions = cell._cv_coverage_fractions(region)
+        fractions = field_resolution.cv_area_coverage_fractions(cell, region, caller="Cell.on(...)")
         selected = tuple(cv_id for cv_id, fraction in fractions.items() if float(fraction) > 0.0)
         result = self.select_cv_ids(selected)
         selected_set = set(result.cv_ids)
-        return _CellScope(
-            population_indices=result.population_indices,
-            pairs=result.pairs,
+        return replace(
+            result,
             coverage=tuple((cv_id, float(fractions[cv_id])) for cv_id in selected if cv_id in selected_set),
             locations=(),
             exact_branch_ids=None,
-            spatially_restricted=True,
         )
 
     def select_locations(self, cell, locset) -> "_CellScope":
         rows = _resolve_location_rows(cell, self.population_indices, locset)
         allowed = set(self.pairs)
         rows = tuple(row for row in rows if (row.population_index, row.cv_id) in allowed)
-        pairs = _ordered_unique((row.population_index, row.cv_id) for row in rows)
-        return _CellScope(
-            population_indices=self.population_indices,
-            pairs=pairs,
+        return replace(
+            self,
+            pairs=_ordered_unique((row.population_index, row.cv_id) for row in rows),
+            coverage=(),
             locations=rows,
             exact_branch_ids=None,
             spatially_restricted=True,
@@ -183,13 +163,14 @@ class BranchSelector:
         return self._owner._with_scope(self._owner._scope.select_branches(self._owner.root, selected))
 
 
-class CVSelector:
+class CVSelector(DiscreteView):
     """Select control volumes from one Cell scope."""
 
     __slots__ = ("_owner",)
 
     def __init__(self, owner) -> None:
         self._owner = owner
+        self._bind_view(owner.root)
 
     @property
     def ids(self) -> np.ndarray:
@@ -205,9 +186,11 @@ class CVSelector:
         return tuple(self._owner.root.cvs[cv_id] for cv_id in self._owner._scope.cv_ids)
 
     def __len__(self) -> int:
+        self._check_view()
         return len(self._owner._scope.cv_ids)
 
     def __getitem__(self, selector):
+        self._check_view()
         return self._owner._with_scope(self._owner._scope.select_cv_local(selector))
 
     def by_id(self, ids):
@@ -239,22 +222,16 @@ def _resolve_location_rows(cell, population_indices: tuple[int, ...], locset) ->
 
 
 def _mask_rows(cell, population_index: int, mask: LocsetMask) -> tuple[_LocationRow, ...]:
-    names = mask.display_names
-    if names is None:
-        names = tuple(
-            f"{cell.morpho.branch(index=int(branch_id)).name}({float(branch_x):g})"
-            for branch_id, branch_x in mask.points
-        )
+    names = mask.resolved_display_names(cell.morpho)
     rows = []
     for branch_id, branch_x, display_name in zip(mask.branch_id, mask.branch_x, names):
         branch_id = int(branch_id)
         if branch_id < 0 or branch_id >= len(cell.cv_tree.branch_to_cv_ids):
             raise IndexError(f"Location branch id {branch_id!r} is out of range.")
-        cv_id = _locate_branch_cv_by_x(
+        cv_id = locate_cv_on_branch(
             cell.cv_tree.branch_to_cv_ids[branch_id],
             cell.cvs,
             x=float(branch_x),
-            epsilon=_EPS_PARAM,
         )
         rows.append(
             _LocationRow(
@@ -278,7 +255,7 @@ def _normalize_selection(selection, *, size: int, name: str) -> tuple[int, ...]:
         selected = (index,)
     else:
         values = np.asarray(selection)
-        if values.ndim != 1 or values.dtype.kind not in "iu" or values.dtype.kind == "b":
+        if values.ndim != 1 or values.dtype.kind not in "iu":
             raise TypeError(f"{name} selection must be an integer, slice, or one-dimensional integer sequence.")
         normalized = []
         for raw in values.tolist():
@@ -296,7 +273,7 @@ def _normalize_global_ids(ids, *, name: str) -> tuple[int, ...]:
     values = np.asarray(ids)
     if values.ndim == 0:
         values = values.reshape(1)
-    if values.ndim != 1 or values.dtype.kind not in "iu" or values.dtype.kind == "b":
+    if values.ndim != 1 or values.dtype.kind not in "iu":
         raise TypeError(f"{name} ids must be a one-dimensional integer selection.")
     return _ordered_unique(int(item) for item in values.tolist())
 

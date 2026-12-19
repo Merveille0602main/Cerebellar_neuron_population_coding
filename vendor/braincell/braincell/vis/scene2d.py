@@ -18,7 +18,8 @@ import brainunit as u
 import numpy as np
 
 from braincell.morph.morphology import Morphology
-from ._values import resolve_values
+from ._arclength import ArcPolyline
+from ._values import resolve_overlay_values as _resolve_overlay_values, with_unit_label as _with_unit_label
 from .config import (
     highlight_alpha as _highlight_alpha,
     highlight_color as _highlight_color,
@@ -27,7 +28,6 @@ from .config import (
 )
 from .layout import LayoutBranch2D, LayoutConfig, build_layout_branches_2d
 from .scene import (
-    BranchValues,
     HighlightStroke2D,
     Marker2D,
     OverlaySpec,
@@ -36,7 +36,6 @@ from .scene import (
     Polyline2D,
     PolylineValues2D,
     RenderScene2D,
-    ValueSpec,
     alpha_for_2d_line,
     alpha_for_2d_poly,
     color_for_2d_branch_type,
@@ -105,8 +104,11 @@ def build_scene2d_projected(
     polylines: list[Polyline2D] = []
     polyline_values: list[PolylineValues2D] = []
     centerlines: dict[int, _Centerline2D] = {}
-    for branch_index in range(len(morpho)):
-        branch_view = morpho.branch(index=branch_index)
+    # ``morpho.branch(index=...)`` re-sorts the node table on every
+    # call, so indexing it in a loop is O(n^2 log n); ``morpho.branches``
+    # resolves the same "default" ordering once.
+    for branch_view in morpho.branches:
+        branch_index = branch_view.index
         branch = branch_view.branch
         if branch.points_proximal is None or branch.points_distal is None:
             raise ValueError(
@@ -300,27 +302,16 @@ def build_scene2d_frustum(
         edge_color = edge_color_for_2d_branch_type(branch_layout.branch_type)
         edge_linewidth = frustum_edge_linewidth_2d()
 
+        polygons_um = _segment_quads_um(branch_layout)
+
         if per_branch_values is None:
             for segment_index in range(n_segments):
-                start_um = branch_layout.segment_points_um[segment_index]
-                end_um = branch_layout.segment_points_um[segment_index + 1]
-                normal_um = branch_layout.segment_normals_um[segment_index]
-                radius_prox_um = float(branch_layout.radii_proximal_um[segment_index])
-                radius_dist_um = float(branch_layout.radii_distal_um[segment_index])
-                polygon_points_um = np.vstack(
-                    [
-                        start_um + normal_um * radius_prox_um,
-                        end_um + normal_um * radius_dist_um,
-                        end_um - normal_um * radius_dist_um,
-                        start_um - normal_um * radius_prox_um,
-                    ]
-                )
                 polygons.append(
                     Polygon2D(
                         branch_index=branch_layout.branch_index,
                         branch_name=branch_layout.branch_name,
                         branch_type=branch_layout.branch_type,
-                        points_um=polygon_points_um,
+                        points_um=polygons_um[segment_index],
                         color_rgb=fill_color,
                         edge_color_rgb=edge_color,
                         edge_linewidth=edge_linewidth,
@@ -332,21 +323,6 @@ def build_scene2d_frustum(
         else:
             branch_values = per_branch_values[branch_layout.branch_index]
             if n_segments > 0:
-                polygons_um = np.empty((n_segments, 4, 2), dtype=float)
-                for segment_index in range(n_segments):
-                    start_um = branch_layout.segment_points_um[segment_index]
-                    end_um = branch_layout.segment_points_um[segment_index + 1]
-                    normal_um = branch_layout.segment_normals_um[segment_index]
-                    radius_prox_um = float(branch_layout.radii_proximal_um[segment_index])
-                    radius_dist_um = float(branch_layout.radii_distal_um[segment_index])
-                    polygons_um[segment_index] = np.vstack(
-                        [
-                            start_um + normal_um * radius_prox_um,
-                            end_um + normal_um * radius_dist_um,
-                            end_um - normal_um * radius_dist_um,
-                            start_um - normal_um * radius_prox_um,
-                        ]
-                    )
                 polygon_value_batches.append(
                     PolygonValuesBatch2D(
                         branch_index=branch_layout.branch_index,
@@ -380,8 +356,35 @@ def build_scene2d_frustum(
     )
 
 
-def build_projected_scene_2d(morpho: Morphology, *, projection_plane: str = "xy") -> RenderScene2D:
-    return build_scene2d_projected(morpho, projection_plane=projection_plane)
+def _segment_quads_um(branch_layout: LayoutBranch2D) -> np.ndarray:
+    """Return the ``(n_segments, 4, 2)`` frustum quads for a branch layout.
+
+    Each segment becomes a trapezoid whose corners are the segment
+    endpoints offset by ``±normal * radius`` — proximal radius at the
+    start, distal radius at the end. Corner order is
+    ``(start+, end+, end-, start-)`` so the polygon winds consistently.
+
+    Building this per segment with :func:`numpy.vstack` costs one array
+    allocation and four dispatches per segment; the whole branch is a
+    single :func:`numpy.stack`.
+    """
+    points_um = np.asarray(branch_layout.segment_points_um, dtype=float)
+    start_um = points_um[:-1]
+    end_um = points_um[1:]
+    normals_um = np.asarray(branch_layout.segment_normals_um, dtype=float)
+    radius_prox_um = np.asarray(branch_layout.radii_proximal_um, dtype=float)[:, None]
+    radius_dist_um = np.asarray(branch_layout.radii_distal_um, dtype=float)[:, None]
+    offset_prox_um = normals_um * radius_prox_um
+    offset_dist_um = normals_um * radius_dist_um
+    return np.stack(
+        [
+            start_um + offset_prox_um,
+            end_um + offset_dist_um,
+            end_um - offset_dist_um,
+            start_um - offset_prox_um,
+        ],
+        axis=1,
+    )
 
 
 # ---------------------------------------------------------------------------
@@ -392,12 +395,13 @@ def build_projected_scene_2d(morpho: Morphology, *, projection_plane: str = "xy"
 class _Centerline2D:
     """Per-branch 2D centerline used to resolve overlay (branch, x) coordinates.
 
-    Stores a polyline (``points_um``), per-point widths, cumulative arc
-    length, and metadata (branch name/type) so overlays can interpolate
-    without re-reading the morphology.
+    Wraps an :class:`~braincell.vis._arclength.ArcPolyline` — which owns
+    the arc-length parameterisation shared with the 3D scene builder —
+    and adds the per-point widths and branch metadata that 2D overlays
+    need, so they can interpolate without re-reading the morphology.
     """
 
-    __slots__ = ("branch_index", "branch_name", "branch_type", "points_um", "widths_um", "cumulative_um", "total_um")
+    __slots__ = ("branch_index", "branch_name", "branch_type", "widths_um", "arc")
 
     def __init__(
         self,
@@ -407,15 +411,25 @@ class _Centerline2D:
         branch_type: str,
         points_um: np.ndarray,
         widths_um: np.ndarray,
-        cumulative_um: np.ndarray,
+        cumulative_um: np.ndarray | None = None,
     ) -> None:
         self.branch_index = branch_index
         self.branch_name = branch_name
         self.branch_type = branch_type
-        self.points_um = np.asarray(points_um, dtype=float)
         self.widths_um = np.asarray(widths_um, dtype=float)
-        self.cumulative_um = np.asarray(cumulative_um, dtype=float)
-        self.total_um = float(self.cumulative_um[-1]) if self.cumulative_um.size else 0.0
+        self.arc = ArcPolyline(points_um, cumulative_um)
+
+    @property
+    def points_um(self) -> np.ndarray:
+        return self.arc.points_um
+
+    @property
+    def cumulative_um(self) -> np.ndarray:
+        return self.arc.cumulative_um
+
+    @property
+    def total_um(self) -> float:
+        return self.arc.total_um
 
     @classmethod
     def from_points(
@@ -427,17 +441,12 @@ class _Centerline2D:
         points_um: np.ndarray,
         widths_um: np.ndarray,
     ) -> "_Centerline2D":
-        pts = np.asarray(points_um, dtype=float)
-        diffs = np.diff(pts, axis=0)
-        seg_lens = np.linalg.norm(diffs, axis=1)
-        cum = np.concatenate([[0.0], np.cumsum(seg_lens)])
         return cls(
             branch_index=branch_index,
             branch_name=branch_name,
             branch_type=branch_type,
-            points_um=pts,
-            widths_um=np.asarray(widths_um, dtype=float),
-            cumulative_um=cum,
+            points_um=points_um,
+            widths_um=widths_um,
         )
 
     @classmethod
@@ -452,26 +461,14 @@ class _Centerline2D:
             branch_index=layout.branch_index,
             branch_name=layout.branch_name,
             branch_type=layout.branch_type,
-            points_um=np.asarray(layout.segment_points_um, dtype=float),
+            points_um=layout.segment_points_um,
             widths_um=widths,
-            cumulative_um=np.asarray(layout.cumulative_lengths_um, dtype=float),
+            cumulative_um=layout.cumulative_lengths_um,
         )
 
     def point_at(self, x: float) -> np.ndarray:
         """Interpolate the 2D position at fractional coordinate *x* ∈ [0, 1]."""
-        if self.total_um <= 0.0 or self.points_um.shape[0] == 0:
-            return self.points_um[0].copy() if self.points_um.size else np.zeros(2, dtype=float)
-        clamped = float(np.clip(x, 0.0, 1.0))
-        target = clamped * self.total_um
-        idx = int(np.searchsorted(self.cumulative_um[1:], target, side="right"))
-        idx = min(max(idx, 0), len(self.points_um) - 2)
-        seg_start = float(self.cumulative_um[idx])
-        seg_end = float(self.cumulative_um[idx + 1])
-        seg_len = seg_end - seg_start
-        if seg_len <= 0.0:
-            return self.points_um[idx].copy()
-        alpha = (target - seg_start) / seg_len
-        return (1.0 - alpha) * self.points_um[idx] + alpha * self.points_um[idx + 1]
+        return self.arc.point_at(x)
 
     def subpolyline(self, prox: float, dist: float) -> np.ndarray:
         """Return the polyline fragment between fractional coordinates *prox* and *dist*.
@@ -479,18 +476,11 @@ class _Centerline2D:
         The result includes interpolated endpoints plus any intermediate
         polyline vertices that fall strictly between them.
         """
-        lo, hi = (float(prox), float(dist)) if prox <= dist else (float(dist), float(prox))
-        lo = float(np.clip(lo, 0.0, 1.0))
-        hi = float(np.clip(hi, 0.0, 1.0))
-        if self.total_um <= 0.0 or self.points_um.shape[0] == 0:
-            return self.points_um[:1].copy() if self.points_um.size else np.zeros((0, 2), dtype=float)
-        start = self.point_at(lo)
-        end = self.point_at(hi)
-        start_arc = lo * self.total_um
-        end_arc = hi * self.total_um
-        interior_mask = (self.cumulative_um > start_arc + 1e-12) & (self.cumulative_um < end_arc - 1e-12)
-        interior = self.points_um[interior_mask]
-        return np.vstack([start[None, :], interior, end[None, :]])
+        points_um = self.arc.points_um
+        if self.arc.is_degenerate:
+            return points_um[:1].copy() if points_um.size else np.zeros((0, 2), dtype=float)
+        lo, hi, interior_mask = self.arc.subspan(prox, dist)
+        return np.vstack([self.arc.point_at(lo)[None, :], points_um[interior_mask], self.arc.point_at(hi)[None, :]])
 
     def average_width(self) -> float:
         return float(np.mean(self.widths_um)) if self.widths_um.size else 1.0
@@ -560,38 +550,3 @@ def _build_overlay_primitives_2d(
             order += 1
 
     return tuple(strokes), tuple(markers)
-
-
-def _resolve_overlay_values(
-    overlay: OverlaySpec | None,
-    morpho: Morphology,
-) -> tuple[ValueSpec | None, dict[int, BranchValues] | None, str | None]:
-    """Return ``(spec, per_branch_values, unit_label)`` or ``(None, None, None)``."""
-    if overlay is None:
-        return None, None, None
-    spec = overlay.values_spec()
-    if spec is None:
-        return None, None, None
-    per_branch, unit_label = resolve_values(morpho, spec)
-    return spec, per_branch, unit_label
-
-
-def _with_unit_label(
-    spec: ValueSpec | None,
-    unit_label: str | None,
-) -> ValueSpec | None:
-    """Inject the unit label from the input array into the spec when empty."""
-    if spec is None:
-        return None
-    if unit_label is None or spec.unit_label is not None:
-        return spec
-    return ValueSpec(
-        values=spec.values,
-        cmap=spec.cmap,
-        vmin=spec.vmin,
-        vmax=spec.vmax,
-        norm=spec.norm,
-        label=spec.label,
-        unit_label=unit_label,
-        show_colorbar=spec.show_colorbar,
-    )

@@ -1,0 +1,548 @@
+{
+  "control": {
+    "radius_ms": 5.0,
+    "spans_ms": [
+      [
+        4000,
+        8000
+      ]
+    ],
+    "source_spikes": 5157,
+    "width_ms": {
+      "100": {
+        "near": {
+          "opportunities": 92157,
+          "hits": 35945,
+          "expected_hits": 20788.779500816738,
+          "observed": 0.39004090844971084,
+          "expected": 0.22558003733646645,
+          "excess": 0.16446087111324437
+        },
+        "direct": {
+          "opportunities": 28832,
+          "hits": 12267,
+          "expected_hits": 6373.999500225284,
+          "observed": 0.4254647613762486,
+          "expected": 0.22107378954721432,
+          "excess": 0.2043909718290343
+        },
+        "indirect": {
+          "opportunities": 63325,
+          "hits": 23678,
+          "expected_hits": 14414.78000059145,
+          "observed": 0.3739123568890643,
+          "expected": 0.227631741027895,
+          "excess": 0.14628061586116936
+        },
+        "same_source_direct_minus_indirect": {
+          "n_sources": 67,
+          "excess_mean": 0.049767548475011206
+        }
+      },
+      "50": {
+        "near": {
+          "opportunities": 92157,
+          "hits": 35945,
+          "expected_hits": 22037.000501786973,
+          "observed": 0.39004090844971084,
+          "expected": 0.2391245429190075,
+          "excess": 0.15091636553070334
+        },
+        "direct": {
+          "opportunities": 28832,
+          "hits": 12267,
+          "expected_hits": 6822.619000544899,
+          "observed": 0.4254647613762486,
+          "expected": 0.23663356688904338,
+          "excess": 0.18883119448720523
+        },
+        "indirect": {
+          "opportunities": 63325,
+          "hits": 23678,
+          "expected_hits": 15214.381501242075,
+          "observed": 0.3739123568890643,
+          "expected": 0.24025868932083813,
+          "excess": 0.13365366756822622
+        },
+        "same_source_direct_minus_indirect": {
+          "n_sources": 67,
+          "excess_mean": 0.047671995875581304
+        }
+      },
+      "25": {
+        "near": {
+          "opportunities": 92157,
+          "hits": 35945,
+          "expected_hits": 24320.62100361577,
+          "observed": 0.39004090844971084,
+          "expected": 0.26390421784146373,
+          "excess": 0.12613669060824712
+        },
+        "direct": {
+          "opportunities": 28832,
+          "hits": 12267,
+          "expected_hits": 7604.067001098428,
+          "observed": 0.4254647613762486,
+          "expected": 0.2637370630236691,
+          "excess": 0.1617276983525795
+        },
+        "indirect": {
+          "opportunities": 63325,
+          "hits": 23678,
+          "expected_hits": 16716.554002517343,
+          "observed": 0.3739123568890643,
+          "expected": 0.2639803237665589,
+          "excess": 0.10993203312250543
+        },
+        "same_source_direct_minus_indirect": {
+          "n_sources": 67,
+          "excess_mean": 0.04301613925356433
+        }
+      }
+    }
+  },
+  "no_gap": {
+    "radius_ms": 5.0,
+    "spans_ms": [
+      [
+        4000,
+        8000
+      ]
+    ],
+    "source_spikes": 4848,
+    "width_ms": {
+      "100": {
+        "near": {
+          "opportunities": 87521,
+          "hits": 28158,
+          "expected_hits": 18860.043249690683,
+          "observed": 0.3217284994458473,
+          "expected": 0.21549163343301245,
+          "excess": 0.10623686601283483
+        },
+        "direct": {
+          "opportunities": 27218,
+          "hits": 8802,
+          "expected_hits": 5615.451749891903,
+          "observed": 0.3233889337938129,
+          "expected": 0.20631390072348824,
+          "excess": 0.11707503307032467
+        },
+        "indirect": {
+          "opportunities": 60303,
+          "hits": 19356,
+          "expected_hits": 13244.591499798778,
+          "observed": 0.3209790557683697,
+          "expected": 0.21963403976251228,
+          "excess": 0.10134501600585745
+        },
+        "same_source_direct_minus_indirect": {
+          "n_sources": 67,
+          "excess_mean": 0.03200878886451755
+        }
+      },
+      "50": {
+        "near": {
+          "opportunities": 87521,
+          "hits": 28158,
+          "expected_hits": 19999.977499677014,
+          "observed": 0.3217284994458473,
+          "expected": 0.22851632750627865,
+          "excess": 0.09321217193956863
+        },
+        "direct": {
+          "opportunities": 27218,
+          "hits": 8802,
+          "expected_hits": 5985.875499820839,
+          "observed": 0.3233889337938129,
+          "expected": 0.21992341464548604,
+          "excess": 0.10346551914832688
+        },
+        "indirect": {
+          "opportunities": 60303,
+          "hits": 19356,
+          "expected_hits": 14014.101999856177,
+          "observed": 0.3209790557683697,
+          "expected": 0.23239477306031503,
+          "excess": 0.08858428270805471
+        },
+        "same_source_direct_minus_indirect": {
+          "n_sources": 67,
+          "excess_mean": 0.030099676121027704
+        }
+      },
+      "25": {
+        "near": {
+          "opportunities": 87521,
+          "hits": 28158,
+          "expected_hits": 21931.865999900598,
+          "observed": 0.3217284994458473,
+          "expected": 0.25058975560037705,
+          "excess": 0.07113874384547025
+        },
+        "direct": {
+          "opportunities": 27218,
+          "hits": 8802,
+          "expected_hits": 6621.315999942752,
+          "observed": 0.3233889337938129,
+          "expected": 0.2432697479588049,
+          "excess": 0.08011918583500802
+        },
+        "indirect": {
+          "opportunities": 60303,
+          "hits": 19356,
+          "expected_hits": 15310.549999957844,
+          "observed": 0.3209790557683697,
+          "expected": 0.2538936702976277,
+          "excess": 0.06708538547074201
+        },
+        "same_source_direct_minus_indirect": {
+          "n_sources": 67,
+          "excess_mean": 0.02718274613131288
+        }
+      }
+    }
+  },
+  "fig4_control": {
+    "radius_ms": 5.0,
+    "spans_ms": [
+      [
+        5500,
+        6000
+      ],
+      [
+        6500,
+        8000
+      ]
+    ],
+    "source_spikes": 2774,
+    "width_ms": {
+      "100": {
+        "near": {
+          "opportunities": 50066,
+          "hits": 19744,
+          "expected_hits": 12123.75724975425,
+          "observed": 0.3943594455318979,
+          "expected": 0.2421554997354342,
+          "excess": 0.15220394579646368
+        },
+        "direct": {
+          "opportunities": 15620,
+          "hits": 6667,
+          "expected_hits": 3669.222999937389,
+          "observed": 0.4268245838668374,
+          "expected": 0.23490544173734884,
+          "excess": 0.19191914212948855
+        },
+        "indirect": {
+          "opportunities": 34446,
+          "hits": 13077,
+          "expected_hits": 8454.534249816861,
+          "observed": 0.37963769378157114,
+          "expected": 0.24544313562726763,
+          "excess": 0.1341945581543035
+        },
+        "same_source_direct_minus_indirect": {
+          "n_sources": 65,
+          "excess_mean": 0.07834244107552235
+        }
+      },
+      "50": {
+        "near": {
+          "opportunities": 50066,
+          "hits": 19744,
+          "expected_hits": 12933.92449920248,
+          "observed": 0.3943594455318979,
+          "expected": 0.25833748450450367,
+          "excess": 0.13602196102739425
+        },
+        "direct": {
+          "opportunities": 15620,
+          "hits": 6667,
+          "expected_hits": 3939.2754996851627,
+          "observed": 0.4268245838668374,
+          "expected": 0.2521943341667838,
+          "excess": 0.1746302497000536
+        },
+        "indirect": {
+          "opportunities": 34446,
+          "hits": 13077,
+          "expected_hits": 8994.648999517318,
+          "observed": 0.37963769378157114,
+          "expected": 0.2611231782940637,
+          "excess": 0.11851451548750747
+        },
+        "same_source_direct_minus_indirect": {
+          "n_sources": 65,
+          "excess_mean": 0.07162059560281903
+        }
+      },
+      "25": {
+        "near": {
+          "opportunities": 50066,
+          "hits": 19744,
+          "expected_hits": 14261.316999143637,
+          "observed": 0.3943594455318979,
+          "expected": 0.2848503375373235,
+          "excess": 0.10950910799457442
+        },
+        "direct": {
+          "opportunities": 15620,
+          "hits": 6667,
+          "expected_hits": 4393.306999452545,
+          "observed": 0.4268245838668374,
+          "expected": 0.2812616516935048,
+          "excess": 0.1455629321733326
+        },
+        "indirect": {
+          "opportunities": 34446,
+          "hits": 13077,
+          "expected_hits": 9868.009999691094,
+          "observed": 0.37963769378157114,
+          "expected": 0.28647767519279727,
+          "excess": 0.0931600185887739
+        },
+        "same_source_direct_minus_indirect": {
+          "n_sources": 65,
+          "excess_mean": 0.06735450564491959
+        }
+      }
+    }
+  },
+  "fig4_no_gap": {
+    "radius_ms": 5.0,
+    "spans_ms": [
+      [
+        5500,
+        6000
+      ],
+      [
+        6500,
+        8000
+      ]
+    ],
+    "source_spikes": 2395,
+    "width_ms": {
+      "100": {
+        "near": {
+          "opportunities": 42713,
+          "hits": 14074,
+          "expected_hits": 8904.259499969763,
+          "observed": 0.3295015569030506,
+          "expected": 0.20846719968088787,
+          "excess": 0.12103435722216274
+        },
+        "direct": {
+          "opportunities": 13312,
+          "hits": 4400,
+          "expected_hits": 2667.2569999637026,
+          "observed": 0.33052884615384615,
+          "expected": 0.2003648587713118,
+          "excess": 0.13016398738253437
+        },
+        "indirect": {
+          "opportunities": 29401,
+          "hits": 9674,
+          "expected_hits": 6237.002500006061,
+          "observed": 0.3290364273324037,
+          "expected": 0.21213572667616956,
+          "excess": 0.11690070065623409
+        },
+        "same_source_direct_minus_indirect": {
+          "n_sources": 63,
+          "excess_mean": 0.013305668883493644
+        }
+      },
+      "50": {
+        "near": {
+          "opportunities": 42713,
+          "hits": 14074,
+          "expected_hits": 9430.785999679692,
+          "observed": 0.3295015569030506,
+          "expected": 0.22079427808113905,
+          "excess": 0.10870727882191154
+        },
+        "direct": {
+          "opportunities": 13312,
+          "hits": 4400,
+          "expected_hits": 2844.6599998903685,
+          "observed": 0.33052884615384615,
+          "expected": 0.21369140624176447,
+          "excess": 0.1168374399120817
+        },
+        "indirect": {
+          "opportunities": 29401,
+          "hits": 9674,
+          "expected_hits": 6586.125999789325,
+          "observed": 0.3290364273324037,
+          "expected": 0.22401027175229837,
+          "excess": 0.10502615558010528
+        },
+        "same_source_direct_minus_indirect": {
+          "n_sources": 63,
+          "excess_mean": 0.012956604949221715
+        }
+      },
+      "25": {
+        "near": {
+          "opportunities": 42713,
+          "hits": 14074,
+          "expected_hits": 10521.357999388507,
+          "observed": 0.3295015569030506,
+          "expected": 0.24632683256592858,
+          "excess": 0.08317472433712203
+        },
+        "direct": {
+          "opportunities": 13312,
+          "hits": 4400,
+          "expected_hits": 3195.9999998395733,
+          "observed": 0.33052884615384615,
+          "expected": 0.24008413460333333,
+          "excess": 0.09044471155051283
+        },
+        "indirect": {
+          "opportunities": 29401,
+          "hits": 9674,
+          "expected_hits": 7325.357999548933,
+          "observed": 0.3290364273324037,
+          "expected": 0.24915336211519787,
+          "excess": 0.07988306521720578
+        },
+        "same_source_direct_minus_indirect": {
+          "n_sources": 63,
+          "excess_mean": 0.009792769331529649
+        }
+      }
+    }
+  },
+  "fig4_increased": {
+    "radius_ms": 5.0,
+    "spans_ms": [
+      [
+        5500,
+        6000
+      ],
+      [
+        6500,
+        8000
+      ]
+    ],
+    "source_spikes": 2821,
+    "width_ms": {
+      "100": {
+        "near": {
+          "opportunities": 49451,
+          "hits": 22166,
+          "expected_hits": 12517.388749752807,
+          "observed": 0.44824169379790096,
+          "expected": 0.2531271106702151,
+          "excess": 0.19511458312768587
+        },
+        "direct": {
+          "opportunities": 15450,
+          "hits": 7812,
+          "expected_hits": 3868.642499934516,
+          "observed": 0.5056310679611651,
+          "expected": 0.25039757281129554,
+          "excess": 0.25523349514986954
+        },
+        "indirect": {
+          "opportunities": 34001,
+          "hits": 14354,
+          "expected_hits": 8648.74624981829,
+          "observed": 0.42216405399841184,
+          "expected": 0.254367408306176,
+          "excess": 0.16779664569223582
+        },
+        "same_source_direct_minus_indirect": {
+          "n_sources": 65,
+          "excess_mean": 0.08792353480525326
+        }
+      },
+      "50": {
+        "near": {
+          "opportunities": 49451,
+          "hits": 22166,
+          "expected_hits": 13164.621000323486,
+          "observed": 0.44824169379790096,
+          "expected": 0.2662154658211864,
+          "excess": 0.1820262279767146
+        },
+        "direct": {
+          "opportunities": 15450,
+          "hits": 7812,
+          "expected_hits": 4107.631000106508,
+          "observed": 0.5056310679611651,
+          "expected": 0.26586608414928853,
+          "excess": 0.23976498381187653
+        },
+        "indirect": {
+          "opportunities": 34001,
+          "hits": 14354,
+          "expected_hits": 9056.990000216978,
+          "observed": 0.42216405399841184,
+          "expected": 0.26637422429390245,
+          "excess": 0.15578982970450933
+        },
+        "same_source_direct_minus_indirect": {
+          "n_sources": 65,
+          "excess_mean": 0.08524142974518845
+        }
+      },
+      "25": {
+        "near": {
+          "opportunities": 49451,
+          "hits": 22166,
+          "expected_hits": 14215.313999075875,
+          "observed": 0.44824169379790096,
+          "expected": 0.28746261954411184,
+          "excess": 0.1607790742537891
+        },
+        "direct": {
+          "opportunities": 15450,
+          "hits": 7812,
+          "expected_hits": 4523.219999413557,
+          "observed": 0.5056310679611651,
+          "expected": 0.2927650485057319,
+          "excess": 0.21286601945543318
+        },
+        "indirect": {
+          "opportunities": 34001,
+          "hits": 14354,
+          "expected_hits": 9692.093999662316,
+          "observed": 0.42216405399841184,
+          "expected": 0.2850532043075885,
+          "excess": 0.13711084969082332
+        },
+        "same_source_direct_minus_indirect": {
+          "n_sources": 65,
+          "excess_mean": 0.07690812898517918
+        }
+      }
+    }
+  },
+  "contrast_100": {
+    "sources": 65,
+    "same_source_interaction": 0.016473036607108024
+  },
+  "contrast_50": {
+    "sources": 65,
+    "same_source_interaction": 0.016183329138211123
+  },
+  "contrast_25": {
+    "sources": 65,
+    "same_source_interaction": 0.01521038846331649
+  },
+  "fig4_contrast_100": {
+    "sources": 63,
+    "same_source_interaction": 0.05759010365571998
+  },
+  "fig4_contrast_50": {
+    "sources": 63,
+    "same_source_interaction": 0.052445596866134085
+  },
+  "fig4_contrast_25": {
+    "sources": 63,
+    "same_source_interaction": 0.05224993679887209
+  }
+}

@@ -1,0 +1,1513 @@
+{
+  "zenodo": 7231068,
+  "file": "results_gapx2.5.hdf5",
+  "archive_bytes": 14691285728,
+  "archive_checksum": "md5:e2d7f0f8e61ba8626d4e36f2107f7c63",
+  "whole_archive_verified_by_this_test": false,
+  "block_bytes": 1048576,
+  "n_event_blocks": 179,
+  "n_voltage_blocks": 26,
+  "n_union_blocks": 187,
+  "matched_bytes": 196083712,
+  "n_goc_events": 5124,
+  "source_events_sha256": "dd8f9b9d42d896118b0aa515d7b71bfcf43aa059071d7534a1eb4248e4816536",
+  "all_consumed_ranges_equal": true,
+  "blocks": {
+    "0": {
+      "start": 0,
+      "stop": 1048576,
+      "read_for_events": true,
+      "read_for_voltage": true,
+      "second_source": "separate_file_transfer",
+      "sha256": "4028f5f2d6c855bce061631483226fa054f936f3d790623bea27b2a8ad4aa710"
+    },
+    "2": {
+      "start": 2097152,
+      "stop": 3145728,
+      "read_for_events": true,
+      "read_for_voltage": true,
+      "second_source": "separate_file_transfer",
+      "sha256": "7f5b71efef88e3726810effb668a38a62cd399fd39321b62b0bc871e06e12b92"
+    },
+    "4": {
+      "start": 4194304,
+      "stop": 5242880,
+      "read_for_events": true,
+      "read_for_voltage": true,
+      "second_source": "separate_file_transfer",
+      "sha256": "a380224c2b6564a2d7313f428a4cb310aa47ea7bc31299c23e92c215a00558b0"
+    },
+    "10": {
+      "start": 10485760,
+      "stop": 11534336,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_file_transfer",
+      "sha256": "f35a1052fb9162672bef885f404e976b79f983cd5e07b388c4056d363ebd364f"
+    },
+    "12": {
+      "start": 12582912,
+      "stop": 13631488,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_file_transfer",
+      "sha256": "0798e532dc19ab88411b81596c4ec1f6c0901bd9bd33bf4a54f3aaa5a8b484aa"
+    },
+    "15": {
+      "start": 15728640,
+      "stop": 16777216,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_file_transfer",
+      "sha256": "a96598a50d55cc8f95b42e4f90cfade5cb244ec85080e6cb130f07be89a21f42"
+    },
+    "17": {
+      "start": 17825792,
+      "stop": 18874368,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_file_transfer",
+      "sha256": "3684e2bb715789ff7d1996bdb4f65174c241993e3d55db74c4b6225adc66dffa"
+    },
+    "20": {
+      "start": 20971520,
+      "stop": 22020096,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_file_transfer",
+      "sha256": "6bc726266b5d83c6d8d5567c97127bc37f3676b47d47da4da9df32dc84228bba"
+    },
+    "22": {
+      "start": 23068672,
+      "stop": 24117248,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_file_transfer",
+      "sha256": "003308db931b74803bc9a82e0927851f376a8de62a85144939febf9f2f4fcfa5"
+    },
+    "25": {
+      "start": 26214400,
+      "stop": 27262976,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_file_transfer",
+      "sha256": "cebcec64a62a6cbd324b772b810f00b7ce985d2f8bdc7b90a0da5dec165e02a0"
+    },
+    "27": {
+      "start": 28311552,
+      "stop": 29360128,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_file_transfer",
+      "sha256": "c16eca0c271ced0c955df96d544c68b5f0b1c94eadf0d05f2a8c416b95dc06b3"
+    },
+    "30": {
+      "start": 31457280,
+      "stop": 32505856,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_file_transfer",
+      "sha256": "489deb0faa6cc0daa02d8a466b46a42a475d79deabd9edc64225da6156922b1f"
+    },
+    "32": {
+      "start": 33554432,
+      "stop": 34603008,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_file_transfer",
+      "sha256": "ae2a3ba0d0f8a96da5a51ba6c13fd196eca2ca32d4a0becb81d9d14dfd3e181a"
+    },
+    "35": {
+      "start": 36700160,
+      "stop": 37748736,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_file_transfer",
+      "sha256": "1ee62259acd9b6ea99c18078ad9513862296759042e08b8762a5b25e45e539d6"
+    },
+    "37": {
+      "start": 38797312,
+      "stop": 39845888,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_file_transfer",
+      "sha256": "72f2c06d63902c433f80a438b3e360053ed6a9d801af7a189dca29b6fa24752a"
+    },
+    "40": {
+      "start": 41943040,
+      "stop": 42991616,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_file_transfer",
+      "sha256": "9df67d84e87f325d0d25b2de2425fb49e6c695f05378cf013f1400f745065623"
+    },
+    "42": {
+      "start": 44040192,
+      "stop": 45088768,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_file_transfer",
+      "sha256": "9ec9d5a0b9ec1d04eace5584eb4c799cf1cac10b3e08a8b5ecf6240602c396b3"
+    },
+    "44": {
+      "start": 46137344,
+      "stop": 47185920,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_file_transfer",
+      "sha256": "54fbc6222384bdb4d894a3851df874bc24d006a328333c53863f75ccf7662299"
+    },
+    "47": {
+      "start": 49283072,
+      "stop": 50331648,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_file_transfer",
+      "sha256": "97711a50a524f1c4d0bea760ee6f7324ac3b409ec666fc01626a5091ad5c59e8"
+    },
+    "49": {
+      "start": 51380224,
+      "stop": 52428800,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_file_transfer",
+      "sha256": "e6e2ea1df844e43b10aaf7f3a310b70b94299ce3c81d7883ba351ae469158182"
+    },
+    "52": {
+      "start": 54525952,
+      "stop": 55574528,
+      "read_for_events": true,
+      "read_for_voltage": true,
+      "second_source": "separate_file_transfer",
+      "sha256": "f24053489f0ac72a5b555e5f70b46040f44035650b902d6a679861966ef51fa0"
+    },
+    "54": {
+      "start": 56623104,
+      "stop": 57671680,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_file_transfer",
+      "sha256": "8d8e00b97f1ee0de70185e93e294e78da497c842511d98e4d0ccab35274a1906"
+    },
+    "57": {
+      "start": 59768832,
+      "stop": 60817408,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_file_transfer",
+      "sha256": "beabd53b7ee83f5a50864d9232340d103482ed0f25d722b12bea166a5f66f126"
+    },
+    "59": {
+      "start": 61865984,
+      "stop": 62914560,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_file_transfer",
+      "sha256": "27a249c08c76628211d5a9c8f995942a0e94dbec5361d5c30830661c1475fd42"
+    },
+    "62": {
+      "start": 65011712,
+      "stop": 66060288,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_file_transfer",
+      "sha256": "0e9f77baac55dcf2cc5021434583dd164e90871814595e3ec92e6b557327d12b"
+    },
+    "64": {
+      "start": 67108864,
+      "stop": 68157440,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_file_transfer",
+      "sha256": "7f5d723ffd4ac7761c8f4ddb48a6ddfe0386ea2bc7b159e553a2e54b4b925f0c"
+    },
+    "67": {
+      "start": 70254592,
+      "stop": 71303168,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_file_transfer",
+      "sha256": "38a33e6bb0afb63cdcd8d5dd44cc1db62dd3b304ef88fa4fb07b2922637bdf01"
+    },
+    "69": {
+      "start": 72351744,
+      "stop": 73400320,
+      "read_for_events": true,
+      "read_for_voltage": true,
+      "second_source": "separate_file_transfer",
+      "sha256": "0088552e1b5bdd2d3f72098b303fd839bb473901033310b3109d671908862c9b"
+    },
+    "72": {
+      "start": 75497472,
+      "stop": 76546048,
+      "read_for_events": true,
+      "read_for_voltage": true,
+      "second_source": "separate_file_transfer",
+      "sha256": "58c6beda63b51f8be7d558aa79eb19fc00f7eeba6d4d9cf9232d94023c5bd2b0"
+    },
+    "74": {
+      "start": 77594624,
+      "stop": 78643200,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_file_transfer",
+      "sha256": "be1fb6476692e214069e0731fe2be08350d621cf652b11dd610a4210d5642f27"
+    },
+    "77": {
+      "start": 80740352,
+      "stop": 81788928,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_file_transfer",
+      "sha256": "2e9dc8fbff4c2fe0850d629aeeb501a0feee2b53876807a3c549930159b3b6db"
+    },
+    "79": {
+      "start": 82837504,
+      "stop": 83886080,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_file_transfer",
+      "sha256": "1646a4241ddac437796c44961028b9a1943d8776d480b909e6d8d2bb7f1a38d3"
+    },
+    "82": {
+      "start": 85983232,
+      "stop": 87031808,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_file_transfer",
+      "sha256": "3221b910f8042be4d94fd472f802359980b2939a812c1b27ade1d19ba01000f1"
+    },
+    "84": {
+      "start": 88080384,
+      "stop": 89128960,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_file_transfer",
+      "sha256": "e6da1759ad3bd227c824264970def7bc5e3f5184992707e32e07b36fc1e54898"
+    },
+    "87": {
+      "start": 91226112,
+      "stop": 92274688,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_file_transfer",
+      "sha256": "2648834f4787a71025c8511f5b1d601539008779f5ba62d7a7c5ce0f88f41335"
+    },
+    "89": {
+      "start": 93323264,
+      "stop": 94371840,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_file_transfer",
+      "sha256": "e7d9289b33e0e63e690cf1b632ea3415a6628ceab9b838af87a8a300f5048dc5"
+    },
+    "92": {
+      "start": 96468992,
+      "stop": 97517568,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_file_transfer",
+      "sha256": "3b10ca5f220b937a6e48d78fcc237edbc6cfe8b6d17bba7e3df96a3a81274508"
+    },
+    "94": {
+      "start": 98566144,
+      "stop": 99614720,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_file_transfer",
+      "sha256": "cd62b696f22636a7b45245fb4f26a54d3b1e2e80cc5f587af14b8fa88eb47a5b"
+    },
+    "96": {
+      "start": 100663296,
+      "stop": 101711872,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_file_transfer",
+      "sha256": "949a4234994414c5f3ed4d8656aedd78ac1c2e49911ac675685d48d20e3f637a"
+    },
+    "99": {
+      "start": 103809024,
+      "stop": 104857600,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_file_transfer",
+      "sha256": "d4b47b5eda928fd49f54ba719805ced40255829450b9f1db4f605b9b9b9ba3a2"
+    },
+    "101": {
+      "start": 105906176,
+      "stop": 106954752,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_file_transfer",
+      "sha256": "ce8012e655ae34e761c2a3d6c6310d2421112b6a6d7e5c80ed1c9ea62a69b58a"
+    },
+    "104": {
+      "start": 109051904,
+      "stop": 110100480,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_file_transfer",
+      "sha256": "943239c35420fac2818bcf9f37479bc483368002cc657f024cd97e7d89b4ffc1"
+    },
+    "106": {
+      "start": 111149056,
+      "stop": 112197632,
+      "read_for_events": true,
+      "read_for_voltage": true,
+      "second_source": "separate_file_transfer",
+      "sha256": "49252720766eab58acb1f2bbf650a7ce7a6449ee0ba8b865bf9e9b2d984067c6"
+    },
+    "109": {
+      "start": 114294784,
+      "stop": 115343360,
+      "read_for_events": true,
+      "read_for_voltage": true,
+      "second_source": "separate_file_transfer",
+      "sha256": "044776193bde6d0a87c69e90d420def5e8d10fc21a849c534d7d8a55e899b5f9"
+    },
+    "111": {
+      "start": 116391936,
+      "stop": 117440512,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_file_transfer",
+      "sha256": "b4942f923deed68c2379b5720740d25e009085601aa00cff3edf2f773b8680ab"
+    },
+    "114": {
+      "start": 119537664,
+      "stop": 120586240,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_file_transfer",
+      "sha256": "d624cacdbd6a692d0f173b9e1390f748d416115908e0eac9d9ba2b37c47be670"
+    },
+    "116": {
+      "start": 121634816,
+      "stop": 122683392,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_file_transfer",
+      "sha256": "049886ba86f81b27f52256f3d52bbfd4d34f70d1c18fa054b2ba5034128de6cc"
+    },
+    "119": {
+      "start": 124780544,
+      "stop": 125829120,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_file_transfer",
+      "sha256": "c0d5fcaa25cd9183cae4bfb0d2fdb8a6f97def87732db242174547301a243905"
+    },
+    "121": {
+      "start": 126877696,
+      "stop": 127926272,
+      "read_for_events": true,
+      "read_for_voltage": true,
+      "second_source": "separate_file_transfer",
+      "sha256": "4e7081ee5e5753ff4722b1da99ccd061fdd055913a22dee3163a11465e540a67"
+    },
+    "124": {
+      "start": 130023424,
+      "stop": 131072000,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_file_transfer",
+      "sha256": "4f3fd110979f8feac3c9dd3cc667800f635f4df9146630c24b8e664a4c2e5f58"
+    },
+    "126": {
+      "start": 132120576,
+      "stop": 133169152,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_file_transfer",
+      "sha256": "5b09abbdeac7f5a49c97de80ecb58439a18c2676c0c15c1c119655f710deb7f5"
+    },
+    "129": {
+      "start": 135266304,
+      "stop": 136314880,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_file_transfer",
+      "sha256": "0a84296c6630e47b7ca833d5dd3ca2a7a931a8c059a86df681db3324dcb61502"
+    },
+    "131": {
+      "start": 137363456,
+      "stop": 138412032,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_file_transfer",
+      "sha256": "187d450afdfa3f6b367c49ec80f78aaa0539554796ccb0018c46433b63c2da25"
+    },
+    "134": {
+      "start": 140509184,
+      "stop": 141557760,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_file_transfer",
+      "sha256": "ba877ec5ff94e7346b6833feb4c0c4d29c516f06d93268524d842c55a33d5feb"
+    },
+    "136": {
+      "start": 142606336,
+      "stop": 143654912,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_file_transfer",
+      "sha256": "f4ebf880bc1dc8062601787a01c2ec58310c0a65add48287e776be7cfab12818"
+    },
+    "139": {
+      "start": 145752064,
+      "stop": 146800640,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_file_transfer",
+      "sha256": "aa4c7e81771c4474ba1b57ac18f9f2dce5dbb1bac796a85f1c7cff3d79bc9db1"
+    },
+    "141": {
+      "start": 147849216,
+      "stop": 148897792,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_file_transfer",
+      "sha256": "b390dbc1894d0a981f587cefeb8d18f6c4242fdfd582664b676a4edbceaaeb13"
+    },
+    "144": {
+      "start": 150994944,
+      "stop": 152043520,
+      "read_for_events": true,
+      "read_for_voltage": true,
+      "second_source": "separate_file_transfer",
+      "sha256": "b6922c2c488b92e7a41db15d3d206b4cfe066cb12a984370d26664c9ecff3390"
+    },
+    "146": {
+      "start": 153092096,
+      "stop": 154140672,
+      "read_for_events": true,
+      "read_for_voltage": true,
+      "second_source": "separate_file_transfer",
+      "sha256": "51fab701fc0d40a9727a0e54e370bf694509ef33d8ed283681d5d036097e8f54"
+    },
+    "149": {
+      "start": 156237824,
+      "stop": 157286400,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_file_transfer",
+      "sha256": "28c400dbfce35c7c0fae2792f726b68ac4e7cc4fa5c31d3920c13a9b06800dd8"
+    },
+    "151": {
+      "start": 158334976,
+      "stop": 159383552,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_file_transfer",
+      "sha256": "94ac637e69c82302d682f38e15878f1044192be678cb60b1ccc749566efb2193"
+    },
+    "154": {
+      "start": 161480704,
+      "stop": 162529280,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_file_transfer",
+      "sha256": "503deb362b25eaea30c7b9d9b64e238d2f9cd917d193129c2161b197859bb600"
+    },
+    "156": {
+      "start": 163577856,
+      "stop": 164626432,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_file_transfer",
+      "sha256": "c5f4e512251e49857eb600fc74b3fdd9ccf03b3659e9b8d93c4059f7a2437350"
+    },
+    "159": {
+      "start": 166723584,
+      "stop": 167772160,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_file_transfer",
+      "sha256": "518a235c0eb3278187875a76c7a27802e975c6bebd1bdf71c7162a5201776e7b"
+    },
+    "161": {
+      "start": 168820736,
+      "stop": 169869312,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_file_transfer",
+      "sha256": "1a91180700a6984313e06121ab767ce4ac5281fac28fd20febce930109536730"
+    },
+    "164": {
+      "start": 171966464,
+      "stop": 173015040,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_file_transfer",
+      "sha256": "f22bb014af19d9601a8be710a1a90055be7c7437983b9c15d40c54a9dd814e00"
+    },
+    "166": {
+      "start": 174063616,
+      "stop": 175112192,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_file_transfer",
+      "sha256": "8146b29ecf09e8f357d2caf3f7e1ac3e907929b280a4d3d88bc8a204348f5c70"
+    },
+    "169": {
+      "start": 177209344,
+      "stop": 178257920,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_file_transfer",
+      "sha256": "6026fdaa6fdceff3b19e3cd80cd67abe61e6717b7f8bb68ce10045f276d9ca57"
+    },
+    "171": {
+      "start": 179306496,
+      "stop": 180355072,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_file_transfer",
+      "sha256": "36fae7feda98306b86f0571efaf165f2c607054a160fe922ae889a490675b44d"
+    },
+    "174": {
+      "start": 182452224,
+      "stop": 183500800,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_file_transfer",
+      "sha256": "9920d55d7b42d5dbbd60cd2242f5062beab628e04804fea47ae0a032a3659af3"
+    },
+    "176": {
+      "start": 184549376,
+      "stop": 185597952,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_file_transfer",
+      "sha256": "a97ef76955ea5d9a5740188b1769d7ff3ca6e4bd1bb6f0e5d24e784614196f07"
+    },
+    "178": {
+      "start": 186646528,
+      "stop": 187695104,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_file_transfer",
+      "sha256": "002b41f1bd015985331e29982b507b2b2e4ae38a16abd2e26f0d1468d2dc4a9d"
+    },
+    "179": {
+      "start": 187695104,
+      "stop": 188743680,
+      "read_for_events": true,
+      "read_for_voltage": true,
+      "second_source": "separate_file_transfer",
+      "sha256": "f1b621896d5e3b5dd0b75d0ea9073f7d5b107b78fc97cf46fc628cf85ad4edba"
+    },
+    "181": {
+      "start": 189792256,
+      "stop": 190840832,
+      "read_for_events": true,
+      "read_for_voltage": true,
+      "second_source": "separate_file_transfer",
+      "sha256": "9983de4770c4c6bcce4991dc8526b6382a2b7ec27aadaeb6a1e0c4f24302547f"
+    },
+    "183": {
+      "start": 191889408,
+      "stop": 192937984,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_file_transfer",
+      "sha256": "da78c3c7dd7b5d6ed4211a00c15ad4d099a49346f6fec4b2129ca9f1eacc72ed"
+    },
+    "186": {
+      "start": 195035136,
+      "stop": 196083712,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_file_transfer",
+      "sha256": "55c968431d2436ef830cc5fa7266a397aa06de352694c763c7a26e1d556e8246"
+    },
+    "188": {
+      "start": 197132288,
+      "stop": 198180864,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_file_transfer",
+      "sha256": "b9072b64396975777b854013fa4636a9a038aca85f0a599e52fd8290d82199ed"
+    },
+    "191": {
+      "start": 200278016,
+      "stop": 201326592,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_file_transfer",
+      "sha256": "faa11adcab55cc22a89b0036a7cd178cff610cb1e7f26e4a9a2f972773d9feea"
+    },
+    "193": {
+      "start": 202375168,
+      "stop": 203423744,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_file_transfer",
+      "sha256": "a75ec57427fbe916d4bf7fc401e1e8ed249a0a1a7b9540ee1c0e30b6c0f659a3"
+    },
+    "196": {
+      "start": 205520896,
+      "stop": 206569472,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_file_transfer",
+      "sha256": "32ba97bef99a0e4a16fd8b6b2db541766e31cb0a91b3129de972b9f7c32312e5"
+    },
+    "198": {
+      "start": 207618048,
+      "stop": 208666624,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_file_transfer",
+      "sha256": "52f26623d262864b597a3a31522433a66dcb48132817aab710262f781d50a7a7"
+    },
+    "201": {
+      "start": 210763776,
+      "stop": 211812352,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_file_transfer",
+      "sha256": "44a2a64528b9550fcc8b1a178f602df37468757cd3a52bfa3c39ba728d19d6cf"
+    },
+    "203": {
+      "start": 212860928,
+      "stop": 213909504,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_file_transfer",
+      "sha256": "61f4fa2e43614c88ec39f33caaa2845081be0b4e751c2e8a155682f3a8095ce3"
+    },
+    "206": {
+      "start": 216006656,
+      "stop": 217055232,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_file_transfer",
+      "sha256": "6f20c9b764cd4415b256298f8c2237b9e5fa650729e44a6199115c821eac55fb"
+    },
+    "208": {
+      "start": 218103808,
+      "stop": 219152384,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_file_transfer",
+      "sha256": "b86fc536ec5d3536332335f6eccd467856a4ec3ac284327a3d95a6537255ea42"
+    },
+    "211": {
+      "start": 221249536,
+      "stop": 222298112,
+      "read_for_events": true,
+      "read_for_voltage": true,
+      "second_source": "separate_file_transfer",
+      "sha256": "6d24b0fa52a7fb0c3a471175ae6a896a893161204eae3bcc7ef01e4bc7bbdb76"
+    },
+    "213": {
+      "start": 223346688,
+      "stop": 224395264,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_file_transfer",
+      "sha256": "8c9f89b540dea2c1f3046464dc8e40ccc829d054d3ce29d58bf0f24f4a36d1e4"
+    },
+    "228": {
+      "start": 239075328,
+      "stop": 240123904,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_file_transfer",
+      "sha256": "2f20b44ccfa3e094192ab917df9aca663af79a5d4ba9081c552f92b66a4435a1"
+    },
+    "236": {
+      "start": 247463936,
+      "stop": 248512512,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_file_transfer",
+      "sha256": "2c73b87fc53b0d4fc9f010cde18b06235d18e5f17b8fb80bb5db4f7c8ccde840"
+    },
+    "238": {
+      "start": 249561088,
+      "stop": 250609664,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_file_transfer",
+      "sha256": "253c738b3e0d161091428b1bcd983265260d09d52ed99f47f1979e60a565fe1b"
+    },
+    "293": {
+      "start": 307232768,
+      "stop": 308281344,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_file_transfer",
+      "sha256": "5148158c10fb0161773832674150397598cc5eb2b01006008c5a32ecd9a9da9c"
+    },
+    "325": {
+      "start": 340787200,
+      "stop": 341835776,
+      "read_for_events": true,
+      "read_for_voltage": true,
+      "second_source": "separate_file_transfer",
+      "sha256": "b620d624d12f80b860fda785b5c1580acd37a61c14990525b7321a38ced5d112"
+    },
+    "4959": {
+      "start": 5199888384,
+      "stop": 5200936960,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_range",
+      "sha256": "72a1c23218ff9ae81c246dd178fd25c20f249a62d017bc794844df599bafa83f"
+    },
+    "4976": {
+      "start": 5217714176,
+      "stop": 5218762752,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_range",
+      "sha256": "72b2a23d1a0770bccfa35a78c0bc2c433a056d6cee51afc5dba645580994ddeb"
+    },
+    "4978": {
+      "start": 5219811328,
+      "stop": 5220859904,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_range",
+      "sha256": "37a967bdaa07f4cfcff7c6188a2adddb28c33a58e890b7fd654bc4a76a2a505c"
+    },
+    "4988": {
+      "start": 5230297088,
+      "stop": 5231345664,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_range",
+      "sha256": "627bf961cdc6f56f1ff78597ad8b8b1354dc933d9ef61aa6db3739ae5dde96f5"
+    },
+    "4991": {
+      "start": 5233442816,
+      "stop": 5234491392,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_range",
+      "sha256": "aa0df9b4f5007fbba315e2d5099618332072959fb06129e5b32def6cf20a84cc"
+    },
+    "5001": {
+      "start": 5243928576,
+      "stop": 5244977152,
+      "read_for_events": false,
+      "read_for_voltage": true,
+      "second_source": "separate_range",
+      "sha256": "e2fd753878f5730d035790463cc9861289bb36ca0e58b610e568ad8d249465af"
+    },
+    "5008": {
+      "start": 5251268608,
+      "stop": 5252317184,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_range",
+      "sha256": "0e913d2a5075f7756ebcc5e749ee98585865741f24f4362b714e132f74697091"
+    },
+    "5011": {
+      "start": 5254414336,
+      "stop": 5255462912,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_range",
+      "sha256": "c55697f8c6703deb91554263721e62ce3a845724dad5906a1e19d826dd8f6916"
+    },
+    "12870": {
+      "start": 13495173120,
+      "stop": 13496221696,
+      "read_for_events": false,
+      "read_for_voltage": true,
+      "second_source": "separate_range",
+      "sha256": "504096289fd5ddb1271ab18e8eb0c6d5e54e9fbb914e78ffe906009da52430f4"
+    },
+    "12883": {
+      "start": 13508804608,
+      "stop": 13509853184,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_range",
+      "sha256": "3b765021e3dd2d76c536308faa3840a07b15f8e1d04802b3bb3f08a1bdd025c3"
+    },
+    "12888": {
+      "start": 13514047488,
+      "stop": 13515096064,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_range",
+      "sha256": "837c823f8d1980f9d6eda27556aded5efbaab5b3e3e071ffefb14a5322e21436"
+    },
+    "12905": {
+      "start": 13531873280,
+      "stop": 13532921856,
+      "read_for_events": false,
+      "read_for_voltage": true,
+      "second_source": "separate_range",
+      "sha256": "a567d5915e81fdadccf129760ea3122a6e0e57480a2b7aad1369944935d5fb93"
+    },
+    "12908": {
+      "start": 13535019008,
+      "stop": 13536067584,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_range",
+      "sha256": "a98be3ae713bcd8b21266ea152cc832d72d7fba41e85c44b8b5ca2ace64f024b"
+    },
+    "12911": {
+      "start": 13538164736,
+      "stop": 13539213312,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_range",
+      "sha256": "92d43753b58b10fae68b574d93877e07c27f97e52d372b7237c570c0ca9b223e"
+    },
+    "12914": {
+      "start": 13541310464,
+      "stop": 13542359040,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_range",
+      "sha256": "d30bb7efdb82f0aaadd57df189a173c558b8b5a5fb1d24e70657c230e15d7d85"
+    },
+    "12917": {
+      "start": 13544456192,
+      "stop": 13545504768,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_range",
+      "sha256": "d7da590a1e04506a032aae47f2014c4a71de3daef25a2b8f4f65b77524f4130d"
+    },
+    "12920": {
+      "start": 13547601920,
+      "stop": 13548650496,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_range",
+      "sha256": "ee479fc4b1b7432008fba3bf61d9bf587c361278ed902c60d427070734f5d01e"
+    },
+    "12921": {
+      "start": 13548650496,
+      "stop": 13549699072,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_range",
+      "sha256": "a5e05e0cdb95a1841e6fe9e2ff5e0918b769790faf54f3b7a927b9651aa1b454"
+    },
+    "12922": {
+      "start": 13549699072,
+      "stop": 13550747648,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_range",
+      "sha256": "a2afa5d9dedb52d3317e15c3efea7c360eced36870cdcb901cbac92970b97f65"
+    },
+    "12925": {
+      "start": 13552844800,
+      "stop": 13553893376,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_range",
+      "sha256": "af838f625ab407920e72da2989f13c5a336e9665db79e1f4695230dc47cc5fb8"
+    },
+    "12963": {
+      "start": 13592690688,
+      "stop": 13593739264,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_range",
+      "sha256": "3466026f0518c4af46f51a8930988a50376177dc0f32f0e42e48acf391cdbc07"
+    },
+    "13000": {
+      "start": 13631488000,
+      "stop": 13632536576,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_range",
+      "sha256": "4b629064d73fd16ff4d1183566a927874c5fc11f4061a7419a534548ea0de05f"
+    },
+    "13002": {
+      "start": 13633585152,
+      "stop": 13634633728,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_range",
+      "sha256": "5be02dfd8efab74b493c70980b79cc4d8010123e706275e65adbc84c66f5b095"
+    },
+    "13005": {
+      "start": 13636730880,
+      "stop": 13637779456,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_range",
+      "sha256": "652992552663b45f2fd3608e02da7cdb294e5f3910c2476ee7e6de2029919ee9"
+    },
+    "13012": {
+      "start": 13644070912,
+      "stop": 13645119488,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_range",
+      "sha256": "0731d501d860352a1660c81cc722e6999873fa039457851008e59cffc3785588"
+    },
+    "13015": {
+      "start": 13647216640,
+      "stop": 13648265216,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_range",
+      "sha256": "de65d4e33c30482d0da79f963e000ea859a8f3cc5520957179d9c3f66d31dc25"
+    },
+    "13017": {
+      "start": 13649313792,
+      "stop": 13650362368,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_range",
+      "sha256": "b09ecca43dc2b462c93cdfc0465d99e2756552524f57f3c5f6f703face10200d"
+    },
+    "13055": {
+      "start": 13689159680,
+      "stop": 13690208256,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_range",
+      "sha256": "e6886a6a7f11bbd83749381543b38c4c46136b0e7d91ff4031abb19ae16c5b47"
+    },
+    "13060": {
+      "start": 13694402560,
+      "stop": 13695451136,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_range",
+      "sha256": "99985b1f7361e2db4fca1034e22797439372fb1104a636fb65caf06465263ddd"
+    },
+    "13102": {
+      "start": 13738442752,
+      "stop": 13739491328,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_range",
+      "sha256": "af144a520913f22029ce7469e0ad9eeada28bfd9d23064adaea8325ca2c333d1"
+    },
+    "13104": {
+      "start": 13740539904,
+      "stop": 13741588480,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_range",
+      "sha256": "31add3b89dba1bb22ab836057f6d0fdc32516901f1b939f7d9b0a4bea69b4908"
+    },
+    "13107": {
+      "start": 13743685632,
+      "stop": 13744734208,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_range",
+      "sha256": "938822e25c462000ee61797d0252bf5402b4f20d3fd51bb5cdc1ac1aa3c38db8"
+    },
+    "13159": {
+      "start": 13798211584,
+      "stop": 13799260160,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_range",
+      "sha256": "df6562307d93f03b27c80174d438f4ea5f95f0a8756fba73dd90184c7f71da8b"
+    },
+    "13162": {
+      "start": 13801357312,
+      "stop": 13802405888,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_range",
+      "sha256": "9dc600ff4a97098cc198cffab70b996f295fe225ceb42c1c435f8d433d0dfcda"
+    },
+    "13177": {
+      "start": 13817085952,
+      "stop": 13818134528,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_range",
+      "sha256": "d1b17867f85fba8d5df8cf11a556211f10aa499ae9f4576a914f7e131da0f17c"
+    },
+    "13194": {
+      "start": 13834911744,
+      "stop": 13835960320,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_range",
+      "sha256": "ac5855c4e9a43447d063ba75fa879b8f0a3ae6162da148f3580e026fa2386f4a"
+    },
+    "13201": {
+      "start": 13842251776,
+      "stop": 13843300352,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_range",
+      "sha256": "ed075b4ba520af768dfac1876016654dcd2f8dd4d2cafa1f27e6d51731ab75dd"
+    },
+    "13204": {
+      "start": 13845397504,
+      "stop": 13846446080,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_range",
+      "sha256": "22b2d97b1e234dc30d242d4f8177d0a4db23027d43c2e46baff4e1c88a5f4fd1"
+    },
+    "13206": {
+      "start": 13847494656,
+      "stop": 13848543232,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_range",
+      "sha256": "f164a21a337298c267f6cbf8cb6902ecb9f07dec0ceec19ecae5ed96c9495843"
+    },
+    "13219": {
+      "start": 13861126144,
+      "stop": 13862174720,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_range",
+      "sha256": "3e83ae2bf519cc3799febe32492c1b4b0b566148894786fc2884ec1bac2c39c9"
+    },
+    "13254": {
+      "start": 13897826304,
+      "stop": 13898874880,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_range",
+      "sha256": "34c2af76aebc3ce736246c80af39f0f052f0d7dc54d8bfde44497a4b1a2ef1dc"
+    },
+    "13259": {
+      "start": 13903069184,
+      "stop": 13904117760,
+      "read_for_events": false,
+      "read_for_voltage": true,
+      "second_source": "separate_range",
+      "sha256": "6a6d4015de78b4fe7126ec3122cb608fabb338f97c683b129fdc825d558d79b0"
+    },
+    "13261": {
+      "start": 13905166336,
+      "stop": 13906214912,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_range",
+      "sha256": "43c4cf8be368c65d0e418282749dcd0493f2bc63c188b1224600326149ab49bb"
+    },
+    "13269": {
+      "start": 13913554944,
+      "stop": 13914603520,
+      "read_for_events": false,
+      "read_for_voltage": true,
+      "second_source": "separate_range",
+      "sha256": "feeb072b47a965b873ad5068f06e2bd11d711403aa2e59925e868d7bcda014e7"
+    },
+    "13279": {
+      "start": 13924040704,
+      "stop": 13925089280,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_range",
+      "sha256": "39dbb967be0d07a7a49af09e9f7fc342e3f21f10eb0a09a2a68eb250176c7499"
+    },
+    "13281": {
+      "start": 13926137856,
+      "stop": 13927186432,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_range",
+      "sha256": "8a355461ea8b0804149dbcb4df9f29592f1dde248024cd708d61cf6ea87528d3"
+    },
+    "13306": {
+      "start": 13952352256,
+      "stop": 13953400832,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_range",
+      "sha256": "50445b19f0ccfc7d7b94b132951bcf43c213e707c41987fa8db3f57d6ede0bc0"
+    },
+    "13313": {
+      "start": 13959692288,
+      "stop": 13960740864,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_range",
+      "sha256": "4c825f52cca41598c195814113f4a859f65a107f74b3bb81ae21b69077b14715"
+    },
+    "13321": {
+      "start": 13968080896,
+      "stop": 13969129472,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_range",
+      "sha256": "2f6c3bf130e14536fe4dcc2d1953194290e6ce2656c4d5e9394f5fe8f69decb6"
+    },
+    "13333": {
+      "start": 13980663808,
+      "stop": 13981712384,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_range",
+      "sha256": "66feb2432fb1770089308eff74df11808222c9d793155dc3125a85680cb36f69"
+    },
+    "13343": {
+      "start": 13991149568,
+      "stop": 13992198144,
+      "read_for_events": false,
+      "read_for_voltage": true,
+      "second_source": "separate_range",
+      "sha256": "bd5cc16f7e553871341e773c098085e2686f330b341d7dec901b55e339cb58bc"
+    },
+    "13356": {
+      "start": 14004781056,
+      "stop": 14005829632,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_range",
+      "sha256": "cc1e82b625585428b2eb8394b0b3fdd58c989a6170f15112586dec2b75a592e5"
+    },
+    "13388": {
+      "start": 14038335488,
+      "stop": 14039384064,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_range",
+      "sha256": "6ed99d5611bb296379d9497ed49ee5529486341aba76487623103cc7bb1c7bf2"
+    },
+    "13398": {
+      "start": 14048821248,
+      "stop": 14049869824,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_range",
+      "sha256": "f809cd3a714d6ca63405657740af712e9c7413db633d9bc35c2a4e6811ae5a82"
+    },
+    "13400": {
+      "start": 14050918400,
+      "stop": 14051966976,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_range",
+      "sha256": "f0d8dc0f9b94650536c3a37acf03366bf878b245579f66fb1548d1e7d9b71461"
+    },
+    "13403": {
+      "start": 14054064128,
+      "stop": 14055112704,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_range",
+      "sha256": "9c1041d16c2c84cdd9350e415fda4c6e2dfce0536c1c57d9f2c1460d15371b0a"
+    },
+    "13443": {
+      "start": 14096007168,
+      "stop": 14097055744,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_range",
+      "sha256": "c382e297f70b6bcfb5182e706d66f9e0df9d82d359a02b1280b9645ba8d52ba0"
+    },
+    "13453": {
+      "start": 14106492928,
+      "stop": 14107541504,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_range",
+      "sha256": "b7845351030f65eef70f511dc3acd051334c930d3b56e1298e28899cbcc200e2"
+    },
+    "13455": {
+      "start": 14108590080,
+      "stop": 14109638656,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_range",
+      "sha256": "94c2edfe4ed22de8d6a48e4fc67efd723f2362b5cd4bfcf77d4162b28c65a21f"
+    },
+    "13497": {
+      "start": 14152630272,
+      "stop": 14153678848,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_range",
+      "sha256": "0d811050da4669947790be93e662420e62110f924ba4dc586bfcec11c5b66717"
+    },
+    "13498": {
+      "start": 14153678848,
+      "stop": 14154727424,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_range",
+      "sha256": "cce078d07155943a4c3e41ad33d9e40f6ec417865b9efac96ce058b16944606e"
+    },
+    "13500": {
+      "start": 14155776000,
+      "stop": 14156824576,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_range",
+      "sha256": "d70e7c3a6865f6121dcc9d9d086d15079da36d987178c5cce9c5541c90173b36"
+    },
+    "13505": {
+      "start": 14161018880,
+      "stop": 14162067456,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_range",
+      "sha256": "9c0c1163de32fdb453b03f9915a7f926bd871ec357a0e3e844798e010e10031d"
+    },
+    "13512": {
+      "start": 14168358912,
+      "stop": 14169407488,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_range",
+      "sha256": "b747fef55eb2efdbf333028af452e875ff5071bb8375a1e5818c0eac2c1dcefa"
+    },
+    "13527": {
+      "start": 14184087552,
+      "stop": 14185136128,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_range",
+      "sha256": "e47e78202e5aa52272fa23c26d2ad441ce0de82148c8d8e646c5a470320e6cdd"
+    },
+    "13557": {
+      "start": 14215544832,
+      "stop": 14216593408,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_range",
+      "sha256": "1c41da10fdc9ee74726494561fe8a055da5df6828c9bbed071bd1c0511d3e384"
+    },
+    "13599": {
+      "start": 14259585024,
+      "stop": 14260633600,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_range",
+      "sha256": "fc4ffb7df885aac5e6d4ecfb92f4364512292fa86c56233e5300c302681d608b"
+    },
+    "13600": {
+      "start": 14260633600,
+      "stop": 14261682176,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_range",
+      "sha256": "059a8ecd8fc45800961f9fdfd133971b9382bf5d345d58ee374e4c48b2b8f0da"
+    },
+    "13607": {
+      "start": 14267973632,
+      "stop": 14269022208,
+      "read_for_events": true,
+      "read_for_voltage": true,
+      "second_source": "separate_range",
+      "sha256": "d21fc3ce3e95d623bce7dc4fdffdce2426f7dc5f499db0a7ba2eeca8076cc9bb"
+    },
+    "13610": {
+      "start": 14271119360,
+      "stop": 14272167936,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_range",
+      "sha256": "71bd8028e1b8f39f5070063fc71ca4f652043ade16c1f6b46967c66bf24db96e"
+    },
+    "13620": {
+      "start": 14281605120,
+      "stop": 14282653696,
+      "read_for_events": false,
+      "read_for_voltage": true,
+      "second_source": "separate_range",
+      "sha256": "3bbfcd0ffcaf16e49f174f6bbc877fca9952f9c3ae201a2fdbad9069a4cf1515"
+    },
+    "13632": {
+      "start": 14294188032,
+      "stop": 14295236608,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_range",
+      "sha256": "5d719a0c2da04dd7347f49246d86961c0e167017337fc7aaa3a1a6c7c5355b40"
+    },
+    "13650": {
+      "start": 14313062400,
+      "stop": 14314110976,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_range",
+      "sha256": "d21429bf85c4767d78b03d5992a3c92fe3f3b754a287b4534c5c9ed73f94a40a"
+    },
+    "13655": {
+      "start": 14318305280,
+      "stop": 14319353856,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_range",
+      "sha256": "b44adccd0f429fbb74ccdda199f7bc3485ea69673fcd1e1ff730c8071461c7a4"
+    },
+    "13657": {
+      "start": 14320402432,
+      "stop": 14321451008,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_range",
+      "sha256": "ec1b100c41ec43c57d121bb5bf2f29767de96cb528f0e76a2744df0cb192ec66"
+    },
+    "13679": {
+      "start": 14343471104,
+      "stop": 14344519680,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_range",
+      "sha256": "bae7529e013128c2219944f93818148e566ddb222e2c19ceb717d8c4ef470549"
+    },
+    "13689": {
+      "start": 14353956864,
+      "stop": 14355005440,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_range",
+      "sha256": "6ec9c31684ee360e799cdfda3ae9cc5055e16ff0ddaa02e416ee0fb1adfca846"
+    },
+    "13699": {
+      "start": 14364442624,
+      "stop": 14365491200,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_range",
+      "sha256": "38cf4c46793b947af7c0fbe88af9ad3417218830973e8168403e793c77145983"
+    },
+    "13709": {
+      "start": 14374928384,
+      "stop": 14375976960,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_range",
+      "sha256": "5f1a30aa07dd6d9241538455a8fdebf20612b8eda04010bc07f2aaaa1bb2cc26"
+    },
+    "13754": {
+      "start": 14422114304,
+      "stop": 14423162880,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_range",
+      "sha256": "355c41f2c46894787b53b2b023a6e5d4678f3a7b5388a1154da70dd2b1bba1ca"
+    },
+    "13804": {
+      "start": 14474543104,
+      "stop": 14475591680,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_range",
+      "sha256": "4648adc13ec10c2dca9cf79cf6d555d172f331a76263198a4a14437371f4aa9f"
+    },
+    "13806": {
+      "start": 14476640256,
+      "stop": 14477688832,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_range",
+      "sha256": "dcb86e6b4779ca2daa2d468064d30a0fdfdf695145402a5c039285ecdda63e41"
+    },
+    "13809": {
+      "start": 14479785984,
+      "stop": 14480834560,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_range",
+      "sha256": "afbb169703c1c89ccd2dfd32c3ad95285f8b8ca4a7701ddf8008d84bb73709cc"
+    },
+    "13816": {
+      "start": 14487126016,
+      "stop": 14488174592,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_range",
+      "sha256": "fa47d86231bf30102b45d1e96ba51980b7ec023dc34a2d94a75c63142b21c000"
+    },
+    "13829": {
+      "start": 14500757504,
+      "stop": 14501806080,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_slice",
+      "sha256": "21f6981e1eb063b60373cbf84ca8fad69d8f2dec3b87c62f9820a009f1ccc1ba"
+    },
+    "13858": {
+      "start": 14531166208,
+      "stop": 14532214784,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_slice",
+      "sha256": "3120d2052e8319250fe39e34daf618353f803ce573fbbdab6e2f0d567c605bbb"
+    },
+    "13871": {
+      "start": 14544797696,
+      "stop": 14545846272,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_slice",
+      "sha256": "7502067129cd88d7e5f8f393189dc09bcf8647875626d05f38d42c0ecb6b345b"
+    },
+    "13901": {
+      "start": 14576254976,
+      "stop": 14577303552,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_slice",
+      "sha256": "ea0897f1df1879b3d9dcad338dd3e743e1bb24cfe7fd13fc9d46cca3511c45af"
+    },
+    "13911": {
+      "start": 14586740736,
+      "stop": 14587789312,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_slice",
+      "sha256": "734db09a51add269a0fa11f33897b84c4b53c23a933389a29f795e98c1cc3313"
+    },
+    "13936": {
+      "start": 14612955136,
+      "stop": 14614003712,
+      "read_for_events": false,
+      "read_for_voltage": true,
+      "second_source": "separate_slice",
+      "sha256": "2aa423ab40d87e586379d7257be6c8d3e2d0f47032c79113595a4e1c7d462e12"
+    },
+    "13955": {
+      "start": 14632878080,
+      "stop": 14633926656,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_slice",
+      "sha256": "e84fd3340700650ef3e0982254515d5423574784ff5c5c700e83c4761217ecaf"
+    },
+    "13978": {
+      "start": 14656995328,
+      "stop": 14658043904,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_slice",
+      "sha256": "7208c4af2c08885d36948d05c182f3a6cf2c953c90b4471108f82df3453d8f34"
+    },
+    "13980": {
+      "start": 14659092480,
+      "stop": 14660141056,
+      "read_for_events": true,
+      "read_for_voltage": true,
+      "second_source": "separate_slice",
+      "sha256": "449cdbd5354d3e1d260b8cd618649da01dad566e853a2c7deec268cb166bc35b"
+    },
+    "14005": {
+      "start": 14685306880,
+      "stop": 14686355456,
+      "read_for_events": true,
+      "read_for_voltage": false,
+      "second_source": "separate_slice",
+      "sha256": "9a396e2a3320bad4445555c80c237d6f993bfcba00b852828051e411b541aa00"
+    },
+    "14008": {
+      "start": 14688452608,
+      "stop": 14689501184,
+      "read_for_events": true,
+      "read_for_voltage": true,
+      "second_source": "separate_slice",
+      "sha256": "433d6c8984f92c0178d271a37b176bd0676b8d725cd06d3469dad3b6c8a2c289"
+    }
+  }
+}

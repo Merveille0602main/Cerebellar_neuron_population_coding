@@ -47,7 +47,7 @@ Typical usage::
 
 import difflib
 import warnings
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from typing import Callable, Iterable, Iterator, Mapping
 
 __all__ = [
@@ -314,11 +314,6 @@ class IntegratorRegistry:
             key=lambda e: e.name,
         )
 
-    def items(self) -> Iterator[tuple[str, Callable]]:
-        """Iterate over ``(name, func)`` pairs for canonical entries only."""
-        for name, entry in self._entries.items():
-            yield name, entry.func
-
     def entries(self) -> Iterator[IntegratorEntry]:
         """Iterate over all canonical :class:`IntegratorEntry` instances."""
         return iter(self._entries.values())
@@ -404,3 +399,88 @@ def register_integrator(
         return func
 
     return _wrap
+
+
+class _RegistryDictView(Mapping[str, Callable]):
+    """Read-only ``{name: func}`` mapping view backed by the registry.
+
+    Presents the registry as the plain dict that ``all_integrators`` used to
+    be, while keeping :class:`IntegratorRegistry` as the single source of
+    truth. Alias names are included, so lookups such as
+    ``all_integrators['explicit']`` resolve.
+    """
+
+    def __init__(self, registry: IntegratorRegistry) -> None:
+        self._registry = registry
+
+    def __getitem__(self, name: str) -> Callable:
+        return self._registry[name]
+
+    def __iter__(self) -> Iterator[str]:
+        return iter(self._registry.names(include_aliases=True))
+
+    def __len__(self) -> int:
+        return len(self._registry.names(include_aliases=True))
+
+    def __contains__(self, name: object) -> bool:
+        return name in self._registry
+
+    def __repr__(self) -> str:
+        return f"_RegistryDictView({sorted(self._registry.names(include_aliases=True))!r})"
+
+
+#: Mapping view of the integrator registry, keyed by canonical name and alias.
+#:
+#: Treat it as read-only; new integrators should be registered with
+#: :func:`register_integrator`.
+all_integrators: Mapping[str, Callable] = _RegistryDictView(get_registry())
+
+
+def get_integrator(method: str | Callable) -> Callable:
+    """Resolve a numerical integrator from a string name or a callable.
+
+    Parameters
+    ----------
+    method : str or Callable
+        Either the registered name (canonical or alias) of an integrator or
+        a step function to use directly.
+
+    Returns
+    -------
+    Callable
+        The integrator step function corresponding to ``method``.
+
+    Raises
+    ------
+    ValueError
+        If ``method`` is a string that does not match any registered
+        integrator. The error message includes a "did you mean ...?"
+        suggestion when a close match exists.
+    TypeError
+        If ``method`` is neither a string nor a callable.
+
+    Examples
+    --------
+
+    .. code-block:: python
+
+        >>> from braincell.quad import get_integrator
+        >>> get_integrator('euler')              # doctest: +ELLIPSIS
+        <function euler_step at ...>
+        >>> get_integrator('explicit') is get_integrator('euler')
+        True
+        >>> get_integrator('stagger') is get_integrator('staggered')
+        True
+    """
+    if callable(method):
+        return method
+    if isinstance(method, str):
+        registry = get_registry()
+        try:
+            return registry[method]
+        except KeyError:
+            suggestions = registry.suggest(method, n=1)
+            hint = f" Did you mean {suggestions[0]!r}?" if suggestions else ""
+            available = ", ".join(registry.names())
+            raise ValueError(f"Unknown integrator {method!r}.{hint} Available: {available}.")
+    raise TypeError(f"Integrator method must be a string or callable, got {type(method).__name__}.")

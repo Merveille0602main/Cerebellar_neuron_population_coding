@@ -1,0 +1,434 @@
+{
+  "hh": [
+    {
+      "channel": "CaHVA_MA2020_GrC",
+      "columns": [
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "gates": [
+        "s",
+        "u"
+      ]
+    },
+    {
+      "channel": "CaHVA_MA2020_GrC",
+      "columns": [
+        6
+      ],
+      "gates": [
+        "s",
+        "u"
+      ]
+    },
+    {
+      "channel": "CaHVA_MA2020_GrC",
+      "columns": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "gates": [
+        "s",
+        "u"
+      ]
+    },
+    {
+      "channel": "CaHVA_MA2020_GrC",
+      "columns": [
+        5
+      ],
+      "gates": [
+        "s",
+        "u"
+      ]
+    },
+    {
+      "channel": "CaHVA_MA2020_GrC",
+      "columns": [
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63
+      ],
+      "gates": [
+        "s",
+        "u"
+      ]
+    },
+    {
+      "channel": "CaHVA_MA2020_GrC",
+      "columns": [
+        0
+      ],
+      "gates": [
+        "s",
+        "u"
+      ]
+    },
+    {
+      "channel": "Kir2p3_MA2020_GrC",
+      "columns": [
+        0
+      ],
+      "gates": [
+        "d"
+      ]
+    },
+    {
+      "channel": "Kv1p1_MA2020_GrC",
+      "columns": [
+        0
+      ],
+      "gates": [
+        "n"
+      ]
+    },
+    {
+      "channel": "Kv1p5_MA2020_GrC",
+      "columns": [
+        0
+      ],
+      "gates": [
+        "m",
+        "n",
+        "u"
+      ]
+    },
+    {
+      "channel": "Kv2p2_0010_MA2020_GrC",
+      "columns": [
+        0
+      ],
+      "gates": [
+        "m",
+        "h"
+      ]
+    },
+    {
+      "channel": "Kv3p4_MA2020_GrC",
+      "columns": [
+        0
+      ],
+      "gates": [
+        "m",
+        "h"
+      ]
+    },
+    {
+      "channel": "Kv4p3_MA2020_GrC",
+      "columns": [
+        0
+      ],
+      "gates": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "channel": "KM_MA2020_GrC",
+      "columns": [
+        6
+      ],
+      "gates": [
+        "n"
+      ]
+    },
+    {
+      "channel": "Kv1p1_MA2020_GrC",
+      "columns": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "gates": [
+        "n"
+      ]
+    },
+    {
+      "channel": "Kv3p4_MA2020_GrC",
+      "columns": [
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "gates": [
+        "m",
+        "h"
+      ]
+    },
+    {
+      "channel": "Kv3p4_MA2020_GrC",
+      "columns": [
+        6
+      ],
+      "gates": [
+        "m",
+        "h"
+      ]
+    },
+    {
+      "channel": "Kv3p4_MA2020_GrC",
+      "columns": [
+        5
+      ],
+      "gates": [
+        "m",
+        "h"
+      ]
+    },
+    {
+      "channel": "Kv3p4_MA2020_GrC",
+      "columns": [
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63
+      ],
+      "gates": [
+        "m",
+        "h"
+      ]
+    }
+  ],
+  "markov": [
+    {
+      "channel": "Kca1p1_MA2020_GrC",
+      "columns": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "states": 9
+    },
+    {
+      "channel": "NaFHF_MA2020_GrC",
+      "columns": [
+        6
+      ],
+      "states": 16
+    },
+    {
+      "channel": "NaFHF_MA2020_GrC",
+      "columns": [
+        5
+      ],
+      "states": 16
+    },
+    {
+      "channel": "Nav_MA2020_GrC",
+      "columns": [
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "states": 12
+    },
+    {
+      "channel": "Nav_MA2020_GrC",
+      "columns": [
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63
+      ],
+      "states": 12
+    }
+  ],
+  "synapses": {
+    "granule_cell/36/DBBS2GrCAMPA": {
+      "contacts": 119121,
+      "independent_histories": 2423,
+      "shared": true
+    },
+    "granule_cell/37/DBBS2GrCNMDA": {
+      "contacts": 119121,
+      "independent_histories": 2423,
+      "shared": true
+    },
+    "granule_cell/38/GrCGABA2020": {
+      "contacts": 96887,
+      "independent_histories": 4786,
+      "shared": true
+    },
+    "golgi_cell/38/GoCAMPA_MF2020": {
+      "contacts": 4047,
+      "independent_histories": 1869,
+      "shared": true
+    },
+    "golgi_cell/39/DBBS2GoCNMDA": {
+      "contacts": 26478,
+      "independent_histories": 15400,
+      "shared": false
+    },
+    "golgi_cell/40/CappedAMPAAA": {
+      "contacts": 22431,
+      "independent_histories": 13531,
+      "shared": false
+    },
+    "golgi_cell/41/CappedAMPAPF": {
+      "contacts": 63588,
+      "independent_histories": 53720,
+      "shared": false
+    },
+    "golgi_cell/42/DBBS2GoCGABADefault": {
+      "contacts": 181476,
+      "independent_histories": 3219,
+      "shared": true
+    }
+  }
+}

@@ -1,0 +1,189 @@
+{
+  "arm": "no_grc_gaba",
+  "phase": "warm",
+  "until_ms": 300,
+  "version": {
+    "runtime": "3a838af0a2bda0e7736eaf381e6659aecf8540b2c4149a84dfb830fceb516ce6",
+    "spec": "f8c244f1ed22dd6070025f743c71d172dfb2d666e8dbfc77e6a4292eb8a67112",
+    "source": "6b815447c0d4597f7917257e7b4e08b6c955763fd4b2c474b33ce16f75bb851c"
+  },
+  "candidate_version": {
+    "runtime": "3a838af0a2bda0e7736eaf381e6659aecf8540b2c4149a84dfb830fceb516ce6",
+    "spec": "f8c244f1ed22dd6070025f743c71d172dfb2d666e8dbfc77e6a4292eb8a67112",
+    "source": "6b815447c0d4597f7917257e7b4e08b6c955763fd4b2c474b33ce16f75bb851c",
+    "gate_support": "032b556480782385825021fd4dd75664f9c8e01d9b50931a7966080072baf5c0",
+    "accelerator": "9c979ccc43e864accd43ed044feb731954b7ee5ecf18cfd96d6eac069b812c14",
+    "startup": "baseline",
+    "kinetics": "compact"
+  },
+  "observer_sha256": "097320313226b9847f0fb6865d7c93b6e20d652b8e5380d6efeec66d80298654",
+  "jobs": [
+    [
+      "2006408"
+    ],
+    [
+      "2006834"
+    ]
+  ],
+  "device": "NVIDIA GeForce RTX 5090",
+  "all_events_exact": true,
+  "peak_GiB": [
+    11.324355840682983,
+    10.555778741836548
+  ],
+  "blocks": {
+    "0": {
+      "wall_s": [
+        366.9709411635995,
+        336.93492171400067
+      ],
+      "go": {
+        "all_threshold_events_exact": true,
+        "voltage_mV": {
+          "n": 7000,
+          "changed": 0,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "events_m20": [
+          71,
+          71
+        ]
+      },
+      "gr": {
+        "all_threshold_events_exact": true,
+        "voltage_mV": {
+          "n": 5500,
+          "changed": 0,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "events_m20": [
+          0,
+          0
+        ]
+      }
+    },
+    "100": {
+      "wall_s": [
+        346.21610840782523,
+        264.9026584230014
+      ],
+      "go": {
+        "all_threshold_events_exact": true,
+        "voltage_mV": {
+          "n": 7000,
+          "changed": 1,
+          "max_abs": 4.76837158203125e-07,
+          "rms": 5.699294134780853e-09
+        },
+        "events_m20": [
+          15,
+          15
+        ]
+      },
+      "gr": {
+        "all_threshold_events_exact": true,
+        "voltage_mV": {
+          "n": 5500,
+          "changed": 0,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "events_m20": [
+          0,
+          0
+        ]
+      }
+    },
+    "200": {
+      "wall_s": [
+        346.025598410517,
+        264.87394575299913
+      ],
+      "go": {
+        "all_threshold_events_exact": true,
+        "voltage_mV": {
+          "n": 7000,
+          "changed": 0,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "events_m20": [
+          12,
+          12
+        ]
+      },
+      "gr": {
+        "all_threshold_events_exact": true,
+        "voltage_mV": {
+          "n": 5500,
+          "changed": 0,
+          "max_abs": 0.0,
+          "rms": 0.0
+        },
+        "events_m20": [
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "max_mV": 4.76837158203125e-07,
+  "steady_s_per_100ms": [
+    346.1208534091711,
+    264.8883020880003
+  ],
+  "speed_ratio": 1.3066671902113067,
+  "at_200ms": {
+    "pop/golgi_cell/V": {
+      "n": 22190,
+      "changed": 21929,
+      "max_abs": 2.9052529271211824e-09,
+      "rms": 4.0445620751946544e-11
+    },
+    "pop/golgi_cell/ion_channels/ca_axon_ais/Ci": {
+      "n": 22190,
+      "changed": 350,
+      "max_abs": 7.713990037017115e-15,
+      "rms": 1.0612080029354972e-16
+    },
+    "pop/golgi_cell/ion_channels/ca_axon_regular/Ci": {
+      "n": 22190,
+      "changed": 0,
+      "max_abs": 0.0,
+      "rms": 0.0
+    },
+    "pop/golgi_cell/ion_channels/ca_dend_apical/Ci": {
+      "n": 22190,
+      "changed": 8601,
+      "max_abs": 2.6833732718473113e-15,
+      "rms": 1.2129801644750866e-16
+    },
+    "pop/golgi_cell/ion_channels/ca_dend_basal/Ci": {
+      "n": 22190,
+      "changed": 5870,
+      "max_abs": 2.0100132495926015e-14,
+      "rms": 3.0714033170979733e-16
+    },
+    "pop/golgi_cell/ion_channels/ca_soma/Ci": {
+      "n": 22190,
+      "changed": 69,
+      "max_abs": 3.9700095424630155e-16,
+      "rms": 2.7323721219664197e-18
+    },
+    "pop/granule_cell/V": {
+      "n": 1831360,
+      "changed": 1824784,
+      "max_abs": 6.183853429320152e-11,
+      "rms": 5.867170275647499e-12
+    },
+    "pop/granule_cell/ion_channels/ca/Ci": {
+      "n": 1831360,
+      "changed": 1822003,
+      "max_abs": 3.179287345542181e-16,
+      "rms": 1.4256506296209913e-17
+    }
+  },
+  "short_prelude_check": true
+}

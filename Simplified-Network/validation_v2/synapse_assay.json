@@ -1,0 +1,770 @@
+{
+  "resource_conservation_verdict": "fail",
+  "resource_failures_by_dt_ms": {
+    "0.05": [
+      "GoCAMPA_AA2020",
+      "GoCAMPAPF2020"
+    ],
+    "0.025": [
+      "GoCAMPA_AA2020",
+      "GoCAMPAPF2020"
+    ],
+    "0.0125": [
+      "GoCAMPA_AA2020",
+      "GoCAMPAPF2020"
+    ]
+  },
+  "resource_criterion": "Require u in [0,1], nonnegative y, z, 1-y-z and new release. Tolerance 1e-10.",
+  "receptor_probability_checks": "pass",
+  "runtime": {
+    "braincell": "0.2.0+reproduction.1",
+    "brainstate": "0.6.1",
+    "jax": "0.12.1",
+    "backend": "cpu",
+    "precision": "float64"
+  },
+  "sources": {
+    "paper_synapses.py": "d2304b1f22023a960d2ae58f0f35c4310a08c2ae1632af05807c81383eb9f00c",
+    "granular_layer.py": "699329f8e847d4d58c1c7af2f56a926d0d9174a2b7429de131d0a8c3c779cb51",
+    "synapse_assay.py": "34fafbed7ebc3a13daa123b4dc71333a8d427ac801ae958e95762f4c2b02aa3b"
+  },
+  "protocol": {
+    "temperature_C": 32,
+    "grids_ms": [
+      0.05,
+      0.025,
+      0.0125
+    ],
+    "report_dt_ms": 0.0125,
+    "pulses_ms": [
+      [],
+      [
+        0
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        0,
+        10
+      ],
+      [
+        0,
+        20
+      ],
+      [
+        0,
+        50
+      ],
+      [
+        0,
+        10,
+        20
+      ]
+    ],
+    "sample": "post-update at right boundary",
+    "polarity": "outward positive",
+    "window_ms": 100,
+    "ratio": "peak of pair minus unpaired tail / peak of unpaired trace",
+    "parameter_units": "ms, nS, mV, mM and micrometres"
+  },
+  "mechanisms": {
+    "GrCAMPA2020": {
+      "parameters": {
+        "U": 0.43,
+        "tau_rec": 8.0,
+        "tau_facil": 5.0,
+        "tau_1": 1.0,
+        "Cdur": 0.3,
+        "E_rev": 0.0,
+        "g_max": 1.2,
+        "q10_diffusion": 1.5,
+        "q10_channel": 2.4,
+        "Tmax": 1.0,
+        "M": 21.515,
+        "release_distance": 1.03,
+        "uses_diffusion": true,
+        "history_size": 100
+      },
+      "hold_mV": -70.0,
+      "peak_g_nS": 0.40710847740916073,
+      "peak_pA": -28.49759341864125,
+      "peak_ms": 0.30000000000000004,
+      "charge_100ms_fC": -94.42570327376112,
+      "incremental_peak_ratio": {
+        "3": 0.7593677031013862,
+        "10": 0.8043856367008083,
+        "20": 0.8426681676738876,
+        "50": 0.9036648911753714
+      },
+      "max_receptor_mass_error": 2.370326157574709e-13,
+      "min_receptor_probability": 0.0,
+      "max_u": 0.5645137320066459,
+      "min_available_after_event": 0.2897310870328387,
+      "resource_check": {
+        "verdict": "pass",
+        "violations": [],
+        "minimum_new_release": 0.3755736730181952,
+        "triplet_10ms_delta_y": [
+          0.43,
+          0.3979590930356256,
+          0.3862566311088488
+        ],
+        "donor_scalar_max_absolute_error": null
+      }
+    },
+    "GrCNMDA2020": {
+      "parameters": {
+        "U": 0.43,
+        "tau_rec": 8.0,
+        "tau_facil": 5.0,
+        "tau_1": 1.0,
+        "Cdur": 0.3,
+        "E_rev": -3.7,
+        "g_max": 18.8,
+        "v0_block": -20.0,
+        "k_block": 13.0,
+        "q10_diffusion": 1.5,
+        "q10_channel": 2.4,
+        "Tmax": 1.0,
+        "M": 21.515,
+        "release_distance": 1.03,
+        "uses_diffusion": true,
+        "history_size": 100
+      },
+      "hold_mV": -70.0,
+      "peak_g_nS": 0.26342368769926106,
+      "peak_pA": -0.3652795648464438,
+      "peak_ms": 8.9125,
+      "charge_100ms_fC": -11.69633708237455,
+      "incremental_peak_ratio": {
+        "3": 0.5701566670904809,
+        "10": 0.6257795380014514,
+        "20": 0.7623122780135488,
+        "50": 0.9080915552284474
+      },
+      "max_receptor_mass_error": 1.0169642905566434e-13,
+      "min_receptor_probability": 0.0,
+      "max_u": 0.5645137320066459,
+      "min_available_after_event": 0.2897310870328387,
+      "resource_check": {
+        "verdict": "pass",
+        "violations": [],
+        "minimum_new_release": 0.3755736730181952,
+        "triplet_10ms_delta_y": [
+          0.43,
+          0.3979590930356256,
+          0.3862566311088488
+        ],
+        "donor_scalar_max_absolute_error": null
+      },
+      "peak_at_minus30_pA": -2.1937338420191197,
+      "peak_at_plus50_pA": 14.081266833799027
+    },
+    "GoCAMPA_MF2020": {
+      "parameters": {
+        "U": 0.42,
+        "tau_rec": 8.0,
+        "tau_facil": 5.0,
+        "tau_1": 1.0,
+        "Cdur": 0.3,
+        "E_rev": 0.0,
+        "g_max": 1.2,
+        "q10_diffusion": 1.5,
+        "q10_channel": 2.4,
+        "Tmax": 1.0,
+        "M": 21.515,
+        "release_distance": 1.03,
+        "uses_diffusion": true,
+        "history_size": 100
+      },
+      "hold_mV": -70.0,
+      "peak_g_nS": 0.39991244789346997,
+      "peak_pA": -27.993871352542897,
+      "peak_ms": 0.30000000000000004,
+      "charge_100ms_fC": -91.7007098668272,
+      "incremental_peak_ratio": {
+        "3": 0.7746435391005679,
+        "10": 0.8121776988089432,
+        "20": 0.847839491070802,
+        "50": 0.9069040178669056
+      },
+      "max_receptor_mass_error": 2.2737367544323206e-13,
+      "min_receptor_probability": 0.0,
+      "max_u": 0.5536905145525048,
+      "min_available_after_event": 0.30040572420143324,
+      "resource_check": {
+        "verdict": "pass",
+        "violations": [],
+        "minimum_new_release": 0.3726826460809719,
+        "triplet_10ms_delta_y": [
+          0.42,
+          0.39067575125811477,
+          0.37933245824462763
+        ],
+        "donor_scalar_max_absolute_error": null
+      }
+    },
+    "GoCNMDA2020": {
+      "parameters": {
+        "U": 0.42,
+        "tau_rec": 8.0,
+        "tau_facil": 5.0,
+        "tau_1": 1.0,
+        "Cdur": 0.3,
+        "E_rev": -3.7,
+        "g_max": 18.8,
+        "v0_block": -20.0,
+        "k_block": 13.0,
+        "q10_diffusion": 1.5,
+        "q10_channel": 2.4,
+        "Tmax": 1.0,
+        "M": 21.515,
+        "release_distance": 1.03,
+        "uses_diffusion": true,
+        "history_size": 100
+      },
+      "hold_mV": -70.0,
+      "peak_g_nS": 0.25765852059525357,
+      "peak_pA": -0.35728522785491584,
+      "peak_ms": 8.975,
+      "charge_100ms_fC": -11.410302158954282,
+      "incremental_peak_ratio": {
+        "3": 0.5924325617334528,
+        "10": 0.6427729465373634,
+        "20": 0.7760830435967639,
+        "50": 0.9165572641754953
+      },
+      "max_receptor_mass_error": 1.1080025785759062e-13,
+      "min_receptor_probability": 0.0,
+      "max_u": 0.5536905145525048,
+      "min_available_after_event": 0.30040572420143324,
+      "resource_check": {
+        "verdict": "pass",
+        "violations": [],
+        "minimum_new_release": 0.3726826460809719,
+        "triplet_10ms_delta_y": [
+          0.42,
+          0.39067575125811477,
+          0.37933245824462763
+        ],
+        "donor_scalar_max_absolute_error": null
+      },
+      "peak_at_minus30_pA": -2.1457228135067727,
+      "peak_at_plus50_pA": 13.773090841571438
+    },
+    "GoCAMPA_AA2020": {
+      "parameters": {
+        "U": 0.4,
+        "tau_rec": 35.1,
+        "tau_facil": 54.0,
+        "tau_1": 30.0,
+        "Cdur": 0.3,
+        "E_rev": 0.0,
+        "g_max": 1.2,
+        "q10_diffusion": 1.1,
+        "q10_channel": 2.4,
+        "Tmax": 1.0,
+        "M": 21.515,
+        "release_distance": 1.03,
+        "uses_diffusion": false,
+        "history_size": 1
+      },
+      "hold_mV": -70.0,
+      "peak_g_nS": 0.35743192673931196,
+      "peak_pA": -25.020234871751835,
+      "peak_ms": 0.30000000000000004,
+      "charge_100ms_fC": -30.02770246812998,
+      "incremental_peak_ratio": {
+        "3": 1.5321113929421133,
+        "10": 1.5566235282008218,
+        "20": 1.5660303482220077,
+        "50": 1.6112408658680026
+      },
+      "max_receptor_mass_error": 5.684341886080802e-14,
+      "min_receptor_probability": 0.0,
+      "max_u": 1.1860594950408767,
+      "min_available_after_event": -0.14404195217282445,
+      "resource_check": {
+        "verdict": "fail",
+        "violations": [
+          "facilitation_outside_unit_interval",
+          "negative_new_release",
+          "negative_resource_fraction"
+        ],
+        "minimum_new_release": -0.022126179444913463,
+        "triplet_10ms_delta_y": [
+          0.3973048212003658,
+          0.7032773272994207,
+          -0.022126179444913463
+        ],
+        "donor_scalar_max_absolute_error": 4.440892098500626e-16
+      }
+    },
+    "GoCAMPAPF2020": {
+      "parameters": {
+        "U": 0.4,
+        "tau_rec": 35.1,
+        "tau_facil": 54.0,
+        "tau_1": 30.0,
+        "Cdur": 0.3,
+        "E_rev": 0.0,
+        "g_max": 1.2,
+        "q10_diffusion": 1.1,
+        "q10_channel": 2.4,
+        "Tmax": 1.0,
+        "M": 21.515,
+        "release_distance": 1.03,
+        "uses_diffusion": false,
+        "history_size": 1
+      },
+      "hold_mV": -70.0,
+      "peak_g_nS": 0.35743192673931196,
+      "peak_pA": -25.020234871751835,
+      "peak_ms": 0.30000000000000004,
+      "charge_100ms_fC": -30.02770246812998,
+      "incremental_peak_ratio": {
+        "3": 1.5321113929421133,
+        "10": 1.5566235282008218,
+        "20": 1.5660303482220077,
+        "50": 1.6112408658680026
+      },
+      "max_receptor_mass_error": 5.684341886080802e-14,
+      "min_receptor_probability": 0.0,
+      "max_u": 1.1860594950408767,
+      "min_available_after_event": -0.14404195217282445,
+      "resource_check": {
+        "verdict": "fail",
+        "violations": [
+          "facilitation_outside_unit_interval",
+          "negative_new_release",
+          "negative_resource_fraction"
+        ],
+        "minimum_new_release": -0.022126179444913463,
+        "triplet_10ms_delta_y": [
+          0.3973048212003658,
+          0.7032773272994207,
+          -0.022126179444913463
+        ],
+        "donor_scalar_max_absolute_error": 4.440892098500626e-16
+      }
+    },
+    "GrCGABA2020": {
+      "parameters": {
+        "U": 0.35,
+        "tau_rec": 36.169,
+        "tau_facil": 58.517,
+        "tau_1": 0.1,
+        "Cdur": 0.3,
+        "E_rev": -65.0,
+        "g_max_alpha1": 0.918807,
+        "g_max_alpha6": 0.13284200000000002,
+        "g_max_factor": 1.0,
+        "q10_diffusion": 1.5,
+        "q10_channel": 2.4,
+        "Tmax": 1.0,
+        "M": 7.506,
+        "release_distance": 0.978,
+        "uses_diffusion": true,
+        "history_size": 100
+      },
+      "hold_mV": -40.0,
+      "peak_g_nS": 0.22025003425825118,
+      "peak_pA": 5.506250856456279,
+      "peak_ms": 2.2125,
+      "charge_100ms_fC": 221.63492531884356,
+      "incremental_peak_ratio": {
+        "3": 0.3311795797637226,
+        "10": 0.508657544522083,
+        "20": 0.6908118839166266,
+        "50": 0.8904083799943138
+      },
+      "max_receptor_mass_error": 2.013944566670034e-13,
+      "min_receptor_probability": 0.0,
+      "max_u": 0.6468286483042559,
+      "min_available_after_event": 0.17508445646148263,
+      "resource_check": {
+        "verdict": "pass",
+        "violations": [],
+        "minimum_new_release": 0.3206648607490403,
+        "triplet_10ms_delta_y": [
+          0.35,
+          0.3975493651474579,
+          0.3206648607490403
+        ],
+        "donor_scalar_max_absolute_error": null
+      },
+      "alpha6_fraction_charge_100ms": 0.691450078204406
+    },
+    "GoCGABAAlpha1": {
+      "parameters": {
+        "U": 0.35,
+        "tau_rec": 36.169,
+        "tau_facil": 58.517,
+        "tau_1": 0.1,
+        "Cdur": 0.3,
+        "E_rev": -65.0,
+        "g_max_alpha1": 3.2,
+        "g_max_factor": 1.0,
+        "q10_diffusion": 1.5,
+        "q10_channel": 2.4,
+        "Tmax": 1.0,
+        "M": 7.506,
+        "release_distance": 0.978,
+        "uses_diffusion": true,
+        "history_size": 100
+      },
+      "hold_mV": -40.0,
+      "peak_g_nS": 0.6589960613160036,
+      "peak_pA": 16.474901532900088,
+      "peak_ms": 0.375,
+      "charge_100ms_fC": 238.17124205384243,
+      "incremental_peak_ratio": {
+        "3": 0.3852446997141086,
+        "10": 0.5918019616111078,
+        "20": 0.8037350611671202,
+        "50": 1.0358941588212416
+      },
+      "max_receptor_mass_error": 2.013944566670034e-13,
+      "min_receptor_probability": 0.0,
+      "max_u": 0.6468286483042559,
+      "min_available_after_event": 0.17508445646148263,
+      "resource_check": {
+        "verdict": "pass",
+        "violations": [],
+        "minimum_new_release": 0.3206648607490403,
+        "triplet_10ms_delta_y": [
+          0.35,
+          0.3975493651474579,
+          0.3206648607490403
+        ],
+        "donor_scalar_max_absolute_error": null
+      }
+    }
+  },
+  "routes": {
+    "glomerulus_to_granule": {
+      "receptors": [
+        "GrCAMPA2020",
+        "GrCNMDA2020"
+      ],
+      "hold_mV": -70.0,
+      "peak_pA": -28.497594014959517,
+      "peak_ms": 0.30000000000000004,
+      "charge_100ms_fC": -106.12204035613566,
+      "incremental_peak_ratio": {
+        "3": 0.7593709368535143,
+        "10": 0.8043884714504008,
+        "20": 0.8426710994559654,
+        "50": 0.9036669517578055
+      }
+    },
+    "glomerulus_to_golgi": {
+      "receptors": [
+        "GoCAMPA_MF2020",
+        "GoCNMDA2020"
+      ],
+      "hold_mV": -70.0,
+      "peak_pA": -27.9938719214981,
+      "peak_ms": 0.30000000000000004,
+      "charge_100ms_fC": -103.11101202578148,
+      "incremental_peak_ratio": {
+        "3": 0.7746468078975534,
+        "10": 0.8121805518625718,
+        "20": 0.8478424112265027,
+        "50": 0.9069060459942254
+      }
+    },
+    "ascending_axon_to_golgi": {
+      "receptors": [
+        "GoCAMPA_AA2020",
+        "GoCNMDA2020"
+      ],
+      "hold_mV": -70.0,
+      "peak_pA": -25.02023544070704,
+      "peak_ms": 0.30000000000000004,
+      "charge_100ms_fC": -41.43800462708427,
+      "incremental_peak_ratio": {
+        "3": 1.5321150330085342,
+        "10": 1.5566267034092136,
+        "20": 1.5660335991045362,
+        "50": 1.611243119020274
+      }
+    },
+    "parallel_fiber_to_golgi": {
+      "receptors": [
+        "GoCAMPAPF2020"
+      ],
+      "hold_mV": -70.0,
+      "peak_pA": -25.020234871751835,
+      "peak_ms": 0.30000000000000004,
+      "charge_100ms_fC": -30.02770246812998,
+      "incremental_peak_ratio": {
+        "3": 1.5321113929421133,
+        "10": 1.5566235282008218,
+        "20": 1.5660303482220077,
+        "50": 1.6112408658680026
+      }
+    },
+    "golgi_to_granule": {
+      "receptors": [
+        "GrCGABA2020"
+      ],
+      "hold_mV": -40.0,
+      "peak_pA": 5.506250856456279,
+      "peak_ms": 2.2125,
+      "charge_100ms_fC": 221.63492531884356,
+      "incremental_peak_ratio": {
+        "3": 0.3311795797637226,
+        "10": 0.508657544522083,
+        "20": 0.6908118839166266,
+        "50": 0.8904083799943138
+      }
+    },
+    "golgi_to_golgi": {
+      "receptors": [
+        "GoCGABAAlpha1"
+      ],
+      "hold_mV": -40.0,
+      "peak_pA": 16.474901532900088,
+      "peak_ms": 0.375,
+      "charge_100ms_fC": 238.17124205384243,
+      "incremental_peak_ratio": {
+        "3": 0.3852446997141086,
+        "10": 0.5918019616111078,
+        "20": 0.8037350611671202,
+        "50": 1.0358941588212416
+      }
+    }
+  },
+  "grid_checks": {
+    "0.05": {
+      "glomerulus_to_granule": {
+        "peak_pA": -27.50223174703771,
+        "charge_100ms_fC": -105.63158301935596,
+        "incremental_peak_ratio": {
+          "3": 0.759959705652654,
+          "10": 0.8054892816309641,
+          "20": 0.843539103305177,
+          "50": 0.9040942571224235
+        }
+      },
+      "glomerulus_to_golgi": {
+        "peak_pA": -27.022370349463397,
+        "charge_100ms_fC": -102.62956390842986,
+        "incremental_peak_ratio": {
+          "3": 0.7751322573521466,
+          "10": 0.813238236990102,
+          "20": 0.8486889474377677,
+          "50": 0.9073232609651283
+        }
+      },
+      "ascending_axon_to_golgi": {
+        "peak_pA": -24.216504381490758,
+        "charge_100ms_fC": -40.88837730670907,
+        "incremental_peak_ratio": {
+          "3": 1.5231125858326129,
+          "10": 1.5474145312768326,
+          "20": 1.556530053155129,
+          "50": 1.6007116900380953
+        }
+      },
+      "parallel_fiber_to_golgi": {
+        "peak_pA": -24.2165037499224,
+        "charge_100ms_fC": -29.483971084924743,
+        "incremental_peak_ratio": {
+          "3": 1.523109193013958,
+          "10": 1.5474115612037107,
+          "20": 1.5565270103554907,
+          "50": 1.6007095786772787
+        }
+      },
+      "golgi_to_granule": {
+        "peak_pA": 5.3616720663647754,
+        "charge_100ms_fC": 220.31579491774912,
+        "incremental_peak_ratio": {
+          "3": 0.3390867345127176,
+          "10": 0.5013911189378784,
+          "20": 0.6726615909152145,
+          "50": 0.8612529582216019
+        }
+      },
+      "golgi_to_golgi": {
+        "peak_pA": 15.504873927456954,
+        "charge_100ms_fC": 233.7330902015044,
+        "incremental_peak_ratio": {
+          "3": 0.40793506482401254,
+          "10": 0.6034418957384106,
+          "20": 0.8095610175059393,
+          "50": 1.036404136058364
+        }
+      }
+    },
+    "0.025": {
+      "glomerulus_to_granule": {
+        "peak_pA": -28.15494796885436,
+        "charge_100ms_fC": -105.9536936938109,
+        "incremental_peak_ratio": {
+          "3": 0.7595737964783136,
+          "10": 0.8047679593436692,
+          "20": 0.8429692831722927,
+          "50": 0.9038135289277766
+        }
+      },
+      "glomerulus_to_golgi": {
+        "peak_pA": -27.65950224384729,
+        "charge_100ms_fC": -102.94577410271404,
+        "incremental_peak_ratio": {
+          "3": 0.7748138465336825,
+          "10": 0.8125450760976453,
+          "20": 0.8481331744919658,
+          "50": 0.9070491437108109
+        }
+      },
+      "ascending_axon_to_golgi": {
+        "peak_pA": -24.74444969720146,
+        "charge_100ms_fC": -41.2497217704045,
+        "incremental_peak_ratio": {
+          "3": 1.5289949529505187,
+          "10": 1.5534312589952632,
+          "20": 1.5627373259088586,
+          "50": 1.6075932501660049
+        }
+      },
+      "parallel_fiber_to_golgi": {
+        "peak_pA": -24.744449085888068,
+        "charge_100ms_fC": -29.84138948412241,
+        "incremental_peak_ratio": {
+          "3": 1.528991361463651,
+          "10": 1.5534281224871769,
+          "20": 1.5627341139596993,
+          "50": 1.6075910232785728
+        }
+      },
+      "golgi_to_granule": {
+        "peak_pA": 5.454828296133595,
+        "charge_100ms_fC": 221.17274294326353,
+        "incremental_peak_ratio": {
+          "3": 0.3341344606687772,
+          "10": 0.506260877370566,
+          "20": 0.6845917665317556,
+          "50": 0.8803110457475817
+        }
+      },
+      "golgi_to_golgi": {
+        "peak_pA": 16.126721046592188,
+        "charge_100ms_fC": 236.6138067108051,
+        "incremental_peak_ratio": {
+          "3": 0.3932991835873967,
+          "10": 0.5960721720260658,
+          "20": 0.8060392341523933,
+          "50": 1.0363960997700474
+        }
+      }
+    }
+  },
+  "ideal_synchronous_goc_to_goc": {
+    "spec": {
+      "directed_cross_cell_pairs": 18,
+      "excluded_self_rows": 977,
+      "multiplicity_min_median_max": [
+        152.0,
+        160.0,
+        170.0
+      ],
+      "ideal_peak_nS_min_median_max": [
+        100.16740132003255,
+        105.43936981056058,
+        112.02933042372062
+      ],
+      "ideal_peak_pA_min_median_max": [
+        2504.1850330008133,
+        2635.984245264014,
+        2800.733260593015
+      ],
+      "ideal_charge_fC_min_median_max": [
+        36202.02879218405,
+        38107.39872861479,
+        40489.111149153214
+      ],
+      "table_sha256": "01b20c884b0a5a122b92bfe371d3bb5bda1d29267efdedc0167263d9a7214acd"
+    },
+    "local-v1/spec": {
+      "directed_cross_cell_pairs": 826,
+      "excluded_self_rows": 4793,
+      "multiplicity_min_median_max": [
+        143.0,
+        160.0,
+        176.0
+      ],
+      "ideal_peak_nS_min_median_max": [
+        94.23643676818853,
+        105.43936981056058,
+        115.98330679161664
+      ],
+      "ideal_peak_pA_min_median_max": [
+        2355.9109192047126,
+        2635.984245264014,
+        2899.5826697904154
+      ],
+      "ideal_charge_fC_min_median_max": [
+        34058.48761369947,
+        38107.39872861479,
+        41918.13860147627
+      ],
+      "table_sha256": "8367a8b83e962d6c5752becf1ada373cd4f3327429937ae64e11751fa2303189"
+    },
+    "feedback-v1/spec": {
+      "directed_cross_cell_pairs": 826,
+      "excluded_self_rows": 4793,
+      "multiplicity_min_median_max": [
+        143.0,
+        160.0,
+        176.0
+      ],
+      "ideal_peak_nS_min_median_max": [
+        94.23643676818853,
+        105.43936981056058,
+        115.98330679161664
+      ],
+      "ideal_peak_pA_min_median_max": [
+        2355.9109192047126,
+        2635.984245264014,
+        2899.5826697904154
+      ],
+      "ideal_charge_fC_min_median_max": [
+        34058.48761369947,
+        38107.39872861479,
+        41918.13860147627
+      ],
+      "table_sha256": "8367a8b83e962d6c5752becf1ada373cd4f3327429937ae64e11751fa2303189"
+    },
+    "legacy-feedback-v1/spec": {
+      "directed_cross_cell_pairs": 1100,
+      "excluded_self_rows": 5441,
+      "multiplicity_min_median_max": [
+        143.0,
+        160.0,
+        176.0
+      ],
+      "ideal_peak_nS_min_median_max": [
+        94.23643676818853,
+        105.43936981056058,
+        115.98330679161664
+      ],
+      "ideal_peak_pA_min_median_max": [
+        2355.9109192047126,
+        2635.984245264014,
+        2899.5826697904154
+      ],
+      "ideal_charge_fC_min_median_max": [
+        34058.48761369947,
+        38107.39872861479,
+        41918.13860147627
+      ],
+      "table_sha256": "8fef275b03a2c5bc98f7627c9a5f238d6bd875524969ef0810dea5c88458586b"
+    }
+  },
+  "caveat": "Deterministic local currents. No cell, cable, event delay or experimental fit."
+}

@@ -1,0 +1,72 @@
+{
+  "reference": "ref",
+  "model": "taper27x12R5490",
+  "cv": 53,
+  "n": 60,
+  "dt_ms": 0.025,
+  "device": "NVIDIA GeForce RTX 5060 Laptop GPU",
+  "n_passed": 51,
+  "failures": [
+    "long9",
+    "long11",
+    "long12",
+    "long13",
+    "long14",
+    "long16",
+    "input04_0",
+    "input05_0",
+    "input07_0"
+  ],
+  "passed": false,
+  "count_mismatch_cases_sites": {
+    "soma": 0,
+    "aa63": 0,
+    "pf": 0
+  },
+  "reference_events": {
+    "soma": 350,
+    "aa63": 381,
+    "pf": 4953,
+    "other": 2127
+  },
+  "matched_count_events": {
+    "soma": 350,
+    "aa63": 381,
+    "pf": 4953,
+    "other": 2127
+  },
+  "detector_ticks_when_counts_match": {
+    "total": 5334,
+    "same": 4213,
+    "worst": 21
+  },
+  "maxima": {
+    "max_event_error_ms": 0.5093320500012055,
+    "max_detector_tick_time_error_ms": 0.525,
+    "max_silent_somatic_error_mV": 0.047450471320594545,
+    "max_first_peak_error_mV": 0.0990715697613993,
+    "max_first_halfwidth_relative": 0.0010624757492903036,
+    "max_epsp_relative_above_1mV": 5.259027830617491e-05,
+    "max_dendrite_calcium_auc_relative": 0.0030125685303380445
+  },
+  "worst_case": {
+    "max_event_error_ms": "long9",
+    "max_detector_tick_time_error_ms": "long9",
+    "max_silent_somatic_error_mV": "long8",
+    "max_first_peak_error_mV": "input05_0",
+    "max_first_halfwidth_relative": "input05_0",
+    "max_epsp_relative_above_1mV": "input00_1",
+    "max_dendrite_calcium_auc_relative": "long8"
+  },
+  "reference_warm_block_s": 0.6582924344947969,
+  "trial_warm_block_s": 0.793625530499412,
+  "omit_initial_blocks": 2,
+  "warm_ratio": 0.8294748709514767,
+  "input_sha256": "16e5ce6044abd566f810ccbde3574196ff27d579ff1c2c0e258e4597c7feec56",
+  "receptor_rows": 2732,
+  "reference_sha256": "089d374a00d8d54f75e63df9ed49446653ad509a2aa44ba1ddf95d940c79fe62",
+  "trial_sha256": "243205b09f4e940a91287f605225ef4bbb8b09301b08e7bd7da0986237fa8519",
+  "source_versions_agree": true,
+  "matched_only": "Time errors exclude unmatched counts, which always fail.",
+  "gates_sha256": "71271cf9c61eba6138a76260a28af5a1047322739db87acdfff7987379098730"
+}

@@ -2,7 +2,27 @@
 /vendor/braincell/braincell/**/*.py text eol=lf
 
 # Preserve the formatting and source bytes of the imported NEURON and ASC fixtures.
-/assets/braincell/examples/neuron_compare/Cerebellum_mod/**/*.mod -text -whitespace
-/assets/braincell/examples/neuron_compare/Cerebellum_mod/GrC/morphology/GrC.asc -text -whitespace
-/Simplified-Network/assets/braincell/examples/neuron_compare/Cerebellum_mod/GrC/morphology/GrC.asc -text -whitespace
 /vendor/braincell/examples/neuron_compare/Cerebellum_mod/**/*.mod -text -whitespace
+
+# Preserve byte hashes of numerical sources and archived results.
+* text=auto eol=lf
+*.hdf5 binary
+*.npz binary
+*.npy binary
+*.png binary
+*.pdf binary
+*.asc -text -whitespace
+*.mod -text -whitespace
+*.bin binary
+*.sha256 text eol=lf
+*.cu text eol=lf
+*.sbatch text eol=lf
+*.sh text eol=lf
+*.py text eol=lf
+**/raw/** -text -whitespace
+**/evidence/** -text -whitespace
+**/results/**/*.csv -text -whitespace
+
+# Raw archived calibration files use their own pinned byte hashes.
+/Simplified-Network/grc_trial_v2/port_lab/** -text -whitespace
+/Simplified-Network/grc_trial_v2/hybrid_port/** -text -whitespace

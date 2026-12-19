@@ -1,0 +1,66 @@
+{
+  "GrCAMPA2020": {
+    "max_pA": 3.552713678800501e-14,
+    "max_nS": 4.440892098500626e-16,
+    "tested_steps": 1120,
+    "sites": 76,
+    "histories": 7,
+    "guard_verified": true
+  },
+  "GrCNMDA2020": {
+    "max_pA": 1.4210854715202004e-14,
+    "max_nS": 3.885780586188048e-16,
+    "tested_steps": 1120,
+    "sites": 76,
+    "histories": 7,
+    "guard_verified": true
+  },
+  "GoCAMPA_MF2020": {
+    "max_pA": 2.6645352591003757e-14,
+    "max_nS": 3.3306690738754696e-16,
+    "tested_steps": 1120,
+    "sites": 76,
+    "histories": 7,
+    "guard_verified": true
+  },
+  "GoCNMDA2020": {
+    "max_pA": 1.7763568394002505e-14,
+    "max_nS": 4.996003610813204e-16,
+    "tested_steps": 1120,
+    "sites": 76,
+    "histories": 7,
+    "guard_verified": true
+  },
+  "GoCAMPA_AA2020": {
+    "max_pA": 0.0,
+    "max_nS": 0.0,
+    "tested_steps": 1120,
+    "sites": 76,
+    "histories": 7,
+    "guard_verified": true
+  },
+  "GoCAMPAPF2020": {
+    "max_pA": 0.0,
+    "max_nS": 0.0,
+    "tested_steps": 1120,
+    "sites": 76,
+    "histories": 7,
+    "guard_verified": true
+  },
+  "GoCGABAAlpha1": {
+    "max_pA": 1.1368683772161603e-13,
+    "max_nS": 1.2212453270876722e-15,
+    "tested_steps": 1120,
+    "sites": 76,
+    "histories": 7,
+    "guard_verified": true
+  },
+  "GrCGABA2020": {
+    "max_pA": 1.7763568394002505e-14,
+    "max_nS": 1.6653345369377348e-16,
+    "tested_steps": 1120,
+    "sites": 76,
+    "histories": 7,
+    "guard_verified": true
+  }
+}

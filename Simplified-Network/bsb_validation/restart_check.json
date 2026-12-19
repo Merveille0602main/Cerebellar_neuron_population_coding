@@ -1,0 +1,13 @@
+{
+  "script": "check_restart.py",
+  "platform": "WSL CPU double precision",
+  "interpreter_hash_seeds": [
+    1001,
+    3977
+  ],
+  "states": 1085,
+  "checkpoint_bytes": 5337446,
+  "tick": 200,
+  "tested_steps_after_resume": 400,
+  "identical_continuation_and_state_arrays": 1099
+}

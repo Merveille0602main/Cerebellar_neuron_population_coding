@@ -103,7 +103,8 @@ def build_morphology_mapping(
 
     Rigid z-axis rotations are tested because the published BSB repository
     stores some ASC morphologies in their placement orientation.  Translation
-    is removed by centering the BrainCell morphology at the first soma point.
+    is removed by centering on the soma endpoint used by the source. Some
+    ASC readers reverse the soma contour while preserving neurite coordinates.
     GranuleCell is handled separately: the published scaffold used
     ``NoGeometry`` with four synthetic dendrites and a synthetic aa/pf, while
     the reduced template contains only soma and dendrites. Use anatomical
@@ -117,28 +118,29 @@ def build_morphology_mapping(
         return _build_granule_mapping(branches, braincell_morphology)
 
     bc_branches = tuple(braincell_morphology.branches)
-    origin = _points_um(bc_branches[0])[0]
-    centered = {
-        int(branch.index): _points_um(branch) - origin
-        for branch in bc_branches
-    }
-
+    points_by_id = {int(branch.index): _points_um(branch) for branch in bc_branches}
+    soma = next(branch for branch in bc_branches if branch.type == "soma")
+    endpoints = points_by_id[int(soma.index)]
+    total = sum(branch.n_compartment for branch in branches)
     best = None
-    for transform_name, matrix in _TRANSFORMS.items():
-        transformed = {
-            branch_id: points @ matrix
-            for branch_id, points in centered.items()
-        }
-        matches = _match_branches(
-            branches,
-            bc_branches,
-            transformed,
-            tolerance_um=tolerance_um,
-        )
-        score = sum(branch.n_compartment for branch in branches if branch.branch_id in matches)
-        candidate = (score, len(matches), transform_name, matches)
-        if best is None or candidate[:2] > best[:2]:
-            best = candidate
+    for endpoint in (0, -1):
+        # Keep the original anchor when it already maps all segments, or in a tie.
+        if best is not None and best[0] == total:
+            break
+        origin = endpoints[endpoint]
+        for transform_name, matrix in _TRANSFORMS.items():
+            transformed = {
+                branch_id: (points - origin) @ matrix
+                for branch_id, points in points_by_id.items()
+            }
+            matches = _match_branches(
+                branches, bc_branches, transformed, tolerance_um=tolerance_um
+            )
+            score = sum(branch.n_compartment for branch in branches if branch.branch_id in matches)
+            tag = transform_name if endpoint == 0 else transform_name + "_last_soma"
+            candidate = (score, len(matches), tag, matches)
+            if best is None or candidate[:2] > best[:2]:
+                best = candidate
 
     assert best is not None
     _, _, transform_name, matches = best

@@ -1,0 +1,250 @@
+{
+  "step_ms": 0.025,
+  "startup_cell_trials": 700,
+  "same_bins_collapsed": 44,
+  "legacy": {
+    "negative_count": 700,
+    "over_count": 700,
+    "min_resource": -0.15287204394218848,
+    "max_u": 1.212144401981041,
+    "max_probability_error": 2.722266856380884e-13,
+    "min_probability": 0.0,
+    "charge_fC": {
+      "mean": -441.0955913760827,
+      "SD": 55.001041331231136,
+      "n": 700
+    },
+    "relative_to_legacy_mean": 1.0,
+    "examples": {
+      "single": {
+        "charge_fC": -29.841389484122463,
+        "min_resource": 0.6026951787996342,
+        "max_utilization": 0.3973048212003658,
+        "mass_error": 9.992007221626409e-15,
+        "min_probability": 6.849426118538158e-127,
+        "peak_pA": -24.74444908588808
+      },
+      "pair10": {
+        "charge_fC": -76.70412717142484,
+        "min_resource": -0.0851880037725422,
+        "max_utilization": 1.1378247455989874,
+        "mass_error": 3.5083047578154947e-14,
+        "min_probability": 1.6544890161529403e-122,
+        "peak_pA": -38.44031447768557
+      },
+      "burst": {
+        "charge_fC": -177.92395787447683,
+        "min_resource": -0.06023092851487187,
+        "max_utilization": 1.099476985685808,
+        "mass_error": 7.638334409421077e-14,
+        "min_probability": 1.6299940183454106e-118,
+        "peak_pA": -38.77198410245738
+      },
+      "train_20Hz": {
+        "charge_fC": -78.34682407378436,
+        "min_resource": -0.14404195217282445,
+        "max_utilization": 1.1838568135231446,
+        "mass_error": 3.6193270602780103e-14,
+        "min_probability": 1.0007660351850637e-105,
+        "peak_pA": -39.778954226447425
+      },
+      "train_50Hz": {
+        "charge_fC": -172.95329084099887,
+        "min_resource": -0.12153851035290364,
+        "max_utilization": 1.1860594950408767,
+        "mass_error": 8.038014698286133e-14,
+        "min_probability": 2.4179490113509757e-93,
+        "peak_pA": -38.66899482000358
+      },
+      "train_100Hz": {
+        "charge_fC": -300.1840612694762,
+        "min_resource": -0.0851880037725422,
+        "max_utilization": 1.1378247455989874,
+        "mass_error": 1.4455103780619538e-13,
+        "min_probability": 2.978668839486476e-89,
+        "peak_pA": -38.44031447768557
+      },
+      "train_200Hz": {
+        "charge_fC": -476.244912379734,
+        "min_resource": -0.06448355934681127,
+        "max_utilization": 1.1062414992309717,
+        "mass_error": 2.275957200481571e-13,
+        "min_probability": 2.681174008958101e-87,
+        "peak_pA": -38.59165111972504
+      },
+      "train_250Hz": {
+        "charge_fC": -537.5190161598043,
+        "min_resource": -0.06023092851487187,
+        "max_utilization": 1.099476985685808,
+        "mass_error": 2.5224267119483557e-13,
+        "min_probability": 6.237228138739112e-87,
+        "peak_pA": -38.77198410245738
+      }
+    }
+  },
+  "capped": {
+    "negative_count": 0,
+    "over_count": 0,
+    "min_resource": -1.5265566588595902e-16,
+    "max_u": 1.0,
+    "max_probability_error": 2.717825964282383e-13,
+    "min_probability": 0.0,
+    "charge_fC": {
+      "mean": -440.97522314824994,
+      "SD": 55.006793082734156,
+      "n": 700
+    },
+    "relative_to_legacy_mean": 0.999727115323331,
+    "examples": {
+      "single": {
+        "charge_fC": -29.841389484122463,
+        "min_resource": 0.6026951787996342,
+        "max_utilization": 0.3973048212003658,
+        "mass_error": 9.992007221626409e-15,
+        "min_probability": 6.849426118538158e-127,
+        "peak_pA": -24.74444908588808
+      },
+      "pair10": {
+        "charge_fC": -75.1574340861537,
+        "min_resource": 1.3877787807814457e-17,
+        "max_utilization": 1.0,
+        "mass_error": 3.863576125695545e-14,
+        "min_probability": 1.6016276129645494e-122,
+        "peak_pA": -37.21213529822027
+      },
+      "burst": {
+        "charge_fC": -177.44390835021196,
+        "min_resource": 1.3877787807814457e-17,
+        "max_utilization": 1.0,
+        "mass_error": 8.282263763703668e-14,
+        "min_probability": 1.6363913636274368e-118,
+        "peak_pA": -37.97097947068074
+      },
+      "train_20Hz": {
+        "charge_fC": -75.57608697700084,
+        "min_resource": 0.0,
+        "max_utilization": 1.0,
+        "mass_error": 2.9976021664879227e-14,
+        "min_probability": 9.453734455004319e-106,
+        "peak_pA": -37.577181572220425
+      },
+      "train_50Hz": {
+        "charge_fC": -172.55516114248977,
+        "min_resource": 0.0,
+        "max_utilization": 1.0,
+        "mass_error": 7.682743330406083e-14,
+        "min_probability": 2.4239951060353582e-93,
+        "peak_pA": -36.80830982224621
+      },
+      "train_100Hz": {
+        "charge_fC": -299.9957157820366,
+        "min_resource": 1.3877787807814457e-17,
+        "max_utilization": 1.0,
+        "mass_error": 1.3011813848606835e-13,
+        "min_probability": 2.9783800349163605e-89,
+        "peak_pA": -37.21213529822027
+      },
+      "train_200Hz": {
+        "charge_fC": -476.12450351335116,
+        "min_resource": 0.0,
+        "max_utilization": 1.0,
+        "mass_error": 2.184918912462308e-13,
+        "min_probability": 2.6808515576916315e-87,
+        "peak_pA": -37.71755828758743
+      },
+      "train_250Hz": {
+        "charge_fC": -537.4096137322662,
+        "min_resource": 1.3877787807814457e-17,
+        "max_utilization": 1.0,
+        "mass_error": 2.4358293160275934e-13,
+        "min_probability": 6.236627468204881e-87,
+        "peak_pA": -37.97097947068074
+      }
+    }
+  },
+  "first_matched_TM": {
+    "negative_count": 0,
+    "over_count": 0,
+    "min_resource": 0.000136364047709836,
+    "max_u": 0.9744313711531574,
+    "max_probability_error": 2.753353101070388e-13,
+    "min_probability": 0.0,
+    "charge_fC": {
+      "mean": -438.3785398444914,
+      "SD": 55.80280467902684,
+      "n": 700
+    },
+    "relative_to_legacy_mean": 0.9938402206126908,
+    "examples": {
+      "single": {
+        "charge_fC": -29.841389484122463,
+        "min_resource": 0.6026951787996342,
+        "max_utilization": 0.3973048212003658,
+        "mass_error": 9.992007221626409e-15,
+        "min_probability": 6.849426118538158e-127,
+        "peak_pA": -24.74444908588808
+      },
+      "pair10": {
+        "charge_fC": -68.90809451660549,
+        "min_resource": 0.24953566031188668,
+        "max_utilization": 0.5962789667874999,
+        "mass_error": 2.9976021664879227e-14,
+        "min_probability": 1.3862742956338426e-122,
+        "peak_pA": -32.208627169012864
+      },
+      "burst": {
+        "charge_fC": -173.7000907489327,
+        "min_resource": 0.011704683603314892,
+        "max_utilization": 0.8280093640611688,
+        "mass_error": 7.616129948928574e-14,
+        "min_probability": 1.6737265025741844e-118,
+        "peak_pA": -33.933734153131724
+      },
+      "train_20Hz": {
+        "charge_fC": -62.175419892640356,
+        "min_resource": 0.3978592439884181,
+        "max_utilization": 0.492167859939359,
+        "mass_error": 2.398081733190338e-14,
+        "min_probability": 6.734274825600532e-106,
+        "peak_pA": -26.767735976005827
+      },
+      "train_50Hz": {
+        "charge_fC": -161.8008164946344,
+        "min_resource": 0.11235507714559784,
+        "max_utilization": 0.6719960449421892,
+        "mass_error": 6.94999613415348e-14,
+        "min_probability": 2.334398370240321e-93,
+        "peak_pA": -30.18118288515905
+      },
+      "train_100Hz": {
+        "charge_fC": -294.96249198076225,
+        "min_resource": 0.034114723800198254,
+        "max_utilization": 0.7951087449445486,
+        "mass_error": 1.3700152123874432e-13,
+        "min_probability": 2.9517961059579496e-89,
+        "peak_pA": -32.208627169012864
+      },
+      "train_200Hz": {
+        "charge_fC": -474.10784481377414,
+        "min_resource": 0.008368002841056543,
+        "max_utilization": 0.8817100459500624,
+        "mass_error": 2.120525977034049e-13,
+        "min_probability": 2.676516357438559e-87,
+        "peak_pA": -33.51083140454194
+      },
+      "train_250Hz": {
+        "charge_fC": -535.8731871655158,
+        "min_resource": 0.005163818763231853,
+        "max_utilization": 0.9022770543163752,
+        "mass_error": 2.4846791291111003e-13,
+        "min_probability": 6.230575006780829e-87,
+        "peak_pA": -33.933734153131724
+      }
+    }
+  },
+  "legacy_relative_to_NMODL_charge_abs_error": {
+    "mean": 0.010695531778830038,
+    "SD": 0.01146064220036395,
+    "n": 700
+  }
+}

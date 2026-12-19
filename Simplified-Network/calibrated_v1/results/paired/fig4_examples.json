@@ -1,0 +1,106 @@
+{
+  "control": {
+    "source": "golgi_spike_example_go",
+    "pre_near": {
+      "opportunities": 11646,
+      "hits": 4694,
+      "expected_hits": 2909.8985002687637,
+      "observed": 0.40305684355143395,
+      "expected": 0.2498624849964592,
+      "excess": 0.1531943585549748
+    },
+    "fig4": {
+      "near": {
+        "opportunities": 50066,
+        "hits": 19744,
+        "expected_hits": 12933.92449920248,
+        "observed": 0.3943594455318979,
+        "expected": 0.25833748450450367,
+        "excess": 0.13602196102739425
+      },
+      "direct": {
+        "opportunities": 15620,
+        "hits": 6667,
+        "expected_hits": 3939.2754996851627,
+        "observed": 0.4268245838668374,
+        "expected": 0.2521943341667838,
+        "excess": 0.1746302497000536
+      },
+      "indirect": {
+        "opportunities": 34446,
+        "hits": 13077,
+        "expected_hits": 8994.648999517318,
+        "observed": 0.37963769378157114,
+        "expected": 0.2611231782940637,
+        "excess": 0.11851451548750747
+      },
+      "same_source_direct_minus_indirect": {
+        "n_sources": 65,
+        "excess_mean": 0.07162059560281903
+      }
+    },
+    "go_active": 51,
+    "go_spikes": 101,
+    "go_peak_mean_Hz": 78.17458480251096,
+    "go_peak_max_Hz": 277.77777778181996,
+    "go_eligible": 32,
+    "go_pause_median_ms": 33.54999999951178,
+    "go_pause_n": 49,
+    "go_pre_Hz": 18.742857142857144,
+    "go_burst_Hz": 36.07142857142857,
+    "go_recovery_Hz": 15.238095238095237,
+    "go_late_Hz": 23.285714285714285
+  },
+  "no_gap": {
+    "source": "results_gap_knockout_go",
+    "pre_near": {
+      "opportunities": 10546,
+      "hits": 3256,
+      "expected_hits": 2291.253500017514,
+      "observed": 0.30874265124217715,
+      "expected": 0.21726280106367477,
+      "excess": 0.09147985017850238
+    },
+    "fig4": {
+      "near": {
+        "opportunities": 42713,
+        "hits": 14074,
+        "expected_hits": 9430.785999679692,
+        "observed": 0.3295015569030506,
+        "expected": 0.22079427808113905,
+        "excess": 0.10870727882191154
+      },
+      "direct": {
+        "opportunities": 13312,
+        "hits": 4400,
+        "expected_hits": 2844.6599998903685,
+        "observed": 0.33052884615384615,
+        "expected": 0.21369140624176447,
+        "excess": 0.1168374399120817
+      },
+      "indirect": {
+        "opportunities": 29401,
+        "hits": 9674,
+        "expected_hits": 6586.125999789325,
+        "observed": 0.3290364273324037,
+        "expected": 0.22401027175229837,
+        "excess": 0.10502615558010528
+      },
+      "same_source_direct_minus_indirect": {
+        "n_sources": 63,
+        "excess_mean": 0.012956604949221715
+      }
+    },
+    "go_active": 57,
+    "go_spikes": 119,
+    "go_peak_mean_Hz": 78.44665966656439,
+    "go_peak_max_Hz": 171.67381974498744,
+    "go_eligible": 38,
+    "go_pause_median_ms": 25.724999999625652,
+    "go_pause_n": 53,
+    "go_pre_Hz": 16.714285714285715,
+    "go_burst_Hz": 42.5,
+    "go_recovery_Hz": 20.476190476190474,
+    "go_late_Hz": 17.142857142857142
+  }
+}

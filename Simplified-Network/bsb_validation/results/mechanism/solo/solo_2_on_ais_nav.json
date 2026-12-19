@@ -1,0 +1,30 @@
+{
+  "dt_ms": 0.0125,
+  "tonic": true,
+  "t_C": 32,
+  "device": "cpu",
+  "record": "oscillations_4Hz_noGap.hdf5",
+  "ais_kv3": true,
+  "reference_nav_reset": true,
+  "granule_cell": {
+    "first_archive_ms": 244.3500000000147,
+    "first_solo_ms": null,
+    "absolute_error_first20_mV": 0.00279595511823274,
+    "signed_error_first20_mV": 0.00279595511823274,
+    "spikes_to_35ms": [],
+    "voltage_at20_mV": -64.99419635482428,
+    "reference_at20_mV": -64.99678085505343
+  },
+  "golgi_cell": {
+    "first_archive_ms": 29.025000000098885,
+    "first_solo_ms": 28.8125,
+    "absolute_error_first20_mV": 0.002654451005625802,
+    "signed_error_first20_mV": 0.002654451005625802,
+    "spikes_to_35ms": [
+      28.8125
+    ],
+    "voltage_at20_mV": -63.496113626306744,
+    "reference_at20_mV": -63.50086594499084
+  },
+  "wall_s": 223.2291998239998
+}

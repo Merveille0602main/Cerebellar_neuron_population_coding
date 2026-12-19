@@ -1,0 +1,671 @@
+{
+  "neuron": "8.0.2",
+  "temperature_C": 32.0,
+  "reference_first_ms": 29.025000000000002,
+  "asc_sha256": "49eece64387f7e46c46d496866a10242d6de3e6fe8460ef4bbe36b2537aa60b2",
+  "trials": {
+    "swc": {
+      "kind": "swc",
+      "ais_kv3": true,
+      "step_ms": 0.025,
+      "secondorder": 0,
+      "sections": {
+        "soma": {
+          "n": 1,
+          "nseg": 1,
+          "length_um": 17.627293609335275,
+          "surface_um2": 657.2349830235823,
+          "inserted": [
+            "glia__dbbs_mod_collection__Leak__0",
+            "glia__dbbs_mod_collection__Nav1_6__0",
+            "glia__dbbs_mod_collection__Kv1_1__0",
+            "glia__dbbs_mod_collection__Kv3_4__0",
+            "glia__dbbs_mod_collection__Kv4_3__0",
+            "glia__dbbs_mod_collection__Kca1_1__0",
+            "glia__dbbs_mod_collection__Kca3_1__0",
+            "glia__dbbs_mod_collection__Ca__granule_cell",
+            "glia__dbbs_mod_collection__Cav3_1__0",
+            "glia__dbbs_mod_collection__cdp5__CAM_GoC"
+          ]
+        },
+        "axon": {
+          "n": 74,
+          "nseg": 104,
+          "length_um": 1700.503685991628,
+          "surface_um2": 1553.6020147642357,
+          "inserted": [
+            "glia__dbbs_mod_collection__Leak__0",
+            "glia__dbbs_mod_collection__Nav1_6__0",
+            "glia__dbbs_mod_collection__Kv3_4__0",
+            "glia__dbbs_mod_collection__cdp5__CAM_GoC"
+          ]
+        },
+        "basal_dendrites": {
+          "n": 62,
+          "nseg": 88,
+          "length_um": 1331.6149224774724,
+          "surface_um2": 3508.5697110074366,
+          "inserted": [
+            "glia__dbbs_mod_collection__Leak__0",
+            "glia__dbbs_mod_collection__Nav1_6__0",
+            "glia__dbbs_mod_collection__Kca1_1__0",
+            "glia__dbbs_mod_collection__Kca2_2__0",
+            "glia__dbbs_mod_collection__Ca__granule_cell",
+            "glia__dbbs_mod_collection__cdp5__CAM_GoC"
+          ]
+        },
+        "apical_dendrites": {
+          "n": 89,
+          "nseg": 123,
+          "length_um": 1947.7699156694034,
+          "surface_um2": 4387.497877981234,
+          "inserted": [
+            "glia__dbbs_mod_collection__Leak__0",
+            "glia__dbbs_mod_collection__Nav1_6__0",
+            "glia__dbbs_mod_collection__Kca1_1__0",
+            "glia__dbbs_mod_collection__Kca2_2__0",
+            "glia__dbbs_mod_collection__Cav2_3__0",
+            "glia__dbbs_mod_collection__Cav3_1__0",
+            "glia__dbbs_mod_collection__cdp5__CAM_GoC"
+          ]
+        },
+        "axon_initial_segment": {
+          "n": 1,
+          "nseg": 5,
+          "length_um": 109.90513273184179,
+          "surface_um2": 272.22710577959015,
+          "inserted": [
+            "glia__dbbs_mod_collection__Leak__0",
+            "glia__dbbs_mod_collection__Nav1_6__0",
+            "glia__dbbs_mod_collection__Kv3_4__0",
+            "glia__dbbs_mod_collection__cdp5__CAM_GoC",
+            "glia__dbbs_mod_collection__HCN1__golgi",
+            "glia__dbbs_mod_collection__HCN2__0",
+            "glia__dbbs_mod_collection__Ca__granule_cell",
+            "glia__dbbs_mod_collection__Kca1_1__0",
+            "glia__dbbs_mod_collection__Km__granule_cell"
+          ]
+        }
+      },
+      "n_segments": 321,
+      "spike_ms": [
+        26.475
+      ],
+      "first_ms": 26.475,
+      "at20_mV": -63.24830557772814,
+      "first_eca_mV": 140.70872292804142,
+      "first_cai_mM": 4.5e-05,
+      "mae_mV_first20": 0.1235427441265734,
+      "max_mV_first20": 0.25256036726272413,
+      "mae_through_reference_spike_mV": 1.9792989479516605
+    },
+    "swc_no_ais_kv": {
+      "kind": "swc",
+      "ais_kv3": false,
+      "step_ms": 0.025,
+      "secondorder": 0,
+      "sections": {
+        "soma": {
+          "n": 1,
+          "nseg": 1,
+          "length_um": 17.627293609335275,
+          "surface_um2": 657.2349830235823,
+          "inserted": [
+            "glia__dbbs_mod_collection__Leak__0",
+            "glia__dbbs_mod_collection__Nav1_6__0",
+            "glia__dbbs_mod_collection__Kv1_1__0",
+            "glia__dbbs_mod_collection__Kv3_4__0",
+            "glia__dbbs_mod_collection__Kv4_3__0",
+            "glia__dbbs_mod_collection__Kca1_1__0",
+            "glia__dbbs_mod_collection__Kca3_1__0",
+            "glia__dbbs_mod_collection__Ca__granule_cell",
+            "glia__dbbs_mod_collection__Cav3_1__0",
+            "glia__dbbs_mod_collection__cdp5__CAM_GoC"
+          ]
+        },
+        "axon": {
+          "n": 74,
+          "nseg": 104,
+          "length_um": 1700.503685991628,
+          "surface_um2": 1553.6020147642357,
+          "inserted": [
+            "glia__dbbs_mod_collection__Leak__0",
+            "glia__dbbs_mod_collection__Nav1_6__0",
+            "glia__dbbs_mod_collection__Kv3_4__0",
+            "glia__dbbs_mod_collection__cdp5__CAM_GoC"
+          ]
+        },
+        "basal_dendrites": {
+          "n": 62,
+          "nseg": 88,
+          "length_um": 1331.6149224774724,
+          "surface_um2": 3508.5697110074366,
+          "inserted": [
+            "glia__dbbs_mod_collection__Leak__0",
+            "glia__dbbs_mod_collection__Nav1_6__0",
+            "glia__dbbs_mod_collection__Kca1_1__0",
+            "glia__dbbs_mod_collection__Kca2_2__0",
+            "glia__dbbs_mod_collection__Ca__granule_cell",
+            "glia__dbbs_mod_collection__cdp5__CAM_GoC"
+          ]
+        },
+        "apical_dendrites": {
+          "n": 89,
+          "nseg": 123,
+          "length_um": 1947.7699156694034,
+          "surface_um2": 4387.497877981234,
+          "inserted": [
+            "glia__dbbs_mod_collection__Leak__0",
+            "glia__dbbs_mod_collection__Nav1_6__0",
+            "glia__dbbs_mod_collection__Kca1_1__0",
+            "glia__dbbs_mod_collection__Kca2_2__0",
+            "glia__dbbs_mod_collection__Cav2_3__0",
+            "glia__dbbs_mod_collection__Cav3_1__0",
+            "glia__dbbs_mod_collection__cdp5__CAM_GoC"
+          ]
+        },
+        "axon_initial_segment": {
+          "n": 1,
+          "nseg": 5,
+          "length_um": 109.90513273184179,
+          "surface_um2": 272.22710577959015,
+          "inserted": [
+            "glia__dbbs_mod_collection__Leak__0",
+            "glia__dbbs_mod_collection__HCN1__golgi",
+            "glia__dbbs_mod_collection__HCN2__0",
+            "glia__dbbs_mod_collection__Nav1_6__0",
+            "glia__dbbs_mod_collection__Ca__granule_cell",
+            "glia__dbbs_mod_collection__Kca1_1__0",
+            "glia__dbbs_mod_collection__Km__granule_cell",
+            "glia__dbbs_mod_collection__cdp5__CAM_GoC"
+          ]
+        }
+      },
+      "n_segments": 321,
+      "spike_ms": [
+        23.900000000000002
+      ],
+      "first_ms": 23.900000000000002,
+      "at20_mV": -63.05487078425558,
+      "first_eca_mV": 140.70872292804142,
+      "first_cai_mM": 4.5e-05,
+      "mae_mV_first20": 0.19023991923935832,
+      "max_mV_first20": 0.44599516073528633,
+      "mae_through_reference_spike_mV": 2.44901427566722
+    },
+    "asc": {
+      "kind": "asc",
+      "ais_kv3": true,
+      "step_ms": 0.025,
+      "secondorder": 0,
+      "sections": {
+        "soma": {
+          "n": 1,
+          "nseg": 1,
+          "length_um": 17.627293274568157,
+          "surface_um2": 657.2349844051274,
+          "inserted": [
+            "glia__dbbs_mod_collection__Leak__0",
+            "glia__dbbs_mod_collection__Nav1_6__0",
+            "glia__dbbs_mod_collection__Kv1_1__0",
+            "glia__dbbs_mod_collection__Kv3_4__0",
+            "glia__dbbs_mod_collection__Kv4_3__0",
+            "glia__dbbs_mod_collection__Kca1_1__0",
+            "glia__dbbs_mod_collection__Kca3_1__0",
+            "glia__dbbs_mod_collection__Ca__granule_cell",
+            "glia__dbbs_mod_collection__Cav3_1__0",
+            "glia__dbbs_mod_collection__cdp5__CAM_GoC"
+          ]
+        },
+        "axon": {
+          "n": 74,
+          "nseg": 104,
+          "length_um": 1700.5036311275217,
+          "surface_um2": 1545.6021457249497,
+          "inserted": [
+            "glia__dbbs_mod_collection__Leak__0",
+            "glia__dbbs_mod_collection__Nav1_6__0",
+            "glia__dbbs_mod_collection__Kv3_4__0",
+            "glia__dbbs_mod_collection__cdp5__CAM_GoC"
+          ]
+        },
+        "basal_dendrites": {
+          "n": 62,
+          "nseg": 84,
+          "length_um": 1212.876971106988,
+          "surface_um2": 3001.5667960998985,
+          "inserted": [
+            "glia__dbbs_mod_collection__Leak__0",
+            "glia__dbbs_mod_collection__Nav1_6__0",
+            "glia__dbbs_mod_collection__Kca1_1__0",
+            "glia__dbbs_mod_collection__Kca2_2__0",
+            "glia__dbbs_mod_collection__Ca__granule_cell",
+            "glia__dbbs_mod_collection__cdp5__CAM_GoC"
+          ]
+        },
+        "apical_dendrites": {
+          "n": 89,
+          "nseg": 123,
+          "length_um": 1947.7699629578053,
+          "surface_um2": 4345.987755741978,
+          "inserted": [
+            "glia__dbbs_mod_collection__Leak__0",
+            "glia__dbbs_mod_collection__Nav1_6__0",
+            "glia__dbbs_mod_collection__Kca1_1__0",
+            "glia__dbbs_mod_collection__Kca2_2__0",
+            "glia__dbbs_mod_collection__Cav2_3__0",
+            "glia__dbbs_mod_collection__Cav3_1__0",
+            "glia__dbbs_mod_collection__cdp5__CAM_GoC"
+          ]
+        },
+        "axon_initial_segment": {
+          "n": 1,
+          "nseg": 5,
+          "length_um": 106.66486228004018,
+          "surface_um2": 256.3469248840393,
+          "inserted": [
+            "glia__dbbs_mod_collection__Leak__0",
+            "glia__dbbs_mod_collection__Nav1_6__0",
+            "glia__dbbs_mod_collection__Kv3_4__0",
+            "glia__dbbs_mod_collection__cdp5__CAM_GoC",
+            "glia__dbbs_mod_collection__HCN1__golgi",
+            "glia__dbbs_mod_collection__HCN2__0",
+            "glia__dbbs_mod_collection__Ca__granule_cell",
+            "glia__dbbs_mod_collection__Kca1_1__0",
+            "glia__dbbs_mod_collection__Km__granule_cell"
+          ]
+        }
+      },
+      "n_segments": 317,
+      "spike_ms": [
+        29.025000000000002
+      ],
+      "first_ms": 29.025000000000002,
+      "at20_mV": -63.500842918672774,
+      "first_eca_mV": 140.70872292804142,
+      "first_cai_mM": 4.5e-05,
+      "mae_mV_first20": 1.0810986429179436e-05,
+      "max_mV_first20": 2.302631808959177e-05,
+      "mae_through_reference_spike_mV": 0.0005865807024064404
+    },
+    "asc_no_ais_kv": {
+      "kind": "asc",
+      "ais_kv3": false,
+      "step_ms": 0.025,
+      "secondorder": 0,
+      "sections": {
+        "soma": {
+          "n": 1,
+          "nseg": 1,
+          "length_um": 17.627293274568157,
+          "surface_um2": 657.2349844051274,
+          "inserted": [
+            "glia__dbbs_mod_collection__Leak__0",
+            "glia__dbbs_mod_collection__Nav1_6__0",
+            "glia__dbbs_mod_collection__Kv1_1__0",
+            "glia__dbbs_mod_collection__Kv3_4__0",
+            "glia__dbbs_mod_collection__Kv4_3__0",
+            "glia__dbbs_mod_collection__Kca1_1__0",
+            "glia__dbbs_mod_collection__Kca3_1__0",
+            "glia__dbbs_mod_collection__Ca__granule_cell",
+            "glia__dbbs_mod_collection__Cav3_1__0",
+            "glia__dbbs_mod_collection__cdp5__CAM_GoC"
+          ]
+        },
+        "axon": {
+          "n": 74,
+          "nseg": 104,
+          "length_um": 1700.5036311275217,
+          "surface_um2": 1545.6021457249497,
+          "inserted": [
+            "glia__dbbs_mod_collection__Leak__0",
+            "glia__dbbs_mod_collection__Nav1_6__0",
+            "glia__dbbs_mod_collection__Kv3_4__0",
+            "glia__dbbs_mod_collection__cdp5__CAM_GoC"
+          ]
+        },
+        "basal_dendrites": {
+          "n": 62,
+          "nseg": 84,
+          "length_um": 1212.876971106988,
+          "surface_um2": 3001.5667960998985,
+          "inserted": [
+            "glia__dbbs_mod_collection__Leak__0",
+            "glia__dbbs_mod_collection__Nav1_6__0",
+            "glia__dbbs_mod_collection__Kca1_1__0",
+            "glia__dbbs_mod_collection__Kca2_2__0",
+            "glia__dbbs_mod_collection__Ca__granule_cell",
+            "glia__dbbs_mod_collection__cdp5__CAM_GoC"
+          ]
+        },
+        "apical_dendrites": {
+          "n": 89,
+          "nseg": 123,
+          "length_um": 1947.7699629578053,
+          "surface_um2": 4345.987755741978,
+          "inserted": [
+            "glia__dbbs_mod_collection__Leak__0",
+            "glia__dbbs_mod_collection__Nav1_6__0",
+            "glia__dbbs_mod_collection__Kca1_1__0",
+            "glia__dbbs_mod_collection__Kca2_2__0",
+            "glia__dbbs_mod_collection__Cav2_3__0",
+            "glia__dbbs_mod_collection__Cav3_1__0",
+            "glia__dbbs_mod_collection__cdp5__CAM_GoC"
+          ]
+        },
+        "axon_initial_segment": {
+          "n": 1,
+          "nseg": 5,
+          "length_um": 106.66486228004018,
+          "surface_um2": 256.3469248840393,
+          "inserted": [
+            "glia__dbbs_mod_collection__Leak__0",
+            "glia__dbbs_mod_collection__HCN1__golgi",
+            "glia__dbbs_mod_collection__HCN2__0",
+            "glia__dbbs_mod_collection__Nav1_6__0",
+            "glia__dbbs_mod_collection__Ca__granule_cell",
+            "glia__dbbs_mod_collection__Kca1_1__0",
+            "glia__dbbs_mod_collection__Km__granule_cell",
+            "glia__dbbs_mod_collection__cdp5__CAM_GoC"
+          ]
+        }
+      },
+      "n_segments": 317,
+      "spike_ms": [
+        26.0
+      ],
+      "first_ms": 26.0,
+      "at20_mV": -63.333129115296906,
+      "first_eca_mV": 140.70872292804142,
+      "first_cai_mM": 4.5e-05,
+      "mae_mV_first20": 0.06269935961453588,
+      "max_mV_first20": 0.16773682969395765,
+      "mae_through_reference_spike_mV": 1.9855863999048793
+    },
+    "swc_half": {
+      "kind": "swc",
+      "ais_kv3": true,
+      "step_ms": 0.0125,
+      "secondorder": 0,
+      "sections": {
+        "soma": {
+          "n": 1,
+          "nseg": 1,
+          "length_um": 17.627293609335275,
+          "surface_um2": 657.2349830235823,
+          "inserted": [
+            "glia__dbbs_mod_collection__Leak__0",
+            "glia__dbbs_mod_collection__Nav1_6__0",
+            "glia__dbbs_mod_collection__Kv1_1__0",
+            "glia__dbbs_mod_collection__Kv3_4__0",
+            "glia__dbbs_mod_collection__Kv4_3__0",
+            "glia__dbbs_mod_collection__Kca1_1__0",
+            "glia__dbbs_mod_collection__Kca3_1__0",
+            "glia__dbbs_mod_collection__Ca__granule_cell",
+            "glia__dbbs_mod_collection__Cav3_1__0",
+            "glia__dbbs_mod_collection__cdp5__CAM_GoC"
+          ]
+        },
+        "axon": {
+          "n": 74,
+          "nseg": 104,
+          "length_um": 1700.503685991628,
+          "surface_um2": 1553.6020147642357,
+          "inserted": [
+            "glia__dbbs_mod_collection__Leak__0",
+            "glia__dbbs_mod_collection__Nav1_6__0",
+            "glia__dbbs_mod_collection__Kv3_4__0",
+            "glia__dbbs_mod_collection__cdp5__CAM_GoC"
+          ]
+        },
+        "basal_dendrites": {
+          "n": 62,
+          "nseg": 88,
+          "length_um": 1331.6149224774724,
+          "surface_um2": 3508.5697110074366,
+          "inserted": [
+            "glia__dbbs_mod_collection__Leak__0",
+            "glia__dbbs_mod_collection__Nav1_6__0",
+            "glia__dbbs_mod_collection__Kca1_1__0",
+            "glia__dbbs_mod_collection__Kca2_2__0",
+            "glia__dbbs_mod_collection__Ca__granule_cell",
+            "glia__dbbs_mod_collection__cdp5__CAM_GoC"
+          ]
+        },
+        "apical_dendrites": {
+          "n": 89,
+          "nseg": 123,
+          "length_um": 1947.7699156694034,
+          "surface_um2": 4387.497877981234,
+          "inserted": [
+            "glia__dbbs_mod_collection__Leak__0",
+            "glia__dbbs_mod_collection__Nav1_6__0",
+            "glia__dbbs_mod_collection__Kca1_1__0",
+            "glia__dbbs_mod_collection__Kca2_2__0",
+            "glia__dbbs_mod_collection__Cav2_3__0",
+            "glia__dbbs_mod_collection__Cav3_1__0",
+            "glia__dbbs_mod_collection__cdp5__CAM_GoC"
+          ]
+        },
+        "axon_initial_segment": {
+          "n": 1,
+          "nseg": 5,
+          "length_um": 109.90513273184179,
+          "surface_um2": 272.22710577959015,
+          "inserted": [
+            "glia__dbbs_mod_collection__Leak__0",
+            "glia__dbbs_mod_collection__Nav1_6__0",
+            "glia__dbbs_mod_collection__Kv3_4__0",
+            "glia__dbbs_mod_collection__cdp5__CAM_GoC",
+            "glia__dbbs_mod_collection__HCN1__golgi",
+            "glia__dbbs_mod_collection__HCN2__0",
+            "glia__dbbs_mod_collection__Ca__granule_cell",
+            "glia__dbbs_mod_collection__Kca1_1__0",
+            "glia__dbbs_mod_collection__Km__granule_cell"
+          ]
+        }
+      },
+      "n_segments": 321,
+      "spike_ms": [
+        26.262500000000003
+      ],
+      "first_ms": 26.262500000000003,
+      "at20_mV": -63.24437337922537,
+      "first_eca_mV": 140.70872292804142,
+      "first_cai_mM": 4.5e-05,
+      "mae_mV_first20": 0.1254463381627869,
+      "max_mV_first20": 0.25649256576549107,
+      "mae_through_reference_spike_mV": 1.9706036112927836
+    },
+    "swc_quarter": {
+      "kind": "swc",
+      "ais_kv3": true,
+      "step_ms": 0.00625,
+      "secondorder": 0,
+      "sections": {
+        "soma": {
+          "n": 1,
+          "nseg": 1,
+          "length_um": 17.627293609335275,
+          "surface_um2": 657.2349830235823,
+          "inserted": [
+            "glia__dbbs_mod_collection__Leak__0",
+            "glia__dbbs_mod_collection__Nav1_6__0",
+            "glia__dbbs_mod_collection__Kv1_1__0",
+            "glia__dbbs_mod_collection__Kv3_4__0",
+            "glia__dbbs_mod_collection__Kv4_3__0",
+            "glia__dbbs_mod_collection__Kca1_1__0",
+            "glia__dbbs_mod_collection__Kca3_1__0",
+            "glia__dbbs_mod_collection__Ca__granule_cell",
+            "glia__dbbs_mod_collection__Cav3_1__0",
+            "glia__dbbs_mod_collection__cdp5__CAM_GoC"
+          ]
+        },
+        "axon": {
+          "n": 74,
+          "nseg": 104,
+          "length_um": 1700.503685991628,
+          "surface_um2": 1553.6020147642357,
+          "inserted": [
+            "glia__dbbs_mod_collection__Leak__0",
+            "glia__dbbs_mod_collection__Nav1_6__0",
+            "glia__dbbs_mod_collection__Kv3_4__0",
+            "glia__dbbs_mod_collection__cdp5__CAM_GoC"
+          ]
+        },
+        "basal_dendrites": {
+          "n": 62,
+          "nseg": 88,
+          "length_um": 1331.6149224774724,
+          "surface_um2": 3508.5697110074366,
+          "inserted": [
+            "glia__dbbs_mod_collection__Leak__0",
+            "glia__dbbs_mod_collection__Nav1_6__0",
+            "glia__dbbs_mod_collection__Kca1_1__0",
+            "glia__dbbs_mod_collection__Kca2_2__0",
+            "glia__dbbs_mod_collection__Ca__granule_cell",
+            "glia__dbbs_mod_collection__cdp5__CAM_GoC"
+          ]
+        },
+        "apical_dendrites": {
+          "n": 89,
+          "nseg": 123,
+          "length_um": 1947.7699156694034,
+          "surface_um2": 4387.497877981234,
+          "inserted": [
+            "glia__dbbs_mod_collection__Leak__0",
+            "glia__dbbs_mod_collection__Nav1_6__0",
+            "glia__dbbs_mod_collection__Kca1_1__0",
+            "glia__dbbs_mod_collection__Kca2_2__0",
+            "glia__dbbs_mod_collection__Cav2_3__0",
+            "glia__dbbs_mod_collection__Cav3_1__0",
+            "glia__dbbs_mod_collection__cdp5__CAM_GoC"
+          ]
+        },
+        "axon_initial_segment": {
+          "n": 1,
+          "nseg": 5,
+          "length_um": 109.90513273184179,
+          "surface_um2": 272.22710577959015,
+          "inserted": [
+            "glia__dbbs_mod_collection__Leak__0",
+            "glia__dbbs_mod_collection__Nav1_6__0",
+            "glia__dbbs_mod_collection__Kv3_4__0",
+            "glia__dbbs_mod_collection__cdp5__CAM_GoC",
+            "glia__dbbs_mod_collection__HCN1__golgi",
+            "glia__dbbs_mod_collection__HCN2__0",
+            "glia__dbbs_mod_collection__Ca__granule_cell",
+            "glia__dbbs_mod_collection__Kca1_1__0",
+            "glia__dbbs_mod_collection__Km__granule_cell"
+          ]
+        }
+      },
+      "n_segments": 321,
+      "spike_ms": [
+        26.15625
+      ],
+      "first_ms": 26.15625,
+      "at20_mV": -63.24239670440549,
+      "first_eca_mV": 140.70872292804142,
+      "first_cai_mM": 4.5e-05,
+      "mae_mV_first20": 0.12639934594638053,
+      "max_mV_first20": 0.25846924058537013,
+      "mae_through_reference_spike_mV": 1.9671439554391976
+    },
+    "swc_second": {
+      "kind": "swc",
+      "ais_kv3": true,
+      "step_ms": 0.025,
+      "secondorder": 2,
+      "sections": {
+        "soma": {
+          "n": 1,
+          "nseg": 1,
+          "length_um": 17.627293609335275,
+          "surface_um2": 657.2349830235823,
+          "inserted": [
+            "glia__dbbs_mod_collection__Leak__0",
+            "glia__dbbs_mod_collection__Nav1_6__0",
+            "glia__dbbs_mod_collection__Kv1_1__0",
+            "glia__dbbs_mod_collection__Kv3_4__0",
+            "glia__dbbs_mod_collection__Kv4_3__0",
+            "glia__dbbs_mod_collection__Kca1_1__0",
+            "glia__dbbs_mod_collection__Kca3_1__0",
+            "glia__dbbs_mod_collection__Ca__granule_cell",
+            "glia__dbbs_mod_collection__Cav3_1__0",
+            "glia__dbbs_mod_collection__cdp5__CAM_GoC"
+          ]
+        },
+        "axon": {
+          "n": 74,
+          "nseg": 104,
+          "length_um": 1700.503685991628,
+          "surface_um2": 1553.6020147642357,
+          "inserted": [
+            "glia__dbbs_mod_collection__Leak__0",
+            "glia__dbbs_mod_collection__Nav1_6__0",
+            "glia__dbbs_mod_collection__Kv3_4__0",
+            "glia__dbbs_mod_collection__cdp5__CAM_GoC"
+          ]
+        },
+        "basal_dendrites": {
+          "n": 62,
+          "nseg": 88,
+          "length_um": 1331.6149224774724,
+          "surface_um2": 3508.5697110074366,
+          "inserted": [
+            "glia__dbbs_mod_collection__Leak__0",
+            "glia__dbbs_mod_collection__Nav1_6__0",
+            "glia__dbbs_mod_collection__Kca1_1__0",
+            "glia__dbbs_mod_collection__Kca2_2__0",
+            "glia__dbbs_mod_collection__Ca__granule_cell",
+            "glia__dbbs_mod_collection__cdp5__CAM_GoC"
+          ]
+        },
+        "apical_dendrites": {
+          "n": 89,
+          "nseg": 123,
+          "length_um": 1947.7699156694034,
+          "surface_um2": 4387.497877981234,
+          "inserted": [
+            "glia__dbbs_mod_collection__Leak__0",
+            "glia__dbbs_mod_collection__Nav1_6__0",
+            "glia__dbbs_mod_collection__Kca1_1__0",
+            "glia__dbbs_mod_collection__Kca2_2__0",
+            "glia__dbbs_mod_collection__Cav2_3__0",
+            "glia__dbbs_mod_collection__Cav3_1__0",
+            "glia__dbbs_mod_collection__cdp5__CAM_GoC"
+          ]
+        },
+        "axon_initial_segment": {
+          "n": 1,
+          "nseg": 5,
+          "length_um": 109.90513273184179,
+          "surface_um2": 272.22710577959015,
+          "inserted": [
+            "glia__dbbs_mod_collection__Leak__0",
+            "glia__dbbs_mod_collection__Nav1_6__0",
+            "glia__dbbs_mod_collection__Kv3_4__0",
+            "glia__dbbs_mod_collection__cdp5__CAM_GoC",
+            "glia__dbbs_mod_collection__HCN1__golgi",
+            "glia__dbbs_mod_collection__HCN2__0",
+            "glia__dbbs_mod_collection__Ca__granule_cell",
+            "glia__dbbs_mod_collection__Kca1_1__0",
+            "glia__dbbs_mod_collection__Km__granule_cell"
+          ]
+        }
+      },
+      "n_segments": 321,
+      "spike_ms": [
+        26.125
+      ],
+      "first_ms": 26.125,
+      "at20_mV": -63.24200558833287,
+      "first_eca_mV": 140.70872292804142,
+      "first_cai_mM": 4.5e-05,
+      "mae_mV_first20": 0.12607937230292116,
+      "max_mV_first20": 0.25886035665799056,
+      "mae_through_reference_spike_mV": 1.9623736450652796
+    }
+  }
+}

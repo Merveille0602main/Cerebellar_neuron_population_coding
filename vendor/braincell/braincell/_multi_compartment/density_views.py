@@ -1,17 +1,36 @@
+# Copyright 2026 BrainX Ecosystem Limited. All Rights Reserved.
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+# ==============================================================================
+
 """Logical Channel and Ion views over population/CV scopes."""
 
 from __future__ import annotations
 
+from collections import Counter
 from dataclasses import dataclass
 
 import brainstate
+import braintools
 import brainunit as u
 import jax.numpy as jnp
 import numpy as np
 
 from braincell._compute.ions import _runtime_ion_species_key
 from braincell._compute.parameters import density_parameter_schema, density_parameter_value
+from braincell._misc import require_name as _require_name
 from braincell.mech import Density, get_registry
+from .lifecycle import DiscreteView
 
 __all__ = ["ChannelView", "IonView"]
 
@@ -28,7 +47,7 @@ class _DensityRow:
     mechanism: Density
 
 
-class _DensityView:
+class _DensityView(DiscreteView):
     """Base view aligned to logical owner/population/CV rows."""
 
     category = ""
@@ -37,6 +56,7 @@ class _DensityView:
     def __init__(self, cell, scope, rows=None) -> None:
         self._cell = cell
         self._rows = tuple(_density_rows(cell, scope, self.category) if rows is None else rows)
+        self._bind_view(cell)
 
     @property
     def cell(self):
@@ -75,9 +95,11 @@ class _DensityView:
         return tuple(dict.fromkeys(row.mechanism_type for row in self._rows))
 
     def __len__(self) -> int:
+        self._check_view()
         return len(self._rows)
 
     def __getitem__(self, selector):
+        self._check_view()
         if not isinstance(selector, str):
             raise TypeError(
                 f"{type(self).__name__} does not support numeric row indexing; "
@@ -114,6 +136,7 @@ class _DensityView:
 
     def set(self, **fields):
         """Set shape-preserving fields for the selected logical owner rows."""
+        self._cell._raise_if_not_initialized("View.set(); use paint() declarations before init_state()")
         self._require_one_owner("set fields")
         if not fields:
             return self
@@ -130,33 +153,33 @@ class _DensityView:
         return self
 
     def parameter_info(self):
-        """Return the declared physical parameter schema for this owner."""
+        """Return parameter metadata inferred from Channel/Ion constructors."""
         self._require_one_owner("inspect parameters")
         if not self._rows:
             return {}
         return dict(density_parameter_schema(self._rows[0].mechanism))
 
     def _row_value(self, row: _DensityRow, field: str):
-        override_key = (
-            row.category,
-            row.name,
-            row.population_index,
-            row.cv_id,
-            field,
-        )
-        if not self._cell._initialized and override_key in self._cell._density_parameter_overrides:
-            return self._cell._density_parameter_overrides[override_key]
         if not self._cell._initialized:
             schema = density_parameter_schema(row.mechanism)
             if field not in row.mechanism.params and field not in schema:
                 raise KeyError(f"{row.category.title()} {row.name!r} has no declared parameter {field!r}.")
+            if row.category == "ion" and field.endswith("_initializer") and row.mechanism.params.get(field) is None:
+                return self._initial_default(row, field)
             value = density_parameter_value(row.mechanism, field)
             return value(self._cell.cv_contexts[row.cv_id]) if callable(value) else value
 
         layout = _runtime_layout(self._cell, row)
         runtime = self._cell.runtime
         point_value = None
-        if runtime.has_layout_value(layout.id, field):
+        if row.category == "ion" and field.endswith("_initializer"):
+            from braincell._compute.ions import _ion_runtime_attr_name
+
+            node = runtime.get_runtime_node(layout.id)
+            value = getattr(node, _ion_runtime_attr_name(type(node), field))
+            value = value(node.varshape) if callable(value) else value
+            point_value = _take_point(value, row.cv_id, self._cell.n_cv)
+        elif runtime.has_layout_value(layout.id, field):
             point_value = _take_point(runtime.get_state(layout.id, field), row.cv_id, self._cell.n_cv)
         else:
             node = runtime.get_runtime_node(layout.id)
@@ -168,6 +191,22 @@ class _DensityView:
             point_value = _take_point(point_value, row.cv_id, self._cell.n_cv)
         return _take_population(point_value, row.population_index, self._cell._population_size)
 
+    def _initial_default(self, row, field):
+        """Resolve a default initializer against this row's current parameters."""
+        from braincell._compute.ions import _ion_runtime_attr_name
+
+        params = dict(row.mechanism.params)
+        for name, value in params.items():
+            if callable(value) and not isinstance(value, braintools.init.Initialization):
+                value = value(self._cell.cv_contexts[row.cv_id])
+            value = _take_point(value, row.cv_id, self._cell.n_cv)
+            params[name] = _take_population(value, row.population_index, self._cell._population_size)
+        cls = get_registry().get("ion", row.mechanism.class_name)
+        node = cls(size=(1,), **params)
+        value = getattr(node, _ion_runtime_attr_name(cls, field))
+        value = braintools.init.param(value, (1,))
+        return value[0] if tuple(getattr(value, "shape", ())) == (1,) else value
+
     def _set_row_value(self, row: _DensityRow, field: str, value) -> None:
         if self._cell.trainables.owns(
             category=row.category,
@@ -177,17 +216,6 @@ class _DensityView:
             field=field,
         ):
             raise RuntimeError(f"{row.category.title()} {row.name!r} field {field!r} is owned by a trainable binding.")
-        if not self._cell._initialized:
-            schema = density_parameter_schema(row.mechanism)
-            if field not in row.mechanism.params and field not in schema:
-                raise KeyError(f"{row.category.title()} {row.name!r} has no declared parameter {field!r}.")
-            spec = schema.get(field)
-            if spec is not None:
-                spec.validate(value, field)
-            self._cell._density_parameter_overrides[
-                (row.category, row.name, row.population_index, row.cv_id, field)
-            ] = value
-            return
 
         layout = _runtime_layout(self._cell, row)
         runtime = self._cell.runtime
@@ -204,6 +232,10 @@ class _DensityView:
             point_size=self._cell.n_cv,
             value=value,
         )
+        if row.category == "ion" and field.endswith("_initializer"):
+            node = runtime.get_runtime_node(layout.id)
+            mask = node._runtime_ion_initial_masks[field]
+            mask.value = mask.value.at[row.population_index, row.cv_id].set(True)
         runtime.set_state(layout.id, field, updated)
         self._cell._run_loop_cache.clear()
 
@@ -215,11 +247,9 @@ class _DensityView:
             )
 
     def __repr__(self) -> str:
-        grouped: dict[str, dict[str, int]] = {}
+        grouped: dict[str, Counter] = {}
         for row in self._rows:
-            grouped.setdefault(row.mechanism_type, {})[row.name] = (
-                grouped.setdefault(row.mechanism_type, {}).get(row.name, 0) + 1
-            )
+            grouped.setdefault(row.mechanism_type, Counter())[row.name] += 1
         details = ", ".join(
             f"{mechanism_type}({', '.join(f'{name}: {count}' for name, count in names.items())})"
             for mechanism_type, names in grouped.items()
@@ -249,27 +279,27 @@ class IonView(_DensityView):
 
 def _density_rows(cell, scope, category: str) -> tuple[_DensityRow, ...]:
     by_cv: dict[int, dict[tuple[str, str], Density]] = {}
+    species_by_type: dict[str, str | None] = {}
     for cv in cell.cvs:
         owners = by_cv.setdefault(int(cv.id), {})
         for mechanism in cv.density_mech:
             if not isinstance(mechanism, Density) or mechanism.category != category:
                 continue
             owners.setdefault((mechanism.class_name, mechanism.instance_name), mechanism)
+            if category == "ion" and mechanism.class_name not in species_by_type:
+                runtime_cls = get_registry().get("ion", mechanism.class_name)
+                species_by_type[mechanism.class_name] = _runtime_ion_species_key(runtime_cls)
 
     rows = []
     for population_index, cv_id in scope.pairs:
         point_id = int(cell.node_tree.cv_to_mid_node_id[int(cv_id)])
         for mechanism in by_cv.get(int(cv_id), {}).values():
-            species = None
-            if category == "ion":
-                runtime_cls = get_registry().get("ion", mechanism.class_name)
-                species = _runtime_ion_species_key(runtime_cls)
             rows.append(
                 _DensityRow(
                     category=category,
                     mechanism_type=mechanism.class_name,
                     name=mechanism.instance_name,
-                    species=species,
+                    species=species_by_type.get(mechanism.class_name),
                     population_index=int(population_index),
                     cv_id=int(cv_id),
                     point_id=point_id,
@@ -281,8 +311,8 @@ def _density_rows(cell, scope, category: str) -> tuple[_DensityRow, ...]:
 
 def _runtime_layout(cell, row: _DensityRow):
     matches = []
-    for layout in cell.runtime.layouts:
-        if layout.target != "density" or row.cv_id not in layout.source_cv_ids:
+    for layout in cell.runtime.get_cv_layouts(row.cv_id):
+        if layout.target != "density":
             continue
         mechanism = cell.runtime.get_layout_mechanism(layout.id)
         if (
@@ -327,6 +357,7 @@ def _set_population_point(buffer, *, population_index, point_id, population_size
         mantissa = jnp.asarray(buffer)
     if mantissa.shape[-1] != point_size:
         raise ValueError("Density parameter buffer does not expose the point axis.")
+    mantissa = mantissa.astype(jnp.result_type(mantissa, decimal))
     if mantissa.ndim >= 2 and mantissa.shape[0] == population_size:
         mantissa = mantissa.at[population_index, point_id].set(decimal)
     else:
@@ -353,8 +384,3 @@ def _stack(values):
         unit = first.unit
         return u.Quantity(u.math.stack([value.to_decimal(unit) for value in values]), unit)
     return u.math.stack(values)
-
-
-def _require_name(value, label: str) -> None:
-    if not isinstance(value, str) or not value:
-        raise ValueError(f"{label} must be a non-empty string.")

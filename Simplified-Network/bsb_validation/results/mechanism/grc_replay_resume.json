@@ -1,0 +1,32 @@
+{
+  "through_ms": 300,
+  "arm": "tonic_on",
+  "state_arrays": 437,
+  "all_states_equal": true,
+  "recorded_blocks": [
+    0,
+    100
+  ],
+  "all_saved_voltages_equal": true,
+  "identity": {
+    "braincell": "0.2.0+reproduction.1",
+    "events": "7c10080d35571f593f487baf80238378f30bdbc4ea91909356e0d0f6430b5be6",
+    "jax": "0.12.1",
+    "plan_sha256": "0d8ed739c183513044ad1dde106b87056ad7c8256845112fe537083062ceb6b0",
+    "raw_voltage": "20d46d049d88ac55c79de95bb5cf9d3093e8ad722df2dc5bd0235d9bd7f5259c",
+    "sources": {
+      "binned_source": "f8ebd10feb240c10adb6e84e2515ebd95e2fc4c3b9bcc477cc52325e8da4510c",
+      "dbbs_candidate": "7a8d4adf52c2b6bb88e6da13f7e10c4363c99bed7309d7e43d1c42ba67ffe201",
+      "granular_layer": "699329f8e847d4d58c1c7af2f56a926d0d9174a2b7429de131d0a8c3c779cb51",
+      "grc_replay": "0294a11560b38936ea2d4f033ecf625034a62a982dda259121e2304e4d703788",
+      "low_memory": "3664dfbb1efa0e2f2e935d470cc614c3d9783c6a481b1b623a83a1479dffbab3",
+      "network": "9a56ad662d98aee4bac041e1a18f82586287b398f51397712a54133f76a957d1",
+      "paper_synapses": "d2304b1f22023a960d2ae58f0f35c4310a08c2ae1632af05807c81383eb9f00c",
+      "protocol": "72c817e6495ff6444b11b46ef0b68360e6e01d1aaef53606c538b94c4965841b",
+      "record": "f5ca1b74ba29169da1e35a422c7ebf4c5438636343ac0cb89da5d59647d9883d",
+      "snapshot": "416788cbc7e1227941f7b24eb148a9e672c0b3bd7a5516c11e2babfc13ab7a64",
+      "sparse_kinetics": "6a277594920747870b538d510649085c2c9532cb1c7b9408896eacd0b5be727f"
+    }
+  },
+  "state_sha256": "f54b81fc11ab0df0b0bbc9c0a06f72282addd171e3fbea5487026593aa429dfa"
+}

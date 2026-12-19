@@ -1,0 +1,74 @@
+{
+  "gg142": {
+    "url": "https://github.com/dbbs-lab/models/blob/4b716410d650023c75cbd4cae7a07fc1ed61a005/dbbs_models/golgi_cell_models.py",
+    "git_blob": "6066d9fdb28342c08532317c5b28ed3e909ed794"
+  },
+  "gr142": {
+    "url": "https://github.com/dbbs-lab/models/blob/4b716410d650023c75cbd4cae7a07fc1ed61a005/dbbs_models/granule_cell_models.py",
+    "git_blob": "1f18b2f7def2283ac7fb89bb72409ec3ceab5fd8"
+  },
+  "deps142": {
+    "url": "https://github.com/dbbs-lab/models/blob/4b716410d650023c75cbd4cae7a07fc1ed61a005/requirements.txt",
+    "git_blob": "b5c97685aafcd7fa905449d024981ae5476df771"
+  },
+  "gg2": {
+    "url": "https://github.com/dbbs-lab/models/blob/e6fef918e292b53123ca662baecb845de223f41c/dbbs_models/golgi_cell_models.py",
+    "git_blob": "e048f56726dbf13b68571ce94d7b498ed1baa805"
+  },
+  "gr2": {
+    "url": "https://github.com/dbbs-lab/models/blob/e6fef918e292b53123ca662baecb845de223f41c/dbbs_models/granule_cell_models.py",
+    "git_blob": "b48cad6f5cb838637855c8313a921b52cf21b693"
+  },
+  "deps2": {
+    "url": "https://github.com/dbbs-lab/models/blob/e6fef918e292b53123ca662baecb845de223f41c/requirements.txt",
+    "git_blob": "cc58db0536450e3428cb787b3ed0f50f800ccf17"
+  },
+  "gg2022": {
+    "url": "https://github.com/dbbs-lab/models/blob/7d1725168fc1e225c014af523cb1139c0288ae6e/dbbs_models/golgi_cell_models.py",
+    "git_blob": "39a60247adde4e82421ed82889c9c0b84783a80b"
+  },
+  "gr2022": {
+    "url": "https://github.com/dbbs-lab/models/blob/7d1725168fc1e225c014af523cb1139c0288ae6e/dbbs_models/granule_cell_models.py",
+    "git_blob": "daf118e520727393da368355260523985cf6d6f6"
+  },
+  "MAMPA__0": {
+    "url": "https://github.com/dbbs-lab/dbbs-mod-collection/blob/f77d11d84556fe1b0625ce193a364081a60e4dc7/dbbs_mod_collection/mod/glia__dbbs_mod_collection__AMPA__0.mod",
+    "git_blob": "c6a68a600b50bbcae2e040e862472db408fb09e7"
+  },
+  "MAMPA__granule": {
+    "url": "https://github.com/dbbs-lab/dbbs-mod-collection/blob/f77d11d84556fe1b0625ce193a364081a60e4dc7/dbbs_mod_collection/mod/glia__dbbs_mod_collection__AMPA__granule.mod",
+    "git_blob": "8bc8817e199cb43759ab3bc0e7c2d028f8fe9795"
+  },
+  "MNMDA__stellate": {
+    "url": "https://github.com/dbbs-lab/dbbs-mod-collection/blob/f77d11d84556fe1b0625ce193a364081a60e4dc7/dbbs_mod_collection/mod/glia__dbbs_mod_collection__NMDA__stellate.mod",
+    "git_blob": "217a729774d3cc1b996f5195a71e03a6f92237b1"
+  },
+  "MNMDA__granule": {
+    "url": "https://github.com/dbbs-lab/dbbs-mod-collection/blob/f77d11d84556fe1b0625ce193a364081a60e4dc7/dbbs_mod_collection/mod/glia__dbbs_mod_collection__NMDA__granule.mod",
+    "git_blob": "1ba957b23c80c39a5367cb6b7e48fe8318a304f7"
+  },
+  "MGABA__0": {
+    "url": "https://github.com/dbbs-lab/dbbs-mod-collection/blob/f77d11d84556fe1b0625ce193a364081a60e4dc7/dbbs_mod_collection/mod/glia__dbbs_mod_collection__GABA__0.mod",
+    "git_blob": "e33ef5077cad3a2df4e1fce861ba7151b406c47a"
+  },
+  "MGABA__granule": {
+    "url": "https://github.com/dbbs-lab/dbbs-mod-collection/blob/f77d11d84556fe1b0625ce193a364081a60e4dc7/dbbs_mod_collection/mod/glia__dbbs_mod_collection__GABA__granule.mod",
+    "git_blob": "6c5038cdc3fd19a5b5b184ac271034a3b007a8aa"
+  },
+  "MLeak__GABA": {
+    "url": "https://github.com/dbbs-lab/dbbs-mod-collection/blob/f77d11d84556fe1b0625ce193a364081a60e4dc7/dbbs_mod_collection/mod/glia__dbbs_mod_collection__Leak__GABA.mod",
+    "git_blob": "7d817ff969f8e4e4bbe1675d3a8cad9e465f5966"
+  },
+  "Mgap_junction__parallel": {
+    "url": "https://github.com/dbbs-lab/dbbs-mod-collection/blob/f77d11d84556fe1b0625ce193a364081a60e4dc7/dbbs_mod_collection/mod/glia__dbbs_mod_collection__gap_junction__parallel.mod",
+    "git_blob": "580934751c28c51774dbd9f52e1b813a38b0273f"
+  },
+  "author_sources": {
+    "commit": "897eb74e942ce64a90b67090cae0da7e467978f8",
+    "url": "https://github.com/Helveg/deschepper-etal-2022-source/tree/897eb74e942ce64a90b67090cae0da7e467978f8"
+  },
+  "bsb_wheels": {
+    "3.10.3": "091c0afd35e7b55d4103b2b63210a3aae880de0141640e71329422c4da33d56e",
+    "3.6.5": "d7356c6dd5dbac46f63f9d4260ae2a05c690f05ccb1bd5ec77d601105c7ad169"
+  }
+}

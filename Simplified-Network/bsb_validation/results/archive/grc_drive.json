@@ -1,0 +1,471 @@
+{
+  "conditions": {
+    "control": {
+      "source": {
+        "file": "oscillations_4Hz.hdf5",
+        "md5": "md5:c722b626183f8bd392d727669081756e"
+      },
+      "all_mf_events": 1864,
+      "all_grc_events": 94142,
+      "events_at_claws": 1813805,
+      "all_terminal_opportunities": 1191647,
+      "spikes_within_25ms_after_terminal": 66368,
+      "uncovered_spikes": 27774,
+      "groups": {
+        "isolated": {
+          "all": {
+            "opportunities": 795280,
+            "cells": 28615,
+            "previous10ms": 0,
+            "hit10ms": 0,
+            "spikes10ms": 0,
+            "hit25ms": 0,
+            "spikes25ms": 0,
+            "p10ms": 0.0,
+            "p25ms": 0.0,
+            "p_previous10ms": 0.0,
+            "equal_cell_p10ms": {
+              "mean": 0.0,
+              "SD": 0.0,
+              "n": 28615
+            }
+          },
+          "gaba": {
+            "opportunities": 788845,
+            "cells": 28388,
+            "previous10ms": 0,
+            "hit10ms": 0,
+            "spikes10ms": 0,
+            "hit25ms": 0,
+            "spikes25ms": 0,
+            "p10ms": 0.0,
+            "p25ms": 0.0,
+            "p_previous10ms": 0.0,
+            "equal_cell_p10ms": {
+              "mean": 0.0,
+              "SD": 0.0,
+              "n": 28388
+            }
+          },
+          "no_gaba": {
+            "opportunities": 6435,
+            "cells": 227,
+            "previous10ms": 0,
+            "hit10ms": 0,
+            "spikes10ms": 0,
+            "hit25ms": 0,
+            "spikes25ms": 0,
+            "p10ms": 0.0,
+            "p25ms": 0.0,
+            "p_previous10ms": 0.0,
+            "equal_cell_p10ms": {
+              "mean": 0.0,
+              "SD": 0.0,
+              "n": 227
+            }
+          }
+        },
+        "repeated_same": {
+          "all": {
+            "opportunities": 92081,
+            "cells": 27916,
+            "previous10ms": 19,
+            "hit10ms": 9807,
+            "spikes10ms": 9807,
+            "hit25ms": 9878,
+            "spikes25ms": 9878,
+            "p10ms": 0.10650405621137911,
+            "p25ms": 0.1072751164735396,
+            "p_previous10ms": 0.00020634007015562386,
+            "equal_cell_p10ms": {
+              "mean": 0.10866671985653932,
+              "SD": 0.21716754617658254,
+              "n": 27916
+            }
+          },
+          "gaba": {
+            "opportunities": 91452,
+            "cells": 27693,
+            "previous10ms": 17,
+            "hit10ms": 9528,
+            "spikes10ms": 9528,
+            "hit25ms": 9598,
+            "spikes25ms": 9598,
+            "p10ms": 0.10418580238813804,
+            "p25ms": 0.10495123124699296,
+            "p_previous10ms": 0.00018588986572190877,
+            "equal_cell_p10ms": {
+              "mean": 0.10532168724401418,
+              "SD": 0.21229461229760718,
+              "n": 27693
+            }
+          },
+          "no_gaba": {
+            "opportunities": 629,
+            "cells": 223,
+            "previous10ms": 2,
+            "hit10ms": 279,
+            "spikes10ms": 279,
+            "hit25ms": 280,
+            "spikes25ms": 280,
+            "p10ms": 0.4435612082670906,
+            "p25ms": 0.4451510333863275,
+            "p_previous10ms": 0.003179650238473768,
+            "equal_cell_p10ms": {
+              "mean": 0.5240657698056801,
+              "SD": 0.36482935743854455,
+              "n": 223
+            }
+          }
+        },
+        "two_distinct": {
+          "all": {
+            "opportunities": 232724,
+            "cells": 28611,
+            "previous10ms": 60,
+            "hit10ms": 31877,
+            "spikes10ms": 31877,
+            "hit25ms": 32100,
+            "spikes25ms": 32100,
+            "p10ms": 0.13697341056358606,
+            "p25ms": 0.137931627163507,
+            "p_previous10ms": 0.0002578161255392654,
+            "equal_cell_p10ms": {
+              "mean": 0.1371847669915875,
+              "SD": 0.16834134590195277,
+              "n": 28611
+            }
+          },
+          "gaba": {
+            "opportunities": 230881,
+            "cells": 28384,
+            "previous10ms": 44,
+            "hit10ms": 30960,
+            "spikes10ms": 30960,
+            "hit25ms": 31172,
+            "spikes25ms": 31172,
+            "p10ms": 0.1340950532958537,
+            "p25ms": 0.13501327523702686,
+            "p_previous10ms": 0.0001905743651491461,
+            "equal_cell_p10ms": {
+              "mean": 0.13426291284690176,
+              "SD": 0.16488332629687688,
+              "n": 28384
+            }
+          },
+          "no_gaba": {
+            "opportunities": 1843,
+            "cells": 227,
+            "previous10ms": 16,
+            "hit10ms": 917,
+            "spikes10ms": 917,
+            "hit25ms": 928,
+            "spikes25ms": 928,
+            "p10ms": 0.49755832881172,
+            "p25ms": 0.5035268583830711,
+            "p_previous10ms": 0.008681497558328812,
+            "equal_cell_p10ms": {
+              "mean": 0.5025323795147584,
+              "SD": 0.19461578892672637,
+              "n": 227
+            }
+          }
+        },
+        "three_or_more": {
+          "all": {
+            "opportunities": 71562,
+            "cells": 25925,
+            "previous10ms": 8878,
+            "hit10ms": 24350,
+            "spikes10ms": 24350,
+            "hit25ms": 24390,
+            "spikes25ms": 24390,
+            "p10ms": 0.3402643861267153,
+            "p25ms": 0.3408233419971493,
+            "p_previous10ms": 0.12406025544283279,
+            "equal_cell_p10ms": {
+              "mean": 0.3427431693989071,
+              "SD": 0.3397041574958324,
+              "n": 25925
+            }
+          },
+          "gaba": {
+            "opportunities": 71001,
+            "cells": 25715,
+            "previous10ms": 8694,
+            "hit10ms": 24097,
+            "spikes10ms": 24097,
+            "hit25ms": 24137,
+            "spikes25ms": 24137,
+            "p10ms": 0.3393895860621681,
+            "p25ms": 0.3399529584090365,
+            "p_previous10ms": 0.12244897959183673,
+            "equal_cell_p10ms": {
+              "mean": 0.341891336351768,
+              "SD": 0.33962819721780435,
+              "n": 25715
+            }
+          },
+          "no_gaba": {
+            "opportunities": 561,
+            "cells": 210,
+            "previous10ms": 184,
+            "hit10ms": 253,
+            "spikes10ms": 253,
+            "hit25ms": 253,
+            "spikes25ms": 253,
+            "p10ms": 0.45098039215686275,
+            "p25ms": 0.45098039215686275,
+            "p_previous10ms": 0.32798573975044565,
+            "equal_cell_p10ms": {
+              "mean": 0.4470521541950113,
+              "SD": 0.33278899899196296,
+              "n": 210
+            }
+          }
+        }
+      }
+    },
+    "no_gap": {
+      "source": {
+        "file": "oscillations_4Hz_noGap.hdf5",
+        "md5": "md5:b0a12f1de89263ee11926a26f8d340ea"
+      },
+      "all_mf_events": 1856,
+      "all_grc_events": 93712,
+      "events_at_claws": 1808171,
+      "all_terminal_opportunities": 1208185,
+      "spikes_within_25ms_after_terminal": 65266,
+      "uncovered_spikes": 28446,
+      "groups": {
+        "isolated": {
+          "all": {
+            "opportunities": 820058,
+            "cells": 28615,
+            "previous10ms": 0,
+            "hit10ms": 0,
+            "spikes10ms": 0,
+            "hit25ms": 0,
+            "spikes25ms": 0,
+            "p10ms": 0.0,
+            "p25ms": 0.0,
+            "p_previous10ms": 0.0,
+            "equal_cell_p10ms": {
+              "mean": 0.0,
+              "SD": 0.0,
+              "n": 28615
+            }
+          },
+          "gaba": {
+            "opportunities": 813657,
+            "cells": 28388,
+            "previous10ms": 0,
+            "hit10ms": 0,
+            "spikes10ms": 0,
+            "hit25ms": 0,
+            "spikes25ms": 0,
+            "p10ms": 0.0,
+            "p25ms": 0.0,
+            "p_previous10ms": 0.0,
+            "equal_cell_p10ms": {
+              "mean": 0.0,
+              "SD": 0.0,
+              "n": 28388
+            }
+          },
+          "no_gaba": {
+            "opportunities": 6401,
+            "cells": 227,
+            "previous10ms": 0,
+            "hit10ms": 0,
+            "spikes10ms": 0,
+            "hit25ms": 0,
+            "spikes25ms": 0,
+            "p10ms": 0.0,
+            "p25ms": 0.0,
+            "p_previous10ms": 0.0,
+            "equal_cell_p10ms": {
+              "mean": 0.0,
+              "SD": 0.0,
+              "n": 227
+            }
+          }
+        },
+        "repeated_same": {
+          "all": {
+            "opportunities": 70531,
+            "cells": 25841,
+            "previous10ms": 22,
+            "hit10ms": 6442,
+            "spikes10ms": 6442,
+            "hit25ms": 6495,
+            "spikes25ms": 6495,
+            "p10ms": 0.0913357247167912,
+            "p25ms": 0.09208716734485545,
+            "p_previous10ms": 0.00031191958146063433,
+            "equal_cell_p10ms": {
+              "mean": 0.08112646139425288,
+              "SD": 0.19243128450324037,
+              "n": 25841
+            }
+          },
+          "gaba": {
+            "opportunities": 69923,
+            "cells": 25660,
+            "previous10ms": 21,
+            "hit10ms": 6171,
+            "spikes10ms": 6171,
+            "hit25ms": 6220,
+            "spikes25ms": 6220,
+            "p10ms": 0.08825422250189494,
+            "p25ms": 0.08895499334982766,
+            "p_previous10ms": 0.00030033036339973974,
+            "equal_cell_p10ms": {
+              "mean": 0.07878128518229843,
+              "SD": 0.18909101034214126,
+              "n": 25660
+            }
+          },
+          "no_gaba": {
+            "opportunities": 608,
+            "cells": 181,
+            "previous10ms": 1,
+            "hit10ms": 271,
+            "spikes10ms": 271,
+            "hit25ms": 275,
+            "spikes25ms": 275,
+            "p10ms": 0.4457236842105263,
+            "p25ms": 0.45230263157894735,
+            "p_previous10ms": 0.001644736842105263,
+            "equal_cell_p10ms": {
+              "mean": 0.413597298956415,
+              "SD": 0.32616065233872393,
+              "n": 181
+            }
+          }
+        },
+        "two_distinct": {
+          "all": {
+            "opportunities": 242789,
+            "cells": 28613,
+            "previous10ms": 71,
+            "hit10ms": 34210,
+            "spikes10ms": 34210,
+            "hit25ms": 34456,
+            "spikes25ms": 34456,
+            "p10ms": 0.14090424195494852,
+            "p25ms": 0.1419174674305673,
+            "p_previous10ms": 0.00029243499499565466,
+            "equal_cell_p10ms": {
+              "mean": 0.13883867228986477,
+              "SD": 0.16494872438426667,
+              "n": 28613
+            }
+          },
+          "gaba": {
+            "opportunities": 240671,
+            "cells": 28386,
+            "previous10ms": 54,
+            "hit10ms": 33222,
+            "spikes10ms": 33222,
+            "hit25ms": 33454,
+            "spikes25ms": 33454,
+            "p10ms": 0.138039065778594,
+            "p25ms": 0.1390030373414329,
+            "p_previous10ms": 0.00022437269135043274,
+            "equal_cell_p10ms": {
+              "mean": 0.13616553025069442,
+              "SD": 0.1620821790036374,
+              "n": 28386
+            }
+          },
+          "no_gaba": {
+            "opportunities": 2118,
+            "cells": 227,
+            "previous10ms": 17,
+            "hit10ms": 988,
+            "spikes10ms": 988,
+            "hit25ms": 1002,
+            "spikes25ms": 1002,
+            "p10ms": 0.4664778092540132,
+            "p25ms": 0.4730878186968839,
+            "p_previous10ms": 0.008026440037771483,
+            "equal_cell_p10ms": {
+              "mean": 0.4731109627034737,
+              "SD": 0.1783342450140823,
+              "n": 227
+            }
+          }
+        },
+        "three_or_more": {
+          "all": {
+            "opportunities": 74807,
+            "cells": 26646,
+            "previous10ms": 11151,
+            "hit10ms": 24263,
+            "spikes10ms": 24263,
+            "hit25ms": 24315,
+            "spikes25ms": 24315,
+            "p10ms": 0.32434130495809216,
+            "p25ms": 0.3250364270723328,
+            "p_previous10ms": 0.14906359030572006,
+            "equal_cell_p10ms": {
+              "mean": 0.31469238362111596,
+              "SD": 0.326121588491605,
+              "n": 26646
+            }
+          },
+          "gaba": {
+            "opportunities": 74141,
+            "cells": 26430,
+            "previous10ms": 10851,
+            "hit10ms": 23988,
+            "spikes10ms": 23988,
+            "hit25ms": 24039,
+            "spikes25ms": 24039,
+            "p10ms": 0.32354567648129917,
+            "p25ms": 0.32423355498307277,
+            "p_previous10ms": 0.1463562671126637,
+            "equal_cell_p10ms": {
+              "mean": 0.3141453765261938,
+              "SD": 0.3263271929901167,
+              "n": 26430
+            }
+          },
+          "no_gaba": {
+            "opportunities": 666,
+            "cells": 216,
+            "previous10ms": 300,
+            "hit10ms": 275,
+            "spikes10ms": 275,
+            "hit25ms": 276,
+            "spikes25ms": 276,
+            "p10ms": 0.41291291291291293,
+            "p25ms": 0.4144144144144144,
+            "p_previous10ms": 0.45045045045045046,
+            "equal_cell_p10ms": {
+              "mean": 0.38162477954144625,
+              "SD": 0.29227457852580924,
+              "n": 216
+            }
+          }
+        }
+      }
+    }
+  },
+  "time_ms": [
+    4000,
+    8000
+  ],
+  "history_ms": 25,
+  "forward_exclusion_ms": 25,
+  "rows": [
+    "opportunities",
+    "previous10ms",
+    "hit10ms",
+    "spikes10ms",
+    "hit25ms",
+    "spikes25ms"
+  ],
+  "interpretation": "Event-associated response; fixed graph, not independent trials or causal effects."
+}

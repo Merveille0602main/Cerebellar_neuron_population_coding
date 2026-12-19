@@ -1,0 +1,367 @@
+{
+  "taper27x12R5490": {
+    "cv": 53,
+    "passed": false,
+    "n_passed": 446,
+    "total": 470,
+    "count_mismatches": 1,
+    "limits_observed": {
+      "max_event_error_ms": 0.5093320500012055,
+      "max_detector_tick_time_error_ms": 0.525,
+      "max_silent_somatic_error_mV": 0.04758963118957382,
+      "max_first_peak_error_mV": 0.0990715697613993,
+      "max_first_halfwidth_relative": 0.0020906778796923042,
+      "max_epsp_relative_above_1mV": 5.3846140132707276e-05,
+      "max_dendrite_calcium_auc_relative": 0.1193214287190445
+    },
+    "contrast": {
+      "0.025": [
+        0,
+        0,
+        0
+      ],
+      "0.0125": [
+        0,
+        0,
+        0
+      ]
+    },
+    "detector_tick_changes": 4363,
+    "full_network_cv": 1538785,
+    "projected_cv_reduction_pct": 16.981737746486473,
+    "recorded_GrC_outputs": {
+      "0.025": {
+        "reference_events": 1468,
+        "candidate_events": 1471,
+        "paired_events": 1456,
+        "exact_tick": 1315,
+        "shifted_tick": 141,
+        "shift_over_005ms": 12,
+        "contact_trials_with_count_difference": 3,
+        "absolute_count_difference": 3,
+        "n_GrC_with_outputs": 15,
+        "n_contacts": 45,
+        "max_time_error_ms_when_counts_match": 0.09835263243917325
+      },
+      "0.0125": {
+        "reference_events": 1483,
+        "candidate_events": 1483,
+        "paired_events": 1483,
+        "exact_tick": 1229,
+        "shifted_tick": 254,
+        "shift_over_005ms": 5,
+        "n_GrC_with_outputs": 15,
+        "n_contacts": 45,
+        "absolute_count_difference": 0,
+        "contact_trials_with_count_difference": 0,
+        "max_time_error_ms_when_counts_match": 0.36557778660923645
+      }
+    },
+    "bench": {
+      "file": "benchmark.json",
+      "device": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "n": 2048,
+      "repeats": 12,
+      "reference_ms_per_step": 9.082456105460324,
+      "trial_ms_per_step": 7.567730667972228,
+      "speed_ratio": 1.1983233865882352,
+      "median_paired_time_saving_pct": 16.550002757736305,
+      "paired_p10_p90_ratio": [
+        1.0869166589523154,
+        1.2880251498111746
+      ]
+    }
+  },
+  "taper35x9R5177": {
+    "cv": 58,
+    "passed": false,
+    "n_passed": 467,
+    "total": 470,
+    "count_mismatches": 0,
+    "limits_observed": {
+      "max_event_error_ms": 0.12587458325151601,
+      "max_detector_tick_time_error_ms": 0.125,
+      "max_silent_somatic_error_mV": 0.012205704511956128,
+      "max_first_peak_error_mV": 0.05790251840841165,
+      "max_first_halfwidth_relative": 0.001306899650091009,
+      "max_epsp_relative_above_1mV": 2.7180472445209602e-05,
+      "max_dendrite_calcium_auc_relative": 0.001029469335603328
+    },
+    "contrast": {
+      "0.025": [
+        0,
+        0,
+        0
+      ],
+      "0.0125": [
+        0,
+        0,
+        0
+      ]
+    },
+    "detector_tick_changes": 1694,
+    "full_network_cv": 1681860,
+    "projected_cv_reduction_pct": 9.262766043538075,
+    "recorded_GrC_outputs": {
+      "0.025": {
+        "reference_events": 1468,
+        "candidate_events": 1468,
+        "paired_events": 1468,
+        "exact_tick": 1411,
+        "shifted_tick": 57,
+        "shift_over_005ms": 0,
+        "n_GrC_with_outputs": 15,
+        "n_contacts": 45,
+        "absolute_count_difference": 0,
+        "contact_trials_with_count_difference": 0,
+        "max_time_error_ms_when_counts_match": 0.03190044473467424
+      },
+      "0.0125": {
+        "reference_events": 1483,
+        "candidate_events": 1483,
+        "paired_events": 1483,
+        "exact_tick": 1409,
+        "shifted_tick": 74,
+        "shift_over_005ms": 2,
+        "n_GrC_with_outputs": 15,
+        "n_contacts": 45,
+        "absolute_count_difference": 0,
+        "contact_trials_with_count_difference": 0,
+        "max_time_error_ms_when_counts_match": 0.0743412537538859
+      }
+    },
+    "bench": {
+      "file": "benchmark.json",
+      "device": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "n": 2048,
+      "repeats": 12,
+      "reference_ms_per_step": 9.082456105460324,
+      "trial_ms_per_step": 8.274404031226368,
+      "speed_ratio": 1.095520087068809,
+      "median_paired_time_saving_pct": 8.71914324619098,
+      "paired_p10_p90_ratio": [
+        1.078864306462874,
+        1.2115864431488694
+      ]
+    }
+  },
+  "taper37x9R6169": {
+    "cv": 60,
+    "passed": false,
+    "n_passed": 468,
+    "total": 470,
+    "count_mismatches": 0,
+    "limits_observed": {
+      "max_event_error_ms": 0.0640838428427628,
+      "max_detector_tick_time_error_ms": 0.07500000000000001,
+      "max_silent_somatic_error_mV": 0.006071186554365227,
+      "max_first_peak_error_mV": 0.03241110615057963,
+      "max_first_halfwidth_relative": 0.001307155095900625,
+      "max_epsp_relative_above_1mV": 1.4682386048736618e-05,
+      "max_dendrite_calcium_auc_relative": 0.0006243340991115565
+    },
+    "contrast": {
+      "0.025": [
+        0,
+        0,
+        0
+      ],
+      "0.0125": [
+        0,
+        0,
+        0
+      ]
+    },
+    "detector_tick_changes": 951,
+    "full_network_cv": 1739090,
+    "projected_cv_reduction_pct": 6.175177362358717,
+    "recorded_GrC_outputs": {
+      "0.025": {
+        "reference_events": 1468,
+        "candidate_events": 1468,
+        "paired_events": 1468,
+        "exact_tick": 1439,
+        "shifted_tick": 29,
+        "shift_over_005ms": 0,
+        "n_GrC_with_outputs": 15,
+        "n_contacts": 45,
+        "absolute_count_difference": 0,
+        "contact_trials_with_count_difference": 0,
+        "max_time_error_ms_when_counts_match": 0.018809603789463836
+      },
+      "0.0125": {
+        "reference_events": 1483,
+        "candidate_events": 1483,
+        "paired_events": 1483,
+        "exact_tick": 1444,
+        "shifted_tick": 39,
+        "shift_over_005ms": 0,
+        "n_GrC_with_outputs": 15,
+        "n_contacts": 45,
+        "absolute_count_difference": 0,
+        "contact_trials_with_count_difference": 0,
+        "max_time_error_ms_when_counts_match": 0.04050751523789131
+      }
+    },
+    "bench": {
+      "file": "benchmark_second.json",
+      "device": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "n": 2048,
+      "repeats": 16,
+      "reference_ms_per_step": 8.653503363262871,
+      "trial_ms_per_step": 8.489314406261883,
+      "speed_ratio": 1.019766211414528,
+      "median_paired_time_saving_pct": 1.9382102302206716,
+      "paired_p10_p90_ratio": [
+        0.9843794597220874,
+        1.0268904353840997
+      ]
+    }
+  },
+  "taper41x6R5691": {
+    "cv": 61,
+    "passed": true,
+    "n_passed": 470,
+    "total": 470,
+    "count_mismatches": 0,
+    "limits_observed": {
+      "max_event_error_ms": 0.02729319931313512,
+      "max_detector_tick_time_error_ms": 0.05,
+      "max_silent_somatic_error_mV": 0.0021547706672038203,
+      "max_first_peak_error_mV": 0.011696563950255978,
+      "max_first_halfwidth_relative": 0.0013069855708761624,
+      "max_epsp_relative_above_1mV": 5.684672034433902e-06,
+      "max_dendrite_calcium_auc_relative": 0.00028162192321767865
+    },
+    "contrast": {
+      "0.025": [
+        0,
+        0,
+        0
+      ],
+      "0.0125": [
+        0,
+        0,
+        0
+      ]
+    },
+    "detector_tick_changes": 433,
+    "full_network_cv": 1767705,
+    "projected_cv_reduction_pct": 4.631383021769038,
+    "recorded_GrC_outputs": {
+      "0.025": {
+        "reference_events": 1468,
+        "candidate_events": 1468,
+        "paired_events": 1468,
+        "exact_tick": 1451,
+        "shifted_tick": 17,
+        "shift_over_005ms": 0,
+        "n_GrC_with_outputs": 15,
+        "n_contacts": 45,
+        "absolute_count_difference": 0,
+        "contact_trials_with_count_difference": 0,
+        "max_time_error_ms_when_counts_match": 0.008521638306319801
+      },
+      "0.0125": {
+        "reference_events": 1483,
+        "candidate_events": 1483,
+        "paired_events": 1483,
+        "exact_tick": 1466,
+        "shifted_tick": 17,
+        "shift_over_005ms": 0,
+        "n_GrC_with_outputs": 15,
+        "n_contacts": 45,
+        "absolute_count_difference": 0,
+        "contact_trials_with_count_difference": 0,
+        "max_time_error_ms_when_counts_match": 0.012722080815450454
+      }
+    },
+    "bench": {
+      "file": "benchmark_second.json",
+      "device": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "n": 2048,
+      "repeats": 16,
+      "reference_ms_per_step": 8.653503363262871,
+      "trial_ms_per_step": 8.399143738273551,
+      "speed_ratio": 1.0297114370338785,
+      "median_paired_time_saving_pct": 2.8853465541653467,
+      "paired_p10_p90_ratio": [
+        1.008918039050894,
+        1.0340222850853487
+      ]
+    }
+  },
+  "taper45x4R7500": {
+    "cv": 63,
+    "passed": true,
+    "n_passed": 470,
+    "total": 470,
+    "count_mismatches": 0,
+    "limits_observed": {
+      "max_event_error_ms": 0.0058819348820691175,
+      "max_detector_tick_time_error_ms": 0.025,
+      "max_silent_somatic_error_mV": 0.0002041072392344745,
+      "max_first_peak_error_mV": 0.0010850042341701283,
+      "max_first_halfwidth_relative": 1.3113833525979501e-05,
+      "max_epsp_relative_above_1mV": 5.674717575843147e-07,
+      "max_dendrite_calcium_auc_relative": 2.8754510822293078e-05
+    },
+    "contrast": {
+      "0.025": [
+        0,
+        0,
+        0
+      ],
+      "0.0125": [
+        0,
+        0,
+        0
+      ]
+    },
+    "detector_tick_changes": 70,
+    "full_network_cv": 1824935,
+    "projected_cv_reduction_pct": 1.5437943405896792,
+    "recorded_GrC_outputs": {
+      "0.025": {
+        "reference_events": 1468,
+        "candidate_events": 1468,
+        "paired_events": 1468,
+        "exact_tick": 1464,
+        "shifted_tick": 4,
+        "shift_over_005ms": 0,
+        "n_GrC_with_outputs": 15,
+        "n_contacts": 45,
+        "absolute_count_difference": 0,
+        "contact_trials_with_count_difference": 0,
+        "max_time_error_ms_when_counts_match": 0.001223408694841055
+      },
+      "0.0125": {
+        "reference_events": 1483,
+        "candidate_events": 1483,
+        "paired_events": 1483,
+        "exact_tick": 1479,
+        "shifted_tick": 4,
+        "shift_over_005ms": 0,
+        "n_GrC_with_outputs": 15,
+        "n_contacts": 45,
+        "absolute_count_difference": 0,
+        "contact_trials_with_count_difference": 0,
+        "max_time_error_ms_when_counts_match": 0.0012334079179936452
+      }
+    },
+    "bench": {
+      "file": "benchmark_second.json",
+      "device": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "n": 2048,
+      "repeats": 16,
+      "reference_ms_per_step": 8.653503363262871,
+      "trial_ms_per_step": 8.66112925393736,
+      "speed_ratio": 0.999395587244452,
+      "median_paired_time_saving_pct": -0.0604778975828002,
+      "paired_p10_p90_ratio": [
+        0.9952983023906641,
+        1.0043357108076492
+      ]
+    }
+  }
+}

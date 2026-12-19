@@ -19,15 +19,17 @@ Type responsibilities in this file:
 
 - ``u.Quantity`` is retained in the numerical hot path when the value carries
   physical meaning, such as membrane voltage or ``dt * conductance`` factors.
-- ``np.ndarray`` is used for static topology metadata and static float64 source
-  coefficients that are assembled once from the node tree.
+- ``np.ndarray`` is used for static topology metadata. Continuous cable
+  coefficients are computed from device arrays without scalar host extraction.
 - ``jnp.ndarray`` mantissas are produced through ``brainstate.environ`` so the
   JAX runtime follows the current precision without hard-coded ``float32`` /
   ``float64`` annotations.
 """
 
-from dataclasses import dataclass
+import functools
+import operator
 import os
+from dataclasses import dataclass
 
 import brainstate
 import brainunit as u
@@ -36,12 +38,29 @@ import jax.numpy as jnp
 import numpy as np
 
 from braincell._misc import is_traced_value, set_module_as
+from braincell._typing import DT, T
+from braincell._compute.cable import CableArrays, CableTopology, axial_matrix
 from ._registry import register_integrator
+from ._util import environ_time
 from .protocol import DiffEqModule
 
 __all__ = [
     'staggered_step',
+    'dhs_voltage_step',
 ]
+
+
+def _with_sentinel(base, fill: float):
+    """Append the spurious trailing row the DHS back substitution expects.
+
+    Recursive doubling indexes a sentinel row past the end of the tree, so
+    every operand carries one extra entry: ``1`` for ``diags`` (so dividing by
+    it is a no-op) and ``0`` for ``lowers`` / ``uppers`` (so gathering through
+    it contributes nothing). Naming the fill keeps that difference — the only
+    thing that varies between the three call sites — visible.
+    """
+    mantissa = u.get_mantissa(base)
+    return jnp.concatenate([mantissa, jnp.full_like(mantissa[..., :1], fill)], axis=-1) * u.UNITLESS
 
 
 @register_integrator(
@@ -51,7 +70,7 @@ __all__ = [
     description="Staggered voltage / ion-channel splitting using DHS + ind_exp_euler.",
 )
 @set_module_as('braincell.quad')
-def staggered_step(target: DiffEqModule, *args):
+def staggered_step(target: DiffEqModule, *args, coupled_point_voltage=None):
     r"""Advance a multi-compartment cell by one *staggered* time step.
 
     The staggered (operator-splitting) scheme separates the membrane voltage
@@ -97,11 +116,9 @@ def staggered_step(target: DiffEqModule, *args):
 
     Raises
     ------
-    AssertionError
-        If *target* is not a :class:`DiffEqModule`.
     TypeError
-        If *target* does not expose the node-tree machinery required by
-        :func:`dhs_voltage_step`.
+        If *target* is not a :class:`DiffEqModule`, or does not expose the
+        node-tree machinery required by :func:`dhs_voltage_step`.
 
     See Also
     --------
@@ -131,24 +148,21 @@ def staggered_step(target: DiffEqModule, *args):
         raise TypeError(
             f"The stagger integrator only support {DiffEqModule.__name__}, but we got {type(target)} instead."
         )
-    t = brainstate.environ.get('t', 0.0)
-    dt = brainstate.environ.get('dt')
+    t, dt = environ_time(target)
 
-    if hasattr(target, "cache_ion_total_currents"):
-        with jax.named_scope("braincell:staggered:cache_ion_total_currents"):
-            target.cache_ion_total_currents(target.V.value)
+    if coupled_point_voltage is None:
+        if hasattr(target, "cache_ion_total_currents"):
+            with jax.named_scope("braincell:staggered:cache_ion_total_currents"):
+                target.cache_ion_total_currents(target.V.value)
+        with jax.named_scope("braincell:staggered:dhs_voltage_step"):
+            dhs_voltage_step(target, *args, t=t, dt=dt)
+    else:
+        # Network Junctions have already cached the old currents and solved
+        # the voltages on the full point grid, including the algebraic rows.
+        _set_dhs_voltage(target, coupled_point_voltage)
 
-    # voltage integration
-    with jax.named_scope("braincell:staggered:dhs_voltage_step"):
-        dhs_voltage_step(target, t, dt, *args)
-
-    _finish_staggered_step(target)
-
-
-def _finish_staggered_step(target):
-    """Advance mechanism states using the already solved voltage."""
     with jax.named_scope("braincell:staggered:cv_to_point_after_voltage"):
-        point_V = target._cv_to_point(target.V.value)
+        point_V = target._dhs_point_voltage(target.V.value)
     if target.ion_channel_update_order == "family":
         with jax.named_scope("braincell:staggered:synapse_dynamics"):
             target._integrate_runtime_synapse_dynamics(point_V)
@@ -168,10 +182,12 @@ class DHSStaticSource:
     n_point: int
     dynamic_rows_np: np.ndarray
     row_to_point_id_np: np.ndarray
-    row_capacitance_uF_np: np.ndarray
-    diag_ms_inv_np: np.ndarray
-    lowers_ms_inv_np: np.ndarray
-    uppers_ms_inv_np: np.ndarray
+    point_id_to_row_np: np.ndarray
+    row_capacitance_uF: object
+    point_capacitance_uF: object
+    diag_ms_inv: object
+    lowers_ms_inv: object
+    uppers_ms_inv: object
     edges_np: np.ndarray
     level_offsets_np: np.ndarray
     backsub_indices_np: np.ndarray
@@ -201,7 +217,7 @@ class DHSNumericState:
     description="Implicit-Euler dendritic hierarchical solver (DHS) voltage step.",
 )
 @set_module_as("braincell.quad")
-def dhs_voltage_step(target, t, dt, *args):
+def dhs_voltage_step(target, *args, t: T = None, dt: DT = None):
     r"""Advance the membrane voltage by one implicit-Euler DHS step.
 
     Solves the linearized cable equation on a multi-compartment cell using
@@ -221,8 +237,9 @@ def dhs_voltage_step(target, t, dt, *args):
     The public cell voltage lives on CV midpoints with shape
     ``[..., n_cv]``. DHS solves the linear system on node-tree rows with
     shape ``[batch, n_point]`` plus one sentinel row used by the recursive
-    doubling back-substitution; the result is restored back to the original
-    voltage shape on exit.
+    doubling back-substitution. The full point solution is retained for
+    point mechanisms and probes, while its midpoint rows update the public
+    voltage state.
 
     Parameters
     ----------
@@ -244,8 +261,8 @@ def dhs_voltage_step(target, t, dt, *args):
     Returns
     -------
     None
-        ``target.V.value`` is updated in place with the new midpoint
-        voltages.
+        The full point voltage and ``target.V.value`` midpoint voltage are
+        updated in place.
 
     Raises
     ------
@@ -260,63 +277,69 @@ def dhs_voltage_step(target, t, dt, *args):
 
     Notes
     -----
+    ``t`` and ``dt`` are keyword-only and optional, defaulting to the active
+    :mod:`brainstate.environ` context, so this step matches the
+    ``(target, *args)`` convention the hosts call and is selectable through
+    ``Cell(solver="dhs_voltage")``. :func:`staggered_step` passes both
+    explicitly because it has already read them.
+
+    Note that this advances the voltage *only*; selecting it directly leaves
+    gating variables and ion concentrations frozen. ``"staggered"`` is the
+    solver that pairs it with a channel update.
+
     The static topology metadata produced by ``_build_dhs_static_source``
     (row lookup tables, edge ordering, recursive-doubling jump table) is
-    assembled as NumPy ``float64`` / ``int32`` data and cached on the
-    runtime. Per-step numerical operands are then materialized into the
-    current JAX precision while keeping physical units on values such as
+    assembled as NumPy integer data. Continuous coefficients are assembled
+    from runtime cable arrays, and cached only outside tracing. Per-step
+    numerical operands follow the current JAX precision, retaining units on
     voltage and ``dt * conductance`` factors.
     """
-    static_source, numeric = _prepare_dhs_voltage_system(target, t, dt, *args)
-    target.V.value = _solve_dhs_voltage_system(static_source, numeric, target.V.value.shape)
+    static_source, numeric, shape = _prepare_dhs_voltage_system(target, t, dt)
+    _set_dhs_voltage(target, _solve_dhs_voltage_system(static_source, numeric, shape))
 
 
-def _prepare_dhs_voltage_system(target, t, dt, *args):
-    """Assemble the local implicit cable block and its physical RHS."""
+def _prepare_dhs_voltage_system(target, t, dt):
+    """Assemble a Cell's linearized point-grid voltage problem."""
     if not hasattr(target, "node_tree") or not hasattr(target, "node_scheduling"):
         raise TypeError(f"dhs_voltage_step(...) requires a node-tree aware target, got {type(target)}.")
 
+    t, dt = environ_time(target, t, dt)
     node_tree = target.node_tree
     scheduling = target.node_scheduling(algorithm="dhs")
     static_source = _get_dhs_static_source(target, node_tree=node_tree, scheduling=scheduling)
     static_cache = _get_dhs_static_cache(target, static_source)
     V_n = target.V.value
+    if not hasattr(target, "_dhs_point_voltage"):
+        raise TypeError(f"dhs_voltage_step(...) requires a point-voltage aware target, got {type(target)}.")
+    point_V_n = target._dhs_point_voltage(V_n)
     with jax.named_scope("braincell:dhs:linearize_membrane_current"):
-        linear, const = jax.named_call(
-            _linear_and_const_term,
-            name="braincell:dhs:linearize_membrane_current_call",
-        )(target, V_n, *args)
-    with jax.named_scope("braincell:dhs:edge_current"):
-        edge_point_current = jax.named_call(
-            _edge_point_current,
-            name="braincell:dhs:edge_current_call",
-        )(target, t=t, static_source=static_source)
+        linear, const = _point_linear_and_const_term(
+            target,
+            point_V_n,
+            point_capacitance=_point_capacitance(
+                static_source,
+                dtype=u.get_mantissa(point_V_n).dtype,
+            ),
+            t=t,
+        )
     with jax.named_scope("braincell:dhs:build_numeric_state"):
-        numeric = jax.named_call(
-            _build_dhs_numeric_state,
-            name="braincell:dhs:build_numeric_state_call",
-        )(
-            V_n,
+        numeric = _build_dhs_numeric_state(
+            point_V_n,
             linear,
             const,
             dt=dt,
             static_source=static_source,
             static_cache=static_cache,
-            edge_point_current=edge_point_current,
         )
-    return static_source, numeric
+    return static_source, numeric, point_V_n.shape
 
 
-def _solve_dhs_voltage_system(static_source, numeric, shape, *, rhs=None):
-    """Solve an assembled cable block with its original or a supplied RHS."""
-    rhs = numeric.solves if rhs is None else rhs
+def _solve_dhs_voltage_system(static_source, numeric, target_shape, *, rhs=None):
+    """Solve the cable problem with its own or a supplied right-hand side."""
     with jax.named_scope("braincell:dhs:forward_elimination"):
-        diags, solves = jax.named_call(
-            comp_triang_raw,
-            name="braincell:dhs:forward_elimination_call",
-        )(
+        diags, solves = comp_triang_raw(
             numeric.diags,
-            rhs,
+            numeric.solves if rhs is None else rhs,
             numeric.lowers,
             numeric.uppers,
             static_source.edges_np,
@@ -324,10 +347,7 @@ def _solve_dhs_voltage_system(static_source, numeric, shape, *, rhs=None):
         )
     with jax.named_scope("braincell:dhs:backsubstitution"):
         if _dhs_backsub_mode() == "ordinary":
-            solves = jax.named_call(
-                comp_backsub_hines_raw,
-                name="braincell:dhs:ordinary_backsubstitution_call",
-            )(
+            solves = comp_backsub_hines_raw(
                 diags,
                 solves,
                 numeric.lowers,
@@ -335,41 +355,41 @@ def _solve_dhs_voltage_system(static_source, numeric, shape, *, rhs=None):
                 static_source.ordinary_backsub_level_offsets_np,
             )
         else:
-            solves = jax.named_call(
-                comp_backsub_raw,
-                name="braincell:dhs:backsubstitution_call",
-            )(
+            solves = comp_backsub_raw(
                 diags,
                 solves,
                 numeric.lowers,
                 static_source.backsub_indices_np,
             )
     with jax.named_scope("braincell:dhs:restore_voltage"):
-        return jax.named_call(
-            _restore_midpoint_voltage,
-            name="braincell:dhs:restore_voltage_call",
-        )(
+        return _restore_point_voltage(
             solves,
-            dynamic_rows=static_source.dynamic_rows_np,
-            target_shape=shape,
+            point_id_to_row=static_source.point_id_to_row_np,
+            target_shape=target_shape,
         )
 
 
+def _set_dhs_voltage(target, point_solution):
+    """Store the consistent point and control-volume solutions."""
+    target._set_dhs_point_voltage(point_solution)
+    target.V.value = point_solution[..., target.node_tree.cv_to_mid_node_id]
+
+
 def _build_dhs_static_source(target, *, node_tree, scheduling) -> DHSStaticSource:
-    """Build the static NumPy DHS source data from the node tree."""
+    """Build host topology and differentiable array coefficients."""
+    point_id_to_row = np.asarray(scheduling.point_id_to_row, dtype=np.int32)
     n_point, dynamic_rows, axial_matrix, row_capacitance = _build_node_tree_axial_matrix(
         target,
         node_tree=node_tree,
-        point_id_to_row=scheduling.point_id_to_row,
+        point_id_to_row=point_id_to_row,
     )
-    diag_ms_inv = np.asarray(np.diag(axial_matrix), dtype=np.float64)
-    lowers_ms_inv = np.zeros((n_point,), dtype=np.float64)
-    uppers_ms_inv = np.zeros((n_point,), dtype=np.float64)
-    for row, parent_row in enumerate(scheduling.parent_rows.tolist()):
-        if parent_row < 0:
-            continue
-        lowers_ms_inv[row] = axial_matrix[row, parent_row]
-        uppers_ms_inv[row] = axial_matrix[parent_row, row]
+    diag_ms_inv = jnp.diagonal(axial_matrix, axis1=-2, axis2=-1)
+    valid_rows = np.flatnonzero(scheduling.parent_rows >= 0)
+    parent_rows = scheduling.parent_rows[valid_rows]
+    lowers_ms_inv = jnp.zeros_like(diag_ms_inv)
+    uppers_ms_inv = jnp.zeros_like(diag_ms_inv)
+    lowers_ms_inv = lowers_ms_inv.at[..., valid_rows].set(axial_matrix[..., valid_rows, parent_rows])
+    uppers_ms_inv = uppers_ms_inv.at[..., valid_rows].set(axial_matrix[..., parent_rows, valid_rows])
 
     parent_lookup = np.empty((n_point + 1,), dtype=np.int32)
     spurious_row = n_point
@@ -386,10 +406,12 @@ def _build_dhs_static_source(target, *, node_tree, scheduling) -> DHSStaticSourc
         n_point=n_point,
         dynamic_rows_np=dynamic_rows,
         row_to_point_id_np=np.asarray(scheduling.row_to_point_id, dtype=np.int32),
-        row_capacitance_uF_np=row_capacitance,
-        diag_ms_inv_np=diag_ms_inv,
-        lowers_ms_inv_np=lowers_ms_inv,
-        uppers_ms_inv_np=uppers_ms_inv,
+        point_id_to_row_np=point_id_to_row,
+        row_capacitance_uF=row_capacitance,
+        point_capacitance_uF=row_capacitance[..., point_id_to_row],
+        diag_ms_inv=diag_ms_inv,
+        lowers_ms_inv=lowers_ms_inv,
+        uppers_ms_inv=uppers_ms_inv,
         edges_np=edges,
         level_offsets_np=level_offsets_np,
         backsub_indices_np=backsub_indices,
@@ -398,40 +420,18 @@ def _build_dhs_static_source(target, *, node_tree, scheduling) -> DHSStaticSourc
     )
 
 
-def _build_node_tree_axial_matrix(
-    target, *, node_tree, point_id_to_row
-) -> tuple[int, np.ndarray, np.ndarray, np.ndarray]:
+def _build_node_tree_axial_matrix(target, *, node_tree, point_id_to_row) -> tuple[int, np.ndarray, object, object]:
     """Assemble the mixed node-tree axial operator in ``ms^-1``."""
-    n_point = len(node_tree.nodes)
-    point_id_to_row = np.asarray(point_id_to_row, dtype=np.int32)
-    cv_row_by_cv = point_id_to_row[node_tree.cv_to_mid_node_id]
-    dynamic_rows = np.asarray([int(cv_row_by_cv[cv_id]) for cv_id in range(len(target.cvs))], dtype=np.int32)
-    row_capacitance = _row_capacitance_scale(target, dynamic_rows=dynamic_rows, n_point=n_point)
-    row_capacitance_uF = np.asarray(
-        [_scalar_decimal(value, u.uF) for value in row_capacitance],
-        dtype=np.float64,
-    )
-    axial_matrix = np.zeros((n_point, n_point), dtype=np.float64)
-
-    for edge in node_tree.edges:
-        parent_row = int(point_id_to_row[edge.parent_node_id])
-        child_row = int(point_id_to_row[edge.child_node_id])
-        conductance = _edge_conductance(edge=edge, cvs=target.cvs)
-
-        # Dynamic rows use physical membrane capacitance. Algebraic boundary rows
-        # use an arbitrary nonzero scale because the row is only used as a
-        # constraint during static reduction.
-        parent_coeff = _scalar_decimal(conductance / row_capacitance[parent_row], u.ms**-1)
-        child_coeff = _scalar_decimal(conductance / row_capacitance[child_row], u.ms**-1)
-
-        axial_matrix[parent_row, parent_row] += parent_coeff
-        axial_matrix[parent_row, child_row] -= parent_coeff
-        axial_matrix[child_row, child_row] += child_coeff
-        axial_matrix[child_row, parent_row] -= child_coeff
-    return n_point, dynamic_rows, axial_matrix, row_capacitance_uF
+    topology = CableTopology.build(cvs=target.cvs, node_tree=node_tree, point_id_to_row=point_id_to_row)
+    runtime = getattr(target, "_runtime", None)
+    cable = runtime.current_cable() if runtime is not None else None
+    if cable is None:
+        cable = CableArrays.from_cvs(target.cvs)
+    matrix, row_c = axial_matrix(cable, topology)
+    return topology.n_point, topology.cv_rows, matrix.to_decimal(u.ms**-1), row_c.to_decimal(u.uF)
 
 
-def build_cv_axial_operator(target, *, node_tree, scheduling) -> np.ndarray:
+def build_cv_axial_operator(target, *, node_tree, scheduling):
     """Reduce the mixed node-tree axial system to a CV-midpoint operator."""
     _, dynamic_rows, axial_matrix, _row_capacitance = _build_node_tree_axial_matrix(
         target,
@@ -439,46 +439,56 @@ def build_cv_axial_operator(target, *, node_tree, scheduling) -> np.ndarray:
         point_id_to_row=scheduling.point_id_to_row,
     )
     dynamic_rows = np.asarray(dynamic_rows, dtype=np.int32)
+    dynamic_row_set = set(dynamic_rows.tolist())
     algebraic_rows = np.asarray(
-        [row for row in range(axial_matrix.shape[0]) if row not in set(dynamic_rows.tolist())],
+        [row for row in range(axial_matrix.shape[-1]) if row not in dynamic_row_set],
         dtype=np.int32,
     )
     if algebraic_rows.size == 0:
-        reduced = axial_matrix[np.ix_(dynamic_rows, dynamic_rows)]
+        reduced = axial_matrix[..., dynamic_rows[:, None], dynamic_rows]
     else:
-        dynamic_dynamic = axial_matrix[np.ix_(dynamic_rows, dynamic_rows)]
-        dynamic_algebraic = axial_matrix[np.ix_(dynamic_rows, algebraic_rows)]
-        algebraic_dynamic = axial_matrix[np.ix_(algebraic_rows, dynamic_rows)]
-        algebraic_algebraic = axial_matrix[np.ix_(algebraic_rows, algebraic_rows)]
-        reduced = dynamic_dynamic - dynamic_algebraic @ np.linalg.solve(algebraic_algebraic, algebraic_dynamic)
-    return np.asarray(reduced, dtype=np.float64)
+        dynamic_dynamic = axial_matrix[..., dynamic_rows[:, None], dynamic_rows]
+        dynamic_algebraic = axial_matrix[..., dynamic_rows[:, None], algebraic_rows]
+        algebraic_dynamic = axial_matrix[..., algebraic_rows[:, None], dynamic_rows]
+        algebraic_algebraic = axial_matrix[..., algebraic_rows[:, None], algebraic_rows]
+        reduced = dynamic_dynamic - dynamic_algebraic @ jnp.linalg.solve(algebraic_algebraic, algebraic_dynamic)
+    return reduced
 
 
 def _get_dhs_static_source(target, *, node_tree, scheduling) -> DHSStaticSource:
     runtime = target._runtime
-    source = getattr(runtime, "dhs_static_source_np", None)
+    if getattr(runtime, "geometry", None) is not None and any(
+        is_traced_value(state.value) for state in runtime.geometry.values()
+    ):
+        return _build_dhs_static_source(target, node_tree=node_tree, scheduling=scheduling)
+    source = getattr(runtime, "dhs_source", None)
     if source is not None:
         return source
     source = _build_dhs_static_source(target, node_tree=node_tree, scheduling=scheduling)
-    if runtime is not None:
-        runtime.dhs_static_source_np = source
+    if runtime is not None and not is_traced_value(source.diag_ms_inv):
+        runtime.dhs_source = source
     return source
 
 
 def _build_dhs_static_cache(source: DHSStaticSource) -> DHSStaticCache:
-    float_dtype = jnp.asarray(0.0).dtype
+    # ``float_dtype`` must record the dtype the arrays below are actually
+    # built with, so that _get_dhs_static_cache can detect a precision
+    # change and rebuild instead of handing back a stale-precision cache.
+    float_dtype = jnp.dtype(brainstate.environ.dftype())
     return DHSStaticCache(
         float_dtype=float_dtype,
-        diag_ms_inv=jnp.asarray(source.diag_ms_inv_np, dtype=brainstate.environ.dftype()) * (u.ms**-1),
-        lowers_ms_inv=jnp.asarray(source.lowers_ms_inv_np, dtype=brainstate.environ.dftype()) * (u.ms**-1),
-        uppers_ms_inv=jnp.asarray(source.uppers_ms_inv_np, dtype=brainstate.environ.dftype()) * (u.ms**-1),
+        diag_ms_inv=jnp.asarray(source.diag_ms_inv, dtype=float_dtype) * (u.ms**-1),
+        lowers_ms_inv=jnp.asarray(source.lowers_ms_inv, dtype=float_dtype) * (u.ms**-1),
+        uppers_ms_inv=jnp.asarray(source.uppers_ms_inv, dtype=float_dtype) * (u.ms**-1),
     )
 
 
 def _get_dhs_static_cache(target, source: DHSStaticSource) -> DHSStaticCache:
     runtime = target._runtime
+    if is_traced_value(source.diag_ms_inv):
+        return _build_dhs_static_cache(source)
     cache = getattr(runtime, "dhs_static_cache", None)
-    float_dtype = jnp.asarray(0.0).dtype
+    float_dtype = jnp.dtype(brainstate.environ.dftype())
     if cache is not None and getattr(cache, "float_dtype", None) == float_dtype:
         return cache
     cache = _build_dhs_static_cache(source)
@@ -488,14 +498,14 @@ def _get_dhs_static_cache(target, source: DHSStaticSource) -> DHSStaticCache:
 
 
 def _build_dhs_numeric_state(
-    V_n, linear, const, *, dt, static_source: DHSStaticSource, static_cache: DHSStaticCache, edge_point_current=None
+    point_V_n, linear, const, *, dt, static_source: DHSStaticSource, static_cache: DHSStaticCache
 ) -> DHSNumericState:
     """Assemble the numeric DHS solve state for one timestep.
 
     Parameters
     ----------
-    V_n, linear, const : object
-        Voltage, linear term, and constant term in CV space. Any
+    point_V_n, linear, const : object
+        Voltage, linear term, and constant term in point space. Any
         leading population/batch axes are flattened into one solve batch.
     dt : Quantity[time]
         Timestep.
@@ -503,85 +513,59 @@ def _build_dhs_numeric_state(
         Static DHS topology metadata.
     static_cache : DHSStaticCache
         Precision-specific cached diagonal/off-diagonal factors.
-    edge_point_current : object, optional
-        Optional point-space clamp current with shape
-        ``(..., n_point)``. Leading axes are flattened alongside
-        ``V_n``.
-
     Returns
     -------
     DHSNumericState
         Numeric buffers ready for forward elimination and back-substitution.
     """
-    V_n, linear, const = [x.reshape((-1, V_n.shape[-1])) for x in (V_n, linear, const)]
-    batch_size = V_n.shape[0]
+    point_V_n, linear, const = [x.reshape((-1, point_V_n.shape[-1])) for x in (point_V_n, linear, const)]
+    batch_size = point_V_n.shape[0]
     n_point = static_source.n_point
 
-    rhs_midpoint_mv = _to_jax_quantity(V_n + dt * const, u.mV)
-    linear_ms_inv = _to_jax_quantity(linear, u.ms**-1)
-    dt_ms = _to_jax_quantity(dt, u.ms)
+    point_ids_by_row = static_source.row_to_point_id_np
+    voltage_by_row = point_V_n[..., point_ids_by_row]
+    numeric_dtype = u.get_mantissa(point_V_n).dtype
+    linear_ms_inv = u.math.asarray(linear[..., point_ids_by_row], unit=u.ms**-1)
+    const_by_row = const[..., point_ids_by_row]
+    dt_ms = u.math.asarray(dt, unit=u.ms)
 
-    diag_base = static_cache.diag_ms_inv * dt_ms
-    lower_base = static_cache.lowers_ms_inv * dt_ms
-    upper_base = static_cache.uppers_ms_inv * dt_ms
-    diag_base_mantissa = u.get_mantissa(diag_base)
-    diag_base_with_sentinel = (
-        jnp.concatenate([diag_base_mantissa, jnp.ones_like(diag_base_mantissa[:1])], axis=0) * u.UNITLESS
+    # Cache precision follows the ambient solver setting, while an initialized
+    # cell keeps its state dtype. Materialize numeric operands in the latter so
+    # elimination never scatters float64 updates into float32 state buffers.
+    diag_base = static_cache.diag_ms_inv.astype(numeric_dtype) * dt_ms
+    lower_base = static_cache.lowers_ms_inv.astype(numeric_dtype) * dt_ms
+    upper_base = static_cache.uppers_ms_inv.astype(numeric_dtype) * dt_ms
+    diags = u.math.broadcast_to(_with_sentinel(diag_base, 1.0).reshape((-1, n_point + 1)), (batch_size, n_point + 1))
+    diags = diags.at[:, :n_point].add(-dt_ms * linear_ms_inv)
+    diags = diags.at[:, static_source.dynamic_rows_np].add(
+        jnp.ones((batch_size, len(static_source.dynamic_rows_np)), dtype=diags.dtype) * u.UNITLESS
     )
 
-    diags = u.math.broadcast_to(diag_base_with_sentinel[None, :], (batch_size, n_point + 1))
-    diag_update = jnp.ones_like(u.get_mantissa(linear_ms_inv)) * u.UNITLESS - dt_ms * linear_ms_inv
-    diags = diags.at[:, static_source.dynamic_rows_np].add(diag_update)
-
-    solves = u.Quantity(jnp.zeros((batch_size, n_point + 1), dtype=rhs_midpoint_mv.dtype), u.mV)
-    solves = solves.at[:, static_source.dynamic_rows_np].set(rhs_midpoint_mv)
-    if edge_point_current is not None:
-        edge_rhs = _edge_current_voltage_delta(
-            edge_point_current,
-            dt=dt,
-            static_source=static_source,
-        )
-        edge_rhs = edge_rhs.reshape((batch_size, n_point))
-        solves = solves.at[:, :n_point].add(edge_rhs)
+    rhs_point_mv = u.math.asarray(dt * const_by_row, unit=u.mV)
+    solves = u.Quantity(jnp.zeros((batch_size, n_point + 1), dtype=rhs_point_mv.dtype), u.mV)
+    solves = solves.at[:, :n_point].set(rhs_point_mv)
+    solves = solves.at[:, static_source.dynamic_rows_np].add(voltage_by_row[:, static_source.dynamic_rows_np])
 
     return DHSNumericState(
         diags=diags,
         solves=solves,
-        lowers=jnp.concatenate([u.get_mantissa(lower_base), jnp.zeros_like(u.get_mantissa(lower_base[:1]))], axis=0)
-        * u.UNITLESS,
-        uppers=jnp.concatenate([u.get_mantissa(upper_base), jnp.zeros_like(u.get_mantissa(upper_base[:1]))], axis=0)
-        * u.UNITLESS,
+        lowers=_with_sentinel(lower_base, 0.0).reshape((-1, n_point + 1)) if lower_base.ndim > 1 else _with_sentinel(lower_base, 0.0),
+        uppers=_with_sentinel(upper_base, 0.0).reshape((-1, n_point + 1)) if upper_base.ndim > 1 else _with_sentinel(upper_base, 0.0),
     )
 
 
-def _edge_point_current(target, *, t, static_source: DHSStaticSource):
-    """Return boundary point-clamp current for the DHS point-tree RHS."""
-
-    runtime = getattr(target, "_runtime", None)
-    if runtime is None or not hasattr(runtime, "evaluate_point_clamps"):
-        return None
-    table = getattr(runtime, "clamp_routing_table", None)
-    if table is None or len(table.boundary_ids) == 0:
-        return None
-    return runtime.evaluate_point_clamps(t=t, point_ids=table.boundary_ids)
-
-
-def _edge_current_voltage_delta(edge_point_current, *, dt, static_source: DHSStaticSource):
-    current_by_point = u.math.asarray(edge_point_current.to_decimal(u.nA))
-    current_by_row = current_by_point[..., static_source.row_to_point_id_np]
-    capacitance = (
+def _point_capacitance(static_source: DHSStaticSource, *, dtype):
+    return (
         jnp.asarray(
-            static_source.row_capacitance_uF_np,
-            dtype=brainstate.environ.dftype(),
+            static_source.point_capacitance_uF,
+            dtype=dtype,
         )
         * u.uF
     )
-    rate = (u.Quantity(current_by_row, u.nA) / capacitance).in_unit(u.mV / u.ms)
-    return (dt * rate).in_unit(u.mV)
 
 
-def _restore_midpoint_voltage(solves: object, *, dynamic_rows: np.ndarray, target_shape: tuple[int, ...]) -> object:
-    return solves[:, dynamic_rows].reshape(target_shape)
+def _restore_point_voltage(solves: object, *, point_id_to_row: np.ndarray, target_shape: tuple[int, ...]):
+    return solves[:, point_id_to_row].reshape(target_shape)
 
 
 def _edge_conductance(*, edge, cvs) -> object:
@@ -603,18 +587,9 @@ def _edge_conductance(*, edge, cvs) -> object:
     # boundary with an algebraic point; after elimination the equivalent
     # midpoint conductance is 1 / (R_left + R_right), not 1/R_left + 1/R_right.
     if len(resistances) > 1 and len(branch_ids) == 1:
-        total_resistance = None
-        for resistance in resistances:
-            total_resistance = resistance if total_resistance is None else (total_resistance + resistance)
-        if total_resistance is None:  # pragma: no cover
-            raise ValueError(f"Point-tree edge {edge.id!r} did not produce a total resistance.")
-        return 1.0 / total_resistance
+        return 1.0 / functools.reduce(operator.add, resistances)
 
-    conductance = None
-    for resistance in resistances:
-        value = 1.0 / resistance
-        conductance = value if conductance is None else (conductance + value)
-    return conductance
+    return functools.reduce(operator.add, (1.0 / r for r in resistances))
 
 
 def _row_capacitance_scale(target, *, dynamic_rows: np.ndarray, n_point: int) -> list[object]:
@@ -669,49 +644,159 @@ def _build_dhs_ordinary_backsub_order(scheduling) -> tuple[np.ndarray, np.ndarra
     return edges, np.asarray(level_size, dtype=np.int32)
 
 
+def _require_ndim(name, value, ndim):
+    """Raise unless ``value`` has exactly ``ndim`` dimensions."""
+    if value.ndim != ndim:
+        raise ValueError(f"{name} must be {ndim}D, got ndim={value.ndim}")
+
+
+def _require_unitless(name, value):
+    """Raise unless ``value`` is a plain array or a unitless Quantity."""
+    if isinstance(value, u.Quantity) and not u.get_unit(value).is_unitless:
+        raise ValueError(f"{name} must be unitless, got unit={u.get_unit(value)}")
+
+
+def _require_plain_array(name, value):
+    """Raise if ``value`` is a Quantity where an index array is expected."""
+    if isinstance(value, u.Quantity):
+        raise ValueError(f"{name} must be a plain array, not a Quantity")
+
+
+def _require_row_length(name, value, diags):
+    """Raise unless ``value`` has one entry per column of ``diags``."""
+    if value.shape[-1] != diags.shape[1]:
+        raise ValueError(f"{name} last dimension must equal diags.shape[1]={diags.shape[1]}")
+    if value.ndim == 2 and value.shape[0] not in (1, diags.shape[0]):
+        raise ValueError(f"{name} batch dimension must broadcast to diags.shape[0]={diags.shape[0]}")
+
+
+def _check_dhs_operands(diags, solves, lowers):
+    """Check the operand contract shared by both DHS kernels."""
+    _require_ndim("diags", diags, 2)
+    _require_ndim("solves", solves, 2)
+    if lowers.ndim not in (1, 2):
+        raise ValueError("lowers must be 1D or 2D")
+    _require_unitless("diags", diags)
+    _require_unitless("lowers", lowers)
+    _require_row_length("lowers", lowers, diags)
+
+
 def _check_comp_triang(diags, solves, lowers, uppers, edges):
     """Kernel contract check for the quantity-aware DHS forward pass."""
-    if isinstance(edges, u.Quantity):
-        raise ValueError("edges must be a plain array, not a Quantity")
-    if diags.ndim != 2:
-        raise ValueError(f"diags must be 2D, got ndim={diags.ndim}")
-    if solves.ndim != 2:
-        raise ValueError(f"solves must be 2D, got ndim={solves.ndim}")
-    if lowers.ndim != 1:
-        raise ValueError(f"lowers must be 1D, got ndim={lowers.ndim}")
-    if uppers.ndim != 1:
-        raise ValueError(f"uppers must be 1D, got ndim={uppers.ndim}")
-    if isinstance(diags, u.Quantity) and not u.get_unit(diags).is_unitless:
-        raise ValueError(f"diags must be unitless, got unit={u.get_unit(diags)}")
-    if isinstance(lowers, u.Quantity) and not u.get_unit(lowers).is_unitless:
-        raise ValueError(f"lowers must be unitless, got unit={u.get_unit(lowers)}")
-    if isinstance(uppers, u.Quantity) and not u.get_unit(uppers).is_unitless:
-        raise ValueError(f"uppers must be unitless, got unit={u.get_unit(uppers)}")
-    if lowers.shape[0] != diags.shape[1]:
-        raise ValueError(f"lowers.shape[0]={lowers.shape[0]} must equal diags.shape[1]={diags.shape[1]}")
-    if uppers.shape[0] != diags.shape[1]:
-        raise ValueError(f"uppers.shape[0]={uppers.shape[0]} must equal diags.shape[1]={diags.shape[1]}")
+    _require_plain_array("edges", edges)
+    _check_dhs_operands(diags, solves, lowers)
+    if uppers.ndim not in (1, 2):
+        raise ValueError("uppers must be 1D or 2D")
+    _require_unitless("uppers", uppers)
+    _require_row_length("uppers", uppers, diags)
     if edges.ndim != 2 or edges.shape[1] != 2:
         raise ValueError(f"edges must have shape (_, 2), got {edges.shape}")
 
 
-def comp_triang_raw(diags, solves, lowers, uppers, edges, level_offsets):
+def _comp_triang_raw_impl(diags, solves, lowers, uppers, edges, level_offsets):
     """DHS forward elimination on quantity-aware JAX inputs."""
     _check_comp_triang(diags, solves, lowers, uppers, edges)
     if _profile_dhs_levels_enabled():
         return _comp_triang_raw_profiled(diags, solves, lowers, uppers, edges, level_offsets)
     for i in range(level_offsets.shape[0] - 1):
-        children = edges[level_offsets[i] : level_offsets[i + 1], 0]
-        parent = edges[level_offsets[i] : level_offsets[i + 1], 1]
-        lower_val = lowers[children]
-        upper_val = uppers[children]
+        level_edges = edges[level_offsets[i] : level_offsets[i + 1]]
+        diags, solves = _comp_triang_level(diags, solves, lowers, uppers, level_edges)
+    return diags, solves
+
+
+@functools.partial(jax.custom_jvp, nondiff_argnums=(4, 5))
+def comp_triang_raw(diags, solves, lowers, uppers, edges, level_offsets):
+    """DHS elimination with an explicit forward JVP rule."""
+    return _comp_triang_raw_impl(diags, solves, lowers, uppers, edges, level_offsets)
+
+
+@comp_triang_raw.defjvp
+def _comp_triang_raw_jvp(*jvp_args):
+    # ``nondiff_argnums`` places static topology arguments before the usual
+    # ``(primals, tangents)`` pair in the custom-JVP callback.
+    if len(jvp_args) == 4:
+        _edges, _level_offsets, primals, tangents = jvp_args
+    else:
+        primals, tangents = jvp_args
+        _edges, _level_offsets = primals[4:6]
+    if len(primals) == 4:
+        primals = (*primals, _edges, _level_offsets)
+    diags, solves, lowers, uppers, edges, level_offsets = primals
+    d_diags, d_solves, d_lowers, d_uppers = tangents[:4]
+    primal_out = _comp_triang_raw_impl(diags, solves, lowers, uppers, edges, level_offsets)
+
+    if not _dhs_custom_jvp_enabled():
+        _, tangent_out = jax.jvp(
+            lambda d, s, l, u: _comp_triang_raw_impl(d, s, l, u, edges, level_offsets),
+            (diags, solves, lowers, uppers),
+            (d_diags, d_solves, d_lowers, d_uppers),
+        )
+        return primal_out, tangent_out
+
+    def direction_axis(tangent, primal):
+        if getattr(tangent, "dtype", None) == jax.dtypes.float0:
+            tangent = jnp.zeros_like(primal)
+        if tangent.ndim == primal.ndim:
+            tangent = tangent[None]
+        return tangent
+
+    tangent_out = comp_triang_jvp(
+        diags, solves, lowers, uppers, edges, level_offsets,
+        direction_axis(d_diags, diags), direction_axis(d_solves, solves),
+        direction_axis(d_lowers, lowers), direction_axis(d_uppers, uppers),
+    )
+    return primal_out, (tangent_out[2][0], tangent_out[3][0])
+
+
+def comp_triang_jvp(
+    diags, solves, lowers, uppers, edges, level_offsets,
+    d_diags, d_solves, d_lowers, d_uppers,
+):
+    """Apply the exact forward JVP of :func:`comp_triang_raw`.
+
+    Primal arrays have the normal solver batch axis. Tangent arrays add a
+    leading direction axis. Static topology is shared by all directions.
+    This reference kernel is kept separate from the production solver until
+    its integration is validated against ``jax.jvp`` on complete DHS steps.
+    """
+    diags, solves, d_diags, d_solves = _check_and_run_triang_jvp(
+        diags, solves, lowers, uppers, edges, level_offsets,
+        d_diags, d_solves, d_lowers, d_uppers,
+    )
+    return diags, solves, d_diags, d_solves
+
+
+def _check_and_run_triang_jvp(
+    diags, solves, lowers, uppers, edges, level_offsets,
+    d_diags, d_solves, d_lowers, d_uppers,
+):
+    _check_comp_triang(diags, solves, lowers, uppers, edges)
+    for i in range(level_offsets.shape[0] - 1):
+        level_edges = edges[level_offsets[i] : level_offsets[i + 1]]
+        children = level_edges[:, 0]
+        parent = level_edges[:, 1]
         child_diag = diags[:, children]
         child_solve = solves[:, children]
-
+        child_d_diag = d_diags[:, :, children]
+        child_d_solve = d_solves[:, :, children]
+        lower_val = lowers[children]
+        upper_val = uppers[children]
+        d_lower_val = d_lowers[:, children]
+        d_upper_val = d_uppers[:, children]
+        if d_lower_val.ndim == 2 and child_diag.ndim == 2:
+            d_lower_val = d_lower_val[:, None, :]
+            d_upper_val = d_upper_val[:, None, :]
         multiplier = upper_val / child_diag
+        d_multiplier = d_upper_val / child_diag - upper_val * child_d_diag / child_diag**2
         diags = diags.at[:, parent].add(-lower_val * multiplier)
         solves = solves.at[:, parent].add(-child_solve * multiplier)
-    return diags, solves
+        d_diags = d_diags.at[:, :, parent].add(
+            -d_lower_val * multiplier - lower_val * d_multiplier
+        )
+        d_solves = d_solves.at[:, :, parent].add(
+            -child_d_solve * multiplier - child_solve * d_multiplier
+        )
+    return diags, solves, d_diags, d_solves
 
 
 def _profile_dhs_levels_enabled() -> bool:
@@ -729,13 +814,7 @@ def _comp_triang_raw_profiled(diags, solves, lowers, uppers, edges, level_offset
         scope = f"braincell:dhs:forward_level:i={i:03d}:edges={edge_count:06d}:batch={batch_size}"
         level_edges = edges[start:stop]
         with jax.named_scope(scope):
-            diags, solves = jax.named_call(_comp_triang_level, name=scope)(
-                diags,
-                solves,
-                lowers,
-                uppers,
-                level_edges,
-            )
+            diags, solves = _comp_triang_level(diags, solves, lowers, uppers, level_edges)
     return diags, solves
 
 
@@ -743,8 +822,8 @@ def _comp_triang_level(diags, solves, lowers, uppers, level_edges):
     """Apply one DHS forward elimination level."""
     children = level_edges[:, 0]
     parent = level_edges[:, 1]
-    lower_val = lowers[children]
-    upper_val = uppers[children]
+    lower_val = lowers[..., children]
+    upper_val = uppers[..., children]
     child_diag = diags[:, children]
     child_solve = solves[:, children]
 
@@ -756,22 +835,10 @@ def _comp_triang_level(diags, solves, lowers, uppers, level_edges):
 
 def _check_comp_backsub(diags, solves, lowers, backsub_indices):
     """Kernel contract check for quantity-aware recursive doubling."""
-    if isinstance(backsub_indices, u.Quantity):
-        raise ValueError("backsub_indices must be a plain array, not a Quantity")
-    if diags.ndim != 2:
-        raise ValueError(f"diags must be 2D, got ndim={diags.ndim}")
-    if solves.ndim != 2:
-        raise ValueError(f"solves must be 2D, got ndim={solves.ndim}")
-    if lowers.ndim != 1:
-        raise ValueError(f"lowers must be 1D, got ndim={lowers.ndim}")
-    if isinstance(diags, u.Quantity) and not u.get_unit(diags).is_unitless:
-        raise ValueError(f"diags must be unitless, got unit={u.get_unit(diags)}")
-    if isinstance(lowers, u.Quantity) and not u.get_unit(lowers).is_unitless:
-        raise ValueError(f"lowers must be unitless, got unit={u.get_unit(lowers)}")
+    _require_plain_array("backsub_indices", backsub_indices)
+    _check_dhs_operands(diags, solves, lowers)
     if diags.shape != solves.shape:
         raise ValueError(f"diags.shape={diags.shape} must equal solves.shape={solves.shape}")
-    if lowers.shape[0] != diags.shape[1]:
-        raise ValueError(f"lowers.shape[0]={lowers.shape[0]} must equal diags.shape[1]={diags.shape[1]}")
     if backsub_indices.ndim != 2:
         raise ValueError(f"backsub_indices must be 2D, got ndim={backsub_indices.ndim}")
     if backsub_indices.shape[1] != diags.shape[1]:
@@ -781,22 +848,39 @@ def _check_comp_backsub(diags, solves, lowers, backsub_indices):
 
 
 def _build_backsub_indices(parent_lookup: np.ndarray, *, n_nodes: int) -> np.ndarray:
-    """Precompute recursive-doubling ancestor jumps as static metadata."""
+    """Precompute recursive-doubling ancestor jumps as static metadata.
+
+    Row ``i`` of the result is the ``2**i``-th ancestor of every row, i.e.
+    the map :math:`A_{2^i}` obtained by following ``parent_lookup`` that
+    many times. Rather than walking the tree one parent at a time, each
+    level is built by composing the previous one with itself
+    (:math:`A_{2k}[j] = A_k[A_k[j]]`), which turns the construction from
+    :math:`O(n^2)` gathers into :math:`O(n \\log n)`.
+
+    The table is sized by the tree's *depth*, not its node count. Recursive
+    doubling only needs enough levels to span the longest ancestor chain, so
+    the loop stops at the first level that maps every row to the sentinel:
+    from there on ``lowers[sentinel]`` and ``solves[sentinel]`` are both zero,
+    making each further round an arithmetic no-op that still costs two gathers
+    and two multiplies per step. A deep-but-narrow morphology is unaffected;
+    a wide one sheds several rounds. The level count can never exceed the
+    ``floor(log2(n_nodes)) + 1`` the node-count bound would have produced.
+    """
     parent_lookup = np.asarray(parent_lookup, dtype=np.int32)
     indices = []
-    old_step = 0
-    new_step = 1
-    k_step_parent = np.arange(n_nodes + 1, dtype=np.int32)
-    while new_step <= max(1, n_nodes):
-        for _ in range(new_step - old_step):
-            k_step_parent = parent_lookup[k_step_parent]
-        old_step = new_step
-        new_step = 2 * new_step
+    # A_1: one parent hop from every row (fancy-indexed rather than sliced so
+    # that a too-short ``parent_lookup`` still raises instead of truncating).
+    k_step_parent = parent_lookup[np.arange(n_nodes + 1, dtype=np.int32)]
+    max_levels = max(1, int(n_nodes)).bit_length()
+    while True:
         indices.append(k_step_parent)
+        if len(indices) >= max_levels or bool(np.all(k_step_parent == n_nodes)):
+            break
+        k_step_parent = k_step_parent[k_step_parent]
     return np.asarray(indices, dtype=np.int32)
 
 
-def comp_backsub_raw(
+def _comp_backsub_raw_impl(
     diags,
     solves,
     lowers,
@@ -805,7 +889,7 @@ def comp_backsub_raw(
     """DHS recursive-doubling back substitution on quantity-aware inputs."""
     _check_comp_backsub(diags, solves, lowers, backsub_indices)
     zero = 0.0 * u.UNITLESS if isinstance(lowers, u.Quantity) else 0.0
-    lowers = lowers.at[0].set(zero)
+    lowers = lowers.at[..., 0].set(zero)
     lower_effect = -lowers / diags
     solve_effect = solves / diags
 
@@ -817,6 +901,74 @@ def comp_backsub_raw(
     return solve_effect
 
 
+@functools.partial(jax.custom_jvp, nondiff_argnums=(3,))
+def comp_backsub_raw(diags, solves, lowers, backsub_indices):
+    """Recursive back substitution with an explicit forward JVP rule."""
+    return _comp_backsub_raw_impl(diags, solves, lowers, backsub_indices)
+
+
+@comp_backsub_raw.defjvp
+def _comp_backsub_raw_jvp(*jvp_args):
+    if len(jvp_args) == 3:
+        _backsub_indices, primals, tangents = jvp_args
+    else:
+        primals, tangents = jvp_args
+        _backsub_indices = primals[3]
+    if len(primals) == 3:
+        primals = (*primals, _backsub_indices)
+    diags, solves, lowers, backsub_indices = primals
+    d_diags, d_solves, d_lowers = tangents[:3]
+    primal_out = _comp_backsub_raw_impl(diags, solves, lowers, backsub_indices)
+
+    if not _dhs_custom_jvp_enabled():
+        _, tangent_out = jax.jvp(
+            lambda d, s, l: _comp_backsub_raw_impl(d, s, l, backsub_indices),
+            (diags, solves, lowers),
+            (d_diags, d_solves, d_lowers),
+        )
+        return primal_out, tangent_out
+
+    def direction_axis(tangent, primal):
+        if getattr(tangent, "dtype", None) == jax.dtypes.float0:
+            tangent = jnp.zeros_like(primal)
+        if tangent.ndim == primal.ndim:
+            tangent = tangent[None]
+        return tangent
+
+    tangent_out = comp_backsub_jvp(
+        diags, solves, lowers, backsub_indices,
+        direction_axis(d_diags, diags), direction_axis(d_solves, solves),
+        direction_axis(d_lowers, lowers),
+    )
+    return primal_out, tangent_out[1][0]
+
+
+def comp_backsub_jvp(diags, solves, lowers, backsub_indices, d_diags, d_solves, d_lowers):
+    """Apply the exact forward JVP of recursive-doubling back substitution."""
+    _check_comp_backsub(diags, solves, lowers, backsub_indices)
+    zero = 0.0 * u.UNITLESS if isinstance(lowers, u.Quantity) else 0.0
+    lowers = lowers.at[0].set(zero)
+    d_lowers = d_lowers.at[:, 0].set(0.0)
+    if d_lowers.ndim == 2 and diags.ndim == 2:
+        d_lowers = d_lowers[:, None, :]
+    lower_effect = -lowers / diags
+    solve_effect = solves / diags
+    d_lower_effect = -d_lowers / diags + lowers * d_diags / diags**2
+    d_solve_effect = d_solves / diags - solves * d_diags / diags**2
+
+    for i in range(backsub_indices.shape[0]):
+        k_step_parent = backsub_indices[i]
+        parent_lower = lower_effect[:, k_step_parent]
+        parent_solve = solve_effect[:, k_step_parent]
+        parent_d_lower = d_lower_effect[:, :, k_step_parent]
+        parent_d_solve = d_solve_effect[:, :, k_step_parent]
+        d_solve_effect = d_solve_effect + d_lower_effect * parent_solve + lower_effect * parent_d_solve
+        d_lower_effect = d_lower_effect * parent_lower + lower_effect * parent_d_lower
+        solve_effect = solve_effect + lower_effect * parent_solve
+        lower_effect = lower_effect * parent_lower
+    return solve_effect, d_solve_effect
+
+
 def comp_backsub_hines_raw(diags, solves, lowers, edges, level_offsets):
     """Hines root-to-leaf back substitution with linear total work."""
     _check_comp_triang(diags, solves, lowers, lowers, edges)
@@ -824,7 +976,7 @@ def comp_backsub_hines_raw(diags, solves, lowers, edges, level_offsets):
     for i in range(level_offsets.shape[0] - 1):
         children = edges[level_offsets[i] : level_offsets[i + 1], 0]
         parents = edges[level_offsets[i] : level_offsets[i + 1], 1]
-        child_solution = solution[:, children] - (lowers[children] / diags[:, children]) * solution[:, parents]
+        child_solution = solution[:, children] - (lowers[..., children] / diags[:, children]) * solution[:, parents]
         solution = solution.at[:, children].set(child_solution)
     return solution
 
@@ -834,6 +986,41 @@ def _dhs_backsub_mode() -> str:
     if value not in {"recursive", "ordinary"}:
         raise ValueError(f"BRAINCELL_DHS_BACKSUB must be 'recursive' or 'ordinary', got {value!r}.")
     return value
+
+
+def _dhs_custom_jvp_enabled() -> bool:
+    """Return whether the experimental explicit DHS JVP is enabled."""
+    return os.environ.get("BRAINCELL_DHS_CUSTOM_JVP", "0") == "1"
+
+
+def _point_linear_and_const_term(target, point_V_n, *, point_capacitance, t):
+    """Linearize the complete point-local membrane rate around ``point_V_n``."""
+
+    from braincell._multi_compartment import currents
+
+    def membrane_rate(point_V):
+        return currents.total_membrane_rate_point(
+            target,
+            point_V=point_V,
+            point_capacitance=point_capacitance,
+            t=t,
+        )
+
+    linearizer = brainstate.transform.vector_grad(
+        jax.named_call(membrane_rate, name="braincell_dhs_compute_point_membrane_rate"),
+        argnums=0,
+        return_value=True,
+        unit_aware=False,
+    )
+    linear, derivative = linearizer(point_V_n)
+    linear_mantissa = u.get_mantissa(linear)
+    linear_unit = u.get_unit(derivative) / u.get_unit(point_V_n)
+    if getattr(linear_mantissa, "dtype", None) == jax.dtypes.float0:
+        linear = u.Quantity(jnp.zeros_like(u.get_mantissa(derivative)), linear_unit)
+    else:
+        linear = u.Quantity(linear_mantissa, linear_unit)
+    const = derivative - point_V_n * linear
+    return linear, const
 
 
 def _linear_and_const_term(target, V_n, *args):
@@ -869,13 +1056,3 @@ def _linear_and_const_term(target, V_n, *args):
         linear = u.Quantity(linear_mantissa, linear_unit)
     const = derivative - V_n * linear
     return linear, const
-
-
-def _to_jax_quantity(value: object, unit: object) -> u.Quantity:
-    """Convert a quantity-like value while preserving any existing JAX dtype."""
-    return u.Quantity(u.math.asarray(value.to_decimal(unit)), unit)
-
-
-def _scalar_decimal(value: object, unit: object) -> float:
-    """Convert a scalar quantity to Python float for static assembly."""
-    return float(np.asarray(value.to_decimal(unit), dtype=float))

@@ -1,0 +1,7 @@
+﻿source,arm,population,author_bins,smoothed_local_theta_Hz,smoothed_max_3_30_Hz,raw_max_3_30_Hz,raw_max_5_10_Hz,power_fraction_theta,circular_shift_p
+archive,control,GrC,1600,9.75,17.75,19.0,9.25,0.15184953222699157,0.005
+archive,control,GoC,1600,9.75,17.5,17.75,9.25,0.18338951287833127,0.005
+archive,control,MF,1600,8.25,17.75,19.0,9.25,0.1450806305356081,0.815
+archive,no_gap,GrC,1600,7.0,13.75,23.5,6.75,0.10616946065833101,0.005
+archive,no_gap,GoC,1600,7.0,13.5,14.75,6.5,0.10714101908656896,0.005
+archive,no_gap,MF,1598,7.509386733416771,7.509386733416771,6.5,6.5,0.21707335996218385,0.61

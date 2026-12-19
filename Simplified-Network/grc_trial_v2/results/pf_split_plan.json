@@ -1,0 +1,39 @@
+{
+  "scope": "Static split. No GrC removal, reduced model or replay validated.",
+  "spec_sha256": "f8c244f1ed22dd6070025f743c71d172dfb2d666e8dbfc77e6a4292eb8a67112",
+  "cut_rule": "1-based folded PF last contact. 0 means load at AA tip. -1 means full template outside feedback loop.",
+  "class_counts": {
+    "AA_only": 1215,
+    "PF_output": 24465,
+    "independent": 62,
+    "replay_GoC": 2873
+  },
+  "core": {
+    "GrC": 25680,
+    "GoC": 70,
+    "AA": 22431,
+    "PF": 63552,
+    "inputs_to_GoC_from_AA_only": 1841,
+    "exact_PF_CVs": 134533,
+    "grouped_PF_CVs": 161177,
+    "templates": {
+      "0": 1215,
+      "3": 5918,
+      "6": 9896,
+      "9": 7104,
+      "13": 1547
+    },
+    "explicit_CVs_before_load_states": 516243
+  },
+  "replay": {
+    "total_grc": 2935,
+    "original_GrC_cv": 187840,
+    "inhibitory_contacts": 9160,
+    "GrC_with_GoC": 2873,
+    "GoC_sources": 66,
+    "glomerular_contacts": 11740,
+    "MF_sources": 117,
+    "additional_burst_contacts": 383,
+    "requires": "Run-specific terminal arrivals, background and burst drives and correct state through warmup or full history."
+  }
+}

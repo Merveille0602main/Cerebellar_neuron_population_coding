@@ -1,0 +1,1243 @@
+{
+  "development": {
+    "off": {
+      "n": 125,
+      "strict": 125,
+      "soma_and_output_count": 125,
+      "shifts": 0,
+      "max_error_ms": 7.061260021146154e-09,
+      "mean_skip": 0.0
+    },
+    "s1": {
+      "n": 125,
+      "strict": 125,
+      "soma_and_output_count": 125,
+      "shifts": 0,
+      "max_error_ms": 4.712021535624444e-06,
+      "mean_skip": 0.14631666666666668
+    },
+    "s2": {
+      "n": 125,
+      "strict": 125,
+      "soma_and_output_count": 125,
+      "shifts": 0,
+      "max_error_ms": 1.63239481025812e-05,
+      "mean_skip": 0.23410000000000003
+    },
+    "s3": {
+      "n": 125,
+      "strict": 125,
+      "soma_and_output_count": 125,
+      "shifts": 0,
+      "max_error_ms": 3.454049969775497e-05,
+      "mean_skip": 0.2926083333333333
+    },
+    "m1": {
+      "n": 125,
+      "strict": 125,
+      "soma_and_output_count": 125,
+      "shifts": 5,
+      "max_error_ms": 0.00023048307870965346,
+      "mean_skip": 0.17400833333333335
+    },
+    "m2": {
+      "n": 125,
+      "strict": 125,
+      "soma_and_output_count": 125,
+      "shifts": 5,
+      "max_error_ms": 0.000698614310266521,
+      "mean_skip": 0.27842500000000003
+    },
+    "m3": {
+      "n": 125,
+      "strict": 125,
+      "soma_and_output_count": 125,
+      "shifts": 5,
+      "max_error_ms": 0.0017493287521546108,
+      "mean_skip": 0.34826666666666667
+    },
+    "m4": {
+      "n": 125,
+      "strict": 125,
+      "soma_and_output_count": 125,
+      "shifts": 5,
+      "max_error_ms": 0.002592482117393047,
+      "mean_skip": 0.3480833333333333
+    },
+    "f3": {
+      "n": 125,
+      "strict": 125,
+      "soma_and_output_count": 125,
+      "shifts": 9,
+      "max_error_ms": 0.005791387972095663,
+      "mean_skip": 0.3581333333333333
+    },
+    "without": {
+      "n": 125,
+      "strict": 108,
+      "soma_and_output_count": 125,
+      "shifts": 2769,
+      "max_error_ms": 2.4924703420022496,
+      "mean_skip": 0.07320333333333333
+    },
+    "withoutQ": {
+      "n": 125,
+      "strict": 125,
+      "soma_and_output_count": 125,
+      "shifts": 5,
+      "max_error_ms": 0.0007132853185254362,
+      "mean_skip": 0.27842500000000003
+    }
+  },
+  "current": {
+    "hybrid": {
+      "rms_pA": 9.92295675511129e-07,
+      "worst_rms_pA": 1.3508555032101801e-06,
+      "peak_pA": 1.4224694577791297e-05,
+      "worst_interval_fC": 0.0001410497467278891
+    },
+    "quad": {
+      "rms_pA": 0.440709541224899,
+      "worst_rms_pA": 0.6359320151292501,
+      "peak_pA": 17.00441210161913,
+      "worst_interval_fC": 86.01566275296872
+    }
+  },
+  "hybrid_s3_all": {
+    "senders_ever_used": 0,
+    "senders_then_spiked": 0,
+    "usage_senders": 0.0,
+    "same_counts": true,
+    "same_ticks": true,
+    "observed": {
+      "ascending_axon_to_golgi": [
+        723,
+        723
+      ],
+      "parallel_fiber_to_golgi": [
+        1975,
+        1975
+      ],
+      "terminal": [
+        5152,
+        5152
+      ],
+      "payload": [
+        18821,
+        18821
+      ],
+      "sending_GrC_-20mV": [
+        806,
+        806
+      ],
+      "readout_GrC_-20mV": [
+        6988,
+        6988
+      ],
+      "GoC_-20mV": [
+        125,
+        125
+      ],
+      "sending_GrC_0mV": [
+        694,
+        694
+      ],
+      "readout_GrC_0mV": [
+        6970,
+        6970
+      ],
+      "GoC_0mV": [
+        63,
+        63
+      ]
+    }
+  },
+  "quiet_hybrid": {
+    "senders_ever_used": 128,
+    "senders_then_spiked": 128,
+    "usage_senders": 0.094921875,
+    "same_counts": true,
+    "same_ticks": true,
+    "observed": {
+      "ascending_axon_to_golgi": [
+        577,
+        577
+      ],
+      "parallel_fiber_to_golgi": [
+        1484,
+        1484
+      ],
+      "terminal": [
+        4580,
+        4580
+      ],
+      "payload": [
+        16838,
+        16838
+      ],
+      "sending_GrC_-20mV": [
+        637,
+        637
+      ],
+      "readout_GrC_-20mV": [
+        6774,
+        6774
+      ],
+      "GoC_-20mV": [
+        108,
+        108
+      ],
+      "sending_GrC_0mV": [
+        315,
+        315
+      ],
+      "readout_GrC_0mV": [
+        6661,
+        6661
+      ],
+      "GoC_0mV": [
+        108,
+        108
+      ]
+    }
+  },
+  "quiet_fast": {
+    "senders_ever_used": 128,
+    "senders_then_spiked": 128,
+    "usage_senders": 0.094921875,
+    "same_counts": true,
+    "same_ticks": true,
+    "observed": {
+      "ascending_axon_to_golgi": [
+        577,
+        577
+      ],
+      "parallel_fiber_to_golgi": [
+        1484,
+        1484
+      ],
+      "terminal": [
+        4580,
+        4580
+      ],
+      "payload": [
+        16838,
+        16838
+      ],
+      "sending_GrC_-20mV": [
+        637,
+        637
+      ],
+      "readout_GrC_-20mV": [
+        6774,
+        6774
+      ],
+      "GoC_-20mV": [
+        108,
+        108
+      ],
+      "sending_GrC_0mV": [
+        315,
+        315
+      ],
+      "readout_GrC_0mV": [
+        6661,
+        6661
+      ],
+      "GoC_0mV": [
+        108,
+        108
+      ]
+    }
+  },
+  "timing": {
+    "active": {
+      "metrics": {
+        "ref": {
+          "valid": true,
+          "ms_per_step": 8.747309109381263,
+          "speed_vs_ref": 1.0,
+          "speed_vs_port": 0.5451985597386411,
+          "speed_vs_port_p10_p90": [
+            0.51833283901684,
+            0.5460077576003002
+          ],
+          "soma": 11786,
+          "count_changed": 0,
+          "absolute_count_error": 0,
+          "different_bins": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "max_probe_mV": 0.0,
+          "max_dendrite_auc_relative": 0.0
+        },
+        "port": {
+          "valid": true,
+          "ms_per_step": 4.772539242189566,
+          "speed_vs_ref": 1.834194171688885,
+          "speed_vs_port": 1.0,
+          "speed_vs_port_p10_p90": [
+            1.0,
+            1.0
+          ],
+          "soma": 11786,
+          "count_changed": 0,
+          "absolute_count_error": 0,
+          "different_bins": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "max_probe_mV": 2.9025670755800093e-11,
+          "max_dendrite_auc_relative": 6.4386405096428234e-09
+        },
+        "hybrid": {
+          "valid": true,
+          "ms_per_step": 5.433519855472468,
+          "speed_vs_ref": 1.610019264088307,
+          "speed_vs_port": 0.8774697249754597,
+          "speed_vs_port_p10_p90": [
+            0.8737230592919027,
+            0.9228169734150565
+          ],
+          "soma": 11786,
+          "count_changed": 0,
+          "absolute_count_error": 0,
+          "different_bins": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "max_probe_mV": 1.506550262320161e-06,
+          "max_dendrite_auc_relative": 0.00013699486260443372
+        },
+        "quad": {
+          "valid": true,
+          "ms_per_step": 2.9440940312497332,
+          "speed_vs_ref": 2.9722481639468854,
+          "speed_vs_port": 1.6199487989746963,
+          "speed_vs_port_p10_p90": [
+            1.6165743190497475,
+            1.6451998858191361
+          ],
+          "soma": 11843,
+          "count_changed": 69,
+          "absolute_count_error": 69,
+          "different_bins": [
+            11261,
+            11289,
+            11179,
+            10122
+          ],
+          "max_probe_mV": 0.3370233163512921,
+          "max_dendrite_auc_relative": 113.11256792443093
+        }
+      },
+      "usage": 0.05031418800354004
+    },
+    "recovery": {
+      "metrics": {
+        "ref": {
+          "valid": true,
+          "ms_per_step": 8.671300355466371,
+          "speed_vs_ref": 1.0,
+          "speed_vs_port": 0.5461781015784115,
+          "speed_vs_port_p10_p90": [
+            0.5384087580966737,
+            0.5494488322956098
+          ],
+          "soma": 108,
+          "count_changed": 0,
+          "absolute_count_error": 0,
+          "different_bins": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "max_probe_mV": 0.0,
+          "max_dendrite_auc_relative": 0.0
+        },
+        "port": {
+          "valid": true,
+          "ms_per_step": 4.725858644533787,
+          "speed_vs_ref": 1.830904954203836,
+          "speed_vs_port": 1.0,
+          "speed_vs_port_p10_p90": [
+            1.0,
+            1.0
+          ],
+          "soma": 108,
+          "count_changed": 0,
+          "absolute_count_error": 0,
+          "different_bins": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "max_probe_mV": 2.800959464366315e-11,
+          "max_dendrite_auc_relative": 1.6822157666851467e-08
+        },
+        "hybrid": {
+          "valid": true,
+          "ms_per_step": 4.74103866797293,
+          "speed_vs_ref": 1.8393518829907811,
+          "speed_vs_port": 1.0034470836392504,
+          "speed_vs_port_p10_p90": [
+            0.9768853890132092,
+            1.015207928216093
+          ],
+          "soma": 108,
+          "count_changed": 0,
+          "absolute_count_error": 0,
+          "different_bins": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "max_probe_mV": 7.744847323465365e-07,
+          "max_dendrite_auc_relative": 1.7261140607294223e-05
+        }
+      },
+      "usage": 0.4784412384033203
+    },
+    "sparse": {
+      "metrics": {
+        "ref": {
+          "valid": true,
+          "ms_per_step": 8.648287285154765,
+          "speed_vs_ref": 1.0,
+          "speed_vs_port": 0.5438351881423871,
+          "speed_vs_port_p10_p90": [
+            0.532498892747532,
+            0.5459344278516917
+          ],
+          "soma": 916,
+          "count_changed": 0,
+          "absolute_count_error": 0,
+          "different_bins": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "max_probe_mV": 0.0,
+          "max_dendrite_auc_relative": 0.0
+        },
+        "port": {
+          "valid": true,
+          "ms_per_step": 4.68645911328025,
+          "speed_vs_ref": 1.8387929023120513,
+          "speed_vs_port": 1.0,
+          "speed_vs_port_p10_p90": [
+            1.0,
+            1.0
+          ],
+          "soma": 916,
+          "count_changed": 0,
+          "absolute_count_error": 0,
+          "different_bins": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "max_probe_mV": 1.680661299019448e-08,
+          "max_dendrite_auc_relative": 3.0727975719457845e-10
+        },
+        "hybrid": {
+          "valid": true,
+          "ms_per_step": 4.8960111328142375,
+          "speed_vs_ref": 1.7641840884664728,
+          "speed_vs_port": 0.9591454165392519,
+          "speed_vs_port_p10_p90": [
+            0.9518702644672943,
+            0.9812767187364384
+          ],
+          "soma": 916,
+          "count_changed": 0,
+          "absolute_count_error": 0,
+          "different_bins": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "max_probe_mV": 2.9214237635244444e-05,
+          "max_dendrite_auc_relative": 0.00010061029912677988
+        }
+      },
+      "usage": 0.45081114768981934
+    }
+  },
+  "no_predictor": {
+    "banks": [
+      {
+        "bank": "archive",
+        "dt_ms": 0.025,
+        "distinct_protocols": 150,
+        "n": 750,
+        "n_passed": 750,
+        "physical_pass": 750,
+        "all_count": 750,
+        "soma_same": 750,
+        "unavailable": 0,
+        "matched": 39410,
+        "shifted": 0,
+        "max_tick": 0,
+        "max_event_ms": 5.118838913631407e-06,
+        "average_prediction_fraction": 0.35264055555555557,
+        "failures": [],
+        "all_sites_all_ticks_identical": true,
+        "paired_effects": {},
+        "equal_count_groups_shifted_sites": []
+      },
+      {
+        "bank": "challenge",
+        "dt_ms": 0.025,
+        "distinct_protocols": 60,
+        "n": 300,
+        "n_passed": 300,
+        "physical_pass": 300,
+        "all_count": 300,
+        "soma_same": 300,
+        "unavailable": 0,
+        "matched": 26670,
+        "shifted": 0,
+        "max_tick": 0,
+        "max_event_ms": 0.00011157388729543527,
+        "average_prediction_fraction": 0.24303298611111113,
+        "failures": [],
+        "all_sites_all_ticks_identical": true,
+        "paired_effects": {
+          "all": {
+            "pairs": 100,
+            "effect_same": 100,
+            "soma_changed": 0,
+            "nonzero_reference": 95,
+            "sum_control_soma": -225,
+            "sum_trial_soma": -225
+          },
+          "105": {
+            "pairs": 100,
+            "effect_same": 100,
+            "soma_changed": 0,
+            "nonzero_reference": 85,
+            "sum_control_soma": -105,
+            "sum_trial_soma": -105
+          }
+        },
+        "equal_count_groups_shifted_sites": []
+      },
+      {
+        "bank": "dev",
+        "dt_ms": 0.025,
+        "distinct_protocols": 25,
+        "n": 125,
+        "n_passed": 125,
+        "physical_pass": 125,
+        "all_count": 125,
+        "soma_same": 125,
+        "unavailable": 0,
+        "matched": 6370,
+        "shifted": 0,
+        "max_tick": 0,
+        "max_event_ms": 3.4361329284138264e-05,
+        "average_prediction_fraction": 0.2926083333333333,
+        "failures": [],
+        "all_sites_all_ticks_identical": true,
+        "paired_effects": {},
+        "equal_count_groups_shifted_sites": []
+      },
+      {
+        "bank": "novel",
+        "dt_ms": 0.025,
+        "distinct_protocols": 73,
+        "n": 365,
+        "n_passed": 365,
+        "physical_pass": 365,
+        "all_count": 365,
+        "soma_same": 365,
+        "unavailable": 0,
+        "matched": 27860,
+        "shifted": 0,
+        "max_tick": 0,
+        "max_event_ms": 0.0004730400348762487,
+        "average_prediction_fraction": 0.275027397260274,
+        "failures": [],
+        "all_sites_all_ticks_identical": false,
+        "paired_effects": {
+          "all": {
+            "pairs": 160,
+            "effect_same": 160,
+            "soma_changed": 0,
+            "nonzero_reference": 150,
+            "sum_control_soma": -350,
+            "sum_trial_soma": -350
+          },
+          "105": {
+            "pairs": 160,
+            "effect_same": 160,
+            "soma_changed": 0,
+            "nonzero_reference": 135,
+            "sum_control_soma": -135,
+            "sum_trial_soma": -135
+          }
+        },
+        "equal_count_groups_shifted_sites": [
+          {
+            "case": "novel_pair27_0",
+            "cut": 0,
+            "site": "d1",
+            "reference_end_tick": 10870,
+            "candidate_end_tick": 10871
+          },
+          {
+            "case": "novel_pair27_0",
+            "cut": 0,
+            "site": "d2",
+            "reference_end_tick": 10870,
+            "candidate_end_tick": 10871
+          },
+          {
+            "case": "novel_pair27_0",
+            "cut": 0,
+            "site": "d3",
+            "reference_end_tick": 10870,
+            "candidate_end_tick": 10871
+          }
+        ]
+      }
+    ],
+    "all": {
+      "comparisons": 1540,
+      "strict_pass": 1540,
+      "physical_pass": 1540,
+      "all_counts": 1540,
+      "shifted": 0,
+      "matched": 100310,
+      "max_event_ms": 0.0004730400348762487
+    },
+    "paired": {
+      "n": 1540,
+      "with_passed": 1540,
+      "without_passed": 1540,
+      "with_max_ms": 0.00048261888605338754,
+      "without_max_ms": 0.0004730400348762487,
+      "with_shifted": 0,
+      "without_shifted": 0,
+      "all_sites_all_ticks_equal_between_methods": true
+    }
+  },
+  "execution": {
+    "active": {
+      "port1": {
+        "ms_per_step": 4.7119583928539965,
+        "relative_to_port1": 1.0,
+        "relative_to_port3": 0.7372353248193333,
+        "paired_port3_p10_p90": [
+          0.7337090422583952,
+          0.7629103990438167
+        ],
+        "compared_with": "port1",
+        "paired_speed": 1.0,
+        "changed_bits": 0,
+        "v_max_mV": 0.0,
+        "ca_sum_max_mM": 0.0,
+        "soma": 13930,
+        "unequal_count_cells": 0
+      },
+      "hybrid1": {
+        "ms_per_step": 5.414718833327199,
+        "relative_to_port1": 0.8735688134463586,
+        "relative_to_port3": 0.6439770352321126,
+        "paired_port3_p10_p90": [
+          0.6426382083202731,
+          0.6555103897718313
+        ],
+        "compared_with": "hybrid1",
+        "paired_speed": 1.0,
+        "changed_bits": 0,
+        "v_max_mV": 0.0,
+        "ca_sum_max_mM": 0.0,
+        "soma": 13930,
+        "unequal_count_cells": 0
+      },
+      "port3": {
+        "ms_per_step": 3.510014511910355,
+        "relative_to_port1": 1.3564192251703895,
+        "relative_to_port3": 1.0,
+        "paired_port3_p10_p90": [
+          1.0,
+          1.0
+        ],
+        "compared_with": "port1",
+        "paired_speed": 1.3564192251703895,
+        "changed_bits": 0,
+        "v_max_mV": 3.142730520266923e-11,
+        "ca_sum_max_mM": 6.948171482612508e-10,
+        "soma": 13930,
+        "unequal_count_cells": 0
+      },
+      "hybrid3": {
+        "ms_per_step": 3.5758603055636207,
+        "relative_to_port1": 1.3276642512403964,
+        "relative_to_port3": 0.9798148219111221,
+        "paired_port3_p10_p90": [
+          0.976954782679593,
+          0.991516134638964
+        ],
+        "compared_with": "hybrid1",
+        "paired_speed": 1.5204480687098612,
+        "changed_bits": 0,
+        "v_max_mV": 3.895195277436869e-11,
+        "ca_sum_max_mM": 2.045191793698109e-09,
+        "soma": 13930,
+        "unequal_count_cells": 0
+      },
+      "direct3": {
+        "ms_per_step": 3.550218615081186,
+        "relative_to_port1": 1.3342690144399834,
+        "relative_to_port3": 0.9834373140380437,
+        "paired_port3_p10_p90": [
+          0.9811840553565532,
+          1.023896359834726
+        ],
+        "compared_with": "hybrid1",
+        "paired_speed": 1.5262848578866413,
+        "changed_bits": 0,
+        "v_max_mV": 6.784245698554514e-08,
+        "ca_sum_max_mM": 1.7638702154432195e-06,
+        "soma": 13930,
+        "unequal_count_cells": 0
+      }
+    },
+    "recovery": {
+      "port1": {
+        "ms_per_step": 4.6443081666785435,
+        "relative_to_port1": 1.0,
+        "relative_to_port3": 0.7379838364774112,
+        "paired_port3_p10_p90": [
+          0.7315548967134675,
+          0.7447976227389793
+        ],
+        "compared_with": "port1",
+        "paired_speed": 1.0,
+        "changed_bits": 0,
+        "v_max_mV": 0.0,
+        "ca_sum_max_mM": 0.0,
+        "soma": 110,
+        "unequal_count_cells": 0
+      },
+      "hybrid1": {
+        "ms_per_step": 4.68371425000759,
+        "relative_to_port1": 0.9939687011049323,
+        "relative_to_port3": 0.7320511992263632,
+        "paired_port3_p10_p90": [
+          0.7192771768621167,
+          0.7434551697178835
+        ],
+        "compared_with": "hybrid1",
+        "paired_speed": 1.0,
+        "changed_bits": 0,
+        "v_max_mV": 0.0,
+        "ca_sum_max_mM": 0.0,
+        "soma": 110,
+        "unequal_count_cells": 0
+      },
+      "port3": {
+        "ms_per_step": 3.4294409841326314,
+        "relative_to_port1": 1.3550442938286782,
+        "relative_to_port3": 1.0,
+        "paired_port3_p10_p90": [
+          1.0,
+          1.0
+        ],
+        "compared_with": "port1",
+        "paired_speed": 1.3550442938286782,
+        "changed_bits": 0,
+        "v_max_mV": 3.7189806789683644e-11,
+        "ca_sum_max_mM": 2.490923600717565e-08,
+        "soma": 110,
+        "unequal_count_cells": 0
+      },
+      "hybrid3": {
+        "ms_per_step": 2.878487698422211,
+        "relative_to_port1": 1.6162556574885345,
+        "relative_to_port3": 1.1903967633923895,
+        "paired_port3_p10_p90": [
+          1.1700783362823672,
+          1.2050416915826547
+        ],
+        "compared_with": "hybrid1",
+        "paired_speed": 1.6277649981071907,
+        "changed_bits": 0,
+        "v_max_mV": 3.430500328249764e-11,
+        "ca_sum_max_mM": 2.5768900346889723e-08,
+        "soma": 110,
+        "unequal_count_cells": 0
+      },
+      "direct3": {
+        "ms_per_step": 2.8715295952318387,
+        "relative_to_port1": 1.61774298786275,
+        "relative_to_port3": 1.195483885753974,
+        "paired_port3_p10_p90": [
+          1.137353498377209,
+          1.2033990122789693
+        ],
+        "compared_with": "hybrid1",
+        "paired_speed": 1.6327502603656177,
+        "changed_bits": 0,
+        "v_max_mV": 1.0066963795907213e-07,
+        "ca_sum_max_mM": 0.00010598820306229051,
+        "soma": 110,
+        "unequal_count_cells": 0
+      }
+    },
+    "sparse": {
+      "port1": {
+        "ms_per_step": 4.68236270239325,
+        "relative_to_port1": 1.0,
+        "relative_to_port3": 0.7356631547541417,
+        "paired_port3_p10_p90": [
+          0.7292794761074121,
+          0.7403523406162699
+        ],
+        "compared_with": "port1",
+        "paired_speed": 1.0,
+        "changed_bits": 0,
+        "v_max_mV": 0.0,
+        "ca_sum_max_mM": 0.0,
+        "soma": 1086,
+        "unequal_count_cells": 0
+      },
+      "hybrid1": {
+        "ms_per_step": 4.91474803968433,
+        "relative_to_port1": 0.9539521108559884,
+        "relative_to_port3": 0.7023615089588892,
+        "paired_port3_p10_p90": [
+          0.687623757107468,
+          0.7109824107935161
+        ],
+        "compared_with": "hybrid1",
+        "paired_speed": 1.0,
+        "changed_bits": 0,
+        "v_max_mV": 0.0,
+        "ca_sum_max_mM": 0.0,
+        "soma": 1086,
+        "unequal_count_cells": 0
+      },
+      "port3": {
+        "ms_per_step": 3.44193479365155,
+        "relative_to_port1": 1.3593191931751174,
+        "relative_to_port3": 1.0,
+        "paired_port3_p10_p90": [
+          1.0,
+          1.0
+        ],
+        "compared_with": "port1",
+        "paired_speed": 1.3593191931751174,
+        "changed_bits": 0,
+        "v_max_mV": 3.750130872504087e-08,
+        "ca_sum_max_mM": 3.9033842824665044e-10,
+        "soma": 1086,
+        "unequal_count_cells": 0
+      },
+      "hybrid3": {
+        "ms_per_step": 3.0744936150782336,
+        "relative_to_port1": 1.5212442516772056,
+        "relative_to_port3": 1.12036368755238,
+        "paired_port3_p10_p90": [
+          1.1130292978890661,
+          1.1294339096329615
+        ],
+        "compared_with": "hybrid1",
+        "paired_speed": 1.5940176585029069,
+        "changed_bits": 0,
+        "v_max_mV": 5.82569157359103e-08,
+        "ca_sum_max_mM": 4.863660585385787e-10,
+        "soma": 1086,
+        "unequal_count_cells": 0
+      },
+      "direct3": {
+        "ms_per_step": 3.0596141547600078,
+        "relative_to_port1": 1.5330925321284774,
+        "relative_to_port3": 1.1260991030683236,
+        "paired_port3_p10_p90": [
+          1.1188070513884072,
+          1.1356749104800137
+        ],
+        "compared_with": "hybrid1",
+        "paired_speed": 1.6054889941177346,
+        "changed_bits": 0,
+        "v_max_mV": 1.670037331535923e-06,
+        "ca_sum_max_mM": 4.249708847048339e-07,
+        "soma": 1086,
+        "unequal_count_cells": 0
+      }
+    }
+  },
+  "fast": {
+    "banks": [
+      {
+        "bank": "archive",
+        "dt_ms": 0.0125,
+        "distinct_protocols": 150,
+        "n": 2100,
+        "n_passed": 2100,
+        "physical_pass": 2100,
+        "all_count": 2100,
+        "soma_same": 2100,
+        "unavailable": 0,
+        "matched": 111524,
+        "shifted": 0,
+        "max_tick": 0,
+        "max_event_ms": 6.937785059335511e-06,
+        "average_prediction_fraction": 0.3527166666666667,
+        "failures": [],
+        "all_sites_all_ticks_identical": true,
+        "paired_effects": {},
+        "equal_count_groups_shifted_sites": [],
+        "all_ticks_same_as_standard_mixed_run": true
+      },
+      {
+        "bank": "archive",
+        "dt_ms": 0.025,
+        "distinct_protocols": 150,
+        "n": 2100,
+        "n_passed": 2100,
+        "physical_pass": 2100,
+        "all_count": 2100,
+        "soma_same": 2100,
+        "unavailable": 0,
+        "matched": 110348,
+        "shifted": 0,
+        "max_tick": 0,
+        "max_event_ms": 4.990189324871608e-06,
+        "average_prediction_fraction": 0.35264055555555557,
+        "failures": [],
+        "all_sites_all_ticks_identical": true,
+        "paired_effects": {},
+        "equal_count_groups_shifted_sites": [],
+        "all_ticks_same_as_standard_mixed_run": true
+      },
+      {
+        "bank": "challenge",
+        "dt_ms": 0.0125,
+        "distinct_protocols": 60,
+        "n": 840,
+        "n_passed": 840,
+        "physical_pass": 840,
+        "all_count": 840,
+        "soma_same": 840,
+        "unavailable": 0,
+        "matched": 74480,
+        "shifted": 0,
+        "max_tick": 0,
+        "max_event_ms": 9.98033050336744e-06,
+        "average_prediction_fraction": 0.24356857638888887,
+        "failures": [],
+        "all_sites_all_ticks_identical": true,
+        "paired_effects": {
+          "all": {
+            "pairs": 280,
+            "effect_same": 280,
+            "soma_changed": 0,
+            "nonzero_reference": 266,
+            "sum_control_soma": -616,
+            "sum_trial_soma": -616
+          },
+          "105": {
+            "pairs": 280,
+            "effect_same": 280,
+            "soma_changed": 0,
+            "nonzero_reference": 252,
+            "sum_control_soma": -266,
+            "sum_trial_soma": -266
+          }
+        },
+        "equal_count_groups_shifted_sites": [],
+        "all_ticks_same_as_standard_mixed_run": true
+      },
+      {
+        "bank": "challenge",
+        "dt_ms": 0.025,
+        "distinct_protocols": 60,
+        "n": 840,
+        "n_passed": 840,
+        "physical_pass": 840,
+        "all_count": 840,
+        "soma_same": 840,
+        "unavailable": 0,
+        "matched": 74676,
+        "shifted": 0,
+        "max_tick": 0,
+        "max_event_ms": 0.00011281649022976126,
+        "average_prediction_fraction": 0.24303298611111113,
+        "failures": [],
+        "all_sites_all_ticks_identical": true,
+        "paired_effects": {
+          "all": {
+            "pairs": 280,
+            "effect_same": 280,
+            "soma_changed": 0,
+            "nonzero_reference": 266,
+            "sum_control_soma": -630,
+            "sum_trial_soma": -630
+          },
+          "105": {
+            "pairs": 280,
+            "effect_same": 280,
+            "soma_changed": 0,
+            "nonzero_reference": 238,
+            "sum_control_soma": -294,
+            "sum_trial_soma": -294
+          }
+        },
+        "equal_count_groups_shifted_sites": [],
+        "all_ticks_same_as_standard_mixed_run": true
+      },
+      {
+        "bank": "dev",
+        "dt_ms": 0.0125,
+        "distinct_protocols": 25,
+        "n": 350,
+        "n_passed": 350,
+        "physical_pass": 350,
+        "all_count": 350,
+        "soma_same": 350,
+        "unavailable": 0,
+        "matched": 17836,
+        "shifted": 0,
+        "max_tick": 0,
+        "max_event_ms": 2.516380050110456e-06,
+        "average_prediction_fraction": 0.2943958333333333,
+        "failures": [],
+        "all_sites_all_ticks_identical": true,
+        "paired_effects": {},
+        "equal_count_groups_shifted_sites": [],
+        "all_ticks_same_as_standard_mixed_run": true
+      },
+      {
+        "bank": "dev",
+        "dt_ms": 0.025,
+        "distinct_protocols": 25,
+        "n": 350,
+        "n_passed": 350,
+        "physical_pass": 350,
+        "all_count": 350,
+        "soma_same": 350,
+        "unavailable": 0,
+        "matched": 17836,
+        "shifted": 0,
+        "max_tick": 0,
+        "max_event_ms": 3.454145475245696e-05,
+        "average_prediction_fraction": 0.2926083333333333,
+        "failures": [],
+        "all_sites_all_ticks_identical": true,
+        "paired_effects": {},
+        "equal_count_groups_shifted_sites": [],
+        "all_ticks_same_as_standard_mixed_run": true
+      },
+      {
+        "bank": "long",
+        "dt_ms": 0.025,
+        "distinct_protocols": 19,
+        "n": 266,
+        "n_passed": 266,
+        "physical_pass": 266,
+        "all_count": 266,
+        "soma_same": 266,
+        "unavailable": 0,
+        "matched": 94080,
+        "shifted": 0,
+        "max_tick": 0,
+        "max_event_ms": 5.278399191865901e-05,
+        "average_prediction_fraction": 0.2726611842105263,
+        "failures": [],
+        "all_sites_all_ticks_identical": true,
+        "paired_effects": {
+          "all": {
+            "pairs": 112,
+            "effect_same": 112,
+            "soma_changed": 0,
+            "nonzero_reference": 112,
+            "sum_control_soma": -1554,
+            "sum_trial_soma": -1554
+          },
+          "105": {
+            "pairs": 112,
+            "effect_same": 112,
+            "soma_changed": 0,
+            "nonzero_reference": 98,
+            "sum_control_soma": -112,
+            "sum_trial_soma": -112
+          },
+          "305": {
+            "pairs": 112,
+            "effect_same": 112,
+            "soma_changed": 0,
+            "nonzero_reference": 98,
+            "sum_control_soma": -126,
+            "sum_trial_soma": -126
+          },
+          "505": {
+            "pairs": 112,
+            "effect_same": 112,
+            "soma_changed": 0,
+            "nonzero_reference": 98,
+            "sum_control_soma": -112,
+            "sum_trial_soma": -112
+          },
+          "705": {
+            "pairs": 112,
+            "effect_same": 112,
+            "soma_changed": 0,
+            "nonzero_reference": 84,
+            "sum_control_soma": -126,
+            "sum_trial_soma": -126
+          },
+          "905": {
+            "pairs": 112,
+            "effect_same": 112,
+            "soma_changed": 0,
+            "nonzero_reference": 98,
+            "sum_control_soma": -98,
+            "sum_trial_soma": -98
+          },
+          "1105": {
+            "pairs": 112,
+            "effect_same": 112,
+            "soma_changed": 0,
+            "nonzero_reference": 98,
+            "sum_control_soma": -112,
+            "sum_trial_soma": -112
+          }
+        },
+        "equal_count_groups_shifted_sites": [],
+        "all_ticks_same_as_standard_mixed_run": true
+      },
+      {
+        "bank": "novel",
+        "dt_ms": 0.0125,
+        "distinct_protocols": 73,
+        "n": 1022,
+        "n_passed": 1022,
+        "physical_pass": 1022,
+        "all_count": 1022,
+        "soma_same": 1022,
+        "unavailable": 0,
+        "matched": 78596,
+        "shifted": 0,
+        "max_tick": 0,
+        "max_event_ms": 1.3459306330787513e-05,
+        "average_prediction_fraction": 0.2746021689497717,
+        "failures": [],
+        "all_sites_all_ticks_identical": true,
+        "paired_effects": {
+          "all": {
+            "pairs": 448,
+            "effect_same": 448,
+            "soma_changed": 0,
+            "nonzero_reference": 420,
+            "sum_control_soma": -1022,
+            "sum_trial_soma": -1022
+          },
+          "105": {
+            "pairs": 448,
+            "effect_same": 448,
+            "soma_changed": 0,
+            "nonzero_reference": 364,
+            "sum_control_soma": -392,
+            "sum_trial_soma": -392
+          }
+        },
+        "equal_count_groups_shifted_sites": [],
+        "all_ticks_same_as_standard_mixed_run": true
+      },
+      {
+        "bank": "novel",
+        "dt_ms": 0.025,
+        "distinct_protocols": 73,
+        "n": 1022,
+        "n_passed": 1022,
+        "physical_pass": 1022,
+        "all_count": 1022,
+        "soma_same": 1022,
+        "unavailable": 0,
+        "matched": 78008,
+        "shifted": 0,
+        "max_tick": 0,
+        "max_event_ms": 0.0004826304577818519,
+        "average_prediction_fraction": 0.275027397260274,
+        "failures": [],
+        "all_sites_all_ticks_identical": false,
+        "paired_effects": {
+          "all": {
+            "pairs": 448,
+            "effect_same": 448,
+            "soma_changed": 0,
+            "nonzero_reference": 420,
+            "sum_control_soma": -980,
+            "sum_trial_soma": -980
+          },
+          "105": {
+            "pairs": 448,
+            "effect_same": 448,
+            "soma_changed": 0,
+            "nonzero_reference": 378,
+            "sum_control_soma": -378,
+            "sum_trial_soma": -378
+          }
+        },
+        "equal_count_groups_shifted_sites": [
+          {
+            "case": "novel_pair27_0",
+            "cut": 0,
+            "site": "d1",
+            "reference_end_tick": 10870,
+            "candidate_end_tick": 10871
+          },
+          {
+            "case": "novel_pair27_0",
+            "cut": 0,
+            "site": "d2",
+            "reference_end_tick": 10870,
+            "candidate_end_tick": 10871
+          },
+          {
+            "case": "novel_pair27_0",
+            "cut": 0,
+            "site": "d3",
+            "reference_end_tick": 10870,
+            "candidate_end_tick": 10871
+          },
+          {
+            "case": "novel_pair27_0",
+            "cut": 1,
+            "site": "d2",
+            "reference_end_tick": 10870,
+            "candidate_end_tick": 10871
+          }
+        ],
+        "all_ticks_same_as_standard_mixed_run": true
+      }
+    ],
+    "summary": {
+      "comparisons": 8890,
+      "strict_pass": 8890,
+      "physical_pass": 8890,
+      "all_counts": 8890,
+      "shifted": 0,
+      "matched": 657384,
+      "max_event_ms": 0.0004826304577818519
+    }
+  }
+}

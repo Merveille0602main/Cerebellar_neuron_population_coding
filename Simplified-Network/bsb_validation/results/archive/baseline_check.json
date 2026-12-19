@@ -1,0 +1,406 @@
+{
+  "file_order": "lexical order for reporting only, actual glob order not known",
+  "n": 10,
+  "rows": [
+    {
+      "file": "results_sensory_burst_16172284097089670601430045.hdf5",
+      "md5": "md5:4ccf23af06f871dbb9c6981427bf05db",
+      "window_ms": [
+        5500,
+        6000
+      ],
+      "population": {
+        "mossy_fibers": {
+          "mean": 4.153846153846154,
+          "SD": 2.642892046507718,
+          "n": 117,
+          "total": 243,
+          "silent": 11,
+          "median": 4.0,
+          "p95": 8.0
+        },
+        "granule_cell": {
+          "mean": 0.8120216669578892,
+          "SD": 1.2801235162667137,
+          "n": 28615,
+          "total": 11618,
+          "silent": 19123,
+          "median": 0.0,
+          "p95": 4.0
+        },
+        "golgi_cell": {
+          "mean": 18.742857142857144,
+          "SD": 14.744185986624124,
+          "n": 70,
+          "total": 656,
+          "silent": 10,
+          "median": 20.0,
+          "p95": 44.19999999999999
+        }
+      },
+      "all_six_agree_after_rounding": true,
+      "GOC_identical_to_spike_example": true,
+      "active_grc_40ms": 3235
+    },
+    {
+      "file": "results_sensory_burst_16172314206388741466835377.hdf5",
+      "md5": "md5:feaf353bade2d36a8e172197b842af3e",
+      "window_ms": [
+        5500,
+        6000
+      ],
+      "population": {
+        "mossy_fibers": {
+          "mean": 3.8632478632478633,
+          "SD": 2.920326591342529,
+          "n": 117,
+          "total": 226,
+          "silent": 19,
+          "median": 4.0,
+          "p95": 8.0
+        },
+        "granule_cell": {
+          "mean": 0.91923816180325,
+          "SD": 1.4402462487715002,
+          "n": 28615,
+          "total": 13152,
+          "silent": 18499,
+          "median": 0.0,
+          "p95": 4.0
+        },
+        "golgi_cell": {
+          "mean": 19.4,
+          "SD": 14.979414445927354,
+          "n": 70,
+          "total": 679,
+          "silent": 5,
+          "median": 16.0,
+          "p95": 45.099999999999994
+        }
+      },
+      "all_six_agree_after_rounding": false,
+      "GOC_identical_to_spike_example": false,
+      "active_grc_40ms": 3263
+    },
+    {
+      "file": "results_sensory_burst_161723178905859796348189994.hdf5",
+      "md5": "md5:4f24a61622e43a39d92d7f5d1b7bdb4b",
+      "window_ms": [
+        5500,
+        6000
+      ],
+      "population": {
+        "mossy_fibers": {
+          "mean": 3.7948717948717947,
+          "SD": 2.5133437445831484,
+          "n": 117,
+          "total": 222,
+          "silent": 14,
+          "median": 4.0,
+          "p95": 8.0
+        },
+        "granule_cell": {
+          "mean": 0.6066049274855845,
+          "SD": 1.149136859661754,
+          "n": 28615,
+          "total": 8679,
+          "silent": 21369,
+          "median": 0.0,
+          "p95": 2.0
+        },
+        "golgi_cell": {
+          "mean": 17.228571428571428,
+          "SD": 14.701964328008717,
+          "n": 70,
+          "total": 603,
+          "silent": 15,
+          "median": 16.0,
+          "p95": 43.099999999999994
+        }
+      },
+      "all_six_agree_after_rounding": false,
+      "GOC_identical_to_spike_example": false,
+      "active_grc_40ms": 2880
+    },
+    {
+      "file": "results_sensory_burst_16172328134628376880242703.hdf5",
+      "md5": "md5:d1bc572d481c1b1885ab46f8d69cef3f",
+      "window_ms": [
+        5500,
+        6000
+      ],
+      "population": {
+        "mossy_fibers": {
+          "mean": 4.188034188034188,
+          "SD": 2.717249816070238,
+          "n": 117,
+          "total": 245,
+          "silent": 10,
+          "median": 4.0,
+          "p95": 8.399999999999977
+        },
+        "granule_cell": {
+          "mean": 0.9223134719552682,
+          "SD": 1.3444419382756005,
+          "n": 28615,
+          "total": 13196,
+          "silent": 17996,
+          "median": 0.0,
+          "p95": 4.0
+        },
+        "golgi_cell": {
+          "mean": 20.4,
+          "SD": 16.002142713667173,
+          "n": 70,
+          "total": 714,
+          "silent": 8,
+          "median": 18.0,
+          "p95": 49.099999999999994
+        }
+      },
+      "all_six_agree_after_rounding": false,
+      "GOC_identical_to_spike_example": false,
+      "active_grc_40ms": 3286
+    },
+    {
+      "file": "results_sensory_burst_16172339171794305358244802.hdf5",
+      "md5": "md5:aceeafc0d43229e517c8b20fd0b94635",
+      "window_ms": [
+        5500,
+        6000
+      ],
+      "population": {
+        "mossy_fibers": {
+          "mean": 4.051282051282051,
+          "SD": 2.9521718901793346,
+          "n": 117,
+          "total": 237,
+          "silent": 16,
+          "median": 4.0,
+          "p95": 10.0
+        },
+        "granule_cell": {
+          "mean": 0.7684081775292678,
+          "SD": 1.265577284797234,
+          "n": 28615,
+          "total": 10994,
+          "silent": 19645,
+          "median": 0.0,
+          "p95": 4.0
+        },
+        "golgi_cell": {
+          "mean": 17.571428571428573,
+          "SD": 13.61886446763294,
+          "n": 70,
+          "total": 615,
+          "silent": 8,
+          "median": 19.0,
+          "p95": 40.19999999999999
+        }
+      },
+      "all_six_agree_after_rounding": false,
+      "GOC_identical_to_spike_example": false,
+      "active_grc_40ms": 3320
+    },
+    {
+      "file": "results_sensory_burst_16172339575231095295067723.hdf5",
+      "md5": "md5:5099f1822912e60e6a967b6eca9f8828",
+      "window_ms": [
+        5500,
+        6000
+      ],
+      "population": {
+        "mossy_fibers": {
+          "mean": 4.102564102564102,
+          "SD": 2.7405926596692076,
+          "n": 117,
+          "total": 240,
+          "silent": 13,
+          "median": 4.0,
+          "p95": 10.0
+        },
+        "granule_cell": {
+          "mean": 0.7786825091735105,
+          "SD": 1.318551303825946,
+          "n": 28615,
+          "total": 11141,
+          "silent": 19826,
+          "median": 0.0,
+          "p95": 4.0
+        },
+        "golgi_cell": {
+          "mean": 19.0,
+          "SD": 15.549919613940132,
+          "n": 70,
+          "total": 665,
+          "silent": 9,
+          "median": 18.0,
+          "p95": 47.099999999999994
+        }
+      },
+      "all_six_agree_after_rounding": false,
+      "GOC_identical_to_spike_example": false,
+      "active_grc_40ms": 2631
+    },
+    {
+      "file": "results_sensory_burst_16172339795256045428997281.hdf5",
+      "md5": "md5:c01388e053f432765e6d71e55f6889a0",
+      "window_ms": [
+        5500,
+        6000
+      ],
+      "population": {
+        "mossy_fibers": {
+          "mean": 3.8119658119658117,
+          "SD": 2.840282951871948,
+          "n": 117,
+          "total": 223,
+          "silent": 22,
+          "median": 4.0,
+          "p95": 8.0
+        },
+        "granule_cell": {
+          "mean": 0.8267691770050672,
+          "SD": 1.3620283618358926,
+          "n": 28615,
+          "total": 11829,
+          "silent": 19554,
+          "median": 0.0,
+          "p95": 4.0
+        },
+        "golgi_cell": {
+          "mean": 19.142857142857142,
+          "SD": 15.742831215949614,
+          "n": 70,
+          "total": 670,
+          "silent": 7,
+          "median": 15.0,
+          "p95": 46.0
+        }
+      },
+      "all_six_agree_after_rounding": false,
+      "GOC_identical_to_spike_example": false,
+      "active_grc_40ms": 3940
+    },
+    {
+      "file": "results_sensory_burst_16172340515055249447515007.hdf5",
+      "md5": "md5:5b05910709205ca27bcb0bec85f79b5f",
+      "window_ms": [
+        5500,
+        6000
+      ],
+      "population": {
+        "mossy_fibers": {
+          "mean": 3.8119658119658117,
+          "SD": 2.5214689245145805,
+          "n": 117,
+          "total": 223,
+          "silent": 7,
+          "median": 4.0,
+          "p95": 8.399999999999977
+        },
+        "granule_cell": {
+          "mean": 0.7127031277302114,
+          "SD": 1.263655205002468,
+          "n": 28615,
+          "total": 10197,
+          "silent": 20481,
+          "median": 0.0,
+          "p95": 4.0
+        },
+        "golgi_cell": {
+          "mean": 18.514285714285716,
+          "SD": 14.606009386690179,
+          "n": 70,
+          "total": 648,
+          "silent": 12,
+          "median": 18.0,
+          "p95": 42.19999999999999
+        }
+      },
+      "all_six_agree_after_rounding": false,
+      "GOC_identical_to_spike_example": false,
+      "active_grc_40ms": 3449
+    },
+    {
+      "file": "results_sensory_burst_16172340671341998715643088.hdf5",
+      "md5": "md5:f2a24fcfe698150ea6755f5bfdd510b5",
+      "window_ms": [
+        5500,
+        6000
+      ],
+      "population": {
+        "mossy_fibers": {
+          "mean": 4.136752136752137,
+          "SD": 2.908596110106421,
+          "n": 117,
+          "total": 242,
+          "silent": 17,
+          "median": 4.0,
+          "p95": 8.0
+        },
+        "granule_cell": {
+          "mean": 0.850183470207933,
+          "SD": 1.3408296301317943,
+          "n": 28615,
+          "total": 12164,
+          "silent": 19022,
+          "median": 0.0,
+          "p95": 4.0
+        },
+        "golgi_cell": {
+          "mean": 19.542857142857144,
+          "SD": 15.355488282961348,
+          "n": 70,
+          "total": 684,
+          "silent": 8,
+          "median": 20.0,
+          "p95": 46.19999999999999
+        }
+      },
+      "all_six_agree_after_rounding": false,
+      "GOC_identical_to_spike_example": false,
+      "active_grc_40ms": 3802
+    },
+    {
+      "file": "results_sensory_burst_16172343757937844277015242.hdf5",
+      "md5": "md5:1d41311f3a073aea72947bcf49a5ee8a",
+      "window_ms": [
+        5500,
+        6000
+      ],
+      "population": {
+        "mossy_fibers": {
+          "mean": 4.153846153846154,
+          "SD": 2.960178397879346,
+          "n": 117,
+          "total": 243,
+          "silent": 15,
+          "median": 4.0,
+          "p95": 10.0
+        },
+        "granule_cell": {
+          "mean": 0.8647213000174734,
+          "SD": 1.3142764543163483,
+          "n": 28615,
+          "total": 12372,
+          "silent": 18533,
+          "median": 0.0,
+          "p95": 4.0
+        },
+        "golgi_cell": {
+          "mean": 19.914285714285715,
+          "SD": 14.756831693580198,
+          "n": 70,
+          "total": 697,
+          "silent": 5,
+          "median": 18.0,
+          "p95": 44.19999999999999
+        }
+      },
+      "all_six_agree_after_rounding": false,
+      "GOC_identical_to_spike_example": false,
+      "active_grc_40ms": 4089
+    }
+  ]
+}

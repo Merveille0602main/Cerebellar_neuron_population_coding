@@ -1,0 +1,589 @@
+{
+  "temperature_C": 32.0,
+  "initial_mV": -65.0,
+  "dt_ms": 0.025,
+  "duration_ms": 120.0,
+  "precision": 64,
+  "braincell": "0.2.0+reproduction.1",
+  "jax": "0.12.1",
+  "device": "cpu",
+  "cases": [
+    {
+      "name": "rest",
+      "kind": "control",
+      "clamp": [],
+      "exc": [],
+      "inh": []
+    },
+    {
+      "name": "step5",
+      "kind": "step",
+      "clamp": [
+        [
+          10,
+          90,
+          5
+        ]
+      ],
+      "exc": [],
+      "inh": []
+    },
+    {
+      "name": "step10",
+      "kind": "step",
+      "clamp": [
+        [
+          10,
+          90,
+          10
+        ]
+      ],
+      "exc": [],
+      "inh": []
+    },
+    {
+      "name": "step15",
+      "kind": "step",
+      "clamp": [
+        [
+          10,
+          90,
+          15
+        ]
+      ],
+      "exc": [],
+      "inh": []
+    },
+    {
+      "name": "step20",
+      "kind": "step",
+      "clamp": [
+        [
+          10,
+          90,
+          20
+        ]
+      ],
+      "exc": [],
+      "inh": []
+    },
+    {
+      "name": "step30",
+      "kind": "step",
+      "clamp": [
+        [
+          10,
+          90,
+          30
+        ]
+      ],
+      "exc": [],
+      "inh": []
+    },
+    {
+      "name": "step45",
+      "kind": "step",
+      "clamp": [
+        [
+          10,
+          90,
+          45
+        ]
+      ],
+      "exc": [],
+      "inh": []
+    },
+    {
+      "name": "step70",
+      "kind": "step",
+      "clamp": [
+        [
+          10,
+          90,
+          70
+        ]
+      ],
+      "exc": [],
+      "inh": []
+    },
+    {
+      "name": "historical",
+      "kind": "pulse",
+      "clamp": [
+        [
+          2,
+          2,
+          40
+        ],
+        [
+          12,
+          2,
+          400
+        ]
+      ],
+      "exc": [],
+      "inh": []
+    },
+    {
+      "name": "isi4",
+      "kind": "pulse",
+      "clamp": [
+        [
+          10,
+          1,
+          140
+        ],
+        [
+          14,
+          1,
+          140
+        ]
+      ],
+      "exc": [],
+      "inh": []
+    },
+    {
+      "name": "isi6",
+      "kind": "pulse",
+      "clamp": [
+        [
+          10,
+          1,
+          140
+        ],
+        [
+          16,
+          1,
+          140
+        ]
+      ],
+      "exc": [],
+      "inh": []
+    },
+    {
+      "name": "isi9",
+      "kind": "pulse",
+      "clamp": [
+        [
+          10,
+          1,
+          140
+        ],
+        [
+          19,
+          1,
+          140
+        ]
+      ],
+      "exc": [],
+      "inh": []
+    },
+    {
+      "name": "isi15",
+      "kind": "pulse",
+      "clamp": [
+        [
+          10,
+          1,
+          140
+        ],
+        [
+          25,
+          1,
+          140
+        ]
+      ],
+      "exc": [],
+      "inh": []
+    },
+    {
+      "name": "isi30",
+      "kind": "pulse",
+      "clamp": [
+        [
+          10,
+          1,
+          140
+        ],
+        [
+          40,
+          1,
+          140
+        ]
+      ],
+      "exc": [],
+      "inh": []
+    },
+    {
+      "name": "mf1",
+      "kind": "syn",
+      "clamp": [],
+      "exc": [
+        [
+          20
+        ]
+      ],
+      "inh": []
+    },
+    {
+      "name": "mf2",
+      "kind": "syn",
+      "clamp": [],
+      "exc": [
+        [
+          20
+        ],
+        [
+          20
+        ]
+      ],
+      "inh": []
+    },
+    {
+      "name": "mf3",
+      "kind": "syn",
+      "clamp": [],
+      "exc": [
+        [
+          20
+        ],
+        [
+          20
+        ],
+        [
+          20
+        ]
+      ],
+      "inh": []
+    },
+    {
+      "name": "mf4",
+      "kind": "syn",
+      "clamp": [],
+      "exc": [
+        [
+          20
+        ],
+        [
+          20
+        ],
+        [
+          20
+        ],
+        [
+          20
+        ]
+      ],
+      "inh": []
+    },
+    {
+      "name": "spread4",
+      "kind": "syn",
+      "clamp": [],
+      "exc": [
+        [
+          20
+        ],
+        [
+          22
+        ],
+        [
+          24
+        ],
+        [
+          26
+        ]
+      ],
+      "inh": []
+    },
+    {
+      "name": "burst1",
+      "kind": "syn",
+      "clamp": [],
+      "exc": [
+        [
+          20,
+          25,
+          30,
+          35,
+          40
+        ]
+      ],
+      "inh": []
+    },
+    {
+      "name": "burst2",
+      "kind": "syn",
+      "clamp": [],
+      "exc": [
+        [
+          20,
+          25,
+          30,
+          35,
+          40
+        ],
+        [
+          20,
+          25,
+          30,
+          35,
+          40
+        ]
+      ],
+      "inh": []
+    },
+    {
+      "name": "burst4",
+      "kind": "syn",
+      "clamp": [],
+      "exc": [
+        [
+          20,
+          25,
+          30,
+          35,
+          40
+        ],
+        [
+          20,
+          25,
+          30,
+          35,
+          40
+        ],
+        [
+          20,
+          25,
+          30,
+          35,
+          40
+        ],
+        [
+          20,
+          25,
+          30,
+          35,
+          40
+        ]
+      ],
+      "inh": []
+    },
+    {
+      "name": "burst2_gaba-3",
+      "kind": "syn",
+      "clamp": [],
+      "exc": [
+        [
+          20,
+          25,
+          30,
+          35,
+          40
+        ],
+        [
+          20,
+          25,
+          30,
+          35,
+          40
+        ]
+      ],
+      "inh": [
+        [
+          17,
+          27,
+          37
+        ],
+        [
+          17,
+          27,
+          37
+        ],
+        [
+          17,
+          27,
+          37
+        ],
+        [
+          17,
+          27,
+          37
+        ]
+      ]
+    },
+    {
+      "name": "burst2_gaba+0",
+      "kind": "syn",
+      "clamp": [],
+      "exc": [
+        [
+          20,
+          25,
+          30,
+          35,
+          40
+        ],
+        [
+          20,
+          25,
+          30,
+          35,
+          40
+        ]
+      ],
+      "inh": [
+        [
+          20,
+          30,
+          40
+        ],
+        [
+          20,
+          30,
+          40
+        ],
+        [
+          20,
+          30,
+          40
+        ],
+        [
+          20,
+          30,
+          40
+        ]
+      ]
+    },
+    {
+      "name": "burst2_gaba+3",
+      "kind": "syn",
+      "clamp": [],
+      "exc": [
+        [
+          20,
+          25,
+          30,
+          35,
+          40
+        ],
+        [
+          20,
+          25,
+          30,
+          35,
+          40
+        ]
+      ],
+      "inh": [
+        [
+          23,
+          33,
+          43
+        ],
+        [
+          23,
+          33,
+          43
+        ],
+        [
+          23,
+          33,
+          43
+        ],
+        [
+          23,
+          33,
+          43
+        ]
+      ]
+    }
+  ],
+  "limits": {
+    "first_spike_ms": 0.2,
+    "width_relative": 0.05,
+    "peak_mV": 3.0,
+    "voltage_mV": 1.0,
+    "epsp_relative": 0.05,
+    "pf_ms": 0.2,
+    "count_difference": 0
+  },
+  "sites_um": [
+    10,
+    30,
+    50,
+    110,
+    230,
+    490,
+    990
+  ],
+  "loads": [
+    [
+      52.92999375928383,
+      21.27709364936162
+    ],
+    [
+      136.8858998417681,
+      21.489317976298064
+    ],
+    [
+      412.07381150276285,
+      21.600595399673406
+    ],
+    [
+      1318.1102948961852,
+      20.398447947779236
+    ]
+  ],
+  "wall_seconds": 874.4186396760051,
+  "probes": {
+    "reduced": {
+      "soma": 0,
+      "ais": 6,
+      "aa63": 10,
+      "aa117": 13,
+      "dend0": 1,
+      "dend1": 2,
+      "dend2": 3,
+      "dend3": 4,
+      "pf10": 14,
+      "pf30": 15,
+      "load0": 16,
+      "load1": 17,
+      "load2": 18,
+      "load3": 19
+    },
+    "full": {
+      "soma": 0,
+      "ais": 6,
+      "aa63": 10,
+      "aa117": 13,
+      "dend0": 1,
+      "dend1": 2,
+      "dend2": 3,
+      "dend3": 4,
+      "pf10": 14,
+      "mirror10": 15,
+      "pf30": 16,
+      "mirror30": 17,
+      "pf50": 18,
+      "mirror50": 19,
+      "pf110": 24,
+      "mirror110": 25,
+      "pf230": 36,
+      "mirror230": 37,
+      "pf490": 62,
+      "mirror490": 63,
+      "pf990": 112,
+      "mirror990": 113
+    }
+  },
+  "units": "clamp [onset ms,width ms,pA], synaptic arrival times ms per claw, voltage mV",
+  "sources": {
+    "grc20.py": "ac89584715f312f022e6132b5546950fca9632c307a18d97b9b3add717fcbd85",
+    "run_pair.py": "c84e74e3f797754709fff3ef87ccf2a6cd2e398bf622bf9b9d4aaba8b3f17d54",
+    "paper_granule_cell.py": "a7589ab3a9ddefb46de7756f672fa884bad3556cead66c9c83f1ed200b37cdc0",
+    "paper_synapses.py": "d2304b1f22023a960d2ae58f0f35c4310a08c2ae1632af05807c81383eb9f00c",
+    "grc_full_parameters.py": "0b13082833b338ae7c5399333c209d6eebb2450eac1d938953399d2fc37460be"
+  }
+}

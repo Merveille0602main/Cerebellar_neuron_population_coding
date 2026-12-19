@@ -1,0 +1,191 @@
+{
+  "scope": "Calibrated folded GrC. Six-state quadratic load fitted separately per dt, K. Minimum among integer lengths for this frozen method and test suite only. PF prefixes from 1 through last are required, including silent locations. A shorter rejection may be established on the exactly disconnected batched mesh.",
+  "source_sha256": {
+    "screen25": "9c688cfe48ee305b32be23d2bfd865681637f33526dd5b186d9a4b24f3d7dd7e"
+  },
+  "confirmed": false,
+  "by_last": [
+    {
+      "last": 0,
+      "grc": 1215,
+      "keep": 50,
+      "buffer": 50,
+      "cv": 64,
+      "status": "reference",
+      "shorter_unresolved": [
+        49
+      ],
+      "shorter_rejected": 49,
+      "minimum_confirmed": false
+    },
+    {
+      "last": 1,
+      "grc": 1417,
+      "keep": 50,
+      "buffer": 49,
+      "cv": 64,
+      "status": "reference",
+      "shorter_unresolved": [
+        49
+      ],
+      "shorter_rejected": 48,
+      "minimum_confirmed": false
+    },
+    {
+      "last": 2,
+      "grc": 1995,
+      "keep": 50,
+      "buffer": 48,
+      "cv": 64,
+      "status": "reference",
+      "shorter_unresolved": [
+        49
+      ],
+      "shorter_rejected": 47,
+      "minimum_confirmed": false
+    },
+    {
+      "last": 3,
+      "grc": 2506,
+      "keep": 50,
+      "buffer": 47,
+      "cv": 64,
+      "status": "reference",
+      "shorter_unresolved": [
+        49
+      ],
+      "shorter_rejected": 46,
+      "minimum_confirmed": false
+    },
+    {
+      "last": 4,
+      "grc": 3098,
+      "keep": 50,
+      "buffer": 46,
+      "cv": 64,
+      "status": "reference",
+      "shorter_unresolved": [
+        49
+      ],
+      "shorter_rejected": 45,
+      "minimum_confirmed": false
+    },
+    {
+      "last": 5,
+      "grc": 3452,
+      "keep": 50,
+      "buffer": 45,
+      "cv": 64,
+      "status": "reference",
+      "shorter_unresolved": [
+        49
+      ],
+      "shorter_rejected": 44,
+      "minimum_confirmed": false
+    },
+    {
+      "last": 6,
+      "grc": 3346,
+      "keep": 50,
+      "buffer": 44,
+      "cv": 64,
+      "status": "reference",
+      "shorter_unresolved": [
+        49
+      ],
+      "shorter_rejected": 43,
+      "minimum_confirmed": false
+    },
+    {
+      "last": 7,
+      "grc": 2938,
+      "keep": 50,
+      "buffer": 43,
+      "cv": 64,
+      "status": "reference",
+      "shorter_unresolved": [
+        49
+      ],
+      "shorter_rejected": 42,
+      "minimum_confirmed": false
+    },
+    {
+      "last": 8,
+      "grc": 2440,
+      "keep": 50,
+      "buffer": 42,
+      "cv": 64,
+      "status": "reference",
+      "shorter_unresolved": [
+        49
+      ],
+      "shorter_rejected": 41,
+      "minimum_confirmed": false
+    },
+    {
+      "last": 9,
+      "grc": 1726,
+      "keep": 50,
+      "buffer": 41,
+      "cv": 64,
+      "status": "reference",
+      "shorter_unresolved": [
+        49
+      ],
+      "shorter_rejected": 40,
+      "minimum_confirmed": false
+    },
+    {
+      "last": 10,
+      "grc": 955,
+      "keep": 50,
+      "buffer": 40,
+      "cv": 64,
+      "status": "reference",
+      "shorter_unresolved": [
+        49
+      ],
+      "shorter_rejected": 39,
+      "minimum_confirmed": false
+    },
+    {
+      "last": 11,
+      "grc": 427,
+      "keep": 50,
+      "buffer": 39,
+      "cv": 64,
+      "status": "reference",
+      "shorter_unresolved": [
+        49
+      ],
+      "shorter_rejected": 38,
+      "minimum_confirmed": false
+    },
+    {
+      "last": 12,
+      "grc": 132,
+      "keep": 50,
+      "buffer": 38,
+      "cv": 64,
+      "status": "reference",
+      "shorter_unresolved": [
+        49
+      ],
+      "shorter_rejected": 37,
+      "minimum_confirmed": false
+    },
+    {
+      "last": 13,
+      "grc": 33,
+      "keep": 50,
+      "buffer": 37,
+      "cv": 64,
+      "status": "reference",
+      "shorter_unresolved": [
+        49
+      ],
+      "shorter_rejected": 36,
+      "minimum_confirmed": false
+    }
+  ]
+}

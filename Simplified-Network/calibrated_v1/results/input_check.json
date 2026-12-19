@@ -1,0 +1,22 @@
+{
+  "members": {
+    "mossy_fibers": 15,
+    "glomerulus": 20,
+    "granule_cell": 5,
+    "golgi_cell": 70
+  },
+  "rows": 181686,
+  "delivery_ticks": {
+    "glomerulus_to_granule_ampa": 0,
+    "glomerulus_to_granule_nmda": 0,
+    "glomerulus_to_golgi_ampa": 0,
+    "glomerulus_to_golgi_nmda": 0,
+    "ascending_axon_to_golgi_ampa": 40,
+    "ascending_axon_to_golgi_nmda": 40,
+    "parallel_fiber_to_golgi_ampa": 40,
+    "golgi_to_granule_gaba": 40,
+    "golgi_to_golgi_gaba": 41
+  },
+  "active_initialization_sites": 36,
+  "schedules_checked": 11
+}

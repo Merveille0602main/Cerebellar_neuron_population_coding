@@ -1,0 +1,914 @@
+{
+  "complete": true,
+  "controls": [
+    {
+      "file": "results_sensory_burst_16172284097089670601430045.hdf5",
+      "zenodo": 7235051,
+      "published_checksum": "md5:4ccf23af06f871dbb9c6981427bf05db",
+      "all_events": {
+        "mossy_fibers": "5c923e66995722b6abbbb0a50a82510b46b60677b02d30f7ed20d303299a5c70",
+        "granule_cell": "e516871dc010b65fe4d4e1dae3d8c32ea8169a893d8c274394821c44f88820c3",
+        "golgi_cell": "92a8c203633f55dfcce3b5b7b4a07ec05707f59763b0276ed5f35648fc4692ee"
+      },
+      "reported_mf_window": "a2480a3f634e4600ab3a3ae83a4f31baeeffda6e123bbcbdc4a0836428f2ff3f",
+      "counts": {
+        "mossy_fibers": 23324,
+        "granule_cell": 72839,
+        "golgi_cell": 4746
+      }
+    },
+    {
+      "file": "results_sensory_burst_16172314206388741466835377.hdf5",
+      "zenodo": 7235051,
+      "published_checksum": "md5:feaf353bade2d36a8e172197b842af3e",
+      "all_events": {
+        "mossy_fibers": "19a8fff0c833ce29d7c869ebda99c12a3df34d0a6fc01cb113add08e683e1e3c",
+        "granule_cell": "a35b118e6b85f0eb3e95a7f0b393dfbb97025de7db85fa8ce497393aa4a576dc",
+        "golgi_cell": "ffd45f6b72693121626ffb10fd3c07ec25bfaf5b444835efd425e2c7e9a1948d"
+      },
+      "reported_mf_window": "3c6f8596fdc96c0465eb37538ea9ac1b8eea9422494184fed5e90dfb7cf1540a",
+      "counts": {
+        "mossy_fibers": 23017,
+        "granule_cell": 61335,
+        "golgi_cell": 4384
+      }
+    },
+    {
+      "file": "results_sensory_burst_161723178905859796348189994.hdf5",
+      "zenodo": 7235051,
+      "published_checksum": "md5:4f24a61622e43a39d92d7f5d1b7bdb4b",
+      "all_events": {
+        "mossy_fibers": "accd8b184988744a7c6613fa2e44bd4429c411e121eb53c31bb1400296e345be",
+        "granule_cell": "b3fb7f1817e69fa572e3010acebea11fff5a244e0369fae5e95940af79bae605",
+        "golgi_cell": "a7054ec84ec0d12b5e84442e4a791feccb93fd0e6bf7f7f5073c6e8f5e55d992"
+      },
+      "reported_mf_window": "dbb14a12dc4f2af38aa3edaec0aa7459eab24c081b71b2f702a39cf16d289ff9",
+      "counts": {
+        "mossy_fibers": 23620,
+        "granule_cell": 58500,
+        "golgi_cell": 4347
+      }
+    },
+    {
+      "file": "results_sensory_burst_16172328134628376880242703.hdf5",
+      "zenodo": 7235051,
+      "published_checksum": "md5:d1bc572d481c1b1885ab46f8d69cef3f",
+      "all_events": {
+        "mossy_fibers": "e02e2ff269b57c61d8cf208da245840340e745b86485e3be90b341590eac0e47",
+        "granule_cell": "61a414f4f83a192a91caf728fd942b593bd81e841d0c84ad17ff8398663658f0",
+        "golgi_cell": "6ebbfda060f63e06b52c38c89e41a1d5bb7dc2d8bb9fa004292cf8309e33f0f2"
+      },
+      "reported_mf_window": "9fda48ff3f1c13f93064104ec46588714d72b95d313dddc3b547fba8fb51f7c3",
+      "counts": {
+        "mossy_fibers": 23301,
+        "granule_cell": 71004,
+        "golgi_cell": 4789
+      }
+    },
+    {
+      "file": "results_sensory_burst_16172339171794305358244802.hdf5",
+      "zenodo": 7235051,
+      "published_checksum": "md5:aceeafc0d43229e517c8b20fd0b94635",
+      "all_events": {
+        "mossy_fibers": "04d059516b9028ff1eec85784135e6695f2044f50ded7f67e5e0691fea7b043d",
+        "granule_cell": "de41b2439077ec03dfe63ffd6a4fe996ed6b7cc7a6f0266e203cd84827cce8db",
+        "golgi_cell": "65caa8c28b9e25bf7f70094b9f9cb9604e451c31eff9c4239cc298ecaf22af00"
+      },
+      "reported_mf_window": "30cf4f2f9636271d975f708193f188fed48677b9479d477e5effdafce0216d1b",
+      "counts": {
+        "mossy_fibers": 23157,
+        "granule_cell": 62343,
+        "golgi_cell": 4545
+      }
+    },
+    {
+      "file": "results_sensory_burst_16172339575231095295067723.hdf5",
+      "zenodo": 7235051,
+      "published_checksum": "md5:5099f1822912e60e6a967b6eca9f8828",
+      "all_events": {
+        "mossy_fibers": "64986c69f2d5e8540cba0c85077697c2164f2684cef09365802609260f87902d",
+        "granule_cell": "63cc0636b8402fd9af5fc1087fbd2a0ebf4d65d404586eb389e8c80372e3cd69",
+        "golgi_cell": "9c434a5bc111d292e1323d6ce035d8e7c3261ef968a45c12ba3a804373d010e8"
+      },
+      "reported_mf_window": "15e5643a888cf70a9195d1428975e83af6a63c29eb9cecc21f6c2a09c631b094",
+      "counts": {
+        "mossy_fibers": 23360,
+        "granule_cell": 63369,
+        "golgi_cell": 4679
+      }
+    },
+    {
+      "file": "results_sensory_burst_16172339795256045428997281.hdf5",
+      "zenodo": 7235051,
+      "published_checksum": "md5:c01388e053f432765e6d71e55f6889a0",
+      "all_events": {
+        "mossy_fibers": "50f2d84f3ec6929159c1332c5e7b669ae338900e04c01ac6a8cfcb924e132629",
+        "granule_cell": "0c6208c4d5ac95e1bba92f77a5afa806a7de2eb5774fac66520a34721e83def3",
+        "golgi_cell": "7f9bf58b6c79ddb63f4b2daf3bbf49ad40cf0dc47f0b1dbc45e520f3c27524bc"
+      },
+      "reported_mf_window": "f99f82ee4337b8d95bb841cb9ca2883e6b94ac472cfee7acf7e213477ec570d6",
+      "counts": {
+        "mossy_fibers": 23506,
+        "granule_cell": 74294,
+        "golgi_cell": 4784
+      }
+    },
+    {
+      "file": "results_sensory_burst_16172340515055249447515007.hdf5",
+      "zenodo": 7235051,
+      "published_checksum": "md5:5b05910709205ca27bcb0bec85f79b5f",
+      "all_events": {
+        "mossy_fibers": "37ee3cf08dc7d96e25fc073ad45cb29b395e46f2fb45f71820de5873234b2dd9",
+        "granule_cell": "17358de1eff89563a60e7ae4a3e1030eac9271141ec07bf777114299a2bb2b4b",
+        "golgi_cell": "0645ffa07450a9f357446fd5925d7ce83992d859e9e746e73bac4fcf32cdd773"
+      },
+      "reported_mf_window": "a1c2619ca78cc9024fda5260689c9f6900b02c48582a41bc3d6ca3ff77465b99",
+      "counts": {
+        "mossy_fibers": 23413,
+        "granule_cell": 64269,
+        "golgi_cell": 4666
+      }
+    },
+    {
+      "file": "results_sensory_burst_16172340671341998715643088.hdf5",
+      "zenodo": 7235051,
+      "published_checksum": "md5:f2a24fcfe698150ea6755f5bfdd510b5",
+      "all_events": {
+        "mossy_fibers": "ce52b0d1eb1d9b4d19a643c2a737f9b9e2efc083ab6260edb5e43f607328319b",
+        "granule_cell": "c56e3a6d69e4611b48229b791b3b5276bd58d46f429921fcf5ffecbdc070afaa",
+        "golgi_cell": "7fbc44c6c1e23be48e4c0bb05966ed53b976d602d7e792f28c882c1293d16bb0"
+      },
+      "reported_mf_window": "ef510f247d61946c45f3a7854a8d2d94ab4804aac2f1a6bd3bdb296963d31a88",
+      "counts": {
+        "mossy_fibers": 23360,
+        "granule_cell": 69248,
+        "golgi_cell": 4735
+      }
+    },
+    {
+      "file": "results_sensory_burst_16172343757937844277015242.hdf5",
+      "zenodo": 7235051,
+      "published_checksum": "md5:1d41311f3a073aea72947bcf49a5ee8a",
+      "all_events": {
+        "mossy_fibers": "18c966acc6135a98cb5e55016f5e5c223f9c4fce4c69d04f517e44dd9295cd65",
+        "granule_cell": "d396084cda2de79c951e016a7643c3b75f751cb50df6b68c7ba6344685f8a6b0",
+        "golgi_cell": "99452266878d33e6ee5e22762112acffdb28db8fd9f70b4e01d6a12920305cd9"
+      },
+      "reported_mf_window": "fce4cadbe6a5ba2b2c81798db88a67df0fa2c53180e4b26434180232df05e769",
+      "counts": {
+        "mossy_fibers": 23371,
+        "granule_cell": 63546,
+        "golgi_cell": 4501
+      }
+    }
+  ],
+  "examples": {
+    "control": {
+      "file": "sensory_burst_control.hdf5",
+      "zenodo": 7235095,
+      "published_checksum": "md5:69ec02386eb65162d3583b20e97aa1d9",
+      "all_events": {
+        "mossy_fibers": "5c923e66995722b6abbbb0a50a82510b46b60677b02d30f7ed20d303299a5c70",
+        "granule_cell": "e516871dc010b65fe4d4e1dae3d8c32ea8169a893d8c274394821c44f88820c3",
+        "golgi_cell": "92a8c203633f55dfcce3b5b7b4a07ec05707f59763b0276ed5f35648fc4692ee"
+      },
+      "reported_mf_window": "a2480a3f634e4600ab3a3ae83a4f31baeeffda6e123bbcbdc4a0836428f2ff3f",
+      "counts": {
+        "mossy_fibers": 23324,
+        "granule_cell": 72839,
+        "golgi_cell": 4746
+      },
+      "intervention": {
+        "golgi_to_granule": true,
+        "golgi_to_golgi": true,
+        "gap_goc": true
+      },
+      "baseline": [
+        {
+          "mossy_fibers": {
+            "mean": 4.153846153846154,
+            "SD": 2.642892046507718,
+            "n": 117,
+            "total": 243,
+            "silent": 11,
+            "median": 4.0,
+            "p95": 8.0
+          },
+          "granule_cell": {
+            "mean": 0.8120216669578892,
+            "SD": 1.2801235162667137,
+            "n": 28615,
+            "total": 11618,
+            "silent": 19123,
+            "median": 0.0,
+            "p95": 4.0
+          },
+          "golgi_cell": {
+            "mean": 18.742857142857144,
+            "SD": 14.744185986624124,
+            "n": 70,
+            "total": 656,
+            "silent": 10,
+            "median": 20.0,
+            "p95": 44.19999999999999
+          }
+        }
+      ],
+      "goc": {
+        "cell_mean_peak_Hz": {
+          "mean": 78.17458480251096,
+          "SD": 49.45843042095487,
+          "n": 32
+        },
+        "eligible_cell_trials": 32,
+        "whole_file_max_Hz": [
+          277.77777778181996
+        ],
+        "whole_file_max_summary_Hz": {
+          "mean": 277.77777778181996,
+          "SD": 0.0,
+          "n": 1
+        },
+        "peak_Hz_all_eligible": {
+          "mean": 78.17458480251096,
+          "SD": 49.45843042095487,
+          "n": 32
+        },
+        "counts_per_cell": {
+          "mean": 1.4428571428571428,
+          "SD": 1.2379212331937106,
+          "n": 70
+        },
+        "max_count": 6,
+        "median_interval_after_burst_ms": 33.54999999951178,
+        "interval_samples": 49
+      },
+      "grc_by_active_dendrites": {
+        "0": {
+          "cells": 21068,
+          "cell_trials": 21068,
+          "spikes": {
+            "mean": 0.025204101006265425,
+            "SD": 0.1570470789264161,
+            "n": 21068
+          },
+          "active_fraction": {
+            "mean": 0.025156635655971142,
+            "SD": 0.0,
+            "n": 1
+          },
+          "latency_ms_20": {
+            "mean": 11.844999947678115,
+            "SD": 6.0862324141394675,
+            "n": 50
+          },
+          "latency_ms_40": {
+            "mean": 31.751698060595977,
+            "SD": 8.695458554481272,
+            "n": 530
+          },
+          "mean_trial_count": {
+            "mean": 0.025204101006265425,
+            "SD": 0.0,
+            "n": 1
+          }
+        },
+        "1": {
+          "cells": 2361,
+          "cell_trials": 2361,
+          "spikes": {
+            "mean": 0.770012706480305,
+            "SD": 0.5993491103218084,
+            "n": 2361
+          },
+          "active_fraction": {
+            "mean": 0.6806437950021178,
+            "SD": 0.0,
+            "n": 1
+          },
+          "latency_ms_20": {
+            "mean": 8.810296882588178,
+            "SD": 1.6556669271599154,
+            "n": 1566
+          },
+          "latency_ms_40": {
+            "mean": 9.338176674534758,
+            "SD": 3.701220522819054,
+            "n": 1607
+          },
+          "mean_trial_count": {
+            "mean": 0.770012706480305,
+            "SD": 0.0,
+            "n": 1
+          }
+        },
+        "2": {
+          "cells": 892,
+          "cell_trials": 892,
+          "spikes": {
+            "mean": 2.7690582959641254,
+            "SD": 0.6195850710586163,
+            "n": 892
+          },
+          "active_fraction": {
+            "mean": 1.0,
+            "SD": 0.0,
+            "n": 1
+          },
+          "latency_ms_20": {
+            "mean": 4.1525784231263785,
+            "SD": 0.7139890384073123,
+            "n": 892
+          },
+          "latency_ms_40": {
+            "mean": 4.1525784231263785,
+            "SD": 0.7139890384073123,
+            "n": 892
+          },
+          "mean_trial_count": {
+            "mean": 2.7690582959641254,
+            "SD": 0.0,
+            "n": 1
+          }
+        },
+        "3": {
+          "cells": 164,
+          "cell_trials": 164,
+          "spikes": {
+            "mean": 4.4939024390243905,
+            "SD": 0.6762247355139269,
+            "n": 164
+          },
+          "active_fraction": {
+            "mean": 1.0,
+            "SD": 0.0,
+            "n": 1
+          },
+          "latency_ms_20": {
+            "mean": 2.0423779966012505,
+            "SD": 0.1613438715391446,
+            "n": 164
+          },
+          "latency_ms_40": {
+            "mean": 2.0423779966012505,
+            "SD": 0.1613438715391446,
+            "n": 164
+          },
+          "mean_trial_count": {
+            "mean": 4.4939024390243905,
+            "SD": 0.0,
+            "n": 1
+          }
+        },
+        "4": {
+          "cells": 6,
+          "cell_trials": 6,
+          "spikes": {
+            "mean": 5.0,
+            "SD": 0.0,
+            "n": 6
+          },
+          "active_fraction": {
+            "mean": 1.0,
+            "SD": 0.0,
+            "n": 1
+          },
+          "latency_ms_20": {
+            "mean": 1.4833332811622313,
+            "SD": 0.011785113019604295,
+            "n": 6
+          },
+          "latency_ms_40": {
+            "mean": 1.4833332811622313,
+            "SD": 0.011785113019604295,
+            "n": 6
+          },
+          "mean_trial_count": {
+            "mean": 5.0,
+            "SD": 0.0,
+            "n": 1
+          }
+        }
+      },
+      "activated_grc_40ms": {
+        "mean": 3235.0,
+        "SD": 0.0,
+        "n": 1,
+        "per_trial": [
+          3235
+        ],
+        "fraction": {
+          "mean": 0.11305259479294076,
+          "SD": 0.0,
+          "n": 1
+        }
+      },
+      "four_claws_five_causal_windows": {
+        "success": 6,
+        "n": 6
+      },
+      "same_all_events_as": [
+        "results_sensory_burst_16172284097089670601430045.hdf5"
+      ],
+      "same_mf_window_as": [
+        "results_sensory_burst_16172284097089670601430045.hdf5"
+      ]
+    },
+    "no_grc_gaba": {
+      "file": "sensory_burst_gabazine.hdf5",
+      "zenodo": 7235095,
+      "published_checksum": "md5:c974a3b4369336d5bfe71a04c4b392a0",
+      "all_events": {
+        "mossy_fibers": "0fa3233f36751cfa88da935442fa8952412e95bc54bb3ccb361afa1577abf921",
+        "granule_cell": "44e9ff496176430b7ca3acf6ed13e9bbc96bc1b8c35a84993e77151ac13b3f30",
+        "golgi_cell": "b88ec5362eeafa061e7b4b7fe8e97ebeacf59d467566ed581c03b332d5de2bb2"
+      },
+      "reported_mf_window": "18fce2e5db082820c9f88042d9ec25f4ecc9611ff3f1ec51fad86e25f9b9956d",
+      "counts": {
+        "mossy_fibers": 23368,
+        "granule_cell": 444358,
+        "golgi_cell": 7924
+      },
+      "intervention": {
+        "golgi_to_granule": false,
+        "golgi_to_golgi": true,
+        "gap_goc": true
+      },
+      "baseline": [
+        {
+          "mossy_fibers": {
+            "mean": 4.3760683760683765,
+            "SD": 2.9460287502049463,
+            "n": 117,
+            "total": 256,
+            "silent": 19,
+            "median": 4.0,
+            "p95": 10.0
+          },
+          "granule_cell": {
+            "mean": 5.558273632710117,
+            "SD": 3.3820019811607263,
+            "n": 28615,
+            "total": 79525,
+            "silent": 2148,
+            "median": 6.0,
+            "p95": 12.0
+          },
+          "golgi_cell": {
+            "mean": 42.25714285714286,
+            "SD": 25.958035207556343,
+            "n": 70,
+            "total": 1479,
+            "silent": 3,
+            "median": 46.0,
+            "p95": 79.1
+          }
+        }
+      ],
+      "goc": {
+        "cell_mean_peak_Hz": {
+          "mean": 87.70087579822196,
+          "SD": 56.128221682356575,
+          "n": 44
+        },
+        "eligible_cell_trials": 44,
+        "whole_file_max_Hz": [
+          380.95238095792456
+        ],
+        "whole_file_max_summary_Hz": {
+          "mean": 380.95238095792456,
+          "SD": 0.0,
+          "n": 1
+        },
+        "peak_Hz_all_eligible": {
+          "mean": 87.70087579822196,
+          "SD": 56.128221682356575,
+          "n": 44
+        },
+        "counts_per_cell": {
+          "mean": 2.0285714285714285,
+          "SD": 1.4139249179038427,
+          "n": 70
+        },
+        "max_count": 6,
+        "median_interval_after_burst_ms": 21.97499999968022,
+        "interval_samples": 57
+      },
+      "grc_by_active_dendrites": {
+        "0": {
+          "cells": 21068,
+          "cell_trials": 21068,
+          "spikes": {
+            "mean": 0.23414657300170874,
+            "SD": 0.4656388966632293,
+            "n": 21068
+          },
+          "active_fraction": {
+            "mean": 0.2167267894437061,
+            "SD": 0.0,
+            "n": 1
+          },
+          "latency_ms_20": {
+            "mean": 8.069311518515217,
+            "SD": 5.060889624526671,
+            "n": 3094
+          },
+          "latency_ms_40": {
+            "mean": 15.49052228665266,
+            "SD": 11.90640140548216,
+            "n": 4566
+          },
+          "mean_trial_count": {
+            "mean": 0.23414657300170874,
+            "SD": 0.0,
+            "n": 1
+          }
+        },
+        "1": {
+          "cells": 2361,
+          "cell_trials": 2361,
+          "spikes": {
+            "mean": 2.142312579415502,
+            "SD": 0.3565701912353171,
+            "n": 2361
+          },
+          "active_fraction": {
+            "mean": 1.0,
+            "SD": 0.0,
+            "n": 1
+          },
+          "latency_ms_20": {
+            "mean": 4.76519478047915,
+            "SD": 1.956912563471653,
+            "n": 2361
+          },
+          "latency_ms_40": {
+            "mean": 4.76519478047915,
+            "SD": 1.956912563471653,
+            "n": 2361
+          },
+          "mean_trial_count": {
+            "mean": 2.142312579415502,
+            "SD": 0.0,
+            "n": 1
+          }
+        },
+        "2": {
+          "cells": 892,
+          "cell_trials": 892,
+          "spikes": {
+            "mean": 4.0257847533632285,
+            "SD": 0.15849258612700523,
+            "n": 892
+          },
+          "active_fraction": {
+            "mean": 1.0,
+            "SD": 0.0,
+            "n": 1
+          },
+          "latency_ms_20": {
+            "mean": 1.98996631553453,
+            "SD": 0.9729275138836465,
+            "n": 892
+          },
+          "latency_ms_40": {
+            "mean": 1.98996631553453,
+            "SD": 0.9729275138836465,
+            "n": 892
+          },
+          "mean_trial_count": {
+            "mean": 4.0257847533632285,
+            "SD": 0.0,
+            "n": 1
+          }
+        },
+        "3": {
+          "cells": 164,
+          "cell_trials": 164,
+          "spikes": {
+            "mean": 5.975609756097561,
+            "SD": 0.1542574468374819,
+            "n": 164
+          },
+          "active_fraction": {
+            "mean": 1.0,
+            "SD": 0.0,
+            "n": 1
+          },
+          "latency_ms_20": {
+            "mean": 1.0996950697857002,
+            "SD": 0.5988746293449769,
+            "n": 164
+          },
+          "latency_ms_40": {
+            "mean": 1.0996950697857002,
+            "SD": 0.5988746293449769,
+            "n": 164
+          },
+          "mean_trial_count": {
+            "mean": 5.975609756097561,
+            "SD": 0.0,
+            "n": 1
+          }
+        },
+        "4": {
+          "cells": 6,
+          "cell_trials": 6,
+          "spikes": {
+            "mean": 6.0,
+            "SD": 0.0,
+            "n": 6
+          },
+          "active_fraction": {
+            "mean": 1.0,
+            "SD": 0.0,
+            "n": 1
+          },
+          "latency_ms_20": {
+            "mean": 0.7249999478399332,
+            "SD": 0.0,
+            "n": 6
+          },
+          "latency_ms_40": {
+            "mean": 0.7249999478399332,
+            "SD": 0.0,
+            "n": 6
+          },
+          "mean_trial_count": {
+            "mean": 6.0,
+            "SD": 0.0,
+            "n": 1
+          }
+        }
+      },
+      "activated_grc_40ms": {
+        "mean": 9149.0,
+        "SD": 0.0,
+        "n": 1,
+        "per_trial": [
+          9149
+        ],
+        "fraction": {
+          "mean": 0.3197274156910711,
+          "SD": 0.0,
+          "n": 1
+        }
+      },
+      "four_claws_five_causal_windows": {
+        "success": 6,
+        "n": 6
+      },
+      "same_all_events_as": [],
+      "same_mf_window_as": []
+    },
+    "no_goc_inhibition": {
+      "file": "sensory_burst_gabazine_nogap.hdf5",
+      "zenodo": 7235095,
+      "published_checksum": "md5:d8e07ac9be72ccd3e4703837afdf075d",
+      "all_events": {
+        "mossy_fibers": "35c3e0e954c8885cf81bddb28a935f6d3d75378ef72ad70e285d7d17229a601d",
+        "granule_cell": "6e0b34e0a2131fc8c1b6ca0bf48369937527c7104ab8098573ae9a79cd6e8c4e",
+        "golgi_cell": "f9c92c716c22d4d1cbb0d7969255b29ccd42a1742b4d285d12e3b0cb82f61173"
+      },
+      "reported_mf_window": "1306b367b660f413fa06725c89bb2e4ffeaf574565464a509c2a29db84d4554b",
+      "counts": {
+        "mossy_fibers": 23689,
+        "granule_cell": 46768,
+        "golgi_cell": 8104
+      },
+      "intervention": {
+        "golgi_to_granule": true,
+        "golgi_to_golgi": false,
+        "gap_goc": false
+      },
+      "baseline": [
+        {
+          "mossy_fibers": {
+            "mean": 4.068376068376068,
+            "SD": 2.703990390055546,
+            "n": 117,
+            "total": 238,
+            "silent": 17,
+            "median": 4.0,
+            "p95": 8.399999999999977
+          },
+          "granule_cell": {
+            "mean": 0.5571203914031102,
+            "SD": 1.0591189227597018,
+            "n": 28615,
+            "total": 7971,
+            "silent": 21657,
+            "median": 0.0,
+            "p95": 2.0
+          },
+          "golgi_cell": {
+            "mean": 27.97142857142857,
+            "SD": 8.44811293987586,
+            "n": 70,
+            "total": 979,
+            "silent": 0,
+            "median": 26.0,
+            "p95": 43.099999999999994
+          }
+        }
+      ],
+      "goc": {
+        "cell_mean_peak_Hz": {
+          "mean": 91.5328301326854,
+          "SD": 41.277435894666716,
+          "n": 58
+        },
+        "eligible_cell_trials": 58,
+        "whole_file_max_Hz": [
+          256.41025641398767
+        ],
+        "whole_file_max_summary_Hz": {
+          "mean": 256.41025641398767,
+          "SD": 0.0,
+          "n": 1
+        },
+        "peak_Hz_all_eligible": {
+          "mean": 91.5328301326854,
+          "SD": 41.277435894666716,
+          "n": 58
+        },
+        "counts_per_cell": {
+          "mean": 2.442857142857143,
+          "SD": 1.129294524226953,
+          "n": 70
+        },
+        "max_count": 6,
+        "median_interval_after_burst_ms": 65.74999999904321,
+        "interval_samples": 69
+      },
+      "grc_by_active_dendrites": {
+        "0": {
+          "cells": 21068,
+          "cell_trials": 21068,
+          "spikes": {
+            "mean": 0.01751471425859123,
+            "SD": 0.13117907242785004,
+            "n": 21068
+          },
+          "active_fraction": {
+            "mean": 0.01751471425859123,
+            "SD": 0.0,
+            "n": 1
+          },
+          "latency_ms_20": {
+            "mean": 9.481603721297413,
+            "SD": 3.69487837433086,
+            "n": 106
+          },
+          "latency_ms_40": {
+            "mean": 26.42994574692387,
+            "SD": 11.359899261873716,
+            "n": 369
+          },
+          "mean_trial_count": {
+            "mean": 0.01751471425859123,
+            "SD": 0.0,
+            "n": 1
+          }
+        },
+        "1": {
+          "cells": 2361,
+          "cell_trials": 2361,
+          "spikes": {
+            "mean": 0.6425243540872512,
+            "SD": 0.5561601253863254,
+            "n": 2361
+          },
+          "active_fraction": {
+            "mean": 0.6031342651418891,
+            "SD": 0.0,
+            "n": 1
+          },
+          "latency_ms_20": {
+            "mean": 8.507451309594389,
+            "SD": 2.7652580642335485,
+            "n": 1285
+          },
+          "latency_ms_40": {
+            "mean": 10.067889694894987,
+            "SD": 5.59179877822152,
+            "n": 1424
+          },
+          "mean_trial_count": {
+            "mean": 0.6425243540872512,
+            "SD": 0.0,
+            "n": 1
+          }
+        },
+        "2": {
+          "cells": 892,
+          "cell_trials": 892,
+          "spikes": {
+            "mean": 2.208520179372197,
+            "SD": 0.425128899783769,
+            "n": 892
+          },
+          "active_fraction": {
+            "mean": 1.0,
+            "SD": 0.0,
+            "n": 1
+          },
+          "latency_ms_20": {
+            "mean": 4.274271248236715,
+            "SD": 0.7567286185708547,
+            "n": 892
+          },
+          "latency_ms_40": {
+            "mean": 4.274271248236715,
+            "SD": 0.7567286185708547,
+            "n": 892
+          },
+          "mean_trial_count": {
+            "mean": 2.208520179372197,
+            "SD": 0.0,
+            "n": 1
+          }
+        },
+        "3": {
+          "cells": 164,
+          "cell_trials": 164,
+          "spikes": {
+            "mean": 3.817073170731707,
+            "SD": 0.646341463414634,
+            "n": 164
+          },
+          "active_fraction": {
+            "mean": 1.0,
+            "SD": 0.0,
+            "n": 1
+          },
+          "latency_ms_20": {
+            "mean": 2.1213414112342477,
+            "SD": 0.20783516683230252,
+            "n": 164
+          },
+          "latency_ms_40": {
+            "mean": 2.1213414112342477,
+            "SD": 0.20783516683230252,
+            "n": 164
+          },
+          "mean_trial_count": {
+            "mean": 3.817073170731707,
+            "SD": 0.0,
+            "n": 1
+          }
+        },
+        "4": {
+          "cells": 6,
+          "cell_trials": 6,
+          "spikes": {
+            "mean": 5.0,
+            "SD": 0.0,
+            "n": 6
+          },
+          "active_fraction": {
+            "mean": 1.0,
+            "SD": 0.0,
+            "n": 1
+          },
+          "latency_ms_20": {
+            "mean": 1.5374999478281097,
+            "SD": 0.01909406539537148,
+            "n": 6
+          },
+          "latency_ms_40": {
+            "mean": 1.5374999478281097,
+            "SD": 0.01909406539537148,
+            "n": 6
+          },
+          "mean_trial_count": {
+            "mean": 5.0,
+            "SD": 0.0,
+            "n": 1
+          }
+        }
+      },
+      "activated_grc_40ms": {
+        "mean": 3022.0,
+        "SD": 0.0,
+        "n": 1,
+        "per_trial": [
+          3022
+        ],
+        "fraction": {
+          "mean": 0.10560894635680587,
+          "SD": 0.0,
+          "n": 1
+        }
+      },
+      "four_claws_five_causal_windows": {
+        "success": 6,
+        "n": 6
+      },
+      "same_all_events_as": [],
+      "same_mf_window_as": []
+    }
+  },
+  "distinct_control_backgrounds": 10,
+  "example_backgrounds_identical": false
+}

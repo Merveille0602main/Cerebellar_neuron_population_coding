@@ -1,0 +1,894 @@
+{
+  "0.025": {
+    "gl_gr_ampa": {
+      "min_probability": 0.0,
+      "max_mass_error": 1.6764367671839864e-13,
+      "min_release_resource": 0.2404354917253675,
+      "max_utilization": 0.5683368859446103,
+      "single": {
+        "peak_pA": -32.84743854950957,
+        "peak_state_ms": 0.30000000000000004,
+        "charge_fC": -109.96928526400798,
+        "peak_pA_rel_abs_error": 0.0012944581740570449,
+        "charge_fC_rel_abs_error": 7.450850416157451e-05,
+        "peak_delay_minus_NEURON_ms": -0.024999999999999967
+      },
+      "pair10": {
+        "peak_pA": -32.84743854950957,
+        "peak_state_ms": 0.30000000000000004,
+        "charge_fC": -227.23832495438157,
+        "peak_pA_rel_abs_error": 0.0012944581740570449,
+        "charge_fC_rel_abs_error": 0.0001414756111695059,
+        "peak_delay_minus_NEURON_ms": -0.024999999999999967
+      },
+      "burst": {
+        "peak_pA": -32.973020002626434,
+        "peak_state_ms": 4.3,
+        "charge_fC": -474.5900524309591,
+        "peak_pA_rel_abs_error": 0.00029523605039072365,
+        "charge_fC_rel_abs_error": 0.0001368110333774819,
+        "peak_delay_minus_NEURON_ms": -0.025000000000000355
+      },
+      "triplet": {
+        "peak_pA": -32.84743854950957,
+        "peak_state_ms": 0.30000000000000004,
+        "charge_fC": -332.2846623972492,
+        "peak_pA_rel_abs_error": 0.0012944581740570449,
+        "charge_fC_rel_abs_error": 0.0001568122339810074,
+        "peak_delay_minus_NEURON_ms": -0.024999999999999967
+      }
+    },
+    "gl_gr_nmda": {
+      "min_probability": 0.0,
+      "max_mass_error": 1.7896795156957523e-13,
+      "min_release_resource": 0.2404354917253675,
+      "max_utilization": 0.5683368859446103,
+      "single": {
+        "peak_pA": -0.4561551212858015,
+        "peak_state_ms": 8.925,
+        "charge_fC": -14.617882905826551,
+        "peak_pA_rel_abs_error": 2.877217353258743e-10,
+        "charge_fC_rel_abs_error": 4.749321681773999e-05,
+        "peak_delay_minus_NEURON_ms": 0.0
+      },
+      "pair10": {
+        "peak_pA": -0.6583164016696824,
+        "peak_state_ms": 15.475000000000001,
+        "charge_fC": -26.19533136102504,
+        "peak_pA_rel_abs_error": 4.1522640881197503e-10,
+        "charge_fC_rel_abs_error": 7.088027576607203e-05,
+        "peak_delay_minus_NEURON_ms": 0.0
+      },
+      "burst": {
+        "peak_pA": -0.7831271617846796,
+        "peak_state_ms": 11.700000000000001,
+        "charge_fC": -41.49009977377278,
+        "peak_pA_rel_abs_error": 4.939280096039056e-10,
+        "charge_fC_rel_abs_error": 0.00010891656759870472,
+        "peak_delay_minus_NEURON_ms": 0.0
+      },
+      "triplet": {
+        "peak_pA": -0.6764757662289148,
+        "peak_state_ms": 24.375,
+        "charge_fC": -34.270942944656575,
+        "peak_pA_rel_abs_error": 4.2665515564976886e-10,
+        "charge_fC_rel_abs_error": 9.12667611114859e-05,
+        "peak_delay_minus_NEURON_ms": 0.0
+      }
+    },
+    "gl_go_ampa": {
+      "min_probability": 0.0,
+      "max_mass_error": 1.6209256159527285e-13,
+      "min_release_resource": 0.2492359048320955,
+      "max_utilization": 0.557982090893384,
+      "single": {
+        "peak_pA": -27.659501632533896,
+        "peak_state_ms": 0.30000000000000004,
+        "charge_fC": -91.53744181643194,
+        "peak_pA_rel_abs_error": 0.0013182640269062684,
+        "charge_fC_rel_abs_error": 5.449907506460683e-05,
+        "peak_delay_minus_NEURON_ms": -0.024999999999999967
+      },
+      "pair10": {
+        "peak_pA": -27.659501632533896,
+        "peak_state_ms": 0.30000000000000004,
+        "charge_fC": -190.217176380901,
+        "peak_pA_rel_abs_error": 0.0013182640269062684,
+        "charge_fC_rel_abs_error": 0.0001290320936835343,
+        "peak_delay_minus_NEURON_ms": -0.024999999999999967
+      },
+      "burst": {
+        "peak_pA": -28.04277662045354,
+        "peak_state_ms": 4.3,
+        "charge_fC": -402.6305060004377,
+        "peak_pA_rel_abs_error": 0.0003168519342849896,
+        "charge_fC_rel_abs_error": 0.00013417441029495158,
+        "peak_delay_minus_NEURON_ms": -0.025000000000000355
+      },
+      "triplet": {
+        "peak_pA": -27.659501632533896,
+        "peak_state_ms": 0.30000000000000004,
+        "charge_fC": -279.1481697398524,
+        "peak_pA_rel_abs_error": 0.0013182640269062684,
+        "charge_fC_rel_abs_error": 0.0001480601124237424,
+        "peak_delay_minus_NEURON_ms": -0.024999999999999967
+      }
+    },
+    "go_nmda": {
+      "min_probability": 0.0,
+      "max_mass_error": 1.0547118733938987e-13,
+      "min_release_resource": 0.2404354917253675,
+      "max_utilization": 0.5683368859446103,
+      "single": {
+        "peak_pA": -1.222751739201841,
+        "peak_state_ms": 12.5,
+        "charge_fC": -74.84102685591493,
+        "peak_pA_rel_abs_error": 7.712328553566294e-10,
+        "charge_fC_rel_abs_error": 0.00012729808721867464,
+        "peak_delay_minus_NEURON_ms": 0.0
+      },
+      "pair10": {
+        "peak_pA": -1.4476096322564116,
+        "peak_state_ms": 15.850000000000001,
+        "charge_fC": -88.0610985170787,
+        "peak_pA_rel_abs_error": 9.130528555445494e-10,
+        "charge_fC_rel_abs_error": 0.00013610539628139406,
+        "peak_delay_minus_NEURON_ms": 0.0
+      },
+      "burst": {
+        "peak_pA": -1.5745153982056441,
+        "peak_state_ms": 11.425,
+        "charge_fC": -95.12855305977199,
+        "peak_pA_rel_abs_error": 9.930961608617395e-10,
+        "charge_fC_rel_abs_error": 0.00014486012116510238,
+        "peak_delay_minus_NEURON_ms": 0.0
+      },
+      "triplet": {
+        "peak_pA": -1.4476096322564116,
+        "peak_state_ms": 15.850000000000001,
+        "charge_fC": -92.05244960274976,
+        "peak_pA_rel_abs_error": 9.130528555445494e-10,
+        "charge_fC_rel_abs_error": 0.00014311546530509922,
+        "peak_delay_minus_NEURON_ms": 0.0
+      }
+    },
+    "aa_pf_ampa": {
+      "min_probability": 0.0,
+      "max_mass_error": 1.2212453270876722e-14,
+      "min_release_resource": -0.0851880037725422,
+      "max_utilization": 1.1378247455989874,
+      "single": {
+        "peak_pA": -24.744449085888068,
+        "peak_state_ms": 0.30000000000000004,
+        "charge_fC": -29.84138948412241,
+        "peak_pA_rel_abs_error": 3.337545573245393e-09,
+        "charge_fC_rel_abs_error": 1.8706727278328117e-09,
+        "peak_delay_minus_NEURON_ms": -0.024999999999999967
+      },
+      "pair10": {
+        "peak_pA": -38.440314477685504,
+        "peak_state_ms": 10.3,
+        "charge_fC": -76.70412717142477,
+        "peak_pA_rel_abs_error": 5.267675406983585e-09,
+        "charge_fC_rel_abs_error": 2.525506026529456e-09,
+        "peak_delay_minus_NEURON_ms": -0.025000000000000355
+      },
+      "burst": {
+        "peak_pA": -38.77198410245733,
+        "peak_state_ms": 4.3,
+        "charge_fC": -177.92395787447595,
+        "peak_pA_rel_abs_error": 5.3194355587038444e-09,
+        "charge_fC_rel_abs_error": 2.3642359181508255e-09,
+        "peak_delay_minus_NEURON_ms": -0.025000000000000355
+      },
+      "triplet": {
+        "peak_pA": -38.440314477685504,
+        "peak_state_ms": 10.3,
+        "charge_fC": -113.09570372280012,
+        "peak_pA_rel_abs_error": 5.267675406983585e-09,
+        "charge_fC_rel_abs_error": 2.4476196625045077e-09,
+        "peak_delay_minus_NEURON_ms": -0.025000000000000355
+      }
+    },
+    "go_gr_gaba": {
+      "min_probability": 0.0,
+      "max_mass_error": 1.41886502547095e-13,
+      "min_release_resource": 0.04218338213831352,
+      "max_utilization": 0.7933016854273754,
+      "single": {
+        "peak_pA": 5.454828296133595,
+        "peak_state_ms": 2.275,
+        "charge_fC": 221.17274294326353,
+        "peak_pA_rel_abs_error": 0.003043115494805293,
+        "charge_fC_rel_abs_error": 4.7331079602308535e-05,
+        "peak_delay_minus_NEURON_ms": 0.02499999999999991
+      },
+      "pair10": {
+        "peak_pA": 6.947086191068118,
+        "peak_state_ms": 10.375,
+        "charge_fC": 315.809065469351,
+        "peak_pA_rel_abs_error": 0.00044626403245995316,
+        "charge_fC_rel_abs_error": 0.00019532749779682668,
+        "peak_delay_minus_NEURON_ms": -0.025000000000000355
+      },
+      "burst": {
+        "peak_pA": 7.136368958173816,
+        "peak_state_ms": 4.3500000000000005,
+        "charge_fC": 396.21977591583254,
+        "peak_pA_rel_abs_error": 0.000546666594230083,
+        "charge_fC_rel_abs_error": 0.00024525041787848423,
+        "peak_delay_minus_NEURON_ms": -0.024999999999999467
+      },
+      "triplet": {
+        "peak_pA": 6.947086191068118,
+        "peak_state_ms": 10.375,
+        "charge_fC": 372.93609167893675,
+        "peak_pA_rel_abs_error": 0.00044626403245995316,
+        "charge_fC_rel_abs_error": 0.00021205412747771213,
+        "peak_delay_minus_NEURON_ms": -0.025000000000000355
+      }
+    },
+    "go_go_explicit": {
+      "min_probability": 0.0,
+      "max_mass_error": 2.1604940059205546e-13,
+      "min_release_resource": 0.18053249504717095,
+      "max_utilization": 0.42,
+      "single": {
+        "peak_pA": 25.085633541468386,
+        "peak_state_ms": 0.375,
+        "charge_fC": 355.0065246766692,
+        "peak_pA_rel_abs_error": 1.0005883677166594e-08,
+        "charge_fC_rel_abs_error": 6.443076494866418e-05,
+        "peak_delay_minus_NEURON_ms": -0.025000000000000022
+      },
+      "pair10": {
+        "peak_pA": 25.085633541468386,
+        "peak_state_ms": 0.375,
+        "charge_fC": 467.0404103279327,
+        "peak_pA_rel_abs_error": 1.0005883677166594e-08,
+        "charge_fC_rel_abs_error": 6.921153418359971e-05,
+        "peak_delay_minus_NEURON_ms": -0.025000000000000022
+      },
+      "burst": {
+        "peak_pA": 25.085633541468386,
+        "peak_state_ms": 0.375,
+        "charge_fC": 552.0227049239328,
+        "peak_pA_rel_abs_error": 1.0005883677166594e-08,
+        "charge_fC_rel_abs_error": 7.173407535621124e-05,
+        "peak_delay_minus_NEURON_ms": -0.025000000000000022
+      },
+      "triplet": {
+        "peak_pA": 25.085633541468386,
+        "peak_state_ms": 0.375,
+        "charge_fC": 544.4476616692007,
+        "peak_pA_rel_abs_error": 1.0005883677166594e-08,
+        "charge_fC_rel_abs_error": 7.555350932642035e-05,
+        "peak_delay_minus_NEURON_ms": -0.025000000000000022
+      }
+    },
+    "go_go_default_g": {
+      "min_probability": 0.0,
+      "max_mass_error": 2.1604940059205546e-13,
+      "min_release_resource": 0.18053249504717095,
+      "max_utilization": 0.42,
+      "single": {
+        "peak_pA": 7.2027674054174815,
+        "peak_state_ms": 0.375,
+        "charge_fC": 101.93202497456137,
+        "peak_pA_rel_abs_error": 2.8729625345391696e-09,
+        "charge_fC_rel_abs_error": 6.442837750686436e-05,
+        "peak_delay_minus_NEURON_ms": -0.025000000000000022
+      },
+      "pair10": {
+        "peak_pA": 7.2027674054174815,
+        "peak_state_ms": 0.375,
+        "charge_fC": 134.09999946630526,
+        "peak_pA_rel_abs_error": 2.8729625345391696e-09,
+        "charge_fC_rel_abs_error": 6.920891360895354e-05,
+        "peak_delay_minus_NEURON_ms": -0.025000000000000022
+      },
+      "burst": {
+        "peak_pA": 7.2027674054174815,
+        "peak_state_ms": 0.375,
+        "charge_fC": 158.50072670095122,
+        "peak_pA_rel_abs_error": 2.8729625345391696e-09,
+        "charge_fC_rel_abs_error": 7.173121835335472e-05,
+        "peak_delay_minus_NEURON_ms": -0.025000000000000022
+      },
+      "triplet": {
+        "peak_pA": 7.2027674054174815,
+        "peak_state_ms": 0.375,
+        "charge_fC": 156.32572583602916,
+        "peak_pA_rel_abs_error": 2.8729625345391696e-09,
+        "charge_fC_rel_abs_error": 7.555080532228864e-05,
+        "peak_delay_minus_NEURON_ms": -0.025000000000000022
+      }
+    },
+    "old_gr_ampa": {
+      "min_probability": 0.0,
+      "max_mass_error": 1.6764367671839864e-13,
+      "min_release_resource": 0.2404354917253675,
+      "max_utilization": 0.5683368859446103,
+      "single": {
+        "peak_pA": -28.154947328151053,
+        "peak_state_ms": 0.30000000000000004,
+        "charge_fC": -94.2593873691497,
+        "peak_pA_rel_abs_error": 0.0012944588065769702,
+        "charge_fC_rel_abs_error": 7.450825292876218e-05,
+        "peak_delay_minus_NEURON_ms": -0.024999999999999967
+      },
+      "pair10": {
+        "peak_pA": -28.154947328151053,
+        "peak_state_ms": 0.30000000000000004,
+        "charge_fC": -194.77570710375562,
+        "peak_pA_rel_abs_error": 0.0012944588065769702,
+        "charge_fC_rel_abs_error": 0.0001414753694557458,
+        "peak_delay_minus_NEURON_ms": -0.024999999999999967
+      },
+      "burst": {
+        "peak_pA": -28.2625885736798,
+        "peak_state_ms": 4.3,
+        "charge_fC": -406.7914735122506,
+        "peak_pA_rel_abs_error": 0.0002952366956828767,
+        "charge_fC_rel_abs_error": 0.00013681075647498098,
+        "peak_delay_minus_NEURON_ms": -0.025000000000000355
+      },
+      "triplet": {
+        "peak_pA": -28.154947328151053,
+        "peak_state_ms": 0.30000000000000004,
+        "charge_fC": -284.81542491192783,
+        "peak_pA_rel_abs_error": 0.0012944588065769702,
+        "charge_fC_rel_abs_error": 0.00015681200012185315,
+        "peak_delay_minus_NEURON_ms": -0.024999999999999967
+      }
+    },
+    "old_gr_nmda": {
+      "min_probability": 0.0,
+      "max_mass_error": 1.7896795156957523e-13,
+      "min_release_resource": 0.2404354917253675,
+      "max_utilization": 0.5683368859446103,
+      "single": {
+        "peak_pA": -0.36492409702864115,
+        "peak_state_ms": 8.925,
+        "charge_fC": -11.694306324661243,
+        "peak_pA_rel_abs_error": 2.3018065231639184e-10,
+        "charge_fC_rel_abs_error": 4.749325041819574e-05,
+        "peak_delay_minus_NEURON_ms": 0.0
+      },
+      "pair10": {
+        "peak_pA": -0.5266531213357458,
+        "peak_state_ms": 15.475000000000001,
+        "charge_fC": -20.956265088820032,
+        "peak_pA_rel_abs_error": 3.3218316985994534e-10,
+        "charge_fC_rel_abs_error": 7.088032420687895e-05,
+        "peak_delay_minus_NEURON_ms": 0.0
+      },
+      "burst": {
+        "peak_pA": -0.6265017294277436,
+        "peak_state_ms": 11.700000000000001,
+        "charge_fC": -33.192079819018225,
+        "peak_pA_rel_abs_error": 3.951411420288764e-10,
+        "charge_fC_rel_abs_error": 0.00010891663280698793,
+        "peak_delay_minus_NEURON_ms": 0.0
+      },
+      "triplet": {
+        "peak_pA": -0.5411806129831318,
+        "peak_state_ms": 24.375,
+        "charge_fC": -27.41675435572526,
+        "peak_pA_rel_abs_error": 3.413210825087276e-10,
+        "charge_fC_rel_abs_error": 9.126681687199323e-05,
+        "peak_delay_minus_NEURON_ms": 0.0
+      }
+    },
+    "old_go_nmda": {
+      "min_probability": 0.0,
+      "max_mass_error": 1.8540724511240114e-13,
+      "min_release_resource": 0.2492359048320955,
+      "max_utilization": 0.557982090893384,
+      "single": {
+        "peak_pA": -0.3569403484397148,
+        "peak_state_ms": 8.975,
+        "charge_fC": -11.408332286282103,
+        "peak_pA_rel_abs_error": 2.2513546582558774e-10,
+        "charge_fC_rel_abs_error": 4.700414209968251e-05,
+        "peak_delay_minus_NEURON_ms": 0.0
+      },
+      "pair10": {
+        "peak_pA": -0.5211738745386035,
+        "peak_state_ms": 15.525,
+        "charge_fC": -20.628095613767268,
+        "peak_pA_rel_abs_error": 3.287042860122824e-10,
+        "charge_fC_rel_abs_error": 7.014230385515852e-05,
+        "peak_delay_minus_NEURON_ms": 0.0
+      },
+      "burst": {
+        "peak_pA": -0.6238952794616598,
+        "peak_state_ms": 11.75,
+        "charge_fC": -32.98754439934632,
+        "peak_pA_rel_abs_error": 3.934961245732893e-10,
+        "charge_fC_rel_abs_error": 0.00010830344723022911,
+        "peak_delay_minus_NEURON_ms": 0.0
+      },
+      "triplet": {
+        "peak_pA": -0.538162689712403,
+        "peak_state_ms": 24.400000000000002,
+        "charge_fC": -27.087970504998808,
+        "peak_pA_rel_abs_error": 3.3941116583946496e-10,
+        "charge_fC_rel_abs_error": 9.04526674982975e-05,
+        "peak_delay_minus_NEURON_ms": 0.0
+      }
+    },
+    "full_v2_go_go": {
+      "min_probability": 0.0,
+      "max_mass_error": 1.0436096431476471e-14,
+      "min_release_resource": 0.04218338213831352,
+      "max_utilization": 0.7933016854273754,
+      "single": {
+        "peak_pA": 16.126721046592188,
+        "peak_state_ms": 0.375,
+        "charge_fC": 236.61380671080508
+      },
+      "pair10": {
+        "peak_pA": 16.431251285354755,
+        "peak_state_ms": 10.375,
+        "charge_fC": 431.11579731935393
+      },
+      "burst": {
+        "peak_pA": 17.883158157110664,
+        "peak_state_ms": 4.3500000000000005,
+        "charge_fC": 632.3680789417426
+      },
+      "triplet": {
+        "peak_pA": 16.431251285354755,
+        "peak_state_ms": 10.375,
+        "charge_fC": 573.4801363360294
+      }
+    }
+  },
+  "0.0125": {
+    "gl_gr_ampa": {
+      "min_probability": 0.0,
+      "max_mass_error": 3.375077994860476e-13,
+      "min_release_resource": 0.2404354917253675,
+      "max_utilization": 0.5683368859446103,
+      "single": {
+        "peak_pA": -33.24719232174814,
+        "peak_state_ms": 0.30000000000000004,
+        "charge_fC": -110.1633204860546,
+        "peak_pA_rel_abs_error": 0.0006718325032927241,
+        "charge_fC_rel_abs_error": 3.464715923584549e-05,
+        "peak_delay_minus_NEURON_ms": -0.012499999999999956
+      },
+      "pair10": {
+        "peak_pA": -33.24719232174814,
+        "peak_state_ms": 0.30000000000000004,
+        "charge_fC": -227.51658580532307,
+        "peak_pA_rel_abs_error": 0.0006718325032927241,
+        "charge_fC_rel_abs_error": 6.954789148472251e-05,
+        "peak_delay_minus_NEURON_ms": -0.012499999999999956
+      },
+      "burst": {
+        "peak_pA": -33.24719232174814,
+        "peak_state_ms": 0.30000000000000004,
+        "charge_fC": -474.8389410512554,
+        "peak_pA_rel_abs_error": 0.0006718325032927241,
+        "charge_fC_rel_abs_error": 6.844002836414731e-05,
+        "peak_delay_minus_NEURON_ms": -0.012499999999999956
+      },
+      "triplet": {
+        "peak_pA": -33.24719232174814,
+        "peak_state_ms": 0.30000000000000004,
+        "charge_fC": -332.5955247553445,
+        "peak_pA_rel_abs_error": 0.0006718325032927241,
+        "charge_fC_rel_abs_error": 7.777578050327527e-05,
+        "peak_delay_minus_NEURON_ms": -0.012499999999999956
+      }
+    },
+    "gl_gr_nmda": {
+      "min_probability": 0.0,
+      "max_mass_error": 1.4810375148499588e-13,
+      "min_release_resource": 0.2404354917253675,
+      "max_utilization": 0.5683368859446103,
+      "single": {
+        "peak_pA": -0.4565994560580547,
+        "peak_state_ms": 8.9125,
+        "charge_fC": -14.620421352968187,
+        "peak_pA_rel_abs_error": 2.8801838691805415e-10,
+        "charge_fC_rel_abs_error": 2.3737131502610254e-05,
+        "peak_delay_minus_NEURON_ms": 0.0
+      },
+      "pair10": {
+        "peak_pA": -0.6586962883976347,
+        "peak_state_ms": 15.4625,
+        "charge_fC": -26.197461384327593,
+        "peak_pA_rel_abs_error": 4.154228072650312e-10,
+        "charge_fC_rel_abs_error": 3.54279737249108e-05,
+        "peak_delay_minus_NEURON_ms": 0.0
+      },
+      "burst": {
+        "peak_pA": -0.7835274683735121,
+        "peak_state_ms": 11.6875,
+        "charge_fC": -41.491697486723886,
+        "peak_pA_rel_abs_error": 4.941839160110817e-10,
+        "charge_fC_rel_abs_error": 5.4443443942009395e-05,
+        "peak_delay_minus_NEURON_ms": 0.0
+      },
+      "triplet": {
+        "peak_pA": -0.6766770033007792,
+        "peak_state_ms": 24.3625,
+        "charge_fC": -34.27336379521235,
+        "peak_pA_rel_abs_error": 4.2677361644649636e-10,
+        "charge_fC_rel_abs_error": 4.5618124042690056e-05,
+        "peak_delay_minus_NEURON_ms": 0.0
+      }
+    },
+    "gl_go_ampa": {
+      "min_probability": 0.0,
+      "max_mass_error": 3.291811268013589e-13,
+      "min_release_resource": 0.2492359048320955,
+      "max_utilization": 0.557982090893384,
+      "single": {
+        "peak_pA": -27.993871352542897,
+        "peak_state_ms": 0.30000000000000004,
+        "charge_fC": -91.7007098668272,
+        "peak_pA_rel_abs_error": 0.0006841589005056603,
+        "charge_fC_rel_abs_error": 2.4321231837376445e-05,
+        "peak_delay_minus_NEURON_ms": -0.012499999999999956
+      },
+      "pair10": {
+        "peak_pA": -27.993871352542897,
+        "peak_state_ms": 0.30000000000000004,
+        "charge_fC": -190.45359039356188,
+        "peak_pA_rel_abs_error": 0.0006841589005056603,
+        "charge_fC_rel_abs_error": 6.311572360595541e-05,
+        "peak_delay_minus_NEURON_ms": -0.012499999999999956
+      },
+      "burst": {
+        "peak_pA": -28.271955146641712,
+        "peak_state_ms": 4.3,
+        "charge_fC": -402.84507035016134,
+        "peak_pA_rel_abs_error": 0.00017953935025405432,
+        "charge_fC_rel_abs_error": 6.706554146895805e-05,
+        "peak_delay_minus_NEURON_ms": -0.012500000000000178
+      },
+      "triplet": {
+        "peak_pA": -27.993871352542897,
+        "peak_state_ms": 0.30000000000000004,
+        "charge_fC": -279.41410054623515,
+        "peak_pA_rel_abs_error": 0.0006841589005056603,
+        "charge_fC_rel_abs_error": 7.324448015455509e-05,
+        "peak_delay_minus_NEURON_ms": -0.012499999999999956
+      }
+    },
+    "go_nmda": {
+      "min_probability": 0.0,
+      "max_mass_error": 1.1535217225855376e-13,
+      "min_release_resource": 0.2404354917253675,
+      "max_utilization": 0.5683368859446103,
+      "single": {
+        "peak_pA": -1.22356518582455,
+        "peak_state_ms": 12.475000000000001,
+        "charge_fC": -74.86138170612365,
+        "peak_pA_rel_abs_error": 7.717714245458751e-10,
+        "charge_fC_rel_abs_error": 6.361957698097775e-05,
+        "peak_delay_minus_NEURON_ms": 0.0
+      },
+      "pair10": {
+        "peak_pA": -1.4481524554208012,
+        "peak_state_ms": 15.8375,
+        "charge_fC": -88.06982920435752,
+        "peak_pA_rel_abs_error": 9.134043521541457e-10,
+        "charge_fC_rel_abs_error": 6.802735660560444e-05,
+        "peak_delay_minus_NEURON_ms": 0.0
+      },
+      "burst": {
+        "peak_pA": -1.5751509100960868,
+        "peak_state_ms": 11.4,
+        "charge_fC": -95.1344529112261,
+        "peak_pA_rel_abs_error": 9.935140488082084e-10,
+        "charge_fC_rel_abs_error": 7.240936555730215e-05,
+        "peak_delay_minus_NEURON_ms": 0.0
+      },
+      "triplet": {
+        "peak_pA": -1.4481524554208012,
+        "peak_state_ms": 15.8375,
+        "charge_fC": -92.06006647928089,
+        "peak_pA_rel_abs_error": 9.134043521541457e-10,
+        "charge_fC_rel_abs_error": 7.153321718100791e-05,
+        "peak_delay_minus_NEURON_ms": 0.0
+      }
+    },
+    "aa_pf_ampa": {
+      "min_probability": 0.0,
+      "max_mass_error": 7.938094626069869e-14,
+      "min_release_resource": -0.0851880037725422,
+      "max_utilization": 1.1378247455989874,
+      "single": {
+        "peak_pA": -25.020234871751835,
+        "peak_state_ms": 0.30000000000000004,
+        "charge_fC": -30.02770246812998,
+        "peak_pA_rel_abs_error": 3.47692274971223e-09,
+        "charge_fC_rel_abs_error": 1.894523649070834e-09,
+        "peak_delay_minus_NEURON_ms": -0.012499999999999956
+      },
+      "pair10": {
+        "peak_pA": -38.94860440095033,
+        "peak_state_ms": 10.3,
+        "charge_fC": -77.30586363606596,
+        "peak_pA_rel_abs_error": 5.456510354662214e-09,
+        "charge_fC_rel_abs_error": 2.5634092626347638e-09,
+        "peak_delay_minus_NEURON_ms": -0.01249999999999929
+      },
+      "burst": {
+        "peak_pA": -39.27252116476507,
+        "peak_state_ms": 4.3,
+        "charge_fC": -179.16751246324014,
+        "peak_pA_rel_abs_error": 5.504990463478521e-09,
+        "charge_fC_rel_abs_error": 2.396120857284245e-09,
+        "peak_delay_minus_NEURON_ms": -0.012500000000000178
+      },
+      "triplet": {
+        "peak_pA": -38.94860440095033,
+        "peak_state_ms": 10.3,
+        "charge_fC": -113.95162032647691,
+        "peak_pA_rel_abs_error": 5.456510354662214e-09,
+        "charge_fC_rel_abs_error": 2.4833339828944645e-09,
+        "peak_delay_minus_NEURON_ms": -0.01249999999999929
+      }
+    },
+    "go_gr_gaba": {
+      "min_probability": 0.0,
+      "max_mass_error": 2.042810365310288e-13,
+      "min_release_resource": 0.04218338213831352,
+      "max_utilization": 0.7933016854273754,
+      "single": {
+        "peak_pA": 5.506250856456279,
+        "peak_state_ms": 2.2125,
+        "charge_fC": 221.6349253188435,
+        "peak_pA_rel_abs_error": 0.0015620714219615195,
+        "charge_fC_rel_abs_error": 2.4388116928397707e-05,
+        "peak_delay_minus_NEURON_ms": 0.012499999999999734
+      },
+      "pair10": {
+        "peak_pA": 6.998920404769688,
+        "peak_state_ms": 10.3625,
+        "charge_fC": 316.25344683800597,
+        "peak_pA_rel_abs_error": 0.00019885014254095168,
+        "charge_fC_rel_abs_error": 9.877557855775265e-05,
+        "peak_delay_minus_NEURON_ms": -0.01249999999999929
+      },
+      "burst": {
+        "peak_pA": 7.1723321623323395,
+        "peak_state_ms": 4.3500000000000005,
+        "charge_fC": 396.48212662279025,
+        "peak_pA_rel_abs_error": 0.0002659738650339083,
+        "charge_fC_rel_abs_error": 0.00012298826691248266,
+        "peak_delay_minus_NEURON_ms": -0.01249999999999929
+      },
+      "triplet": {
+        "peak_pA": 6.998920404769688,
+        "peak_state_ms": 10.3625,
+        "charge_fC": 373.41668175966953,
+        "peak_pA_rel_abs_error": 0.00019885014254095168,
+        "charge_fC_rel_abs_error": 0.00010682226048919219,
+        "peak_delay_minus_NEURON_ms": -0.01249999999999929
+      }
+    },
+    "go_go_explicit": {
+      "min_probability": 0.0,
+      "max_mass_error": 2.3026025530725747e-13,
+      "min_release_resource": 0.18053249504717095,
+      "max_utilization": 0.42,
+      "single": {
+        "peak_pA": 25.63555856137468,
+        "peak_state_ms": 0.375,
+        "charge_fC": 361.15173646104836,
+        "peak_pA_rel_abs_error": 1.0252841464719609e-08,
+        "charge_fC_rel_abs_error": 3.222093541044302e-05,
+        "peak_delay_minus_NEURON_ms": -0.012500000000000011
+      },
+      "pair10": {
+        "peak_pA": 25.63555856137468,
+        "peak_state_ms": 0.375,
+        "charge_fC": 472.0185041776233,
+        "peak_pA_rel_abs_error": 1.0252841464719609e-08,
+        "charge_fC_rel_abs_error": 3.4568931304823636e-05,
+        "peak_delay_minus_NEURON_ms": -0.012500000000000011
+      },
+      "burst": {
+        "peak_pA": 25.63555856137468,
+        "peak_state_ms": 0.375,
+        "charge_fC": 554.5335826749052,
+        "peak_pA_rel_abs_error": 1.0252841464719609e-08,
+        "charge_fC_rel_abs_error": 3.5822109232475086e-05,
+        "peak_delay_minus_NEURON_ms": -0.012500000000000011
+      },
+      "triplet": {
+        "peak_pA": 25.63555856137468,
+        "peak_state_ms": 0.375,
+        "charge_fC": 549.0336631294982,
+        "peak_pA_rel_abs_error": 1.0252841464719609e-08,
+        "charge_fC_rel_abs_error": 3.7710769023258095e-05,
+        "peak_delay_minus_NEURON_ms": -0.012500000000000011
+      }
+    },
+    "go_go_default_g": {
+      "min_probability": 0.0,
+      "max_mass_error": 2.3026025530725747e-13,
+      "min_release_resource": 0.18053249504717095,
+      "max_utilization": 0.42,
+      "single": {
+        "peak_pA": 7.360665829719058,
+        "peak_state_ms": 0.375,
+        "charge_fC": 103.69648235080201,
+        "peak_pA_rel_abs_error": 2.9438695925421143e-09,
+        "charge_fC_rel_abs_error": 3.2218504830483496e-05,
+        "peak_delay_minus_NEURON_ms": -0.012500000000000011
+      },
+      "pair10": {
+        "peak_pA": 7.360665829719058,
+        "peak_state_ms": 0.375,
+        "charge_fC": 135.52934555247796,
+        "peak_pA_rel_abs_error": 2.9438695925421143e-09,
+        "charge_fC_rel_abs_error": 3.45662741030317e-05,
+        "peak_delay_minus_NEURON_ms": -0.012500000000000011
+      },
+      "burst": {
+        "peak_pA": 7.360665829719058,
+        "peak_state_ms": 0.375,
+        "charge_fC": 159.22166796774425,
+        "peak_pA_rel_abs_error": 2.9438695925421143e-09,
+        "charge_fC_rel_abs_error": 3.581922724782416e-05,
+        "peak_delay_minus_NEURON_ms": -0.012500000000000011
+      },
+      "triplet": {
+        "peak_pA": 7.360665829719058,
+        "peak_state_ms": 0.375,
+        "charge_fC": 157.64249153719527,
+        "peak_pA_rel_abs_error": 2.9438695925421143e-09,
+        "charge_fC_rel_abs_error": 3.770803192848504e-05,
+        "peak_delay_minus_NEURON_ms": -0.012500000000000011
+      }
+    },
+    "old_gr_ampa": {
+      "min_probability": 0.0,
+      "max_mass_error": 3.375077994860476e-13,
+      "min_release_resource": 0.2404354917253675,
+      "max_utilization": 0.5683368859446103,
+      "single": {
+        "peak_pA": -28.49759341864125,
+        "peak_state_ms": 0.30000000000000004,
+        "charge_fC": -94.42570327376107,
+        "peak_pA_rel_abs_error": 0.0006718331630884977,
+        "charge_fC_rel_abs_error": 3.464690586074681e-05,
+        "peak_delay_minus_NEURON_ms": -0.012499999999999956
+      },
+      "pair10": {
+        "peak_pA": -28.49759341864125,
+        "peak_state_ms": 0.30000000000000004,
+        "charge_fC": -195.0142164045626,
+        "peak_pA_rel_abs_error": 0.0006718331630884977,
+        "charge_fC_rel_abs_error": 6.954764810362946e-05,
+        "peak_delay_minus_NEURON_ms": -0.012499999999999956
+      },
+      "burst": {
+        "peak_pA": -28.49759341864125,
+        "peak_state_ms": 0.30000000000000004,
+        "charge_fC": -407.0048066153617,
+        "peak_pA_rel_abs_error": 0.0006718331630884977,
+        "charge_fC_rel_abs_error": 6.843975050663254e-05,
+        "peak_delay_minus_NEURON_ms": -0.012499999999999956
+      },
+      "triplet": {
+        "peak_pA": -28.49759341864125,
+        "peak_state_ms": 0.30000000000000004,
+        "charge_fC": -285.08187836172374,
+        "peak_pA_rel_abs_error": 0.0006718331630884977,
+        "charge_fC_rel_abs_error": 7.777554524812658e-05,
+        "peak_delay_minus_NEURON_ms": -0.012499999999999956
+      }
+    },
+    "old_gr_nmda": {
+      "min_probability": 0.0,
+      "max_mass_error": 1.4810375148499588e-13,
+      "min_release_resource": 0.2404354917253675,
+      "max_utilization": 0.5683368859446103,
+      "single": {
+        "peak_pA": -0.3652795648464438,
+        "peak_state_ms": 8.9125,
+        "charge_fC": -11.69633708237455,
+        "peak_pA_rel_abs_error": 2.3041968333359364e-10,
+        "charge_fC_rel_abs_error": 2.37371651259366e-05,
+        "peak_delay_minus_NEURON_ms": 0.0
+      },
+      "pair10": {
+        "peak_pA": -0.5269570307181078,
+        "peak_state_ms": 15.4625,
+        "charge_fC": -20.957969107462073,
+        "peak_pA_rel_abs_error": 3.3233116258912787e-10,
+        "charge_fC_rel_abs_error": 3.542802218015062e-05,
+        "peak_delay_minus_NEURON_ms": 0.0
+      },
+      "burst": {
+        "peak_pA": -0.6268219746988097,
+        "peak_state_ms": 11.6875,
+        "charge_fC": -33.1933579893791,
+        "peak_pA_rel_abs_error": 3.9534475693159266e-10,
+        "charge_fC_rel_abs_error": 5.444350915628782e-05,
+        "peak_delay_minus_NEURON_ms": 0.0
+      },
+      "triplet": {
+        "peak_pA": -0.5413416026406234,
+        "peak_state_ms": 24.3625,
+        "charge_fC": -27.418691036169875,
+        "peak_pA_rel_abs_error": 3.4141423022049366e-10,
+        "charge_fC_rel_abs_error": 4.561817981185712e-05,
+        "peak_delay_minus_NEURON_ms": 0.0
+      }
+    },
+    "old_go_nmda": {
+      "min_probability": 0.0,
+      "max_mass_error": 1.4832579608992091e-13,
+      "min_release_resource": 0.2492359048320955,
+      "max_utilization": 0.557982090893384,
+      "single": {
+        "peak_pA": -0.3572852278549159,
+        "peak_state_ms": 8.975,
+        "charge_fC": -11.410302158954288,
+        "peak_pA_rel_abs_error": 2.2537172128522798e-10,
+        "charge_fC_rel_abs_error": 2.3492744232855856e-05,
+        "peak_delay_minus_NEURON_ms": 0.0
+      },
+      "pair10": {
+        "peak_pA": -0.5214769251588558,
+        "peak_state_ms": 15.512500000000001,
+        "charge_fC": -20.629771107011727,
+        "peak_pA_rel_abs_error": 3.288715966220934e-10,
+        "charge_fC_rel_abs_error": 3.505911762746727e-05,
+        "peak_delay_minus_NEURON_ms": 0.0
+      },
+      "burst": {
+        "peak_pA": -0.6242188284555145,
+        "peak_state_ms": 11.7375,
+        "charge_fC": -32.98880455498064,
+        "peak_pA_rel_abs_error": 3.9371039761704196e-10,
+        "charge_fC_rel_abs_error": 5.413697209433188e-05,
+        "peak_delay_minus_NEURON_ms": 0.0
+      },
+      "triplet": {
+        "peak_pA": -0.5383255185879894,
+        "peak_state_ms": 24.400000000000002,
+        "charge_fC": -27.089871806932095,
+        "peak_pA_rel_abs_error": 3.395081993318172e-10,
+        "charge_fC_rel_abs_error": 4.521120678102619e-05,
+        "peak_delay_minus_NEURON_ms": 0.0
+      }
+    },
+    "full_v2_go_go": {
+      "min_probability": 0.0,
+      "max_mass_error": 2.042810365310288e-13,
+      "min_release_resource": 0.04218338213831352,
+      "max_utilization": 0.7933016854273754,
+      "single": {
+        "peak_pA": 16.474901532900088,
+        "peak_state_ms": 0.375,
+        "charge_fC": 238.1712420538424
+      },
+      "pair10": {
+        "peak_pA": 16.610024802349727,
+        "peak_state_ms": 10.350000000000001,
+        "charge_fC": 432.60628468002545
+      },
+      "burst": {
+        "peak_pA": 18.001343794120185,
+        "peak_state_ms": 4.3375,
+        "charge_fC": 633.2278050527325
+      },
+      "triplet": {
+        "peak_pA": 16.610024802349727,
+        "peak_state_ms": 10.350000000000001,
+        "charge_fC": 575.091083394126
+      }
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "kind": "forward_ionic_fp64",
+  "dynamic_per_cell": 1910,
+  "n_cv": 64,
+  "graph_sha256": "d13622176867f8dcff3f9ce2945eba67df32a3df6e8cefb9fb2374fb4fdeea81",
+  "header_sha256": "2d86a72755f781a2f9c81663016b4b03eecf8f678bcb69299c687bcc581093a4",
+  "binary_sha256": "cfb56eb13575416c17a58bf2722e04c5f780eee88da6aee5163377369c0b6f4b",
+  "dt_ms": 0.025,
+  "history": {
+    "granule_cell/35/DBBS2GrCAMPA": {
+      "contacts": 8469,
+      "independent_histories": 57,
+      "shared": true
+    },
+    "granule_cell/36/DBBS2GrCNMDA": {
+      "contacts": 8469,
+      "independent_histories": 57,
+      "shared": true
+    }
+  },
+  "arm": "off",
+  "dt": 0.025,
+  "representatives": 1591,
+  "cells": 3423,
+  "device": "NVIDIA GeForce RTX 5060 Laptop GPU",
+  "braincell": "0.2.0+reproduction.1",
+  "jax": "0.12.1",
+  "source_sha256": "7bc0b9b88e611c804709e339a6dca46132edddfcf9c3329ed431c444a4bf97fe",
+  "warm_sha256": "70d890116e905ee4d84b78ef7dccec89bfb5261706e05cd1df8c5f84e164f026",
+  "mf_sources": 56,
+  "probe_ids": [
+    3074,
+    3114,
+    3851,
+    6002
+  ],
+  "phasic": false,
+  "tonic": false,
+  "receivers": [
+    "DBBS2GrCAMPA",
+    "DBBS2GrCNMDA"
+  ],
+  "per_kind": 8469
+}

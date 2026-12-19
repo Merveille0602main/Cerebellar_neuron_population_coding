@@ -1,0 +1,398 @@
+[
+  {
+    "file": "results_sensory_burst_16172284097089670601430045.hdf5",
+    "checksum": "md5:4ccf23af06f871dbb9c6981427bf05db",
+    "dt_ms": 0.025,
+    "golgi_cell": {
+      "n_cells": 70,
+      "spikes": 4746,
+      "largest_pre_crossing_mV": -20.00168324013824,
+      "smallest_post_crossing_mV": -19.99232297483333,
+      "time_grid_max_error_ms": 8.124152373056859e-08,
+      "on_grid": {
+        "-20": {
+          "n": 4746,
+          "coincident": 4746,
+          "cells_exact": 70
+        },
+        "-10": {
+          "n": 4745,
+          "coincident": 2030,
+          "cells_exact": 3
+        },
+        "0": {
+          "n": 4743,
+          "coincident": 0,
+          "cells_exact": 0
+        },
+        "10": {
+          "n": 4696,
+          "coincident": 0,
+          "cells_exact": 0
+        }
+      },
+      "quiet_all_population_events": 89
+    },
+    "granule_cell": {
+      "n_cells": 15,
+      "spikes": 110,
+      "largest_pre_crossing_mV": -20.060989810874357,
+      "smallest_post_crossing_mV": -19.988683685432523,
+      "time_grid_max_error_ms": 7.70751285017468e-08,
+      "on_grid": {
+        "-20": {
+          "n": 110,
+          "coincident": 110,
+          "cells_exact": 15
+        },
+        "-10": {
+          "n": 101,
+          "coincident": 22,
+          "cells_exact": 0
+        },
+        "0": {
+          "n": 94,
+          "coincident": 0,
+          "cells_exact": 0
+        },
+        "10": {
+          "n": 78,
+          "coincident": 0,
+          "cells_exact": 0
+        }
+      },
+      "quiet_all_population_events": 0
+    },
+    "grc_ids": [
+      3074,
+      3076,
+      3083,
+      3109,
+      3114,
+      3192,
+      3764,
+      3851,
+      4075,
+      5987,
+      6002,
+      9272,
+      17285,
+      17372,
+      24861
+    ],
+    "grc_drive": [
+      1,
+      1,
+      2,
+      1,
+      2,
+      2,
+      3,
+      3,
+      3,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4
+    ]
+  },
+  {
+    "file": "oscillations_4Hz.hdf5",
+    "checksum": "md5:c722b626183f8bd392d727669081756e",
+    "dt_ms": 0.025,
+    "golgi_cell": {
+      "n_cells": 70,
+      "spikes": 6050,
+      "largest_pre_crossing_mV": -20.005202867712498,
+      "smallest_post_crossing_mV": -19.9950695753686,
+      "time_grid_max_error_ms": 8.124516170937568e-08,
+      "on_grid": {
+        "-20": {
+          "n": 6050,
+          "coincident": 6050,
+          "cells_exact": 70
+        },
+        "-10": {
+          "n": 6050,
+          "coincident": 2612,
+          "cells_exact": 2
+        },
+        "0": {
+          "n": 6049,
+          "coincident": 0,
+          "cells_exact": 0
+        },
+        "10": {
+          "n": 6013,
+          "coincident": 0,
+          "cells_exact": 0
+        }
+      },
+      "quiet_all_population_events": 89
+    },
+    "granule_cell": {
+      "n_cells": 15,
+      "spikes": 62,
+      "largest_pre_crossing_mV": -20.058640301284058,
+      "smallest_post_crossing_mV": -19.256117350630802,
+      "time_grid_max_error_ms": 8.081042324192822e-08,
+      "on_grid": {
+        "-20": {
+          "n": 62,
+          "coincident": 62,
+          "cells_exact": 15
+        },
+        "-10": {
+          "n": 62,
+          "coincident": 28,
+          "cells_exact": 5
+        },
+        "0": {
+          "n": 62,
+          "coincident": 0,
+          "cells_exact": 2
+        },
+        "10": {
+          "n": 62,
+          "coincident": 0,
+          "cells_exact": 2
+        }
+      },
+      "quiet_all_population_events": 0
+    },
+    "grc_ids": [
+      3074,
+      3076,
+      3083,
+      3109,
+      3114,
+      3192,
+      3764,
+      3851,
+      4075,
+      5987,
+      6002,
+      9272,
+      17285,
+      17372,
+      24861
+    ],
+    "grc_drive": [
+      1,
+      1,
+      2,
+      1,
+      2,
+      2,
+      3,
+      3,
+      3,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4
+    ]
+  },
+  {
+    "file": "oscillations_4Hz_noGap.hdf5",
+    "checksum": "md5:b0a12f1de89263ee11926a26f8d340ea",
+    "dt_ms": 0.025,
+    "golgi_cell": {
+      "n_cells": 70,
+      "spikes": 5696,
+      "largest_pre_crossing_mV": -20.002097718546622,
+      "smallest_post_crossing_mV": -19.994033140630027,
+      "time_grid_max_error_ms": 8.124516170937568e-08,
+      "on_grid": {
+        "-20": {
+          "n": 5696,
+          "coincident": 5696,
+          "cells_exact": 70
+        },
+        "-10": {
+          "n": 5696,
+          "coincident": 2500,
+          "cells_exact": 0
+        },
+        "0": {
+          "n": 5696,
+          "coincident": 0,
+          "cells_exact": 0
+        },
+        "10": {
+          "n": 5676,
+          "coincident": 0,
+          "cells_exact": 0
+        }
+      },
+      "quiet_all_population_events": 93
+    },
+    "granule_cell": {
+      "n_cells": 15,
+      "spikes": 39,
+      "largest_pre_crossing_mV": -20.182034713153005,
+      "smallest_post_crossing_mV": -19.39782519711789,
+      "time_grid_max_error_ms": 7.949711289256811e-08,
+      "on_grid": {
+        "-20": {
+          "n": 39,
+          "coincident": 39,
+          "cells_exact": 15
+        },
+        "-10": {
+          "n": 39,
+          "coincident": 13,
+          "cells_exact": 6
+        },
+        "0": {
+          "n": 39,
+          "coincident": 0,
+          "cells_exact": 4
+        },
+        "10": {
+          "n": 39,
+          "coincident": 0,
+          "cells_exact": 4
+        }
+      },
+      "quiet_all_population_events": 0
+    },
+    "grc_ids": [
+      3074,
+      3076,
+      3083,
+      3109,
+      3114,
+      3192,
+      3764,
+      3851,
+      4075,
+      5987,
+      6002,
+      9272,
+      17285,
+      17372,
+      24861
+    ],
+    "grc_drive": [
+      1,
+      1,
+      2,
+      1,
+      2,
+      2,
+      3,
+      3,
+      3,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4
+    ]
+  },
+  {
+    "file": "results_sensory_burst_16172314206388741466835377.hdf5",
+    "checksum": "md5:feaf353bade2d36a8e172197b842af3e",
+    "dt_ms": 0.025,
+    "golgi_cell": {
+      "n_cells": 70,
+      "spikes": 4384,
+      "largest_pre_crossing_mV": -20.000670852202216,
+      "smallest_post_crossing_mV": -19.99612778101529,
+      "time_grid_max_error_ms": 8.11505742603913e-08,
+      "on_grid": {
+        "-20": {
+          "n": 4384,
+          "coincident": 4384,
+          "cells_exact": 70
+        },
+        "-10": {
+          "n": 4383,
+          "coincident": 1901,
+          "cells_exact": 3
+        },
+        "0": {
+          "n": 4381,
+          "coincident": 0,
+          "cells_exact": 0
+        },
+        "10": {
+          "n": 4340,
+          "coincident": 0,
+          "cells_exact": 0
+        }
+      },
+      "quiet_all_population_events": 89
+    },
+    "granule_cell": {
+      "n_cells": 15,
+      "spikes": 88,
+      "largest_pre_crossing_mV": -20.04991327465709,
+      "smallest_post_crossing_mV": -19.793935249441365,
+      "time_grid_max_error_ms": 7.727885531494394e-08,
+      "on_grid": {
+        "-20": {
+          "n": 88,
+          "coincident": 88,
+          "cells_exact": 15
+        },
+        "-10": {
+          "n": 88,
+          "coincident": 21,
+          "cells_exact": 0
+        },
+        "0": {
+          "n": 80,
+          "coincident": 0,
+          "cells_exact": 0
+        },
+        "10": {
+          "n": 65,
+          "coincident": 0,
+          "cells_exact": 0
+        }
+      },
+      "quiet_all_population_events": 0
+    },
+    "grc_ids": [
+      3074,
+      3076,
+      3083,
+      3109,
+      3114,
+      3192,
+      3764,
+      3851,
+      4075,
+      5987,
+      6002,
+      9272,
+      17285,
+      17372,
+      24861
+    ],
+    "grc_drive": [
+      1,
+      1,
+      2,
+      1,
+      2,
+      2,
+      3,
+      3,
+      3,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4
+    ]
+  }
+]

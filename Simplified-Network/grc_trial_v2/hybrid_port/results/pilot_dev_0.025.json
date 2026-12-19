@@ -1,0 +1,2558 @@
+{
+  "bank": "dev",
+  "dt_ms": 0.025,
+  "cuts": [
+    0,
+    3,
+    6,
+    9,
+    13
+  ],
+  "policies": {
+    "off": [
+      3,
+      0,
+      0.6,
+      2.0,
+      -57.0,
+      1
+    ],
+    "s1": [
+      3,
+      1,
+      0.3,
+      1.0,
+      -57.0,
+      1
+    ],
+    "s2": [
+      3,
+      2,
+      0.3,
+      1.0,
+      -57.0,
+      1
+    ],
+    "s3": [
+      3,
+      3,
+      0.3,
+      1.0,
+      -57.0,
+      1
+    ],
+    "m1": [
+      3,
+      1,
+      1.0,
+      4.0,
+      -57.0,
+      1
+    ],
+    "m2": [
+      3,
+      2,
+      1.0,
+      4.0,
+      -57.0,
+      1
+    ],
+    "m3": [
+      3,
+      3,
+      1.0,
+      4.0,
+      -57.0,
+      1
+    ],
+    "m4": [
+      4,
+      4,
+      1.0,
+      4.0,
+      -57.0,
+      1
+    ],
+    "f3": [
+      3,
+      3,
+      3.0,
+      20.0,
+      -57.0,
+      1
+    ],
+    "without": [
+      3,
+      2,
+      1.0,
+      4.0,
+      -57.0,
+      2
+    ],
+    "withoutQ": [
+      3,
+      2,
+      1.0,
+      4.0,
+      -57.0,
+      3
+    ]
+  },
+  "groups": {
+    "off_0": {
+      "n": 25,
+      "n_passed": 25,
+      "passed": true,
+      "n_nonfinite": 0,
+      "n_count_mismatch_cases": 0,
+      "count_mismatch_cases_sites": 0,
+      "matched_detector_events": 1274,
+      "shifted_detector_events": 0,
+      "maxima": {
+        "max_event_error_ms": 2.0173729353700764e-09,
+        "max_detector_tick_time_error_ms": 0.0,
+        "max_silent_somatic_error_mV": 5.1016968427575193e-11,
+        "max_first_peak_error_mV": 3.2877522926355596e-10,
+        "max_first_halfwidth_relative": 1.3909984275528586e-12,
+        "max_epsp_relative_above_1mV": 2.8552715747309776e-12,
+        "max_dendrite_calcium_auc_relative": 3.198108444735226e-11
+      },
+      "worst_case": {
+        "max_event_error_ms": "step10",
+        "max_detector_tick_time_error_ms": null,
+        "max_silent_somatic_error_mV": "step5",
+        "max_first_peak_error_mV": "step10",
+        "max_first_halfwidth_relative": "step10",
+        "max_epsp_relative_above_1mV": "mf1",
+        "max_dendrite_calcium_auc_relative": "step10"
+      },
+      "physical_pass": 25,
+      "n_count_ok": 25,
+      "bad": 0,
+      "failures": [],
+      "mean_skip": 0.0,
+      "max_axial_error_pA": 1.8984813721090177e-13
+    },
+    "off_3": {
+      "n": 25,
+      "n_passed": 25,
+      "passed": true,
+      "n_nonfinite": 0,
+      "n_count_mismatch_cases": 0,
+      "count_mismatch_cases_sites": 0,
+      "matched_detector_events": 1274,
+      "shifted_detector_events": 0,
+      "maxima": {
+        "max_event_error_ms": 5.448498541227309e-09,
+        "max_detector_tick_time_error_ms": 0.0,
+        "max_silent_somatic_error_mV": 5.638867150992155e-11,
+        "max_first_peak_error_mV": 2.6403768060845323e-10,
+        "max_first_halfwidth_relative": 1.3626877404249171e-12,
+        "max_epsp_relative_above_1mV": 4.098943406916078e-13,
+        "max_dendrite_calcium_auc_relative": 9.619616214706639e-11
+      },
+      "worst_case": {
+        "max_event_error_ms": "step10",
+        "max_detector_tick_time_error_ms": null,
+        "max_silent_somatic_error_mV": "step5",
+        "max_first_peak_error_mV": "step15",
+        "max_first_halfwidth_relative": "burst1",
+        "max_epsp_relative_above_1mV": "mf1",
+        "max_dendrite_calcium_auc_relative": "step10"
+      },
+      "physical_pass": 25,
+      "n_count_ok": 25,
+      "bad": 0,
+      "failures": [],
+      "mean_skip": 0.0,
+      "max_axial_error_pA": 1.0014211682118912e-13
+    },
+    "off_6": {
+      "n": 25,
+      "n_passed": 25,
+      "passed": true,
+      "n_nonfinite": 0,
+      "n_count_mismatch_cases": 0,
+      "count_mismatch_cases_sites": 0,
+      "matched_detector_events": 1274,
+      "shifted_detector_events": 0,
+      "maxima": {
+        "max_event_error_ms": 7.061260021146154e-09,
+        "max_detector_tick_time_error_ms": 0.0,
+        "max_silent_somatic_error_mV": 5.971401151327882e-11,
+        "max_first_peak_error_mV": 2.3655388758925255e-10,
+        "max_first_halfwidth_relative": 1.1611822614554512e-12,
+        "max_epsp_relative_above_1mV": 6.247224959565756e-13,
+        "max_dendrite_calcium_auc_relative": 1.2558953876862233e-10
+      },
+      "worst_case": {
+        "max_event_error_ms": "step10",
+        "max_detector_tick_time_error_ms": null,
+        "max_silent_somatic_error_mV": "rest",
+        "max_first_peak_error_mV": "step15",
+        "max_first_halfwidth_relative": "step20",
+        "max_epsp_relative_above_1mV": "mf1",
+        "max_dendrite_calcium_auc_relative": "step10"
+      },
+      "physical_pass": 25,
+      "n_count_ok": 25,
+      "bad": 0,
+      "failures": [],
+      "mean_skip": 0.0,
+      "max_axial_error_pA": 9.592326932761353e-14
+    },
+    "off_9": {
+      "n": 25,
+      "n_passed": 25,
+      "passed": true,
+      "n_nonfinite": 0,
+      "n_count_mismatch_cases": 0,
+      "count_mismatch_cases_sites": 0,
+      "matched_detector_events": 1274,
+      "shifted_detector_events": 0,
+      "maxima": {
+        "max_event_error_ms": 6.555012532771798e-09,
+        "max_detector_tick_time_error_ms": 0.0,
+        "max_silent_somatic_error_mV": 6.090061788199819e-11,
+        "max_first_peak_error_mV": 1.921307557495311e-10,
+        "max_first_halfwidth_relative": 1.1329825966299722e-12,
+        "max_epsp_relative_above_1mV": 5.979661210631093e-13,
+        "max_dendrite_calcium_auc_relative": 1.161624130219252e-10
+      },
+      "worst_case": {
+        "max_event_error_ms": "step10",
+        "max_detector_tick_time_error_ms": null,
+        "max_silent_somatic_error_mV": "step5",
+        "max_first_peak_error_mV": "step15",
+        "max_first_halfwidth_relative": "step20",
+        "max_epsp_relative_above_1mV": "mf1",
+        "max_dendrite_calcium_auc_relative": "step10"
+      },
+      "physical_pass": 25,
+      "n_count_ok": 25,
+      "bad": 0,
+      "failures": [],
+      "mean_skip": 0.0,
+      "max_axial_error_pA": 9.85878045867139e-14
+    },
+    "off_13": {
+      "n": 25,
+      "n_passed": 25,
+      "passed": true,
+      "n_nonfinite": 0,
+      "n_count_mismatch_cases": 0,
+      "count_mismatch_cases_sites": 0,
+      "matched_detector_events": 1274,
+      "shifted_detector_events": 0,
+      "maxima": {
+        "max_event_error_ms": 4.169820044808148e-09,
+        "max_detector_tick_time_error_ms": 0.0,
+        "max_silent_somatic_error_mV": 5.5059956594050163e-11,
+        "max_first_peak_error_mV": 1.737063826112717e-10,
+        "max_first_halfwidth_relative": 3.93352017624693e-12,
+        "max_epsp_relative_above_1mV": 1.0510481374126357e-12,
+        "max_dendrite_calcium_auc_relative": 7.236589105730218e-11
+      },
+      "worst_case": {
+        "max_event_error_ms": "step10",
+        "max_detector_tick_time_error_ms": null,
+        "max_silent_somatic_error_mV": "step5",
+        "max_first_peak_error_mV": "burst1",
+        "max_first_halfwidth_relative": "burst1",
+        "max_epsp_relative_above_1mV": "mf1",
+        "max_dendrite_calcium_auc_relative": "step10"
+      },
+      "physical_pass": 25,
+      "n_count_ok": 25,
+      "bad": 0,
+      "failures": [],
+      "mean_skip": 0.0,
+      "max_axial_error_pA": 1.0191847366058937e-13
+    },
+    "s1_0": {
+      "n": 25,
+      "n_passed": 25,
+      "passed": true,
+      "n_nonfinite": 0,
+      "n_count_mismatch_cases": 0,
+      "count_mismatch_cases_sites": 0,
+      "matched_detector_events": 1274,
+      "shifted_detector_events": 0,
+      "maxima": {
+        "max_event_error_ms": 4.712021535624444e-06,
+        "max_detector_tick_time_error_ms": 0.0,
+        "max_silent_somatic_error_mV": 4.119885161912862e-07,
+        "max_first_peak_error_mV": 2.4852510236428316e-06,
+        "max_first_halfwidth_relative": 2.900230666735837e-08,
+        "max_epsp_relative_above_1mV": 2.6716553414019018e-09,
+        "max_dendrite_calcium_auc_relative": 9.781228138550091e-08
+      },
+      "worst_case": {
+        "max_event_error_ms": "step10",
+        "max_detector_tick_time_error_ms": null,
+        "max_silent_somatic_error_mV": "step5",
+        "max_first_peak_error_mV": "step15",
+        "max_first_halfwidth_relative": "burst1",
+        "max_epsp_relative_above_1mV": "mf1",
+        "max_dendrite_calcium_auc_relative": "step10"
+      },
+      "physical_pass": 25,
+      "n_count_ok": 25,
+      "bad": 0,
+      "failures": [],
+      "mean_skip": 0.14631666666666668,
+      "max_axial_error_pA": 1.7141843500212417e-13
+    },
+    "s1_3": {
+      "n": 25,
+      "n_passed": 25,
+      "passed": true,
+      "n_nonfinite": 0,
+      "n_count_mismatch_cases": 0,
+      "count_mismatch_cases_sites": 0,
+      "matched_detector_events": 1274,
+      "shifted_detector_events": 0,
+      "maxima": {
+        "max_event_error_ms": 4.0130106668812005e-06,
+        "max_detector_tick_time_error_ms": 0.0,
+        "max_silent_somatic_error_mV": 2.60002913421431e-07,
+        "max_first_peak_error_mV": 1.8841487303689064e-06,
+        "max_first_halfwidth_relative": 2.555011169302901e-08,
+        "max_epsp_relative_above_1mV": 1.8459993533781471e-09,
+        "max_dendrite_calcium_auc_relative": 8.336484169646496e-08
+      },
+      "worst_case": {
+        "max_event_error_ms": "step10",
+        "max_detector_tick_time_error_ms": null,
+        "max_silent_somatic_error_mV": "step5",
+        "max_first_peak_error_mV": "step15",
+        "max_first_halfwidth_relative": "burst1",
+        "max_epsp_relative_above_1mV": "mf1",
+        "max_dendrite_calcium_auc_relative": "step10"
+      },
+      "physical_pass": 25,
+      "n_count_ok": 25,
+      "bad": 0,
+      "failures": [],
+      "mean_skip": 0.14631666666666668,
+      "max_axial_error_pA": 9.459100169806334e-14
+    },
+    "s1_6": {
+      "n": 25,
+      "n_passed": 25,
+      "passed": true,
+      "n_nonfinite": 0,
+      "n_count_mismatch_cases": 0,
+      "count_mismatch_cases_sites": 0,
+      "matched_detector_events": 1274,
+      "shifted_detector_events": 0,
+      "maxima": {
+        "max_event_error_ms": 2.878525776850438e-06,
+        "max_detector_tick_time_error_ms": 0.0,
+        "max_silent_somatic_error_mV": 1.7034719945741017e-07,
+        "max_first_peak_error_mV": 9.987330216176815e-07,
+        "max_first_halfwidth_relative": 1.931657345188853e-08,
+        "max_epsp_relative_above_1mV": 1.28989241510169e-09,
+        "max_dendrite_calcium_auc_relative": 5.99025600234171e-08
+      },
+      "worst_case": {
+        "max_event_error_ms": "step10",
+        "max_detector_tick_time_error_ms": null,
+        "max_silent_somatic_error_mV": "step5",
+        "max_first_peak_error_mV": "step15",
+        "max_first_halfwidth_relative": "burst1",
+        "max_epsp_relative_above_1mV": "mf1",
+        "max_dendrite_calcium_auc_relative": "step10"
+      },
+      "physical_pass": 25,
+      "n_count_ok": 25,
+      "bad": 0,
+      "failures": [],
+      "mean_skip": 0.14631666666666668,
+      "max_axial_error_pA": 9.9253938401489e-14
+    },
+    "s1_9": {
+      "n": 25,
+      "n_passed": 25,
+      "passed": true,
+      "n_nonfinite": 0,
+      "n_count_mismatch_cases": 0,
+      "count_mismatch_cases_sites": 0,
+      "matched_detector_events": 1274,
+      "shifted_detector_events": 0,
+      "maxima": {
+        "max_event_error_ms": 1.7020759202068803e-06,
+        "max_detector_tick_time_error_ms": 0.0,
+        "max_silent_somatic_error_mV": 1.0152703566745913e-07,
+        "max_first_peak_error_mV": 5.67037602650089e-07,
+        "max_first_halfwidth_relative": 1.2669442606139114e-08,
+        "max_epsp_relative_above_1mV": 7.600227114323843e-10,
+        "max_dendrite_calcium_auc_relative": 3.5536631415311604e-08
+      },
+      "worst_case": {
+        "max_event_error_ms": "step10",
+        "max_detector_tick_time_error_ms": null,
+        "max_silent_somatic_error_mV": "step5",
+        "max_first_peak_error_mV": "burst1",
+        "max_first_halfwidth_relative": "burst1",
+        "max_epsp_relative_above_1mV": "mf1",
+        "max_dendrite_calcium_auc_relative": "step10"
+      },
+      "physical_pass": 25,
+      "n_count_ok": 25,
+      "bad": 0,
+      "failures": [],
+      "mean_skip": 0.14631666666666668,
+      "max_axial_error_pA": 1.0036416142611415e-13
+    },
+    "s1_13": {
+      "n": 25,
+      "n_passed": 25,
+      "passed": true,
+      "n_nonfinite": 0,
+      "n_count_mismatch_cases": 0,
+      "count_mismatch_cases_sites": 0,
+      "matched_detector_events": 1274,
+      "shifted_detector_events": 0,
+      "maxima": {
+        "max_event_error_ms": 4.319078215075933e-07,
+        "max_detector_tick_time_error_ms": 0.0,
+        "max_silent_somatic_error_mV": 4.5962394779053284e-08,
+        "max_first_peak_error_mV": 2.950730504380772e-07,
+        "max_first_halfwidth_relative": 4.868378922218142e-09,
+        "max_epsp_relative_above_1mV": 2.3221402578599282e-10,
+        "max_dendrite_calcium_auc_relative": 9.189856431390808e-09
+      },
+      "worst_case": {
+        "max_event_error_ms": "step10",
+        "max_detector_tick_time_error_ms": null,
+        "max_silent_somatic_error_mV": "step5",
+        "max_first_peak_error_mV": "step15",
+        "max_first_halfwidth_relative": "burst1",
+        "max_epsp_relative_above_1mV": "mf1",
+        "max_dendrite_calcium_auc_relative": "step10"
+      },
+      "physical_pass": 25,
+      "n_count_ok": 25,
+      "bad": 0,
+      "failures": [],
+      "mean_skip": 0.14631666666666668,
+      "max_axial_error_pA": 9.414691248821327e-14
+    },
+    "s2_0": {
+      "n": 25,
+      "n_passed": 25,
+      "passed": true,
+      "n_nonfinite": 0,
+      "n_count_mismatch_cases": 0,
+      "count_mismatch_cases_sites": 0,
+      "matched_detector_events": 1274,
+      "shifted_detector_events": 0,
+      "maxima": {
+        "max_event_error_ms": 1.63239481025812e-05,
+        "max_detector_tick_time_error_ms": 0.0,
+        "max_silent_somatic_error_mV": 8.318159174791617e-07,
+        "max_first_peak_error_mV": 9.462198711673864e-06,
+        "max_first_halfwidth_relative": 1.0657916038603332e-07,
+        "max_epsp_relative_above_1mV": 4.515422036277528e-09,
+        "max_dendrite_calcium_auc_relative": 3.3673333899031377e-07
+      },
+      "worst_case": {
+        "max_event_error_ms": "step10",
+        "max_detector_tick_time_error_ms": null,
+        "max_silent_somatic_error_mV": "step5",
+        "max_first_peak_error_mV": "step15",
+        "max_first_halfwidth_relative": "burst1",
+        "max_epsp_relative_above_1mV": "mf1",
+        "max_dendrite_calcium_auc_relative": "step10"
+      },
+      "physical_pass": 25,
+      "n_count_ok": 25,
+      "bad": 0,
+      "failures": [],
+      "mean_skip": 0.2341,
+      "max_axial_error_pA": 1.836308882730009e-13
+    },
+    "s2_3": {
+      "n": 25,
+      "n_passed": 25,
+      "passed": true,
+      "n_nonfinite": 0,
+      "n_count_mismatch_cases": 0,
+      "count_mismatch_cases_sites": 0,
+      "matched_detector_events": 1274,
+      "shifted_detector_events": 0,
+      "maxima": {
+        "max_event_error_ms": 1.4609731081804966e-05,
+        "max_detector_tick_time_error_ms": 0.0,
+        "max_silent_somatic_error_mV": 6.626132389442319e-07,
+        "max_first_peak_error_mV": 7.890238009622408e-06,
+        "max_first_halfwidth_relative": 9.819072510630633e-08,
+        "max_epsp_relative_above_1mV": 4.027365552161655e-09,
+        "max_dendrite_calcium_auc_relative": 3.0117811000707206e-07
+      },
+      "worst_case": {
+        "max_event_error_ms": "step10",
+        "max_detector_tick_time_error_ms": null,
+        "max_silent_somatic_error_mV": "step5",
+        "max_first_peak_error_mV": "step15",
+        "max_first_halfwidth_relative": "burst1",
+        "max_epsp_relative_above_1mV": "mf1",
+        "max_dendrite_calcium_auc_relative": "step10"
+      },
+      "physical_pass": 25,
+      "n_count_ok": 25,
+      "bad": 0,
+      "failures": [],
+      "mean_skip": 0.2341,
+      "max_axial_error_pA": 9.192646643896296e-14
+    },
+    "s2_6": {
+      "n": 25,
+      "n_passed": 25,
+      "passed": true,
+      "n_nonfinite": 0,
+      "n_count_mismatch_cases": 0,
+      "count_mismatch_cases_sites": 0,
+      "matched_detector_events": 1274,
+      "shifted_detector_events": 0,
+      "maxima": {
+        "max_event_error_ms": 1.174185172203579e-05,
+        "max_detector_tick_time_error_ms": 0.0,
+        "max_silent_somatic_error_mV": 4.839403260348263e-07,
+        "max_first_peak_error_mV": 5.4702395289041306e-06,
+        "max_first_halfwidth_relative": 8.339485269015512e-08,
+        "max_epsp_relative_above_1mV": 3.4648204305653962e-09,
+        "max_dendrite_calcium_auc_relative": 2.416385482817418e-07
+      },
+      "worst_case": {
+        "max_event_error_ms": "step10",
+        "max_detector_tick_time_error_ms": null,
+        "max_silent_somatic_error_mV": "step5",
+        "max_first_peak_error_mV": "step15",
+        "max_first_halfwidth_relative": "burst1",
+        "max_epsp_relative_above_1mV": "mf1",
+        "max_dendrite_calcium_auc_relative": "step10"
+      },
+      "physical_pass": 25,
+      "n_count_ok": 25,
+      "bad": 0,
+      "failures": [],
+      "mean_skip": 0.2341,
+      "max_axial_error_pA": 9.520162436160717e-14
+    },
+    "s2_9": {
+      "n": 25,
+      "n_passed": 25,
+      "passed": true,
+      "n_nonfinite": 0,
+      "n_count_mismatch_cases": 0,
+      "count_mismatch_cases_sites": 0,
+      "matched_detector_events": 1274,
+      "shifted_detector_events": 0,
+      "maxima": {
+        "max_event_error_ms": 8.511852144010845e-06,
+        "max_detector_tick_time_error_ms": 0.0,
+        "max_silent_somatic_error_mV": 3.3082599770750676e-07,
+        "max_first_peak_error_mV": 3.1725620317502035e-06,
+        "max_first_halfwidth_relative": 6.561547560846037e-08,
+        "max_epsp_relative_above_1mV": 2.6621282955829884e-09,
+        "max_dendrite_calcium_auc_relative": 1.7448528999430835e-07
+      },
+      "worst_case": {
+        "max_event_error_ms": "step10",
+        "max_detector_tick_time_error_ms": null,
+        "max_silent_somatic_error_mV": "mf1",
+        "max_first_peak_error_mV": "step15",
+        "max_first_halfwidth_relative": "burst1",
+        "max_epsp_relative_above_1mV": "mf1",
+        "max_dendrite_calcium_auc_relative": "step10"
+      },
+      "physical_pass": 25,
+      "n_count_ok": 25,
+      "bad": 0,
+      "failures": [],
+      "mean_skip": 0.2341,
+      "max_axial_error_pA": 1.099120794378905e-13
+    },
+    "s2_13": {
+      "n": 25,
+      "n_passed": 25,
+      "passed": true,
+      "n_nonfinite": 0,
+      "n_count_mismatch_cases": 0,
+      "count_mismatch_cases_sites": 0,
+      "matched_detector_events": 1274,
+      "shifted_detector_events": 0,
+      "maxima": {
+        "max_event_error_ms": 4.766650704368658e-06,
+        "max_detector_tick_time_error_ms": 0.0,
+        "max_silent_somatic_error_mV": 1.7932728724190383e-07,
+        "max_first_peak_error_mV": 1.884271995322706e-06,
+        "max_first_halfwidth_relative": 4.229177619219371e-08,
+        "max_epsp_relative_above_1mV": 1.582630693164333e-09,
+        "max_dendrite_calcium_auc_relative": 9.955155366725421e-08
+      },
+      "worst_case": {
+        "max_event_error_ms": "step10",
+        "max_detector_tick_time_error_ms": null,
+        "max_silent_somatic_error_mV": "mf1",
+        "max_first_peak_error_mV": "burst1",
+        "max_first_halfwidth_relative": "burst1",
+        "max_epsp_relative_above_1mV": "mf1",
+        "max_dendrite_calcium_auc_relative": "step10"
+      },
+      "physical_pass": 25,
+      "n_count_ok": 25,
+      "bad": 0,
+      "failures": [],
+      "mean_skip": 0.2341,
+      "max_axial_error_pA": 1.099120794378905e-13
+    },
+    "s3_0": {
+      "n": 25,
+      "n_passed": 25,
+      "passed": true,
+      "n_nonfinite": 0,
+      "n_count_mismatch_cases": 0,
+      "count_mismatch_cases_sites": 0,
+      "matched_detector_events": 1274,
+      "shifted_detector_events": 0,
+      "maxima": {
+        "max_event_error_ms": 3.454049969775497e-05,
+        "max_detector_tick_time_error_ms": 0.0,
+        "max_silent_somatic_error_mV": 1.546524813988981e-06,
+        "max_first_peak_error_mV": 2.0297863379425962e-05,
+        "max_first_halfwidth_relative": 2.2799377696891554e-07,
+        "max_epsp_relative_above_1mV": 7.564739501475515e-09,
+        "max_dendrite_calcium_auc_relative": 7.140084219425802e-07
+      },
+      "worst_case": {
+        "max_event_error_ms": "step10",
+        "max_detector_tick_time_error_ms": null,
+        "max_silent_somatic_error_mV": "step5",
+        "max_first_peak_error_mV": "step15",
+        "max_first_halfwidth_relative": "burst1",
+        "max_epsp_relative_above_1mV": "mf1",
+        "max_dendrite_calcium_auc_relative": "step10"
+      },
+      "physical_pass": 25,
+      "n_count_ok": 25,
+      "bad": 0,
+      "failures": [],
+      "mean_skip": 0.2926083333333333,
+      "max_axial_error_pA": 1.9206858326015208e-13
+    },
+    "s3_3": {
+      "n": 25,
+      "n_passed": 25,
+      "passed": true,
+      "n_nonfinite": 0,
+      "n_count_mismatch_cases": 0,
+      "count_mismatch_cases_sites": 0,
+      "matched_detector_events": 1274,
+      "shifted_detector_events": 0,
+      "maxima": {
+        "max_event_error_ms": 3.1245446280081524e-05,
+        "max_detector_tick_time_error_ms": 0.0,
+        "max_silent_somatic_error_mV": 1.3001709149307317e-06,
+        "max_first_peak_error_mV": 1.72468520389657e-05,
+        "max_first_halfwidth_relative": 2.123241624740757e-07,
+        "max_epsp_relative_above_1mV": 7.421556924569472e-09,
+        "max_dendrite_calcium_auc_relative": 6.461498767151852e-07
+      },
+      "worst_case": {
+        "max_event_error_ms": "step10",
+        "max_detector_tick_time_error_ms": null,
+        "max_silent_somatic_error_mV": "step5",
+        "max_first_peak_error_mV": "step15",
+        "max_first_halfwidth_relative": "burst1",
+        "max_epsp_relative_above_1mV": "mf1",
+        "max_dendrite_calcium_auc_relative": "step10"
+      },
+      "physical_pass": 25,
+      "n_count_ok": 25,
+      "bad": 0,
+      "failures": [],
+      "mean_skip": 0.2926083333333333,
+      "max_axial_error_pA": 8.881784197001252e-14
+    },
+    "s3_6": {
+      "n": 25,
+      "n_passed": 25,
+      "passed": true,
+      "n_nonfinite": 0,
+      "n_count_mismatch_cases": 0,
+      "count_mismatch_cases_sites": 0,
+      "matched_detector_events": 1274,
+      "shifted_detector_events": 0,
+      "maxima": {
+        "max_event_error_ms": 2.55508571314067e-05,
+        "max_detector_tick_time_error_ms": 0.0,
+        "max_silent_somatic_error_mV": 1.0170615567517416e-06,
+        "max_first_peak_error_mV": 1.2363879321242166e-05,
+        "max_first_halfwidth_relative": 1.8362443421349184e-07,
+        "max_epsp_relative_above_1mV": 6.830533694213159e-09,
+        "max_dendrite_calcium_auc_relative": 5.287440734136339e-07
+      },
+      "worst_case": {
+        "max_event_error_ms": "step10",
+        "max_detector_tick_time_error_ms": null,
+        "max_silent_somatic_error_mV": "mf1",
+        "max_first_peak_error_mV": "step15",
+        "max_first_halfwidth_relative": "burst1",
+        "max_epsp_relative_above_1mV": "mf1",
+        "max_dendrite_calcium_auc_relative": "step10"
+      },
+      "physical_pass": 25,
+      "n_count_ok": 25,
+      "bad": 0,
+      "failures": [],
+      "mean_skip": 0.2926083333333333,
+      "max_axial_error_pA": 9.64783808399261e-14
+    },
+    "s3_9": {
+      "n": 25,
+      "n_passed": 25,
+      "passed": true,
+      "n_nonfinite": 0,
+      "n_count_mismatch_cases": 0,
+      "count_mismatch_cases_sites": 0,
+      "matched_detector_events": 1274,
+      "shifted_detector_events": 0,
+      "maxima": {
+        "max_event_error_ms": 1.9016617841316474e-05,
+        "max_detector_tick_time_error_ms": 0.0,
+        "max_silent_somatic_error_mV": 7.123286849264332e-07,
+        "max_first_peak_error_mV": 7.603773475750586e-06,
+        "max_first_halfwidth_relative": 1.4794752767333108e-07,
+        "max_epsp_relative_above_1mV": 5.598739694079313e-09,
+        "max_dendrite_calcium_auc_relative": 3.9379701788355703e-07
+      },
+      "worst_case": {
+        "max_event_error_ms": "step10",
+        "max_detector_tick_time_error_ms": null,
+        "max_silent_somatic_error_mV": "mf1",
+        "max_first_peak_error_mV": "step15",
+        "max_first_halfwidth_relative": "burst1",
+        "max_epsp_relative_above_1mV": "mf1",
+        "max_dendrite_calcium_auc_relative": "step10"
+      },
+      "physical_pass": 25,
+      "n_count_ok": 25,
+      "bad": 0,
+      "failures": [],
+      "mean_skip": 0.2926083333333333,
+      "max_axial_error_pA": 1.0791367799356522e-13
+    },
+    "s3_13": {
+      "n": 25,
+      "n_passed": 25,
+      "passed": true,
+      "n_nonfinite": 0,
+      "n_count_mismatch_cases": 0,
+      "count_mismatch_cases_sites": 0,
+      "matched_detector_events": 1274,
+      "shifted_detector_events": 0,
+      "maxima": {
+        "max_event_error_ms": 1.1281317583211603e-05,
+        "max_detector_tick_time_error_ms": 0.0,
+        "max_silent_somatic_error_mV": 4.038128693650833e-07,
+        "max_first_peak_error_mV": 4.448092880693366e-06,
+        "max_first_halfwidth_relative": 1.0008003681338806e-07,
+        "max_epsp_relative_above_1mV": 3.6509597567402352e-09,
+        "max_dendrite_calcium_auc_relative": 2.3298646678604484e-07
+      },
+      "worst_case": {
+        "max_event_error_ms": "step10",
+        "max_detector_tick_time_error_ms": null,
+        "max_silent_somatic_error_mV": "mf1",
+        "max_first_peak_error_mV": "burst1",
+        "max_first_halfwidth_relative": "burst1",
+        "max_epsp_relative_above_1mV": "mf1",
+        "max_dendrite_calcium_auc_relative": "step10"
+      },
+      "physical_pass": 25,
+      "n_count_ok": 25,
+      "bad": 0,
+      "failures": [],
+      "mean_skip": 0.2926083333333333,
+      "max_axial_error_pA": 9.880984919163893e-14
+    },
+    "m1_0": {
+      "n": 25,
+      "n_passed": 25,
+      "passed": true,
+      "n_nonfinite": 0,
+      "n_count_mismatch_cases": 0,
+      "count_mismatch_cases_sites": 0,
+      "matched_detector_events": 1274,
+      "shifted_detector_events": 1,
+      "maxima": {
+        "max_event_error_ms": 0.0002228499745768886,
+        "max_detector_tick_time_error_ms": 0.025,
+        "max_silent_somatic_error_mV": 1.6403743856585606e-06,
+        "max_first_peak_error_mV": 2.556877385018197e-05,
+        "max_first_halfwidth_relative": 4.428128371758433e-07,
+        "max_epsp_relative_above_1mV": 1.0335786293502736e-07,
+        "max_dendrite_calcium_auc_relative": 4.193812121577878e-06
+      },
+      "worst_case": {
+        "max_event_error_ms": "step10",
+        "max_detector_tick_time_error_ms": "step10",
+        "max_silent_somatic_error_mV": "mf1",
+        "max_first_peak_error_mV": "step10",
+        "max_first_halfwidth_relative": "burst1",
+        "max_epsp_relative_above_1mV": "mf1",
+        "max_dendrite_calcium_auc_relative": "step10"
+      },
+      "physical_pass": 25,
+      "n_count_ok": 25,
+      "bad": 0,
+      "failures": [],
+      "mean_skip": 0.17400833333333335,
+      "max_axial_error_pA": 1.900701818158268e-13
+    },
+    "m1_3": {
+      "n": 25,
+      "n_passed": 25,
+      "passed": true,
+      "n_nonfinite": 0,
+      "n_count_mismatch_cases": 0,
+      "count_mismatch_cases_sites": 0,
+      "matched_detector_events": 1274,
+      "shifted_detector_events": 1,
+      "maxima": {
+        "max_event_error_ms": 0.00022565650448314045,
+        "max_detector_tick_time_error_ms": 0.025,
+        "max_silent_somatic_error_mV": 1.1514597204609345e-06,
+        "max_first_peak_error_mV": 1.4094398878228276e-05,
+        "max_first_halfwidth_relative": 2.6459595425798454e-07,
+        "max_epsp_relative_above_1mV": 2.5267920644722608e-08,
+        "max_dendrite_calcium_auc_relative": 4.150271712299869e-06
+      },
+      "worst_case": {
+        "max_event_error_ms": "step10",
+        "max_detector_tick_time_error_ms": "step10",
+        "max_silent_somatic_error_mV": "mf1",
+        "max_first_peak_error_mV": "step10",
+        "max_first_halfwidth_relative": "burst1",
+        "max_epsp_relative_above_1mV": "mf1",
+        "max_dendrite_calcium_auc_relative": "step10"
+      },
+      "physical_pass": 25,
+      "n_count_ok": 25,
+      "bad": 0,
+      "failures": [],
+      "mean_skip": 0.17400833333333335,
+      "max_axial_error_pA": 9.459100169806334e-14
+    },
+    "m1_6": {
+      "n": 25,
+      "n_passed": 25,
+      "passed": true,
+      "n_nonfinite": 0,
+      "n_count_mismatch_cases": 0,
+      "count_mismatch_cases_sites": 0,
+      "matched_detector_events": 1274,
+      "shifted_detector_events": 1,
+      "maxima": {
+        "max_event_error_ms": 0.00023048307870965346,
+        "max_detector_tick_time_error_ms": 0.025,
+        "max_silent_somatic_error_mV": 5.980391435400634e-07,
+        "max_first_peak_error_mV": 6.7517212798406945e-06,
+        "max_first_halfwidth_relative": 1.003633973706286e-07,
+        "max_epsp_relative_above_1mV": 3.8209087005469655e-09,
+        "max_dendrite_calcium_auc_relative": 4.1730068629508565e-06
+      },
+      "worst_case": {
+        "max_event_error_ms": "step10",
+        "max_detector_tick_time_error_ms": "step10",
+        "max_silent_somatic_error_mV": "mf1",
+        "max_first_peak_error_mV": "step10",
+        "max_first_halfwidth_relative": "burst1",
+        "max_epsp_relative_above_1mV": "mf1",
+        "max_dendrite_calcium_auc_relative": "step10"
+      },
+      "physical_pass": 25,
+      "n_count_ok": 25,
+      "bad": 0,
+      "failures": [],
+      "mean_skip": 0.17400833333333335,
+      "max_axial_error_pA": 1.0702549957386509e-13
+    },
+    "m1_9": {
+      "n": 25,
+      "n_passed": 25,
+      "passed": true,
+      "n_nonfinite": 0,
+      "n_count_mismatch_cases": 0,
+      "count_mismatch_cases_sites": 0,
+      "matched_detector_events": 1274,
+      "shifted_detector_events": 1,
+      "maxima": {
+        "max_event_error_ms": 0.0002259326841311804,
+        "max_detector_tick_time_error_ms": 0.025,
+        "max_silent_somatic_error_mV": 2.571214423596757e-07,
+        "max_first_peak_error_mV": 2.4033306615933725e-06,
+        "max_first_halfwidth_relative": 2.554162092938128e-08,
+        "max_epsp_relative_above_1mV": 7.73766606343429e-10,
+        "max_dendrite_calcium_auc_relative": 4.0550081275014804e-06
+      },
+      "worst_case": {
+        "max_event_error_ms": "step10",
+        "max_detector_tick_time_error_ms": "step10",
+        "max_silent_somatic_error_mV": "mf1",
+        "max_first_peak_error_mV": "step10",
+        "max_first_halfwidth_relative": "burst1",
+        "max_epsp_relative_above_1mV": "mf1",
+        "max_dendrite_calcium_auc_relative": "step10"
+      },
+      "physical_pass": 25,
+      "n_count_ok": 25,
+      "bad": 0,
+      "failures": [],
+      "mean_skip": 0.17400833333333335,
+      "max_axial_error_pA": 9.703349235223868e-14
+    },
+    "m1_13": {
+      "n": 25,
+      "n_passed": 25,
+      "passed": true,
+      "n_nonfinite": 0,
+      "n_count_mismatch_cases": 0,
+      "count_mismatch_cases_sites": 0,
+      "matched_detector_events": 1274,
+      "shifted_detector_events": 1,
+      "maxima": {
+        "max_event_error_ms": 0.0002080100934449547,
+        "max_detector_tick_time_error_ms": 0.025,
+        "max_silent_somatic_error_mV": 8.14264353721228e-08,
+        "max_first_peak_error_mV": 8.226629262253482e-07,
+        "max_first_halfwidth_relative": 3.83890408350851e-09,
+        "max_epsp_relative_above_1mV": 1.9411894314202982e-10,
+        "max_dendrite_calcium_auc_relative": 3.719138661262278e-06
+      },
+      "worst_case": {
+        "max_event_error_ms": "step10",
+        "max_detector_tick_time_error_ms": "step10",
+        "max_silent_somatic_error_mV": "mf1",
+        "max_first_peak_error_mV": "step15",
+        "max_first_halfwidth_relative": "step20",
+        "max_epsp_relative_above_1mV": "mf1",
+        "max_dendrite_calcium_auc_relative": "step10"
+      },
+      "physical_pass": 25,
+      "n_count_ok": 25,
+      "bad": 0,
+      "failures": [],
+      "mean_skip": 0.17400833333333335,
+      "max_axial_error_pA": 1.0147438445073931e-13
+    },
+    "m2_0": {
+      "n": 25,
+      "n_passed": 25,
+      "passed": true,
+      "n_nonfinite": 0,
+      "n_count_mismatch_cases": 0,
+      "count_mismatch_cases_sites": 0,
+      "matched_detector_events": 1274,
+      "shifted_detector_events": 1,
+      "maxima": {
+        "max_event_error_ms": 0.0003976218660000086,
+        "max_detector_tick_time_error_ms": 0.025,
+        "max_silent_somatic_error_mV": 4.5243037263276165e-06,
+        "max_first_peak_error_mV": 5.600764995250529e-05,
+        "max_first_halfwidth_relative": 1.249178456119715e-06,
+        "max_epsp_relative_above_1mV": 2.550078155305613e-07,
+        "max_dendrite_calcium_auc_relative": 7.5341929761663096e-06
+      },
+      "worst_case": {
+        "max_event_error_ms": "step10",
+        "max_detector_tick_time_error_ms": "step10",
+        "max_silent_somatic_error_mV": "mf1",
+        "max_first_peak_error_mV": "burst1",
+        "max_first_halfwidth_relative": "burst1",
+        "max_epsp_relative_above_1mV": "mf1",
+        "max_dendrite_calcium_auc_relative": "step10"
+      },
+      "physical_pass": 25,
+      "n_count_ok": 25,
+      "bad": 0,
+      "failures": [],
+      "mean_skip": 0.27842500000000003,
+      "max_axial_error_pA": 1.8918200339612667e-13
+    },
+    "m2_3": {
+      "n": 25,
+      "n_passed": 25,
+      "passed": true,
+      "n_nonfinite": 0,
+      "n_count_mismatch_cases": 0,
+      "count_mismatch_cases_sites": 0,
+      "matched_detector_events": 1274,
+      "shifted_detector_events": 1,
+      "maxima": {
+        "max_event_error_ms": 0.0006095090722055829,
+        "max_detector_tick_time_error_ms": 0.025,
+        "max_silent_somatic_error_mV": 3.3582728065084666e-06,
+        "max_first_peak_error_mV": 3.5371509781612076e-05,
+        "max_first_halfwidth_relative": 7.780247247568539e-07,
+        "max_epsp_relative_above_1mV": 6.305178690269031e-08,
+        "max_dendrite_calcium_auc_relative": 1.1007302241017314e-05
+      },
+      "worst_case": {
+        "max_event_error_ms": "step10",
+        "max_detector_tick_time_error_ms": "step10",
+        "max_silent_somatic_error_mV": "mf1",
+        "max_first_peak_error_mV": "burst1",
+        "max_first_halfwidth_relative": "burst1",
+        "max_epsp_relative_above_1mV": "mf1",
+        "max_dendrite_calcium_auc_relative": "step10"
+      },
+      "physical_pass": 25,
+      "n_count_ok": 25,
+      "bad": 0,
+      "failures": [],
+      "mean_skip": 0.27842500000000003,
+      "max_axial_error_pA": 9.237055564881302e-14
+    },
+    "m2_6": {
+      "n": 25,
+      "n_passed": 25,
+      "passed": true,
+      "n_nonfinite": 0,
+      "n_count_mismatch_cases": 0,
+      "count_mismatch_cases_sites": 0,
+      "matched_detector_events": 1274,
+      "shifted_detector_events": 1,
+      "maxima": {
+        "max_event_error_ms": 0.0006815363600196633,
+        "max_detector_tick_time_error_ms": 0.025,
+        "max_silent_somatic_error_mV": 1.756364525817844e-06,
+        "max_first_peak_error_mV": 1.7834048747999987e-05,
+        "max_first_halfwidth_relative": 3.055159571996313e-07,
+        "max_epsp_relative_above_1mV": 8.703195275572284e-09,
+        "max_dendrite_calcium_auc_relative": 1.2058270941750493e-05
+      },
+      "worst_case": {
+        "max_event_error_ms": "step10",
+        "max_detector_tick_time_error_ms": "step10",
+        "max_silent_somatic_error_mV": "mf1",
+        "max_first_peak_error_mV": "step10",
+        "max_first_halfwidth_relative": "burst1",
+        "max_epsp_relative_above_1mV": "mf1",
+        "max_dendrite_calcium_auc_relative": "step10"
+      },
+      "physical_pass": 25,
+      "n_count_ok": 25,
+      "bad": 0,
+      "failures": [],
+      "mean_skip": 0.27842500000000003,
+      "max_axial_error_pA": 1.0325074129013956e-13
+    },
+    "m2_9": {
+      "n": 25,
+      "n_passed": 25,
+      "passed": true,
+      "n_nonfinite": 0,
+      "n_count_mismatch_cases": 0,
+      "count_mismatch_cases_sites": 0,
+      "matched_detector_events": 1274,
+      "shifted_detector_events": 1,
+      "maxima": {
+        "max_event_error_ms": 0.000698614310266521,
+        "max_detector_tick_time_error_ms": 0.025,
+        "max_silent_somatic_error_mV": 7.758226345799812e-07,
+        "max_first_peak_error_mV": 7.278313887582044e-06,
+        "max_first_halfwidth_relative": 9.78178893440429e-08,
+        "max_epsp_relative_above_1mV": 2.5850459550724736e-09,
+        "max_dendrite_calcium_auc_relative": 1.2247060868997295e-05
+      },
+      "worst_case": {
+        "max_event_error_ms": "step10",
+        "max_detector_tick_time_error_ms": "step10",
+        "max_silent_somatic_error_mV": "mf1",
+        "max_first_peak_error_mV": "step10",
+        "max_first_halfwidth_relative": "burst1",
+        "max_epsp_relative_above_1mV": "mf1",
+        "max_dendrite_calcium_auc_relative": "step10"
+      },
+      "physical_pass": 25,
+      "n_count_ok": 25,
+      "bad": 0,
+      "failures": [],
+      "mean_skip": 0.27842500000000003,
+      "max_axial_error_pA": 9.903189379656396e-14
+    },
+    "m2_13": {
+      "n": 25,
+      "n_passed": 25,
+      "passed": true,
+      "n_nonfinite": 0,
+      "n_count_mismatch_cases": 0,
+      "count_mismatch_cases_sites": 0,
+      "matched_detector_events": 1274,
+      "shifted_detector_events": 1,
+      "maxima": {
+        "max_event_error_ms": 0.0006633705235117304,
+        "max_detector_tick_time_error_ms": 0.025,
+        "max_silent_somatic_error_mV": 2.7838337501862043e-07,
+        "max_first_peak_error_mV": 1.9501751182815497e-06,
+        "max_first_halfwidth_relative": 3.871827936041683e-08,
+        "max_epsp_relative_above_1mV": 1.7191823520334992e-09,
+        "max_dendrite_calcium_auc_relative": 1.1611341422135268e-05
+      },
+      "worst_case": {
+        "max_event_error_ms": "step10",
+        "max_detector_tick_time_error_ms": "step10",
+        "max_silent_somatic_error_mV": "mf1",
+        "max_first_peak_error_mV": "step10",
+        "max_first_halfwidth_relative": "burst1",
+        "max_epsp_relative_above_1mV": "mf1",
+        "max_dendrite_calcium_auc_relative": "step10"
+      },
+      "physical_pass": 25,
+      "n_count_ok": 25,
+      "bad": 0,
+      "failures": [],
+      "mean_skip": 0.27842500000000003,
+      "max_axial_error_pA": 9.670042544485113e-14
+    },
+    "m3_0": {
+      "n": 25,
+      "n_passed": 25,
+      "passed": true,
+      "n_nonfinite": 0,
+      "n_count_mismatch_cases": 0,
+      "count_mismatch_cases_sites": 0,
+      "matched_detector_events": 1274,
+      "shifted_detector_events": 1,
+      "maxima": {
+        "max_event_error_ms": 0.0007317944140794452,
+        "max_detector_tick_time_error_ms": 0.025,
+        "max_silent_somatic_error_mV": 9.35365122956e-06,
+        "max_first_peak_error_mV": 0.0001149415098211648,
+        "max_first_halfwidth_relative": 2.5603929258988245e-06,
+        "max_epsp_relative_above_1mV": 4.873858896470296e-07,
+        "max_dendrite_calcium_auc_relative": 1.362618274280969e-05
+      },
+      "worst_case": {
+        "max_event_error_ms": "step10",
+        "max_detector_tick_time_error_ms": "step10",
+        "max_silent_somatic_error_mV": "mf1",
+        "max_first_peak_error_mV": "burst1",
+        "max_first_halfwidth_relative": "burst1",
+        "max_epsp_relative_above_1mV": "mf1",
+        "max_dendrite_calcium_auc_relative": "step10"
+      },
+      "physical_pass": 25,
+      "n_count_ok": 25,
+      "bad": 0,
+      "failures": [],
+      "mean_skip": 0.34826666666666667,
+      "max_axial_error_pA": 1.8118839761882555e-13
+    },
+    "m3_3": {
+      "n": 25,
+      "n_passed": 25,
+      "passed": true,
+      "n_nonfinite": 0,
+      "n_count_mismatch_cases": 0,
+      "count_mismatch_cases_sites": 0,
+      "matched_detector_events": 1274,
+      "shifted_detector_events": 1,
+      "maxima": {
+        "max_event_error_ms": 0.0015256991530065989,
+        "max_detector_tick_time_error_ms": 0.025,
+        "max_silent_somatic_error_mV": 6.815242386437603e-06,
+        "max_first_peak_error_mV": 7.140749642076116e-05,
+        "max_first_halfwidth_relative": 1.5688902553767647e-06,
+        "max_epsp_relative_above_1mV": 1.1162063451308768e-07,
+        "max_dendrite_calcium_auc_relative": 2.529677870510838e-05
+      },
+      "worst_case": {
+        "max_event_error_ms": "step10",
+        "max_detector_tick_time_error_ms": "step10",
+        "max_silent_somatic_error_mV": "mf1",
+        "max_first_peak_error_mV": "burst1",
+        "max_first_halfwidth_relative": "burst1",
+        "max_epsp_relative_above_1mV": "mf1",
+        "max_dendrite_calcium_auc_relative": "step10"
+      },
+      "physical_pass": 25,
+      "n_count_ok": 25,
+      "bad": 0,
+      "failures": [],
+      "mean_skip": 0.34826666666666667,
+      "max_axial_error_pA": 9.9253938401489e-14
+    },
+    "m3_6": {
+      "n": 25,
+      "n_passed": 25,
+      "passed": true,
+      "n_nonfinite": 0,
+      "n_count_mismatch_cases": 0,
+      "count_mismatch_cases_sites": 0,
+      "matched_detector_events": 1274,
+      "shifted_detector_events": 1,
+      "maxima": {
+        "max_event_error_ms": 0.0016995370484238492,
+        "max_detector_tick_time_error_ms": 0.025,
+        "max_silent_somatic_error_mV": 3.5134516096491097e-06,
+        "max_first_peak_error_mV": 3.480111709563971e-05,
+        "max_first_halfwidth_relative": 6.077694767459008e-07,
+        "max_epsp_relative_above_1mV": 1.3587762692779393e-08,
+        "max_dendrite_calcium_auc_relative": 2.7471153189795317e-05
+      },
+      "worst_case": {
+        "max_event_error_ms": "step10",
+        "max_detector_tick_time_error_ms": "step10",
+        "max_silent_somatic_error_mV": "mf1",
+        "max_first_peak_error_mV": "step10",
+        "max_first_halfwidth_relative": "burst1",
+        "max_epsp_relative_above_1mV": "mf1",
+        "max_dendrite_calcium_auc_relative": "step10"
+      },
+      "physical_pass": 25,
+      "n_count_ok": 25,
+      "bad": 0,
+      "failures": [],
+      "mean_skip": 0.34826666666666667,
+      "max_axial_error_pA": 1.0391687510491465e-13
+    },
+    "m3_9": {
+      "n": 25,
+      "n_passed": 25,
+      "passed": true,
+      "n_nonfinite": 0,
+      "n_count_mismatch_cases": 0,
+      "count_mismatch_cases_sites": 0,
+      "matched_detector_events": 1274,
+      "shifted_detector_events": 1,
+      "maxima": {
+        "max_event_error_ms": 0.0017493287521546108,
+        "max_detector_tick_time_error_ms": 0.025,
+        "max_silent_somatic_error_mV": 1.5504285286738195e-06,
+        "max_first_peak_error_mV": 1.4688325016720682e-05,
+        "max_first_halfwidth_relative": 2.0165035352626148e-07,
+        "max_epsp_relative_above_1mV": 5.050790896632407e-09,
+        "max_dendrite_calcium_auc_relative": 2.7982531975334624e-05
+      },
+      "worst_case": {
+        "max_event_error_ms": "step10",
+        "max_detector_tick_time_error_ms": "step10",
+        "max_silent_somatic_error_mV": "mf1",
+        "max_first_peak_error_mV": "step10",
+        "max_first_halfwidth_relative": "burst1",
+        "max_epsp_relative_above_1mV": "mf1",
+        "max_dendrite_calcium_auc_relative": "step10"
+      },
+      "physical_pass": 25,
+      "n_count_ok": 25,
+      "bad": 0,
+      "failures": [],
+      "mean_skip": 0.34826666666666667,
+      "max_axial_error_pA": 1.1191048088221578e-13
+    },
+    "m3_13": {
+      "n": 25,
+      "n_passed": 25,
+      "passed": true,
+      "n_nonfinite": 0,
+      "n_count_mismatch_cases": 0,
+      "count_mismatch_cases_sites": 0,
+      "matched_detector_events": 1274,
+      "shifted_detector_events": 1,
+      "maxima": {
+        "max_event_error_ms": 0.0016867110206817415,
+        "max_detector_tick_time_error_ms": 0.025,
+        "max_silent_somatic_error_mV": 5.75202960817478e-07,
+        "max_first_peak_error_mV": 4.66367006879409e-06,
+        "max_first_halfwidth_relative": 9.378884513466801e-08,
+        "max_epsp_relative_above_1mV": 4.0537766476944626e-09,
+        "max_dendrite_calcium_auc_relative": 2.701639959390434e-05
+      },
+      "worst_case": {
+        "max_event_error_ms": "step10",
+        "max_detector_tick_time_error_ms": "step10",
+        "max_silent_somatic_error_mV": "mf1",
+        "max_first_peak_error_mV": "step10",
+        "max_first_halfwidth_relative": "burst1",
+        "max_epsp_relative_above_1mV": "mf1",
+        "max_dendrite_calcium_auc_relative": "step10"
+      },
+      "physical_pass": 25,
+      "n_count_ok": 25,
+      "bad": 0,
+      "failures": [],
+      "mean_skip": 0.34826666666666667,
+      "max_axial_error_pA": 9.14823772291129e-14
+    },
+    "m4_0": {
+      "n": 25,
+      "n_passed": 25,
+      "passed": true,
+      "n_nonfinite": 0,
+      "n_count_mismatch_cases": 0,
+      "count_mismatch_cases_sites": 0,
+      "matched_detector_events": 1274,
+      "shifted_detector_events": 1,
+      "maxima": {
+        "max_event_error_ms": 0.001401485775389233,
+        "max_detector_tick_time_error_ms": 0.025,
+        "max_silent_somatic_error_mV": 1.4110927672561502e-05,
+        "max_first_peak_error_mV": 0.00016921702581385034,
+        "max_first_halfwidth_relative": 3.7655940379188735e-06,
+        "max_epsp_relative_above_1mV": 6.682745843367144e-07,
+        "max_dendrite_calcium_auc_relative": 2.4214294219504495e-05
+      },
+      "worst_case": {
+        "max_event_error_ms": "step10",
+        "max_detector_tick_time_error_ms": "step10",
+        "max_silent_somatic_error_mV": "mf1",
+        "max_first_peak_error_mV": "burst1",
+        "max_first_halfwidth_relative": "burst1",
+        "max_epsp_relative_above_1mV": "mf1",
+        "max_dendrite_calcium_auc_relative": "step10"
+      },
+      "physical_pass": 25,
+      "n_count_ok": 25,
+      "bad": 0,
+      "failures": [],
+      "mean_skip": 0.3480833333333333,
+      "max_axial_error_pA": 1.9806378759312793e-13
+    },
+    "m4_3": {
+      "n": 25,
+      "n_passed": 25,
+      "passed": true,
+      "n_nonfinite": 0,
+      "n_count_mismatch_cases": 0,
+      "count_mismatch_cases_sites": 0,
+      "matched_detector_events": 1274,
+      "shifted_detector_events": 1,
+      "maxima": {
+        "max_event_error_ms": 0.002219554375642474,
+        "max_detector_tick_time_error_ms": 0.025,
+        "max_silent_somatic_error_mV": 1.0076572223738367e-05,
+        "max_first_peak_error_mV": 0.00010533635146003917,
+        "max_first_halfwidth_relative": 2.3136091238384893e-06,
+        "max_epsp_relative_above_1mV": 1.5644105810785902e-07,
+        "max_dendrite_calcium_auc_relative": 3.6382553484815006e-05
+      },
+      "worst_case": {
+        "max_event_error_ms": "step10",
+        "max_detector_tick_time_error_ms": "step10",
+        "max_silent_somatic_error_mV": "mf1",
+        "max_first_peak_error_mV": "burst1",
+        "max_first_halfwidth_relative": "burst1",
+        "max_epsp_relative_above_1mV": "mf1",
+        "max_dendrite_calcium_auc_relative": "step10"
+      },
+      "physical_pass": 25,
+      "n_count_ok": 25,
+      "bad": 0,
+      "failures": [],
+      "mean_skip": 0.3480833333333333,
+      "max_axial_error_pA": 9.015010959956271e-14
+    },
+    "m4_6": {
+      "n": 25,
+      "n_passed": 25,
+      "passed": true,
+      "n_nonfinite": 0,
+      "n_count_mismatch_cases": 0,
+      "count_mismatch_cases_sites": 0,
+      "matched_detector_events": 1274,
+      "shifted_detector_events": 1,
+      "maxima": {
+        "max_event_error_ms": 0.0025060680408302005,
+        "max_detector_tick_time_error_ms": 0.025,
+        "max_silent_somatic_error_mV": 5.274763672957761e-06,
+        "max_first_peak_error_mV": 5.1724997803148653e-05,
+        "max_first_halfwidth_relative": 9.144175284747647e-07,
+        "max_epsp_relative_above_1mV": 1.9924567995488474e-08,
+        "max_dendrite_calcium_auc_relative": 3.954831424168859e-05
+      },
+      "worst_case": {
+        "max_event_error_ms": "step10",
+        "max_detector_tick_time_error_ms": "step10",
+        "max_silent_somatic_error_mV": "mf1",
+        "max_first_peak_error_mV": "step10",
+        "max_first_halfwidth_relative": "burst1",
+        "max_epsp_relative_above_1mV": "mf1",
+        "max_dendrite_calcium_auc_relative": "step10"
+      },
+      "physical_pass": 25,
+      "n_count_ok": 25,
+      "bad": 0,
+      "failures": [],
+      "mean_skip": 0.3480833333333333,
+      "max_axial_error_pA": 9.237055564881302e-14
+    },
+    "m4_9": {
+      "n": 25,
+      "n_passed": 25,
+      "passed": true,
+      "n_nonfinite": 0,
+      "n_count_mismatch_cases": 0,
+      "count_mismatch_cases_sites": 0,
+      "matched_detector_events": 1274,
+      "shifted_detector_events": 1,
+      "maxima": {
+        "max_event_error_ms": 0.002592482117393047,
+        "max_detector_tick_time_error_ms": 0.025,
+        "max_silent_somatic_error_mV": 2.3505644861643304e-06,
+        "max_first_peak_error_mV": 2.2267211967630374e-05,
+        "max_first_halfwidth_relative": 3.134533177462373e-07,
+        "max_epsp_relative_above_1mV": 8.001342255425925e-09,
+        "max_dendrite_calcium_auc_relative": 4.042408151727628e-05
+      },
+      "worst_case": {
+        "max_event_error_ms": "step10",
+        "max_detector_tick_time_error_ms": "step10",
+        "max_silent_somatic_error_mV": "mf1",
+        "max_first_peak_error_mV": "step10",
+        "max_first_halfwidth_relative": "burst1",
+        "max_epsp_relative_above_1mV": "mf1",
+        "max_dendrite_calcium_auc_relative": "step10"
+      },
+      "physical_pass": 25,
+      "n_count_ok": 25,
+      "bad": 0,
+      "failures": [],
+      "mean_skip": 0.3480833333333333,
+      "max_axial_error_pA": 9.381384558082573e-14
+    },
+    "m4_13": {
+      "n": 25,
+      "n_passed": 25,
+      "passed": true,
+      "n_nonfinite": 0,
+      "n_count_mismatch_cases": 0,
+      "count_mismatch_cases_sites": 0,
+      "matched_detector_events": 1274,
+      "shifted_detector_events": 1,
+      "maxima": {
+        "max_event_error_ms": 0.0025031702646600706,
+        "max_detector_tick_time_error_ms": 0.025,
+        "max_silent_somatic_error_mV": 8.815255512217846e-07,
+        "max_first_peak_error_mV": 7.544315536733848e-06,
+        "max_first_halfwidth_relative": 1.5131929742562278e-07,
+        "max_epsp_relative_above_1mV": 6.456458923054242e-09,
+        "max_dendrite_calcium_auc_relative": 3.911087896768528e-05
+      },
+      "worst_case": {
+        "max_event_error_ms": "step10",
+        "max_detector_tick_time_error_ms": "step10",
+        "max_silent_somatic_error_mV": "mf1",
+        "max_first_peak_error_mV": "step10",
+        "max_first_halfwidth_relative": "burst1",
+        "max_epsp_relative_above_1mV": "mf1",
+        "max_dendrite_calcium_auc_relative": "step10"
+      },
+      "physical_pass": 25,
+      "n_count_ok": 25,
+      "bad": 0,
+      "failures": [],
+      "mean_skip": 0.3480833333333333,
+      "max_axial_error_pA": 9.758860386455126e-14
+    },
+    "f3_0": {
+      "n": 25,
+      "n_passed": 25,
+      "passed": true,
+      "n_nonfinite": 0,
+      "n_count_mismatch_cases": 0,
+      "count_mismatch_cases_sites": 0,
+      "matched_detector_events": 1274,
+      "shifted_detector_events": 1,
+      "maxima": {
+        "max_event_error_ms": 0.004839709811335524,
+        "max_detector_tick_time_error_ms": 0.025,
+        "max_silent_somatic_error_mV": 2.353483696992953e-05,
+        "max_first_peak_error_mV": 0.00020514903300039578,
+        "max_first_halfwidth_relative": 4.708231707617472e-06,
+        "max_epsp_relative_above_1mV": 2.6132728234706804e-06,
+        "max_dendrite_calcium_auc_relative": 6.259962571530941e-05
+      },
+      "worst_case": {
+        "max_event_error_ms": "step10",
+        "max_detector_tick_time_error_ms": "step10",
+        "max_silent_somatic_error_mV": "mf1",
+        "max_first_peak_error_mV": "burst1",
+        "max_first_halfwidth_relative": "burst1",
+        "max_epsp_relative_above_1mV": "mf1",
+        "max_dendrite_calcium_auc_relative": "step10"
+      },
+      "physical_pass": 25,
+      "n_count_ok": 25,
+      "bad": 0,
+      "failures": [],
+      "mean_skip": 0.3581333333333333,
+      "max_axial_error_pA": 1.8118839761882555e-13
+    },
+    "f3_3": {
+      "n": 25,
+      "n_passed": 25,
+      "passed": true,
+      "n_nonfinite": 0,
+      "n_count_mismatch_cases": 0,
+      "count_mismatch_cases_sites": 0,
+      "matched_detector_events": 1274,
+      "shifted_detector_events": 2,
+      "maxima": {
+        "max_event_error_ms": 0.0054900293483655105,
+        "max_detector_tick_time_error_ms": 0.025,
+        "max_silent_somatic_error_mV": 4.715963463297612e-06,
+        "max_first_peak_error_mV": 4.1144815860150175e-05,
+        "max_first_halfwidth_relative": 8.9318071017086e-07,
+        "max_epsp_relative_above_1mV": 2.3394644210750215e-07,
+        "max_dendrite_calcium_auc_relative": 6.644382654830139e-05
+      },
+      "worst_case": {
+        "max_event_error_ms": "step10",
+        "max_detector_tick_time_error_ms": "step10",
+        "max_silent_somatic_error_mV": "mf1",
+        "max_first_peak_error_mV": "burst1",
+        "max_first_halfwidth_relative": "burst1",
+        "max_epsp_relative_above_1mV": "mf1",
+        "max_dendrite_calcium_auc_relative": "step10"
+      },
+      "physical_pass": 25,
+      "n_count_ok": 25,
+      "bad": 0,
+      "failures": [],
+      "mean_skip": 0.3581333333333333,
+      "max_axial_error_pA": 9.947598300641403e-14
+    },
+    "f3_6": {
+      "n": 25,
+      "n_passed": 25,
+      "passed": true,
+      "n_nonfinite": 0,
+      "n_count_mismatch_cases": 0,
+      "count_mismatch_cases_sites": 0,
+      "matched_detector_events": 1274,
+      "shifted_detector_events": 2,
+      "maxima": {
+        "max_event_error_ms": 0.005745868007409172,
+        "max_detector_tick_time_error_ms": 0.025,
+        "max_silent_somatic_error_mV": 1.729196952737766e-06,
+        "max_first_peak_error_mV": 2.2260530776918586e-05,
+        "max_first_halfwidth_relative": 1.1318853054831379e-07,
+        "max_epsp_relative_above_1mV": 1.2312364161548572e-07,
+        "max_dendrite_calcium_auc_relative": 6.769051902599799e-05
+      },
+      "worst_case": {
+        "max_event_error_ms": "step10",
+        "max_detector_tick_time_error_ms": "step10",
+        "max_silent_somatic_error_mV": "mf1",
+        "max_first_peak_error_mV": "step10",
+        "max_first_halfwidth_relative": "burst2_gaba+3",
+        "max_epsp_relative_above_1mV": "mf1",
+        "max_dendrite_calcium_auc_relative": "step10"
+      },
+      "physical_pass": 25,
+      "n_count_ok": 25,
+      "bad": 0,
+      "failures": [],
+      "mean_skip": 0.3581333333333333,
+      "max_axial_error_pA": 9.725553695716371e-14
+    },
+    "f3_9": {
+      "n": 25,
+      "n_passed": 25,
+      "passed": true,
+      "n_nonfinite": 0,
+      "n_count_mismatch_cases": 0,
+      "count_mismatch_cases_sites": 0,
+      "matched_detector_events": 1274,
+      "shifted_detector_events": 2,
+      "maxima": {
+        "max_event_error_ms": 0.005791387972095663,
+        "max_detector_tick_time_error_ms": 0.025,
+        "max_silent_somatic_error_mV": 9.249591244042676e-07,
+        "max_first_peak_error_mV": 1.1491700178112296e-05,
+        "max_first_halfwidth_relative": 7.561441228709498e-08,
+        "max_epsp_relative_above_1mV": 1.1370659414033923e-08,
+        "max_dendrite_calcium_auc_relative": 6.782289158513422e-05
+      },
+      "worst_case": {
+        "max_event_error_ms": "step10",
+        "max_detector_tick_time_error_ms": "step10",
+        "max_silent_somatic_error_mV": "mf1",
+        "max_first_peak_error_mV": "step10",
+        "max_first_halfwidth_relative": "burst2_gaba+3",
+        "max_epsp_relative_above_1mV": "mf1",
+        "max_dendrite_calcium_auc_relative": "step10"
+      },
+      "physical_pass": 25,
+      "n_count_ok": 25,
+      "bad": 0,
+      "failures": [],
+      "mean_skip": 0.3581333333333333,
+      "max_axial_error_pA": 9.851841564767483e-14
+    },
+    "f3_13": {
+      "n": 25,
+      "n_passed": 25,
+      "passed": true,
+      "n_nonfinite": 0,
+      "n_count_mismatch_cases": 0,
+      "count_mismatch_cases_sites": 0,
+      "matched_detector_events": 1274,
+      "shifted_detector_events": 2,
+      "maxima": {
+        "max_event_error_ms": 0.005637585834051606,
+        "max_detector_tick_time_error_ms": 0.025,
+        "max_silent_somatic_error_mV": 4.860899878167402e-07,
+        "max_first_peak_error_mV": 5.019239374348672e-06,
+        "max_first_halfwidth_relative": 7.715237448913115e-08,
+        "max_epsp_relative_above_1mV": 3.994461428291629e-09,
+        "max_dendrite_calcium_auc_relative": 6.692914101869007e-05
+      },
+      "worst_case": {
+        "max_event_error_ms": "step10",
+        "max_detector_tick_time_error_ms": "step10",
+        "max_silent_somatic_error_mV": "mf1",
+        "max_first_peak_error_mV": "step10",
+        "max_first_halfwidth_relative": "burst1",
+        "max_epsp_relative_above_1mV": "mf1",
+        "max_dendrite_calcium_auc_relative": "step10"
+      },
+      "physical_pass": 25,
+      "n_count_ok": 25,
+      "bad": 0,
+      "failures": [],
+      "mean_skip": 0.3581333333333333,
+      "max_axial_error_pA": 1.0011436124557349e-13
+    },
+    "without_0": {
+      "n": 25,
+      "n_passed": 19,
+      "passed": false,
+      "n_nonfinite": 0,
+      "n_count_mismatch_cases": 0,
+      "count_mismatch_cases_sites": 0,
+      "matched_detector_events": 1274,
+      "shifted_detector_events": 939,
+      "maxima": {
+        "max_event_error_ms": 2.0127200172963313,
+        "max_detector_tick_time_error_ms": 2.025,
+        "max_silent_somatic_error_mV": 0.13836064011170635,
+        "max_first_peak_error_mV": 0.26631360875917665,
+        "max_first_halfwidth_relative": 0.002375150191282982,
+        "max_epsp_relative_above_1mV": 0.00535676619013703,
+        "max_dendrite_calcium_auc_relative": 0.024980679674402095
+      },
+      "worst_case": {
+        "max_event_error_ms": "step10",
+        "max_detector_tick_time_error_ms": "step10",
+        "max_silent_somatic_error_mV": "step5",
+        "max_first_peak_error_mV": "burst2_gaba+3",
+        "max_first_halfwidth_relative": "mf4",
+        "max_epsp_relative_above_1mV": "mf1",
+        "max_dendrite_calcium_auc_relative": "step10"
+      },
+      "physical_pass": 21,
+      "n_count_ok": 25,
+      "bad": 0,
+      "failures": [
+        "step10",
+        "step15",
+        "mf2",
+        "burst1",
+        "burst2",
+        "burst2_gaba+3"
+      ],
+      "mean_skip": 0.07298333333333333,
+      "max_axial_error_pA": 1.9095836023552692e-13
+    },
+    "without_3": {
+      "n": 25,
+      "n_passed": 19,
+      "passed": false,
+      "n_nonfinite": 0,
+      "n_count_mismatch_cases": 0,
+      "count_mismatch_cases_sites": 0,
+      "matched_detector_events": 1274,
+      "shifted_detector_events": 886,
+      "maxima": {
+        "max_event_error_ms": 2.4924703420022496,
+        "max_detector_tick_time_error_ms": 2.5,
+        "max_silent_somatic_error_mV": 0.10317682593024813,
+        "max_first_peak_error_mV": 0.2313271915638495,
+        "max_first_halfwidth_relative": 0.002341156159573865,
+        "max_epsp_relative_above_1mV": 0.0032590163536991845,
+        "max_dendrite_calcium_auc_relative": 0.027756865163836686
+      },
+      "worst_case": {
+        "max_event_error_ms": "step10",
+        "max_detector_tick_time_error_ms": "step10",
+        "max_silent_somatic_error_mV": "rest",
+        "max_first_peak_error_mV": "burst2_gaba+3",
+        "max_first_halfwidth_relative": "mf4",
+        "max_epsp_relative_above_1mV": "mf1",
+        "max_dendrite_calcium_auc_relative": "step10"
+      },
+      "physical_pass": 19,
+      "n_count_ok": 25,
+      "bad": 0,
+      "failures": [
+        "step10",
+        "step15",
+        "mf2",
+        "burst1",
+        "burst2",
+        "burst2_gaba+3"
+      ],
+      "mean_skip": 0.06953333333333334,
+      "max_axial_error_pA": 9.281464485866309e-14
+    },
+    "without_6": {
+      "n": 25,
+      "n_passed": 22,
+      "passed": false,
+      "n_nonfinite": 0,
+      "n_count_mismatch_cases": 0,
+      "count_mismatch_cases_sites": 0,
+      "matched_detector_events": 1274,
+      "shifted_detector_events": 579,
+      "maxima": {
+        "max_event_error_ms": 2.002911703476798,
+        "max_detector_tick_time_error_ms": 2.0,
+        "max_silent_somatic_error_mV": 0.07245223633375986,
+        "max_first_peak_error_mV": 0.18754646797609809,
+        "max_first_halfwidth_relative": 0.002921735150493543,
+        "max_epsp_relative_above_1mV": 0.0010639020935780952,
+        "max_dendrite_calcium_auc_relative": 0.026002254879488484
+      },
+      "worst_case": {
+        "max_event_error_ms": "step10",
+        "max_detector_tick_time_error_ms": "step10",
+        "max_silent_somatic_error_mV": "step5",
+        "max_first_peak_error_mV": "burst2_gaba+3",
+        "max_first_halfwidth_relative": "mf4",
+        "max_epsp_relative_above_1mV": "mf1",
+        "max_dendrite_calcium_auc_relative": "step10"
+      },
+      "physical_pass": 22,
+      "n_count_ok": 25,
+      "bad": 0,
+      "failures": [
+        "step10",
+        "burst1",
+        "burst2_gaba+3"
+      ],
+      "mean_skip": 0.07023333333333333,
+      "max_axial_error_pA": 9.536815781530095e-14
+    },
+    "without_9": {
+      "n": 25,
+      "n_passed": 24,
+      "passed": false,
+      "n_nonfinite": 0,
+      "n_count_mismatch_cases": 0,
+      "count_mismatch_cases_sites": 0,
+      "matched_detector_events": 1274,
+      "shifted_detector_events": 275,
+      "maxima": {
+        "max_event_error_ms": 1.4797310229999,
+        "max_detector_tick_time_error_ms": 1.475,
+        "max_silent_somatic_error_mV": 0.06416299839613515,
+        "max_first_peak_error_mV": 0.08593829614235915,
+        "max_first_halfwidth_relative": 0.0013639975826980066,
+        "max_epsp_relative_above_1mV": 0.00020202297285387694,
+        "max_dendrite_calcium_auc_relative": 0.021916093291392658
+      },
+      "worst_case": {
+        "max_event_error_ms": "step10",
+        "max_detector_tick_time_error_ms": "step10",
+        "max_silent_somatic_error_mV": "step5",
+        "max_first_peak_error_mV": "step10",
+        "max_first_halfwidth_relative": "mf3",
+        "max_epsp_relative_above_1mV": "mf1",
+        "max_dendrite_calcium_auc_relative": "step10"
+      },
+      "physical_pass": 24,
+      "n_count_ok": 25,
+      "bad": 0,
+      "failures": [
+        "step10"
+      ],
+      "mean_skip": 0.07364166666666667,
+      "max_axial_error_pA": 9.903189379656396e-14
+    },
+    "without_13": {
+      "n": 25,
+      "n_passed": 24,
+      "passed": false,
+      "n_nonfinite": 0,
+      "n_count_mismatch_cases": 0,
+      "count_mismatch_cases_sites": 0,
+      "matched_detector_events": 1274,
+      "shifted_detector_events": 90,
+      "maxima": {
+        "max_event_error_ms": 0.7465316583369486,
+        "max_detector_tick_time_error_ms": 0.75,
+        "max_silent_somatic_error_mV": 0.03291249007076402,
+        "max_first_peak_error_mV": 0.08699959753624853,
+        "max_first_halfwidth_relative": 0.0020039165869482067,
+        "max_epsp_relative_above_1mV": 3.4608126371349357e-06,
+        "max_dendrite_calcium_auc_relative": 0.011705163621573478
+      },
+      "worst_case": {
+        "max_event_error_ms": "step10",
+        "max_detector_tick_time_error_ms": "step10",
+        "max_silent_somatic_error_mV": "step5",
+        "max_first_peak_error_mV": "step10",
+        "max_first_halfwidth_relative": "mf3",
+        "max_epsp_relative_above_1mV": "mf1",
+        "max_dendrite_calcium_auc_relative": "step10"
+      },
+      "physical_pass": 24,
+      "n_count_ok": 25,
+      "bad": 0,
+      "failures": [
+        "step10"
+      ],
+      "mean_skip": 0.079625,
+      "max_axial_error_pA": 1.0240419623386288e-13
+    },
+    "withoutQ_0": {
+      "n": 25,
+      "n_passed": 25,
+      "passed": true,
+      "n_nonfinite": 0,
+      "n_count_mismatch_cases": 0,
+      "count_mismatch_cases_sites": 0,
+      "matched_detector_events": 1274,
+      "shifted_detector_events": 1,
+      "maxima": {
+        "max_event_error_ms": 0.0004201511368364663,
+        "max_detector_tick_time_error_ms": 0.025,
+        "max_silent_somatic_error_mV": 4.8357929287590196e-06,
+        "max_first_peak_error_mV": 5.98785413785663e-05,
+        "max_first_halfwidth_relative": 1.3364933205695095e-06,
+        "max_epsp_relative_above_1mV": 3.0747467172353993e-07,
+        "max_dendrite_calcium_auc_relative": 8.00747971330118e-06
+      },
+      "worst_case": {
+        "max_event_error_ms": "step10",
+        "max_detector_tick_time_error_ms": "step10",
+        "max_silent_somatic_error_mV": "mf1",
+        "max_first_peak_error_mV": "step10",
+        "max_first_halfwidth_relative": "burst1",
+        "max_epsp_relative_above_1mV": "mf1",
+        "max_dendrite_calcium_auc_relative": "step10"
+      },
+      "physical_pass": 25,
+      "n_count_ok": 25,
+      "bad": 0,
+      "failures": [],
+      "mean_skip": 0.27842500000000003,
+      "max_axial_error_pA": 2.0272672429655358e-13
+    },
+    "withoutQ_3": {
+      "n": 25,
+      "n_passed": 25,
+      "passed": true,
+      "n_nonfinite": 0,
+      "n_count_mismatch_cases": 0,
+      "count_mismatch_cases_sites": 0,
+      "matched_detector_events": 1274,
+      "shifted_detector_events": 1,
+      "maxima": {
+        "max_event_error_ms": 0.0006121315886247203,
+        "max_detector_tick_time_error_ms": 0.025,
+        "max_silent_somatic_error_mV": 3.659908706765691e-06,
+        "max_first_peak_error_mV": 3.902475101114078e-05,
+        "max_first_halfwidth_relative": 8.594749284496217e-07,
+        "max_epsp_relative_above_1mV": 8.248907157337726e-08,
+        "max_dendrite_calcium_auc_relative": 1.1072110065457608e-05
+      },
+      "worst_case": {
+        "max_event_error_ms": "step10",
+        "max_detector_tick_time_error_ms": "step10",
+        "max_silent_somatic_error_mV": "mf1",
+        "max_first_peak_error_mV": "burst1",
+        "max_first_halfwidth_relative": "burst1",
+        "max_epsp_relative_above_1mV": "mf1",
+        "max_dendrite_calcium_auc_relative": "step10"
+      },
+      "physical_pass": 25,
+      "n_count_ok": 25,
+      "bad": 0,
+      "failures": [],
+      "mean_skip": 0.27842500000000003,
+      "max_axial_error_pA": 9.414691248821327e-14
+    },
+    "withoutQ_6": {
+      "n": 25,
+      "n_passed": 25,
+      "passed": true,
+      "n_nonfinite": 0,
+      "n_count_mismatch_cases": 0,
+      "count_mismatch_cases_sites": 0,
+      "matched_detector_events": 1274,
+      "shifted_detector_events": 1,
+      "maxima": {
+        "max_event_error_ms": 0.0006973204319109527,
+        "max_detector_tick_time_error_ms": 0.025,
+        "max_silent_somatic_error_mV": 1.87415709973493e-06,
+        "max_first_peak_error_mV": 1.865743196560743e-05,
+        "max_first_halfwidth_relative": 3.291881780498329e-07,
+        "max_epsp_relative_above_1mV": 1.0851993526017623e-08,
+        "max_dendrite_calcium_auc_relative": 1.232615973090212e-05
+      },
+      "worst_case": {
+        "max_event_error_ms": "step10",
+        "max_detector_tick_time_error_ms": "step10",
+        "max_silent_somatic_error_mV": "mf1",
+        "max_first_peak_error_mV": "step10",
+        "max_first_halfwidth_relative": "burst1",
+        "max_epsp_relative_above_1mV": "mf1",
+        "max_dendrite_calcium_auc_relative": "step10"
+      },
+      "physical_pass": 25,
+      "n_count_ok": 25,
+      "bad": 0,
+      "failures": [],
+      "mean_skip": 0.27842500000000003,
+      "max_axial_error_pA": 9.452161275902426e-14
+    },
+    "withoutQ_9": {
+      "n": 25,
+      "n_passed": 25,
+      "passed": true,
+      "n_nonfinite": 0,
+      "n_count_mismatch_cases": 0,
+      "count_mismatch_cases_sites": 0,
+      "matched_detector_events": 1274,
+      "shifted_detector_events": 1,
+      "maxima": {
+        "max_event_error_ms": 0.0007132853185254362,
+        "max_detector_tick_time_error_ms": 0.025,
+        "max_silent_somatic_error_mV": 8.069195089888126e-07,
+        "max_first_peak_error_mV": 7.352091984103026e-06,
+        "max_first_halfwidth_relative": 9.843467163594966e-08,
+        "max_epsp_relative_above_1mV": 2.5692594718407236e-09,
+        "max_dendrite_calcium_auc_relative": 1.2489708133500699e-05
+      },
+      "worst_case": {
+        "max_event_error_ms": "step10",
+        "max_detector_tick_time_error_ms": "step10",
+        "max_silent_somatic_error_mV": "mf1",
+        "max_first_peak_error_mV": "step10",
+        "max_first_halfwidth_relative": "burst1",
+        "max_epsp_relative_above_1mV": "mf1",
+        "max_dendrite_calcium_auc_relative": "step10"
+      },
+      "physical_pass": 25,
+      "n_count_ok": 25,
+      "bad": 0,
+      "failures": [],
+      "mean_skip": 0.27842500000000003,
+      "max_axial_error_pA": 9.381384558082573e-14
+    },
+    "withoutQ_13": {
+      "n": 25,
+      "n_passed": 25,
+      "passed": true,
+      "n_nonfinite": 0,
+      "n_count_mismatch_cases": 0,
+      "count_mismatch_cases_sites": 0,
+      "matched_detector_events": 1274,
+      "shifted_detector_events": 1,
+      "maxima": {
+        "max_event_error_ms": 0.000669846961770304,
+        "max_detector_tick_time_error_ms": 0.025,
+        "max_silent_somatic_error_mV": 2.77339928800302e-07,
+        "max_first_peak_error_mV": 1.7376455758721931e-06,
+        "max_first_halfwidth_relative": 3.4839673257458514e-08,
+        "max_epsp_relative_above_1mV": 1.6109569234146193e-09,
+        "max_dendrite_calcium_auc_relative": 1.1717037756486803e-05
+      },
+      "worst_case": {
+        "max_event_error_ms": "step10",
+        "max_detector_tick_time_error_ms": "step10",
+        "max_silent_somatic_error_mV": "mf1",
+        "max_first_peak_error_mV": "step10",
+        "max_first_halfwidth_relative": "burst1",
+        "max_epsp_relative_above_1mV": "mf1",
+        "max_dendrite_calcium_auc_relative": "step10"
+      },
+      "physical_pass": 25,
+      "n_count_ok": 25,
+      "bad": 0,
+      "failures": [],
+      "mean_skip": 0.27842500000000003,
+      "max_axial_error_pA": 1.0369483049998962e-13
+    }
+  },
+  "traces_sha256": "514247e5de6f91a1c46e2077d2a65f53a5f751934b01cb8ee6c0cf3bff09cee4",
+  "reference": "9db27934a39e045a3470e5c125592eff2f029e1b8f250c1e44233bdcc848f14f",
+  "inputs": "cc0ff4dff08efbcc9fe8564099be9399f6e83e4dc1d0d53c6b38c9bbe76dea64",
+  "steps": 4800,
+  "seconds": [
+    23.29141557999901,
+    2.868511030001173,
+    0.9336198960008915,
+    0.8678061500013428,
+    0.9006302680008957,
+    0.9750907540001208,
+    0.8819167499987088,
+    0.9293198570012464,
+    0.9556842189995223,
+    0.8853505380011484,
+    0.9396730820008088,
+    0.9457827389996964,
+    0.8705384749991936,
+    0.8608837690007931,
+    0.9328111710001394,
+    0.9286200890001055,
+    0.8603326230004313,
+    0.8562056459995802,
+    0.9226725780008564,
+    0.9184186719994614,
+    0.8469413719994918,
+    0.851411523999559,
+    0.8962899440011824,
+    0.8439080500011187
+  ],
+  "kernel": {
+    "kind": "forward_ionic_fp64",
+    "dynamic_per_cell": 1910,
+    "n_cv": 64,
+    "graph_sha256": "1a7b10e8a24c19645e93e7a2fd00062ffe07e69a99773cdc6d27ef179b60f3e8",
+    "header_sha256": "38b4d4471cde3df5a57d26f5b320f92a9162cec923de57f3627db32fb28c6e4b",
+    "binary_sha256": "9c0cb4340a6cf667141f410a01c6c46b52f0d45ab80f52f24c4e677ece34bc23",
+    "dt_ms": 0.025,
+    "port_sha256": "f7a9635954f5bb770b0ed09ac9b0ba9fca88889ebc1a5d259a7d780b987753b4",
+    "endpoint_histogram": [
+      275,
+      0,
+      0,
+      275,
+      0,
+      0,
+      275,
+      0,
+      0,
+      275,
+      0,
+      0,
+      0,
+      275
+    ],
+    "hybrid_binary": "e317a4b048557b43087992f1ee1a7f818483a311a69508f144d54a9ccd194c1f",
+    "hybrid_header": "80ee7ea9299940f4e6ae920b9c767bed5b0d7f18da87e550cb19cb782772d365",
+    "guard_fields": 118,
+    "retained_pf": 8525,
+    "tail_pf": 60225
+  },
+  "fits": {
+    "circuit/laws14.json": "5539155e2b38a490eec2fb818961bf343a26381ad7f502a4b51bb22dc7fb209a"
+  },
+  "device": "NVIDIA GeForce RTX 5060 Laptop GPU",
+  "cases": [
+    {
+      "name": "rest",
+      "kind": "control",
+      "clamp": [],
+      "exc": [],
+      "inh": []
+    },
+    {
+      "name": "step5",
+      "kind": "step",
+      "clamp": [
+        [
+          10,
+          90,
+          5
+        ]
+      ],
+      "exc": [],
+      "inh": []
+    },
+    {
+      "name": "step10",
+      "kind": "step",
+      "clamp": [
+        [
+          10,
+          90,
+          10
+        ]
+      ],
+      "exc": [],
+      "inh": []
+    },
+    {
+      "name": "step15",
+      "kind": "step",
+      "clamp": [
+        [
+          10,
+          90,
+          15
+        ]
+      ],
+      "exc": [],
+      "inh": []
+    },
+    {
+      "name": "step20",
+      "kind": "step",
+      "clamp": [
+        [
+          10,
+          90,
+          20
+        ]
+      ],
+      "exc": [],
+      "inh": []
+    },
+    {
+      "name": "step30",
+      "kind": "step",
+      "clamp": [
+        [
+          10,
+          90,
+          30
+        ]
+      ],
+      "exc": [],
+      "inh": []
+    },
+    {
+      "name": "step45",
+      "kind": "step",
+      "clamp": [
+        [
+          10,
+          90,
+          45
+        ]
+      ],
+      "exc": [],
+      "inh": []
+    },
+    {
+      "name": "step70",
+      "kind": "step",
+      "clamp": [
+        [
+          10,
+          90,
+          70
+        ]
+      ],
+      "exc": [],
+      "inh": []
+    },
+    {
+      "name": "historical",
+      "kind": "pulse",
+      "clamp": [
+        [
+          2,
+          2,
+          40
+        ],
+        [
+          12,
+          2,
+          400
+        ]
+      ],
+      "exc": [],
+      "inh": []
+    },
+    {
+      "name": "isi4",
+      "kind": "pulse",
+      "clamp": [
+        [
+          10,
+          1,
+          140
+        ],
+        [
+          14,
+          1,
+          140
+        ]
+      ],
+      "exc": [],
+      "inh": []
+    },
+    {
+      "name": "isi6",
+      "kind": "pulse",
+      "clamp": [
+        [
+          10,
+          1,
+          140
+        ],
+        [
+          16,
+          1,
+          140
+        ]
+      ],
+      "exc": [],
+      "inh": []
+    },
+    {
+      "name": "isi9",
+      "kind": "pulse",
+      "clamp": [
+        [
+          10,
+          1,
+          140
+        ],
+        [
+          19,
+          1,
+          140
+        ]
+      ],
+      "exc": [],
+      "inh": []
+    },
+    {
+      "name": "isi15",
+      "kind": "pulse",
+      "clamp": [
+        [
+          10,
+          1,
+          140
+        ],
+        [
+          25,
+          1,
+          140
+        ]
+      ],
+      "exc": [],
+      "inh": []
+    },
+    {
+      "name": "isi30",
+      "kind": "pulse",
+      "clamp": [
+        [
+          10,
+          1,
+          140
+        ],
+        [
+          40,
+          1,
+          140
+        ]
+      ],
+      "exc": [],
+      "inh": []
+    },
+    {
+      "name": "mf1",
+      "kind": "syn",
+      "clamp": [],
+      "exc": [
+        [
+          20
+        ]
+      ],
+      "inh": []
+    },
+    {
+      "name": "mf2",
+      "kind": "syn",
+      "clamp": [],
+      "exc": [
+        [
+          20
+        ],
+        [
+          20
+        ]
+      ],
+      "inh": []
+    },
+    {
+      "name": "mf3",
+      "kind": "syn",
+      "clamp": [],
+      "exc": [
+        [
+          20
+        ],
+        [
+          20
+        ],
+        [
+          20
+        ]
+      ],
+      "inh": []
+    },
+    {
+      "name": "mf4",
+      "kind": "syn",
+      "clamp": [],
+      "exc": [
+        [
+          20
+        ],
+        [
+          20
+        ],
+        [
+          20
+        ],
+        [
+          20
+        ]
+      ],
+      "inh": []
+    },
+    {
+      "name": "spread4",
+      "kind": "syn",
+      "clamp": [],
+      "exc": [
+        [
+          20
+        ],
+        [
+          22
+        ],
+        [
+          24
+        ],
+        [
+          26
+        ]
+      ],
+      "inh": []
+    },
+    {
+      "name": "burst1",
+      "kind": "syn",
+      "clamp": [],
+      "exc": [
+        [
+          20,
+          25,
+          30,
+          35,
+          40
+        ]
+      ],
+      "inh": []
+    },
+    {
+      "name": "burst2",
+      "kind": "syn",
+      "clamp": [],
+      "exc": [
+        [
+          20,
+          25,
+          30,
+          35,
+          40
+        ],
+        [
+          20,
+          25,
+          30,
+          35,
+          40
+        ]
+      ],
+      "inh": []
+    },
+    {
+      "name": "burst4",
+      "kind": "syn",
+      "clamp": [],
+      "exc": [
+        [
+          20,
+          25,
+          30,
+          35,
+          40
+        ],
+        [
+          20,
+          25,
+          30,
+          35,
+          40
+        ],
+        [
+          20,
+          25,
+          30,
+          35,
+          40
+        ],
+        [
+          20,
+          25,
+          30,
+          35,
+          40
+        ]
+      ],
+      "inh": []
+    },
+    {
+      "name": "burst2_gaba-3",
+      "kind": "syn",
+      "clamp": [],
+      "exc": [
+        [
+          20,
+          25,
+          30,
+          35,
+          40
+        ],
+        [
+          20,
+          25,
+          30,
+          35,
+          40
+        ]
+      ],
+      "inh": [
+        [
+          17,
+          27,
+          37
+        ],
+        [
+          17,
+          27,
+          37
+        ],
+        [
+          17,
+          27,
+          37
+        ],
+        [
+          17,
+          27,
+          37
+        ]
+      ]
+    },
+    {
+      "name": "burst2_gaba+0",
+      "kind": "syn",
+      "clamp": [],
+      "exc": [
+        [
+          20,
+          25,
+          30,
+          35,
+          40
+        ],
+        [
+          20,
+          25,
+          30,
+          35,
+          40
+        ]
+      ],
+      "inh": [
+        [
+          20,
+          30,
+          40
+        ],
+        [
+          20,
+          30,
+          40
+        ],
+        [
+          20,
+          30,
+          40
+        ],
+        [
+          20,
+          30,
+          40
+        ]
+      ]
+    },
+    {
+      "name": "burst2_gaba+3",
+      "kind": "syn",
+      "clamp": [],
+      "exc": [
+        [
+          20,
+          25,
+          30,
+          35,
+          40
+        ],
+        [
+          20,
+          25,
+          30,
+          35,
+          40
+        ]
+      ],
+      "inh": [
+        [
+          23,
+          33,
+          43
+        ],
+        [
+          23,
+          33,
+          43
+        ],
+        [
+          23,
+          33,
+          43
+        ],
+        [
+          23,
+          33,
+          43
+        ]
+      ]
+    }
+  ],
+  "sources": {
+    "hybrid.py": "840a5953772b315c1ae240781ce9213074b373a88a69c9106b1d17e13fff531c",
+    "hybrid.cu": "2fccabbf6cbbe8b22b3d76262f313c5bc724db95d9e26195b0a07f744523d229",
+    "test_run.py": "357255903435db59870328f6d3dc3469dadf37d29840153fca34f421a7dda6b2",
+    "emit_hybrid.py": "22af042d1f0c70ba32ca2ada75c0b3dadd21840c455d91a584c04d16689b551a"
+  }
+}

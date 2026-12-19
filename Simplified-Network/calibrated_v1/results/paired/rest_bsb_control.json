@@ -1,0 +1,559 @@
+{
+  "start": 4000,
+  "duration_ms": 4000,
+  "rate": {
+    "mossy_fibers": {
+      "mean": 3.982905982905983,
+      "SD": 0.9950338737772726,
+      "n": 117,
+      "total": 1864,
+      "silent": 0,
+      "median": 4.0,
+      "p95": 5.75,
+      "stability_r": -0.0023853331681174214,
+      "both_active": 117,
+      "rate_first": 3.9188034188034186,
+      "rate_last": 4.047008547008547
+    },
+    "granule_cell": {
+      "mean": 0.8224882054866329,
+      "SD": 0.6707117351654153,
+      "n": 28615,
+      "total": 94142,
+      "silent": 3508,
+      "median": 0.75,
+      "p95": 2.25,
+      "stability_r": 0.35377001940542596,
+      "both_active": 15671,
+      "rate_first": 0.7674646164598986,
+      "rate_last": 0.8775117945133671
+    },
+    "golgi_cell": {
+      "mean": 18.417857142857144,
+      "SD": 13.112815529948135,
+      "n": 70,
+      "total": 5157,
+      "silent": 2,
+      "median": 18.5,
+      "p95": 37.662499999999994,
+      "stability_r": 0.9705815736068243,
+      "both_active": 65,
+      "rate_first": 18.685714285714287,
+      "rate_last": 18.15
+    }
+  },
+  "initial500": {
+    "mossy_fibers": {
+      "mean": 4.153846153846154,
+      "SD": 2.655796384866472,
+      "n": 117,
+      "total": 243,
+      "silent": 13,
+      "median": 4.0,
+      "p95": 8.0
+    },
+    "granule_cell": {
+      "mean": 0.7370959287087192,
+      "SD": 1.2551090442552664,
+      "n": 28615,
+      "total": 10546,
+      "silent": 20026,
+      "median": 0.0,
+      "p95": 4.0
+    },
+    "golgi_cell": {
+      "mean": 17.914285714285715,
+      "SD": 14.10343712630046,
+      "n": 70,
+      "total": 627,
+      "silent": 9,
+      "median": 17.0,
+      "p95": 41.099999999999994
+    }
+  },
+  "oscillations": {
+    "granule_cell": {
+      "author_bins": 1600,
+      "author_smooth_max_3_30": {
+        "Hz": 17.75,
+        "power": 27409.656781885013
+      },
+      "author_smooth_local_3_15_Hz_power": [
+        [
+          3.0,
+          10096.61202689262
+        ],
+        [
+          9.25,
+          19638.10108052868
+        ],
+        [
+          9.75,
+          19651.778529753563
+        ],
+        [
+          11.75,
+          8326.088134277368
+        ]
+      ],
+      "author_smooth_theta_local": {
+        "Hz": 9.75,
+        "power": 19651.778529753563
+      },
+      "author_smooth_local_peaks_Hz_power": [
+        [
+          17.75,
+          27409.656781885013
+        ],
+        [
+          18.75,
+          25431.80735767088
+        ],
+        [
+          24.5,
+          22598.982382143167
+        ],
+        [
+          38.5,
+          22468.459112268327
+        ],
+        [
+          9.75,
+          19651.778529753563
+        ],
+        [
+          9.25,
+          19638.10108052868
+        ],
+        [
+          25.75,
+          19249.283672143083
+        ],
+        [
+          26.5,
+          18978.98960214875
+        ]
+      ],
+      "fixed_bins": 1600,
+      "fixed_peak_3_30": {
+        "Hz": 19.0,
+        "power": 76608.78417596823
+      },
+      "fixed_peak_5_10": {
+        "Hz": 9.25,
+        "power": 37153.16604712741
+      },
+      "fixed_ratio_5_10_over_3_30": 0.15184953222699157,
+      "null": "independent circular shifts of binned cell trains",
+      "null_seed": 706,
+      "null_reps": 199,
+      "p_theta_max": 0.005,
+      "half_sec_rates_Hz": [
+        0.7370959287087192,
+        1.0185567010309278,
+        0.5475449938843264,
+        0.7666608422156211,
+        0.7751179451336712,
+        0.8625546042285515,
+        0.8651406604927485,
+        1.0072339681984972
+      ]
+    },
+    "golgi_cell": {
+      "author_bins": 1600,
+      "author_smooth_max_3_30": {
+        "Hz": 17.5,
+        "power": 24.91732521973433
+      },
+      "author_smooth_local_3_15_Hz_power": [
+        [
+          4.0,
+          6.735639178735186
+        ],
+        [
+          9.75,
+          18.02773940568785
+        ],
+        [
+          12.0,
+          9.312448565179512
+        ]
+      ],
+      "author_smooth_theta_local": {
+        "Hz": 9.75,
+        "power": 18.02773940568785
+      },
+      "author_smooth_local_peaks_Hz_power": [
+        [
+          17.5,
+          24.91732521973433
+        ],
+        [
+          40.0,
+          22.691636210235053
+        ],
+        [
+          9.75,
+          18.02773940568785
+        ],
+        [
+          24.5,
+          12.673578346110576
+        ],
+        [
+          23.5,
+          11.918288171105312
+        ],
+        [
+          30.25,
+          9.960109718100373
+        ],
+        [
+          29.5,
+          9.72226864243448
+        ],
+        [
+          33.25,
+          9.579600985753025
+        ]
+      ],
+      "fixed_bins": 1600,
+      "fixed_peak_3_30": {
+        "Hz": 17.75,
+        "power": 56.79311554020789
+      },
+      "fixed_peak_5_10": {
+        "Hz": 9.25,
+        "power": 35.95170604903814
+      },
+      "fixed_ratio_5_10_over_3_30": 0.18338951287833127,
+      "null": "independent circular shifts of binned cell trains",
+      "null_seed": 706,
+      "null_reps": 199,
+      "p_theta_max": 0.005,
+      "half_sec_rates_Hz": [
+        17.914285714285715,
+        22.65714285714286,
+        16.8,
+        17.37142857142857,
+        16.914285714285715,
+        17.942857142857143,
+        17.742857142857144,
+        20.0
+      ]
+    },
+    "mossy_fibers": {
+      "author_bins": 1600,
+      "author_smooth_max_3_30": {
+        "Hz": 17.75,
+        "power": 1.8302401112628686
+      },
+      "author_smooth_local_3_15_Hz_power": [
+        [
+          8.25,
+          0.6323104164417055
+        ],
+        [
+          9.0,
+          0.5919865978486657
+        ],
+        [
+          11.0,
+          0.4244107879375016
+        ],
+        [
+          11.75,
+          0.47426759821957626
+        ]
+      ],
+      "author_smooth_theta_local": {
+        "Hz": 8.25,
+        "power": 0.6323104164417055
+      },
+      "author_smooth_local_peaks_Hz_power": [
+        [
+          17.75,
+          1.8302401112628686
+        ],
+        [
+          33.25,
+          1.05412184381
+        ],
+        [
+          24.25,
+          0.9936699001305426
+        ],
+        [
+          30.25,
+          0.865304370168509
+        ],
+        [
+          31.75,
+          0.853976772128785
+        ],
+        [
+          25.75,
+          0.6719180874607052
+        ],
+        [
+          8.25,
+          0.6323104164417055
+        ],
+        [
+          27.0,
+          0.6212759398590407
+        ]
+      ],
+      "fixed_bins": 1600,
+      "fixed_peak_3_30": {
+        "Hz": 19.0,
+        "power": 4.965339411581125
+      },
+      "fixed_peak_5_10": {
+        "Hz": 9.25,
+        "power": 1.6162694396987223
+      },
+      "fixed_ratio_5_10_over_3_30": 0.1450806305356081,
+      "null": "independent circular shifts of binned cell trains",
+      "null_seed": 706,
+      "null_reps": 199,
+      "p_theta_max": 0.815,
+      "half_sec_rates_Hz": [
+        4.153846153846154,
+        4.3076923076923075,
+        3.3504273504273505,
+        3.8632478632478633,
+        4.085470085470085,
+        3.8632478632478633,
+        4.068376068376068,
+        4.170940170940171
+      ]
+    }
+  },
+  "GrC_GoC_coherence": {
+    "bin_width_Hz": 1.0,
+    "segments": 7,
+    "overlap_fraction": 0.5,
+    "estimate": "descriptive magnitude-squared coherence, CSD = conj(GrC)*GoC",
+    "theta_max_Hz": 9.0,
+    "theta_max": 0.9701909949673777,
+    "at_10_Hz": 0.9243306482591822,
+    "theta_mean": 0.878685229407545,
+    "phase_at_max_rad": -0.05838582436312026
+  },
+  "observed": {
+    "coincidence5": {
+      "ordered_pairs": 1201,
+      "nonfiring_sources": 2,
+      "mean_fraction": 0.41168605095686334,
+      "weighted_fraction": 0.39004090844971084,
+      "weighted_denominator": 92157,
+      "weighted_numerator": 35945,
+      "all_pairs_per_source": 0.41311687393834096,
+      "all_pairs_weighted": 0.39135388521761777,
+      "sem_descriptive": 0.007472386170487947
+    },
+    "spearman_electrotonic_vs_central_peak": -0.3736176196453915,
+    "all_pairs_mean_fraction": 0.28172787127717885,
+    "valid_distance_pairs": 4506,
+    "direct": {
+      "n_used": 348,
+      "n_available": 384,
+      "negative_ms_z": [
+        -2.1,
+        0.3327399273190199
+      ],
+      "positive_ms_z": [
+        2.0,
+        0.3301570814755568
+      ],
+      "zero_z": 0.3079011300874409
+    },
+    "indirect": {
+      "n_used": 774,
+      "n_available": 842,
+      "negative_ms_z": [
+        -0.8,
+        0.27686967296487064
+      ],
+      "positive_ms_z": [
+        0.4,
+        0.2988534863859696
+      ],
+      "zero_z": 0.3462901861035338
+    },
+    "all_near": {
+      "n_used": 1122,
+      "n_available": 1226,
+      "negative_ms_z": [
+        -1.0,
+        0.263938416508784
+      ],
+      "positive_ms_z": [
+        0.4,
+        0.26576239469529317
+      ],
+      "zero_z": 0.3343834200664578
+    }
+  },
+  "uniform": {
+    "coincidence5": {
+      "ordered_pairs": 1201,
+      "nonfiring_sources": 2,
+      "mean_fraction": 0.16800191106725418,
+      "weighted_fraction": 0.18928567553197262,
+      "weighted_denominator": 92157,
+      "weighted_numerator": 17444,
+      "all_pairs_per_source": 0.19247968542074814,
+      "all_pairs_weighted": 0.21827967490261185,
+      "sem_descriptive": 0.004026404847926357
+    },
+    "spearman_electrotonic_vs_central_peak": -0.014947713581062439,
+    "all_pairs_mean_fraction": 0.16280195777910084,
+    "valid_distance_pairs": 4468,
+    "direct": {
+      "n_used": 310,
+      "n_available": 384,
+      "negative_ms_z": [
+        -1.7,
+        0.08632421977580966
+      ],
+      "positive_ms_z": [
+        0.4,
+        0.08897788931405892
+      ],
+      "zero_z": 0.016360776928748103
+    },
+    "indirect": {
+      "n_used": 676,
+      "n_available": 842,
+      "negative_ms_z": [
+        -0.5,
+        0.04633151203019435
+      ],
+      "positive_ms_z": [
+        0.4,
+        0.05227857881033365
+      ],
+      "zero_z": 0.005120674571514881
+    },
+    "all_near": {
+      "n_used": 986,
+      "n_available": 1226,
+      "negative_ms_z": [
+        -1.7,
+        0.0446119830952558
+      ],
+      "positive_ms_z": [
+        0.4,
+        0.0638169015853386
+      ],
+      "zero_z": 0.008654580992146022
+    }
+  },
+  "coincidence": {
+    "radius_ms": 5.0,
+    "spans_ms": [
+      [
+        4000,
+        8000
+      ]
+    ],
+    "source_spikes": 5157,
+    "width_ms": {
+      "100": {
+        "near": {
+          "opportunities": 92157,
+          "hits": 35945,
+          "expected_hits": 20788.779500816738,
+          "observed": 0.39004090844971084,
+          "expected": 0.22558003733646645,
+          "excess": 0.16446087111324437
+        },
+        "direct": {
+          "opportunities": 28832,
+          "hits": 12267,
+          "expected_hits": 6373.999500225284,
+          "observed": 0.4254647613762486,
+          "expected": 0.22107378954721432,
+          "excess": 0.2043909718290343
+        },
+        "indirect": {
+          "opportunities": 63325,
+          "hits": 23678,
+          "expected_hits": 14414.78000059145,
+          "observed": 0.3739123568890643,
+          "expected": 0.227631741027895,
+          "excess": 0.14628061586116936
+        },
+        "same_source_direct_minus_indirect": {
+          "n_sources": 67,
+          "excess_mean": 0.049767548475011206
+        }
+      },
+      "50": {
+        "near": {
+          "opportunities": 92157,
+          "hits": 35945,
+          "expected_hits": 22037.000501786973,
+          "observed": 0.39004090844971084,
+          "expected": 0.2391245429190075,
+          "excess": 0.15091636553070334
+        },
+        "direct": {
+          "opportunities": 28832,
+          "hits": 12267,
+          "expected_hits": 6822.619000544899,
+          "observed": 0.4254647613762486,
+          "expected": 0.23663356688904338,
+          "excess": 0.18883119448720523
+        },
+        "indirect": {
+          "opportunities": 63325,
+          "hits": 23678,
+          "expected_hits": 15214.381501242075,
+          "observed": 0.3739123568890643,
+          "expected": 0.24025868932083813,
+          "excess": 0.13365366756822622
+        },
+        "same_source_direct_minus_indirect": {
+          "n_sources": 67,
+          "excess_mean": 0.047671995875581304
+        }
+      },
+      "25": {
+        "near": {
+          "opportunities": 92157,
+          "hits": 35945,
+          "expected_hits": 24320.62100361577,
+          "observed": 0.39004090844971084,
+          "expected": 0.26390421784146373,
+          "excess": 0.12613669060824712
+        },
+        "direct": {
+          "opportunities": 28832,
+          "hits": 12267,
+          "expected_hits": 7604.067001098428,
+          "observed": 0.4254647613762486,
+          "expected": 0.2637370630236691,
+          "excess": 0.1617276983525795
+        },
+        "indirect": {
+          "opportunities": 63325,
+          "hits": 23678,
+          "expected_hits": 16716.554002517343,
+          "observed": 0.3739123568890643,
+          "expected": 0.2639803237665589,
+          "excess": 0.10993203312250543
+        },
+        "same_source_direct_minus_indirect": {
+          "n_sources": 67,
+          "excess_mean": 0.04301613925356433
+        }
+      }
+    }
+  },
+  "source": "oscillations_4Hz.npz",
+  "mf_ticks": "7203b24588df4f0ec363b2fe970853a8d95f14887a1d73a043655b7e4c4e4f63",
+  "origin": "archive"
+}

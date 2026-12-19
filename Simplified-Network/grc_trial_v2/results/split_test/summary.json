@@ -1,0 +1,307 @@
+{
+  "passed": false,
+  "conditions": {
+    "events_exact": true,
+    "continuous_within_bounds": false,
+    "all_routes_exercised": true
+  },
+  "limits": {
+    "calcium": 1e-12,
+    "voltage": 1e-08
+  },
+  "units": {
+    "calcium": "mM",
+    "voltage": "mV"
+  },
+  "protocol": "40 ms from reset, two broad volleys and five separate burst pulses, no BSB warmup",
+  "dt_ms": 0.025,
+  "steps": 1600,
+  "delivery_steps": 40,
+  "core_grc": 128,
+  "readout_grc": 2935,
+  "goc": 70,
+  "contacts": 9160,
+  "glom": 11740,
+  "extra_burst_contacts": 383,
+  "sites": 2625,
+  "first_inhibitory_arrival_zero_based_step": 130,
+  "active_sites": 2529,
+  "active_contacts": 8889,
+  "active_source_goc": 64,
+  "cross_block_arrivals": 450,
+  "spec_sha256": "f8c244f1ed22dd6070025f743c71d172dfb2d666e8dbfc77e6a4292eb8a67112",
+  "runner_sha256": "5efe5529d7933edf0a0595ed14219d6b7b4f85ca04dee7e7ff40b6cb5fa179e8",
+  "jax": "0.12.1",
+  "braincell": "0.2.0+reproduction.1",
+  "device": "NVIDIA GeForce RTX 5060 Laptop GPU",
+  "continuous": {
+    "core_soma": {
+      "samples": 204800,
+      "max_abs": 6.41947295321188e-08,
+      "rms": 7.860235771407024e-10,
+      "first_step_with_difference": 1,
+      "first_step_max_abs": 7.673861546209082e-13,
+      "reference_peak_abs": 65.00040406104337,
+      "worst_sample_index": [
+        1274,
+        36
+      ],
+      "nonidentical": 204721,
+      "sha256_a": "ac3f69cd507e38ccff8aa28003d4932573fd6528daa5b960a580d3ae824a2e22",
+      "sha256_b": "097dcf727ce0d27c1b2b7731110e51ddcbcd157ed31066afec8de5a832ec5676",
+      "same_sha256": false
+    },
+    "readout_soma": {
+      "samples": 4696000,
+      "max_abs": 1.0028155372765468e-06,
+      "rms": 1.3475155528071585e-09,
+      "first_step_with_difference": 1,
+      "first_step_max_abs": 7.673861546209082e-13,
+      "reference_peak_abs": 65.00040406104337,
+      "worst_sample_index": [
+        1364,
+        2004
+      ],
+      "nonidentical": 4690799,
+      "sha256_a": "ae227520eaa36a8a3a7aa87ca3310c5e2a0af068e4653ddf0aca7307736c358f",
+      "sha256_b": "8700f7c6c5a5510d23cf85d24de077327aca8b976ebad71705f9ec9d029c4815",
+      "same_sha256": false
+    },
+    "core_calcium": {
+      "samples": 819200,
+      "max_abs": 4.16848326689756e-12,
+      "rms": 1.3958669360793574e-13,
+      "first_step_with_difference": 2,
+      "first_step_max_abs": 0.0,
+      "reference_peak_abs": 0.032935092497380705,
+      "worst_sample_index": [
+        1289,
+        36,
+        2
+      ],
+      "nonidentical": 818449,
+      "sha256_a": "191f316c6e1700dbad97569457904bf5c00a6c472900f73b313f478def442201",
+      "sha256_b": "44ea76eeed58dce5ffd007fee2b03a6e7251db1ad7f3396240a66b1b0a164c48",
+      "same_sha256": false
+    },
+    "readout_calcium": {
+      "samples": 18784000,
+      "max_abs": 6.718673100508665e-11,
+      "rms": 2.6083312070689536e-13,
+      "first_step_with_difference": 2,
+      "first_step_max_abs": 0.0,
+      "reference_peak_abs": 0.03295062469955833,
+      "worst_sample_index": [
+        1378,
+        2004,
+        1
+      ],
+      "nonidentical": 18754672,
+      "sha256_a": "9ce2cd71dff5a523ae0ed3ce7bd8193ec392e6b6135c42397e3126b21c2a9600",
+      "sha256_b": "fc9e40f92ba9dadc0ab97f59a45280d761f59dea8dd3443247467f00f9ecff3a",
+      "same_sha256": false
+    },
+    "core_end_v": {
+      "samples": 8192,
+      "max_abs": 3.3963654999524806e-08,
+      "rms": 1.6084726316375408e-09,
+      "first_step_with_difference": null,
+      "first_step_max_abs": null,
+      "reference_peak_abs": 82.10114904207639,
+      "worst_sample_index": [
+        88,
+        40
+      ],
+      "nonidentical": 8189,
+      "sha256_a": "73ec28de6c31059cc4c94b842b034cf5856bb85c0b1e2a6eeb62380b06175b8b",
+      "sha256_b": "5b19ee85e940a20c025bda7e1cc1ec537ac9f1e31cd5c79802ae318573ca3821",
+      "same_sha256": false
+    },
+    "readout_end_v": {
+      "samples": 187840,
+      "max_abs": 4.516917648800245e-07,
+      "rms": 2.3668120110380964e-09,
+      "first_step_with_difference": null,
+      "first_step_max_abs": null,
+      "reference_peak_abs": 82.273877433249,
+      "worst_sample_index": [
+        2582,
+        45
+      ],
+      "nonidentical": 185531,
+      "sha256_a": "b567a21aafd213a8b4049b690c3ffa6555c27b4c82ecdf2d3441e6c57f75168e",
+      "sha256_b": "0284bd00d3b95ca9877753deb9538a470adad7cdfe0672fbacb068bc553c4908",
+      "same_sha256": false
+    },
+    "golgi": {
+      "samples": 112000,
+      "max_abs": 7.923205203042016e-09,
+      "rms": 5.873419998182415e-11,
+      "first_step_with_difference": 2,
+      "first_step_max_abs": 0.0,
+      "reference_peak_abs": 67.76735336727512,
+      "worst_sample_index": [
+        1561,
+        25
+      ],
+      "nonidentical": 104611,
+      "sha256_a": "9587ffff14d5110ef3603720da3f2180e67a17ece0240558360fad70ef8a9c40",
+      "sha256_b": "dba1a3fef60a949e59b332390a8e513f87d863a3031c77060fea3b3ca507e921",
+      "same_sha256": false
+    },
+    "end_go": {
+      "samples": 22190,
+      "max_abs": 2.8689726150332717e-09,
+      "rms": 5.866250633992209e-11,
+      "first_step_with_difference": null,
+      "first_step_max_abs": null,
+      "reference_peak_abs": 75.56559006740979,
+      "worst_sample_index": [
+        25,
+        47
+      ],
+      "nonidentical": 21623,
+      "sha256_a": "bd6e8b5175db6ed360074011f68674e3d8cb672c024dda31b82b8e8708e7b713",
+      "sha256_b": "e597d26240d5bd20f65fd487e0e0b230f33f1023cbe3b900fc8d0c0713327b7d",
+      "same_sha256": false
+    }
+  },
+  "events": {
+    "ascending_axon_to_golgi": {
+      "reference": 723,
+      "candidate": 723,
+      "mismatches": 0
+    },
+    "parallel_fiber_to_golgi": {
+      "reference": 1975,
+      "candidate": 1975,
+      "mismatches": 0
+    },
+    "terminal": {
+      "reference": 5152,
+      "candidate": 5152,
+      "mismatches": 0
+    },
+    "core_-20mV": {
+      "reference": 806,
+      "candidate": 806,
+      "mismatches": 0
+    },
+    "core_0mV": {
+      "reference": 694,
+      "candidate": 694,
+      "mismatches": 0
+    },
+    "replay_GoC_-20mV": {
+      "reference": 6787,
+      "candidate": 6787,
+      "mismatches": 0
+    },
+    "replay_GoC_0mV": {
+      "reference": 6770,
+      "candidate": 6770,
+      "mismatches": 0
+    },
+    "independent_-20mV": {
+      "reference": 201,
+      "candidate": 201,
+      "mismatches": 0
+    },
+    "independent_0mV": {
+      "reference": 200,
+      "candidate": 200,
+      "mismatches": 0
+    },
+    "GoC_-20mV": {
+      "reference": 125,
+      "candidate": 125,
+      "mismatches": 0
+    },
+    "GoC_0mV": {
+      "reference": 63,
+      "candidate": 63,
+      "mismatches": 0
+    },
+    "detector_to_receptor": {
+      "reference": 18821,
+      "candidate": 18821,
+      "mismatches": 0
+    },
+    "paired_to_replay_receptor": {
+      "reference": 18821,
+      "candidate": 18821,
+      "mismatches": 0
+    }
+  },
+  "negative_controls": {
+    "late_one_tick": {
+      "reference": 18821,
+      "candidate": 18815,
+      "mismatches": 37636
+    },
+    "soma_proxy": {
+      "reference": 18821,
+      "candidate": 19752,
+      "mismatches": 38145
+    }
+  },
+  "descriptive_only": {
+    "core": {
+      "cells": 128,
+      "active": 128,
+      "first_update_nonidentical": 106,
+      "first_update_max_mV": 7.673861546209082e-13,
+      "max_mV": 6.41947295321188e-08,
+      "max_abs_peak_difference_mV": 8.899547765395255e-11,
+      "differing_counts": 0,
+      "max_interpolated_difference_ms": 1.6622722087689114e-10
+    },
+    "replay_GoC": {
+      "cells": 2873,
+      "active": 2873,
+      "first_update_nonidentical": 1358,
+      "first_update_max_mV": 7.673861546209082e-13,
+      "max_mV": 1.0028155372765468e-06,
+      "max_abs_peak_difference_mV": 7.768363730065175e-11,
+      "differing_counts": 0,
+      "max_interpolated_difference_ms": 2.0656964111465116e-09
+    },
+    "independent": {
+      "cells": 62,
+      "active": 62,
+      "first_update_nonidentical": 23,
+      "first_update_max_mV": 7.673861546209082e-13,
+      "max_mV": 4.0386236577205636e-08,
+      "max_abs_peak_difference_mV": 6.80415723763872e-11,
+      "differing_counts": 0,
+      "max_interpolated_difference_ms": 9.561309018829568e-11
+    },
+    "GoC": {
+      "cells": 70,
+      "active": 68,
+      "first_update_nonidentical": 0,
+      "first_update_max_mV": 0.0,
+      "max_mV": 7.923205203042016e-09,
+      "max_abs_peak_difference_mV": 4.3737991006764787e-10,
+      "differing_counts": 0,
+      "max_interpolated_difference_ms": 1.2098624879719467e-11
+    },
+    "core_claws": {
+      "n": 512,
+      "max_relative_calcium_area_error": 3.891775790521024e-12
+    },
+    "readout_claws": {
+      "n": 11740,
+      "max_relative_calcium_area_error": 3.0313196397457887e-11
+    }
+  },
+  "exceeded_absolute_bounds": [
+    "core_soma",
+    "readout_soma",
+    "core_calcium",
+    "readout_calcium",
+    "core_end_v",
+    "readout_end_v"
+  ],
+  "events_order": "[zero-based step index, column]. Detector times label the transition. Payload times label the start of the transition."
+}

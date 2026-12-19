@@ -1,0 +1,1002 @@
+{
+  "dt_ms": 0.025,
+  "threshold_mV": -20,
+  "arms": {
+    "baseline_control": {
+      "sessions": {
+        "rest": {
+          "from": 200,
+          "to": 8000,
+          "seed": 318,
+          "spikes_m20": [
+            246330,
+            2465
+          ],
+          "mf_hash": "b6770b1f3301a5b6914333b1f51a870b6f9fdbfb9f8a467ceb2e5664eef998a3"
+        },
+        "burst_318": {
+          "from": 5200,
+          "to": 6500,
+          "seed": 318,
+          "spikes_m20": [
+            64197,
+            616
+          ],
+          "mf_hash": "f08f4b54ec5365af6749d59dcc146d3829d27fc6f8035bab5ad31ccb965b5d3f"
+        },
+        "burst_319": {
+          "from": 5200,
+          "to": 6500,
+          "seed": 319,
+          "spikes_m20": [
+            65856,
+            603
+          ],
+          "mf_hash": "6c417d9d997b9894378cdfffcd10a6a86c6096b385d917683f55d5facf560478"
+        },
+        "burst_321": {
+          "from": 5200,
+          "to": 6500,
+          "seed": 321,
+          "spikes_m20": [
+            69397,
+            663
+          ],
+          "mf_hash": "cedf30b0e8ff09f89a86b568cb953080f600d1a6db1ab83a7c665330b05714d0"
+        },
+        "burst_322": {
+          "from": 5200,
+          "to": 6500,
+          "seed": 322,
+          "spikes_m20": [
+            68145,
+            625
+          ],
+          "mf_hash": "c0a74f775b6168c4a9d17fe959a91be7bd2dadb59d03525150cc73557817d8e9"
+        },
+        "burst_323": {
+          "from": 5200,
+          "to": 6500,
+          "seed": 323,
+          "spikes_m20": [
+            54824,
+            550
+          ],
+          "mf_hash": "2e254a957617c67d4a8cc12e94698c8d5655ece77e0bd46be6b511b24beab65d"
+        },
+        "burst_324": {
+          "from": 5200,
+          "to": 6500,
+          "seed": 324,
+          "spikes_m20": [
+            62869,
+            611
+          ],
+          "mf_hash": "5f13be675de67d533b723ea2ce5ca4839e822b6d3c2ef3782d3d0b14e05464bf"
+        },
+        "burst_325": {
+          "from": 5200,
+          "to": 6500,
+          "seed": 325,
+          "spikes_m20": [
+            66952,
+            611
+          ],
+          "mf_hash": "6b0a0530e38415250e1d5cd947da6e5c1938e4f9dc9a2eb256dd19d59be41896"
+        },
+        "burst_326": {
+          "from": 5200,
+          "to": 6500,
+          "seed": 326,
+          "spikes_m20": [
+            72438,
+            667
+          ],
+          "mf_hash": "8d9535a84b1c6b0ceefc9287a0360112dd26df610290e69b167f99c0fca45a52"
+        },
+        "burst_327": {
+          "from": 5200,
+          "to": 6500,
+          "seed": 327,
+          "spikes_m20": [
+            65113,
+            584
+          ],
+          "mf_hash": "0210e1cd4d99e39ebf9444bff1285a0aa89702720a023894961445741604d4ed"
+        },
+        "burst_328": {
+          "from": 5200,
+          "to": 6500,
+          "seed": 328,
+          "spikes_m20": [
+            65241,
+            625
+          ],
+          "mf_hash": "1a0e98d3c47a987f4a5a49fef4d75c2e142acebe5167e73328058d7436b6831a"
+        }
+      },
+      "hashes": {
+        "runtime": "3a838af0a2bda0e7736eaf381e6659aecf8540b2c4149a84dfb830fceb516ce6",
+        "spec": "f8c244f1ed22dd6070025f743c71d172dfb2d666e8dbfc77e6a4292eb8a67112",
+        "source": "6b815447c0d4597f7917257e7b4e08b6c955763fd4b2c474b33ce16f75bb851c",
+        "gate_support": "032b556480782385825021fd4dd75664f9c8e01d9b50931a7966080072baf5c0",
+        "accelerator": "9c979ccc43e864accd43ed044feb731954b7ee5ecf18cfd96d6eac069b812c14",
+        "startup": "baseline",
+        "kinetics": "compact"
+      },
+      "sha256": "7a4b7943584fed9b176a44071818895f2dc0d9752b6143c3adc495ccca29355a"
+    },
+    "baseline_no_gap": {
+      "sessions": {
+        "rest": {
+          "from": 200,
+          "to": 8000,
+          "seed": 318,
+          "spikes_m20": [
+            243134,
+            2583
+          ],
+          "mf_hash": "b6770b1f3301a5b6914333b1f51a870b6f9fdbfb9f8a467ceb2e5664eef998a3"
+        },
+        "burst_318": {
+          "from": 5200,
+          "to": 6500,
+          "seed": 318,
+          "spikes_m20": [
+            63840,
+            620
+          ],
+          "mf_hash": "f08f4b54ec5365af6749d59dcc146d3829d27fc6f8035bab5ad31ccb965b5d3f"
+        },
+        "burst_319": {
+          "from": 5200,
+          "to": 6500,
+          "seed": 319,
+          "spikes_m20": [
+            64699,
+            602
+          ],
+          "mf_hash": "6c417d9d997b9894378cdfffcd10a6a86c6096b385d917683f55d5facf560478"
+        },
+        "burst_321": {
+          "from": 5200,
+          "to": 6500,
+          "seed": 321,
+          "spikes_m20": [
+            67545,
+            658
+          ],
+          "mf_hash": "cedf30b0e8ff09f89a86b568cb953080f600d1a6db1ab83a7c665330b05714d0"
+        },
+        "burst_322": {
+          "from": 5200,
+          "to": 6500,
+          "seed": 322,
+          "spikes_m20": [
+            66881,
+            626
+          ],
+          "mf_hash": "c0a74f775b6168c4a9d17fe959a91be7bd2dadb59d03525150cc73557817d8e9"
+        },
+        "burst_323": {
+          "from": 5200,
+          "to": 6500,
+          "seed": 323,
+          "spikes_m20": [
+            54667,
+            539
+          ],
+          "mf_hash": "2e254a957617c67d4a8cc12e94698c8d5655ece77e0bd46be6b511b24beab65d"
+        },
+        "burst_324": {
+          "from": 5200,
+          "to": 6500,
+          "seed": 324,
+          "spikes_m20": [
+            61045,
+            604
+          ],
+          "mf_hash": "5f13be675de67d533b723ea2ce5ca4839e822b6d3c2ef3782d3d0b14e05464bf"
+        },
+        "burst_325": {
+          "from": 5200,
+          "to": 6500,
+          "seed": 325,
+          "spikes_m20": [
+            66047,
+            617
+          ],
+          "mf_hash": "6b0a0530e38415250e1d5cd947da6e5c1938e4f9dc9a2eb256dd19d59be41896"
+        },
+        "burst_326": {
+          "from": 5200,
+          "to": 6500,
+          "seed": 326,
+          "spikes_m20": [
+            70720,
+            654
+          ],
+          "mf_hash": "8d9535a84b1c6b0ceefc9287a0360112dd26df610290e69b167f99c0fca45a52"
+        },
+        "burst_327": {
+          "from": 5200,
+          "to": 6500,
+          "seed": 327,
+          "spikes_m20": [
+            64410,
+            585
+          ],
+          "mf_hash": "0210e1cd4d99e39ebf9444bff1285a0aa89702720a023894961445741604d4ed"
+        },
+        "burst_328": {
+          "from": 5200,
+          "to": 6500,
+          "seed": 328,
+          "spikes_m20": [
+            64290,
+            628
+          ],
+          "mf_hash": "1a0e98d3c47a987f4a5a49fef4d75c2e142acebe5167e73328058d7436b6831a"
+        }
+      },
+      "hashes": {
+        "runtime": "3a838af0a2bda0e7736eaf381e6659aecf8540b2c4149a84dfb830fceb516ce6",
+        "spec": "f8c244f1ed22dd6070025f743c71d172dfb2d666e8dbfc77e6a4292eb8a67112",
+        "source": "6b815447c0d4597f7917257e7b4e08b6c955763fd4b2c474b33ce16f75bb851c",
+        "gate_support": "032b556480782385825021fd4dd75664f9c8e01d9b50931a7966080072baf5c0",
+        "accelerator": "9c979ccc43e864accd43ed044feb731954b7ee5ecf18cfd96d6eac069b812c14",
+        "startup": "baseline",
+        "kinetics": "compact"
+      },
+      "sha256": "b439a2c26a114507fb5c75635899d645e75854d05b745bc09b3675310fce2abf"
+    },
+    "baseline_no_grc_gaba": {
+      "sessions": {
+        "rest": {
+          "from": 200,
+          "to": 8000,
+          "seed": 318,
+          "spikes_m20": [
+            428543,
+            3018
+          ],
+          "mf_hash": "b6770b1f3301a5b6914333b1f51a870b6f9fdbfb9f8a467ceb2e5664eef998a3"
+        },
+        "burst_318": {
+          "from": 5200,
+          "to": 6500,
+          "seed": 318,
+          "spikes_m20": [
+            105508,
+            760
+          ],
+          "mf_hash": "f08f4b54ec5365af6749d59dcc146d3829d27fc6f8035bab5ad31ccb965b5d3f"
+        },
+        "burst_319": {
+          "from": 5200,
+          "to": 6500,
+          "seed": 319,
+          "spikes_m20": [
+            116383,
+            768
+          ],
+          "mf_hash": "6c417d9d997b9894378cdfffcd10a6a86c6096b385d917683f55d5facf560478"
+        },
+        "burst_321": {
+          "from": 5200,
+          "to": 6500,
+          "seed": 321,
+          "spikes_m20": [
+            116604,
+            806
+          ],
+          "mf_hash": "cedf30b0e8ff09f89a86b568cb953080f600d1a6db1ab83a7c665330b05714d0"
+        },
+        "burst_322": {
+          "from": 5200,
+          "to": 6500,
+          "seed": 322,
+          "spikes_m20": [
+            116140,
+            769
+          ],
+          "mf_hash": "c0a74f775b6168c4a9d17fe959a91be7bd2dadb59d03525150cc73557817d8e9"
+        },
+        "burst_323": {
+          "from": 5200,
+          "to": 6500,
+          "seed": 323,
+          "spikes_m20": [
+            89632,
+            672
+          ],
+          "mf_hash": "2e254a957617c67d4a8cc12e94698c8d5655ece77e0bd46be6b511b24beab65d"
+        },
+        "burst_324": {
+          "from": 5200,
+          "to": 6500,
+          "seed": 324,
+          "spikes_m20": [
+            108595,
+            768
+          ],
+          "mf_hash": "5f13be675de67d533b723ea2ce5ca4839e822b6d3c2ef3782d3d0b14e05464bf"
+        },
+        "burst_325": {
+          "from": 5200,
+          "to": 6500,
+          "seed": 325,
+          "spikes_m20": [
+            110823,
+            773
+          ],
+          "mf_hash": "6b0a0530e38415250e1d5cd947da6e5c1938e4f9dc9a2eb256dd19d59be41896"
+        },
+        "burst_326": {
+          "from": 5200,
+          "to": 6500,
+          "seed": 326,
+          "spikes_m20": [
+            121951,
+            815
+          ],
+          "mf_hash": "8d9535a84b1c6b0ceefc9287a0360112dd26df610290e69b167f99c0fca45a52"
+        },
+        "burst_327": {
+          "from": 5200,
+          "to": 6500,
+          "seed": 327,
+          "spikes_m20": [
+            108928,
+            741
+          ],
+          "mf_hash": "0210e1cd4d99e39ebf9444bff1285a0aa89702720a023894961445741604d4ed"
+        },
+        "burst_328": {
+          "from": 5200,
+          "to": 6500,
+          "seed": 328,
+          "spikes_m20": [
+            106389,
+            777
+          ],
+          "mf_hash": "1a0e98d3c47a987f4a5a49fef4d75c2e142acebe5167e73328058d7436b6831a"
+        }
+      },
+      "hashes": {
+        "runtime": "3a838af0a2bda0e7736eaf381e6659aecf8540b2c4149a84dfb830fceb516ce6",
+        "spec": "f8c244f1ed22dd6070025f743c71d172dfb2d666e8dbfc77e6a4292eb8a67112",
+        "source": "6b815447c0d4597f7917257e7b4e08b6c955763fd4b2c474b33ce16f75bb851c",
+        "gate_support": "032b556480782385825021fd4dd75664f9c8e01d9b50931a7966080072baf5c0",
+        "accelerator": "9c979ccc43e864accd43ed044feb731954b7ee5ecf18cfd96d6eac069b812c14",
+        "startup": "baseline",
+        "kinetics": "compact"
+      },
+      "sha256": "6583f2603260f203bf78c346194b8a7cf9bc05d9a1b24fb84ce51a52f01768e7"
+    },
+    "baseline_no_goc_inhibition": {
+      "sessions": {
+        "rest": {
+          "from": 200,
+          "to": 8000,
+          "seed": 318,
+          "spikes_m20": [
+            102676,
+            8045
+          ],
+          "mf_hash": "b6770b1f3301a5b6914333b1f51a870b6f9fdbfb9f8a467ceb2e5664eef998a3"
+        },
+        "burst_318": {
+          "from": 5200,
+          "to": 6500,
+          "seed": 318,
+          "spikes_m20": [
+            26841,
+            1766
+          ],
+          "mf_hash": "f08f4b54ec5365af6749d59dcc146d3829d27fc6f8035bab5ad31ccb965b5d3f"
+        },
+        "burst_319": {
+          "from": 5200,
+          "to": 6500,
+          "seed": 319,
+          "spikes_m20": [
+            25688,
+            1749
+          ],
+          "mf_hash": "6c417d9d997b9894378cdfffcd10a6a86c6096b385d917683f55d5facf560478"
+        },
+        "burst_321": {
+          "from": 5200,
+          "to": 6500,
+          "seed": 321,
+          "spikes_m20": [
+            28622,
+            1794
+          ],
+          "mf_hash": "cedf30b0e8ff09f89a86b568cb953080f600d1a6db1ab83a7c665330b05714d0"
+        },
+        "burst_322": {
+          "from": 5200,
+          "to": 6500,
+          "seed": 322,
+          "spikes_m20": [
+            27131,
+            1788
+          ],
+          "mf_hash": "c0a74f775b6168c4a9d17fe959a91be7bd2dadb59d03525150cc73557817d8e9"
+        },
+        "burst_323": {
+          "from": 5200,
+          "to": 6500,
+          "seed": 323,
+          "spikes_m20": [
+            24293,
+            1626
+          ],
+          "mf_hash": "2e254a957617c67d4a8cc12e94698c8d5655ece77e0bd46be6b511b24beab65d"
+        },
+        "burst_324": {
+          "from": 5200,
+          "to": 6500,
+          "seed": 324,
+          "spikes_m20": [
+            26317,
+            1766
+          ],
+          "mf_hash": "5f13be675de67d533b723ea2ce5ca4839e822b6d3c2ef3782d3d0b14e05464bf"
+        },
+        "burst_325": {
+          "from": 5200,
+          "to": 6500,
+          "seed": 325,
+          "spikes_m20": [
+            28219,
+            1727
+          ],
+          "mf_hash": "6b0a0530e38415250e1d5cd947da6e5c1938e4f9dc9a2eb256dd19d59be41896"
+        },
+        "burst_326": {
+          "from": 5200,
+          "to": 6500,
+          "seed": 326,
+          "spikes_m20": [
+            30013,
+            1808
+          ],
+          "mf_hash": "8d9535a84b1c6b0ceefc9287a0360112dd26df610290e69b167f99c0fca45a52"
+        },
+        "burst_327": {
+          "from": 5200,
+          "to": 6500,
+          "seed": 327,
+          "spikes_m20": [
+            27083,
+            1742
+          ],
+          "mf_hash": "0210e1cd4d99e39ebf9444bff1285a0aa89702720a023894961445741604d4ed"
+        },
+        "burst_328": {
+          "from": 5200,
+          "to": 6500,
+          "seed": 328,
+          "spikes_m20": [
+            28037,
+            1777
+          ],
+          "mf_hash": "1a0e98d3c47a987f4a5a49fef4d75c2e142acebe5167e73328058d7436b6831a"
+        }
+      },
+      "hashes": {
+        "runtime": "3a838af0a2bda0e7736eaf381e6659aecf8540b2c4149a84dfb830fceb516ce6",
+        "spec": "f8c244f1ed22dd6070025f743c71d172dfb2d666e8dbfc77e6a4292eb8a67112",
+        "source": "6b815447c0d4597f7917257e7b4e08b6c955763fd4b2c474b33ce16f75bb851c",
+        "gate_support": "032b556480782385825021fd4dd75664f9c8e01d9b50931a7966080072baf5c0",
+        "accelerator": "9c979ccc43e864accd43ed044feb731954b7ee5ecf18cfd96d6eac069b812c14",
+        "startup": "baseline",
+        "kinetics": "compact"
+      },
+      "sha256": "45724e5f47ffe832abfd33a9433f2512ee8ddc894983a8ec35807d9dda7cd9e8"
+    },
+    "calibrated_control": {
+      "sessions": {
+        "rest": {
+          "from": 200,
+          "to": 8000,
+          "seed": 318,
+          "spikes_m20": [
+            98800,
+            6116
+          ],
+          "mf_hash": "b6770b1f3301a5b6914333b1f51a870b6f9fdbfb9f8a467ceb2e5664eef998a3"
+        },
+        "burst_318": {
+          "from": 5200,
+          "to": 6500,
+          "seed": 318,
+          "spikes_m20": [
+            30482,
+            1541
+          ],
+          "mf_hash": "f08f4b54ec5365af6749d59dcc146d3829d27fc6f8035bab5ad31ccb965b5d3f"
+        },
+        "burst_319": {
+          "from": 5200,
+          "to": 6500,
+          "seed": 319,
+          "spikes_m20": [
+            28331,
+            1443
+          ],
+          "mf_hash": "6c417d9d997b9894378cdfffcd10a6a86c6096b385d917683f55d5facf560478"
+        },
+        "burst_321": {
+          "from": 5200,
+          "to": 6500,
+          "seed": 321,
+          "spikes_m20": [
+            31345,
+            1630
+          ],
+          "mf_hash": "cedf30b0e8ff09f89a86b568cb953080f600d1a6db1ab83a7c665330b05714d0"
+        },
+        "burst_322": {
+          "from": 5200,
+          "to": 6500,
+          "seed": 322,
+          "spikes_m20": [
+            31309,
+            1523
+          ],
+          "mf_hash": "c0a74f775b6168c4a9d17fe959a91be7bd2dadb59d03525150cc73557817d8e9"
+        },
+        "burst_323": {
+          "from": 5200,
+          "to": 6500,
+          "seed": 323,
+          "spikes_m20": [
+            25129,
+            1271
+          ],
+          "mf_hash": "2e254a957617c67d4a8cc12e94698c8d5655ece77e0bd46be6b511b24beab65d"
+        },
+        "burst_324": {
+          "from": 5200,
+          "to": 6500,
+          "seed": 324,
+          "spikes_m20": [
+            28343,
+            1520
+          ],
+          "mf_hash": "5f13be675de67d533b723ea2ce5ca4839e822b6d3c2ef3782d3d0b14e05464bf"
+        },
+        "burst_325": {
+          "from": 5200,
+          "to": 6500,
+          "seed": 325,
+          "spikes_m20": [
+            30451,
+            1531
+          ],
+          "mf_hash": "6b0a0530e38415250e1d5cd947da6e5c1938e4f9dc9a2eb256dd19d59be41896"
+        },
+        "burst_326": {
+          "from": 5200,
+          "to": 6500,
+          "seed": 326,
+          "spikes_m20": [
+            33772,
+            1576
+          ],
+          "mf_hash": "8d9535a84b1c6b0ceefc9287a0360112dd26df610290e69b167f99c0fca45a52"
+        },
+        "burst_327": {
+          "from": 5200,
+          "to": 6500,
+          "seed": 327,
+          "spikes_m20": [
+            29746,
+            1486
+          ],
+          "mf_hash": "0210e1cd4d99e39ebf9444bff1285a0aa89702720a023894961445741604d4ed"
+        },
+        "burst_328": {
+          "from": 5200,
+          "to": 6500,
+          "seed": 328,
+          "spikes_m20": [
+            30309,
+            1499
+          ],
+          "mf_hash": "1a0e98d3c47a987f4a5a49fef4d75c2e142acebe5167e73328058d7436b6831a"
+        }
+      },
+      "hashes": {
+        "runtime": "3a838af0a2bda0e7736eaf381e6659aecf8540b2c4149a84dfb830fceb516ce6",
+        "spec": "f8c244f1ed22dd6070025f743c71d172dfb2d666e8dbfc77e6a4292eb8a67112",
+        "source": "6b815447c0d4597f7917257e7b4e08b6c955763fd4b2c474b33ce16f75bb851c",
+        "accelerator": "9c979ccc43e864accd43ed044feb731954b7ee5ecf18cfd96d6eac069b812c14",
+        "gate_support": "032b556480782385825021fd4dd75664f9c8e01d9b50931a7966080072baf5c0",
+        "startup": "apical_receiver_mask",
+        "kinetics": "compact",
+        "calibration": "190a9c1c02d74dcae7b490faf168a1966be53fb72e29ec8bca8c9a0a94461773"
+      },
+      "sha256": "c0663ae26871c726177240091fc013c14884dbdae84154af964866a832a2cdec"
+    },
+    "calibrated_no_gap": {
+      "sessions": {
+        "rest": {
+          "from": 200,
+          "to": 8000,
+          "seed": 318,
+          "spikes_m20": [
+            101621,
+            5796
+          ],
+          "mf_hash": "b6770b1f3301a5b6914333b1f51a870b6f9fdbfb9f8a467ceb2e5664eef998a3"
+        },
+        "burst_318": {
+          "from": 5200,
+          "to": 6500,
+          "seed": 318,
+          "spikes_m20": [
+            30620,
+            1486
+          ],
+          "mf_hash": "f08f4b54ec5365af6749d59dcc146d3829d27fc6f8035bab5ad31ccb965b5d3f"
+        },
+        "burst_319": {
+          "from": 5200,
+          "to": 6500,
+          "seed": 319,
+          "spikes_m20": [
+            28925,
+            1382
+          ],
+          "mf_hash": "6c417d9d997b9894378cdfffcd10a6a86c6096b385d917683f55d5facf560478"
+        },
+        "burst_321": {
+          "from": 5200,
+          "to": 6500,
+          "seed": 321,
+          "spikes_m20": [
+            32454,
+            1563
+          ],
+          "mf_hash": "cedf30b0e8ff09f89a86b568cb953080f600d1a6db1ab83a7c665330b05714d0"
+        },
+        "burst_322": {
+          "from": 5200,
+          "to": 6500,
+          "seed": 322,
+          "spikes_m20": [
+            31965,
+            1470
+          ],
+          "mf_hash": "c0a74f775b6168c4a9d17fe959a91be7bd2dadb59d03525150cc73557817d8e9"
+        },
+        "burst_323": {
+          "from": 5200,
+          "to": 6500,
+          "seed": 323,
+          "spikes_m20": [
+            25962,
+            1254
+          ],
+          "mf_hash": "2e254a957617c67d4a8cc12e94698c8d5655ece77e0bd46be6b511b24beab65d"
+        },
+        "burst_324": {
+          "from": 5200,
+          "to": 6500,
+          "seed": 324,
+          "spikes_m20": [
+            28904,
+            1464
+          ],
+          "mf_hash": "5f13be675de67d533b723ea2ce5ca4839e822b6d3c2ef3782d3d0b14e05464bf"
+        },
+        "burst_325": {
+          "from": 5200,
+          "to": 6500,
+          "seed": 325,
+          "spikes_m20": [
+            31276,
+            1476
+          ],
+          "mf_hash": "6b0a0530e38415250e1d5cd947da6e5c1938e4f9dc9a2eb256dd19d59be41896"
+        },
+        "burst_326": {
+          "from": 5200,
+          "to": 6500,
+          "seed": 326,
+          "spikes_m20": [
+            34570,
+            1521
+          ],
+          "mf_hash": "8d9535a84b1c6b0ceefc9287a0360112dd26df610290e69b167f99c0fca45a52"
+        },
+        "burst_327": {
+          "from": 5200,
+          "to": 6500,
+          "seed": 327,
+          "spikes_m20": [
+            30194,
+            1415
+          ],
+          "mf_hash": "0210e1cd4d99e39ebf9444bff1285a0aa89702720a023894961445741604d4ed"
+        },
+        "burst_328": {
+          "from": 5200,
+          "to": 6500,
+          "seed": 328,
+          "spikes_m20": [
+            31192,
+            1458
+          ],
+          "mf_hash": "1a0e98d3c47a987f4a5a49fef4d75c2e142acebe5167e73328058d7436b6831a"
+        }
+      },
+      "hashes": {
+        "runtime": "3a838af0a2bda0e7736eaf381e6659aecf8540b2c4149a84dfb830fceb516ce6",
+        "spec": "f8c244f1ed22dd6070025f743c71d172dfb2d666e8dbfc77e6a4292eb8a67112",
+        "source": "6b815447c0d4597f7917257e7b4e08b6c955763fd4b2c474b33ce16f75bb851c",
+        "accelerator": "9c979ccc43e864accd43ed044feb731954b7ee5ecf18cfd96d6eac069b812c14",
+        "gate_support": "032b556480782385825021fd4dd75664f9c8e01d9b50931a7966080072baf5c0",
+        "startup": "apical_receiver_mask",
+        "kinetics": "compact",
+        "calibration": "190a9c1c02d74dcae7b490faf168a1966be53fb72e29ec8bca8c9a0a94461773"
+      },
+      "sha256": "7259c29f653218f37c51720d3cb19c5bda04499df612980d64b3306487370e42"
+    },
+    "calibrated_no_grc_gaba": {
+      "sessions": {
+        "rest": {
+          "from": 200,
+          "to": 8000,
+          "seed": 318,
+          "spikes_m20": [
+            261503,
+            8146
+          ],
+          "mf_hash": "b6770b1f3301a5b6914333b1f51a870b6f9fdbfb9f8a467ceb2e5664eef998a3"
+        },
+        "burst_318": {
+          "from": 5200,
+          "to": 6500,
+          "seed": 318,
+          "spikes_m20": [
+            71091,
+            2141
+          ],
+          "mf_hash": "f08f4b54ec5365af6749d59dcc146d3829d27fc6f8035bab5ad31ccb965b5d3f"
+        },
+        "burst_319": {
+          "from": 5200,
+          "to": 6500,
+          "seed": 319,
+          "spikes_m20": [
+            70120,
+            2091
+          ],
+          "mf_hash": "6c417d9d997b9894378cdfffcd10a6a86c6096b385d917683f55d5facf560478"
+        },
+        "burst_321": {
+          "from": 5200,
+          "to": 6500,
+          "seed": 321,
+          "spikes_m20": [
+            74253,
+            2240
+          ],
+          "mf_hash": "cedf30b0e8ff09f89a86b568cb953080f600d1a6db1ab83a7c665330b05714d0"
+        },
+        "burst_322": {
+          "from": 5200,
+          "to": 6500,
+          "seed": 322,
+          "spikes_m20": [
+            74861,
+            2162
+          ],
+          "mf_hash": "c0a74f775b6168c4a9d17fe959a91be7bd2dadb59d03525150cc73557817d8e9"
+        },
+        "burst_323": {
+          "from": 5200,
+          "to": 6500,
+          "seed": 323,
+          "spikes_m20": [
+            58432,
+            1872
+          ],
+          "mf_hash": "2e254a957617c67d4a8cc12e94698c8d5655ece77e0bd46be6b511b24beab65d"
+        },
+        "burst_324": {
+          "from": 5200,
+          "to": 6500,
+          "seed": 324,
+          "spikes_m20": [
+            65502,
+            2140
+          ],
+          "mf_hash": "5f13be675de67d533b723ea2ce5ca4839e822b6d3c2ef3782d3d0b14e05464bf"
+        },
+        "burst_325": {
+          "from": 5200,
+          "to": 6500,
+          "seed": 325,
+          "spikes_m20": [
+            71454,
+            2130
+          ],
+          "mf_hash": "6b0a0530e38415250e1d5cd947da6e5c1938e4f9dc9a2eb256dd19d59be41896"
+        },
+        "burst_326": {
+          "from": 5200,
+          "to": 6500,
+          "seed": 326,
+          "spikes_m20": [
+            76787,
+            2179
+          ],
+          "mf_hash": "8d9535a84b1c6b0ceefc9287a0360112dd26df610290e69b167f99c0fca45a52"
+        },
+        "burst_327": {
+          "from": 5200,
+          "to": 6500,
+          "seed": 327,
+          "spikes_m20": [
+            72178,
+            2116
+          ],
+          "mf_hash": "0210e1cd4d99e39ebf9444bff1285a0aa89702720a023894961445741604d4ed"
+        },
+        "burst_328": {
+          "from": 5200,
+          "to": 6500,
+          "seed": 328,
+          "spikes_m20": [
+            67891,
+            2057
+          ],
+          "mf_hash": "1a0e98d3c47a987f4a5a49fef4d75c2e142acebe5167e73328058d7436b6831a"
+        }
+      },
+      "hashes": {
+        "runtime": "3a838af0a2bda0e7736eaf381e6659aecf8540b2c4149a84dfb830fceb516ce6",
+        "spec": "f8c244f1ed22dd6070025f743c71d172dfb2d666e8dbfc77e6a4292eb8a67112",
+        "source": "6b815447c0d4597f7917257e7b4e08b6c955763fd4b2c474b33ce16f75bb851c",
+        "accelerator": "9c979ccc43e864accd43ed044feb731954b7ee5ecf18cfd96d6eac069b812c14",
+        "gate_support": "032b556480782385825021fd4dd75664f9c8e01d9b50931a7966080072baf5c0",
+        "startup": "apical_receiver_mask",
+        "kinetics": "compact",
+        "calibration": "190a9c1c02d74dcae7b490faf168a1966be53fb72e29ec8bca8c9a0a94461773"
+      },
+      "sha256": "3059ed4f2fca8eb72bde13a475a25777eb5783ac2dc5f2946de125b7c0ce3db3"
+    },
+    "calibrated_no_goc_inhibition": {
+      "sessions": {
+        "rest": {
+          "from": 200,
+          "to": 8000,
+          "seed": 318,
+          "spikes_m20": [
+            56447,
+            9115
+          ],
+          "mf_hash": "b6770b1f3301a5b6914333b1f51a870b6f9fdbfb9f8a467ceb2e5664eef998a3"
+        },
+        "burst_318": {
+          "from": 5200,
+          "to": 6500,
+          "seed": 318,
+          "spikes_m20": [
+            17347,
+            2212
+          ],
+          "mf_hash": "f08f4b54ec5365af6749d59dcc146d3829d27fc6f8035bab5ad31ccb965b5d3f"
+        },
+        "burst_319": {
+          "from": 5200,
+          "to": 6500,
+          "seed": 319,
+          "spikes_m20": [
+            15875,
+            2133
+          ],
+          "mf_hash": "6c417d9d997b9894378cdfffcd10a6a86c6096b385d917683f55d5facf560478"
+        },
+        "burst_321": {
+          "from": 5200,
+          "to": 6500,
+          "seed": 321,
+          "spikes_m20": [
+            17869,
+            2209
+          ],
+          "mf_hash": "cedf30b0e8ff09f89a86b568cb953080f600d1a6db1ab83a7c665330b05714d0"
+        },
+        "burst_322": {
+          "from": 5200,
+          "to": 6500,
+          "seed": 322,
+          "spikes_m20": [
+            17478,
+            2196
+          ],
+          "mf_hash": "c0a74f775b6168c4a9d17fe959a91be7bd2dadb59d03525150cc73557817d8e9"
+        },
+        "burst_323": {
+          "from": 5200,
+          "to": 6500,
+          "seed": 323,
+          "spikes_m20": [
+            15034,
+            1997
+          ],
+          "mf_hash": "2e254a957617c67d4a8cc12e94698c8d5655ece77e0bd46be6b511b24beab65d"
+        },
+        "burst_324": {
+          "from": 5200,
+          "to": 6500,
+          "seed": 324,
+          "spikes_m20": [
+            16247,
+            2162
+          ],
+          "mf_hash": "5f13be675de67d533b723ea2ce5ca4839e822b6d3c2ef3782d3d0b14e05464bf"
+        },
+        "burst_325": {
+          "from": 5200,
+          "to": 6500,
+          "seed": 325,
+          "spikes_m20": [
+            16999,
+            2129
+          ],
+          "mf_hash": "6b0a0530e38415250e1d5cd947da6e5c1938e4f9dc9a2eb256dd19d59be41896"
+        },
+        "burst_326": {
+          "from": 5200,
+          "to": 6500,
+          "seed": 326,
+          "spikes_m20": [
+            20285,
+            2217
+          ],
+          "mf_hash": "8d9535a84b1c6b0ceefc9287a0360112dd26df610290e69b167f99c0fca45a52"
+        },
+        "burst_327": {
+          "from": 5200,
+          "to": 6500,
+          "seed": 327,
+          "spikes_m20": [
+            17428,
+            2133
+          ],
+          "mf_hash": "0210e1cd4d99e39ebf9444bff1285a0aa89702720a023894961445741604d4ed"
+        },
+        "burst_328": {
+          "from": 5200,
+          "to": 6500,
+          "seed": 328,
+          "spikes_m20": [
+            18110,
+            2164
+          ],
+          "mf_hash": "1a0e98d3c47a987f4a5a49fef4d75c2e142acebe5167e73328058d7436b6831a"
+        }
+      },
+      "hashes": {
+        "runtime": "3a838af0a2bda0e7736eaf381e6659aecf8540b2c4149a84dfb830fceb516ce6",
+        "spec": "f8c244f1ed22dd6070025f743c71d172dfb2d666e8dbfc77e6a4292eb8a67112",
+        "source": "6b815447c0d4597f7917257e7b4e08b6c955763fd4b2c474b33ce16f75bb851c",
+        "accelerator": "9c979ccc43e864accd43ed044feb731954b7ee5ecf18cfd96d6eac069b812c14",
+        "gate_support": "032b556480782385825021fd4dd75664f9c8e01d9b50931a7966080072baf5c0",
+        "startup": "apical_receiver_mask",
+        "kinetics": "compact",
+        "calibration": "190a9c1c02d74dcae7b490faf168a1966be53fb72e29ec8bca8c9a0a94461773"
+      },
+      "sha256": "e44181f23c2b1fe14b29f956eb0594a448ef49fd44f6ba6d3ad52c39e4dabb23"
+    }
+  }
+}

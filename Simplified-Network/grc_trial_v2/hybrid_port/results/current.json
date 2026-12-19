@@ -1,0 +1,40 @@
+{
+  "scope": "All 150 nominal archive trajectories, exactly the 15 physical cuts. Both predictions are evaluated along the same free hybrid boundary voltage history. The comparator propagates the full hidden state under that voltage. The old predictor values are clamped, not a second free simulation.",
+  "dt": 0.025,
+  "samples": 1800000,
+  "case_count": 150,
+  "header": "9878dcec138d548e99871c187a752d392a8ed7da32cf20670f2c48f8523d95d7",
+  "graph": "1a7b10e8a24c19645e93e7a2fd00062ffe07e69a99773cdc6d27ef179b60f3e8",
+  "source": "15b5e68d2b3938fd975aaa0447c305c02f58f283a67a7e36525a1cedcf44799f",
+  "solver": "51c35e5f907eeecf7ebb1ab532c9748035280a13eec1e33d24ebac5ac70fdbaf",
+  "laws": "5539155e2b38a490eec2fb818961bf343a26381ad7f502a4b51bb22dc7fb209a",
+  "events_record": "1cfeb3ad9d3a33185013dbafc66de97f224aff63e69629b8687e4b9c88a1596c",
+  "wiring": "809a6a0818202bd14457186b63247dea6fe485abcfc63f3d238ac69c26210e1b",
+  "rows_sha256": "dc7918a0f894c435e6b147ee9cf5ee079ea30816ce46ad5aa181654449d1bb6f",
+  "example_sha256": "87886177a606055a9b79eab1d88fed167952a67c7580b976b0b9164b2be3c4fb",
+  "example": {
+    "case": "arc07_3074",
+    "cut": 3,
+    "actual_trajectory_rms_pA": 2.609427019928223,
+    "hybrid_rms_pA": 1.0100753769117004e-06,
+    "hybrid_peak_pA": 9.310670822326728e-06,
+    "hybrid_abs_net_charge_fC": 4.8423371466984844e-05,
+    "hybrid_worst_interval_abs_charge_fC": 8.347025451185542e-05,
+    "quad_rms_pA": 0.37972207969211125,
+    "quad_peak_pA": 4.520681571761841,
+    "quad_abs_net_charge_fC": 14.411508623544638,
+    "quad_worst_interval_abs_charge_fC": 37.00644910494284
+  },
+  "hybrid": {
+    "rms_pA": 9.92295675511129e-07,
+    "worst_rms_pA": 1.3508555032101801e-06,
+    "peak_pA": 1.4224694577791297e-05,
+    "worst_interval_fC": 0.0001410497467278891
+  },
+  "quad": {
+    "rms_pA": 0.440709541224899,
+    "worst_rms_pA": 0.6359320151292501,
+    "peak_pA": 17.00441210161913,
+    "worst_interval_fC": 86.01566275296872
+  }
+}

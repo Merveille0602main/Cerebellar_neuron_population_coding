@@ -73,9 +73,7 @@ class SamplingContext:
     @property
     def position(self) -> object:
         """World position, equal to ``local_position`` until transforms land."""
-        if self._local_position is None:
-            raise ValueError("SamplingContext.position requires full 3-D point geometry.")
-        return self._local_position
+        return self.local_position
 
 
 @dataclass(frozen=True)
@@ -133,11 +131,7 @@ class _PreparedComponent:
 
 
 def _coerce_inputs(number: object, seed: object, measure: object, u_resolution: object) -> tuple[int, int, str, float]:
-    if isinstance(number, bool) or not isinstance(number, Integral):
-        raise TypeError(f"number must be an integer, got {number!r}.")
-    n = int(number)
-    if n <= 0:
-        raise ValueError(f"number must be > 0, got {n!r}.")
+    n = helper.coerce_positive_count("number", number)
     if isinstance(seed, bool) or not isinstance(seed, Integral):
         raise TypeError(f"seed must be an integer, got {seed!r}.")
     if not isinstance(measure, str) or measure not in _MEASURES:
@@ -161,8 +155,9 @@ def _build_components(
     measure: str,
 ) -> list[_ContinuousComponent | _AtomComponent]:
     components: list[_ContinuousComponent | _AtomComponent] = []
+    branches = morpho.branches
     for branch_id, prox, dist in helper.normalize_region_intervals(intervals):
-        branch = morpho.branch(index=branch_id).branch
+        branch = branches[branch_id].branch
         lengths = np.asarray(branch.lengths.to_decimal(u.um), dtype=float)
         r0 = np.asarray(branch.radii_proximal.to_decimal(u.um), dtype=float)
         r1 = np.asarray(branch.radii_distal.to_decimal(u.um), dtype=float)
@@ -217,14 +212,33 @@ def _build_components(
     return components
 
 
-def _context(
+def _branch_identities(
     morpho: Morphology,
+    components: list[_ContinuousComponent | _AtomComponent],
+) -> dict[int, tuple[str, str]]:
+    """Resolve the ``(name, type)`` pair each component's branch will report.
+
+    A component's ``branch_id`` is fixed for its whole lifetime, but
+    ``scipy.quad`` and ``NumericalInversePolynomial`` call the pdf closure —
+    and therefore :func:`_context` — thousands of times per component. Doing
+    the lookup and the ``str()`` casts once per branch keeps that out of the
+    inner loop.
+    """
+    branches = morpho.branches
+    return {
+        component.branch_id: (str(branches[component.branch_id].name), str(branches[component.branch_id].type))
+        for component in components
+    }
+
+
+def _context(
+    identities: dict[int, tuple[str, str]],
     component: _ContinuousComponent | _AtomComponent,
     x: object,
     geometry: MorphologySpatialGeometry,
 ) -> SamplingContext:
     branch_id = component.branch_id
-    branch_view = morpho.branch(index=branch_id)
+    branch_name, branch_type = identities[branch_id]
     values = np.asarray(x, dtype=float)
     if isinstance(component, _ContinuousComponent):
         radius = component.radius_um(values)
@@ -236,8 +250,8 @@ def _context(
             position = np.broadcast_to(position, values.shape + (3,))
     return SamplingContext(
         branch_id=branch_id,
-        branch_name=str(branch_view.name),
-        branch_type=str(branch_view.type),
+        branch_name=branch_name,
+        branch_type=branch_type,
         branch_x=x,
         radius=u.Quantity(radius, u.um),
         path_distance_to_root=geometry.path_distance_to_root(branch_id, values),
@@ -246,36 +260,55 @@ def _context(
     )
 
 
-def _density_array(value: object, *, shape: tuple[int, ...]) -> np.ndarray:
+def _dimensionless_result(
+    value: object,
+    *,
+    shape: tuple[int, ...],
+    noun: str,
+    require_non_negative: bool,
+) -> np.ndarray:
+    """Coerce a user density's return value into a finite float array.
+
+    Parameters
+    ----------
+    value : object
+        Whatever the caller's density returned.
+    shape : tuple of int
+        Shape a non-scalar result must already have.
+    noun : str
+        Either ``"density"`` or ``"log density"``, used in every message.
+    require_non_negative : bool
+        Reject negative entries. True for a density, False for a log
+        density -- which is the one substantive difference between the two
+        callers, and the reason this takes a flag rather than hiding it.
+
+    Returns
+    -------
+    numpy.ndarray
+        Float array of shape ``shape``.
+    """
     if isinstance(value, u.Quantity):
         if not u.get_unit(value).is_unitless:
-            raise TypeError("density must return dimensionless values.")
+            raise TypeError(f"{noun} must return dimensionless values.")
         value = u.get_mantissa(value)
     values = np.asarray(value, dtype=float)
     if values.ndim == 0:
         values = np.broadcast_to(values, shape)
     elif values.shape != shape:
-        raise ValueError(f"density must return a scalar or shape {shape!r}, got {values.shape!r}.")
+        raise ValueError(f"{noun} must return a scalar or shape {shape!r}, got {values.shape!r}.")
     if np.any(~np.isfinite(values)):
-        raise ValueError("density must return finite values.")
-    if np.any(values < 0.0):
-        raise ValueError("density must return non-negative values.")
+        raise ValueError(f"{noun} must return finite values.")
+    if require_non_negative and np.any(values < 0.0):
+        raise ValueError(f"{noun} must return non-negative values.")
     return values
+
+
+def _density_array(value: object, *, shape: tuple[int, ...]) -> np.ndarray:
+    return _dimensionless_result(value, shape=shape, noun="density", require_non_negative=True)
 
 
 def _log_density_array(value: object, *, shape: tuple[int, ...]) -> np.ndarray:
-    if isinstance(value, u.Quantity):
-        if not u.get_unit(value).is_unitless:
-            raise TypeError("log density must be dimensionless.")
-        value = u.get_mantissa(value)
-    values = np.asarray(value, dtype=float)
-    if values.ndim == 0:
-        values = np.broadcast_to(values, shape)
-    elif values.shape != shape:
-        raise ValueError(f"log density must return a scalar or shape {shape!r}, got {values.shape!r}.")
-    if np.any(~np.isfinite(values)):
-        raise ValueError("log density must return finite values.")
-    return values
+    return _dimensionless_result(value, shape=shape, noun="log density", require_non_negative=False)
 
 
 def _density_value(density: Density, context: SamplingContext, *, log_shift: float | None) -> float:
@@ -289,7 +322,7 @@ def _density_value(density: Density, context: SamplingContext, *, log_shift: flo
 
 def _builtin_log_shift(
     density: Density,
-    morpho: Morphology,
+    identities: dict[int, tuple[str, str]],
     components: list[_ContinuousComponent | _AtomComponent],
     geometry: MorphologySpatialGeometry,
 ) -> float | None:
@@ -302,7 +335,7 @@ def _builtin_log_shift(
             if isinstance(component, _ContinuousComponent)
             else np.asarray(component.x)
         )
-        context = _context(morpho, component, xs, geometry)
+        context = _context(identities, component, xs, geometry)
         values = _log_density_array(density._log_density(context), shape=xs.shape)  # type: ignore[attr-defined]
         maxima.append(float(np.max(values)))
     return max(0.0, max(maxima, default=0.0))
@@ -323,15 +356,27 @@ def _prepare_components(
     density: Density | None,
     u_resolution: float,
 ) -> list[_PreparedComponent]:
-    geometry = MorphologySpatialGeometry.build(morpho)
-    log_shift = None if density is None else _builtin_log_shift(density, morpho, components, geometry)
+    # Both are reachable only from _context / _builtin_log_shift, and every
+    # one of those calls sits behind `density is not None`. Building them
+    # unconditionally ran a full multi-source Dijkstra per density-free
+    # sample() and threw the result away.
+    if density is None:
+        geometry = None
+        identities = None
+        log_shift = None
+    else:
+        geometry = MorphologySpatialGeometry.build(morpho)
+        identities = _branch_identities(morpho, components)
+        log_shift = _builtin_log_shift(density, identities, components, geometry)
     prepared: list[_PreparedComponent] = []
     for component in components:
         if isinstance(component, _AtomComponent):
             preference = (
                 1.0
                 if density is None
-                else _density_value(density, _context(morpho, component, component.x, geometry), log_shift=log_shift)
+                else _density_value(
+                    density, _context(identities, component, component.x, geometry), log_shift=log_shift
+                )
             )
             mass = preference * component.area_um2
             if mass > 0.0:
@@ -345,7 +390,7 @@ def _prepare_components(
             continue
 
         def pdf(x: float, *, source: _ContinuousComponent = component) -> float:
-            context = _context(morpho, source, float(x), geometry)
+            context = _context(identities, source, float(x), geometry)
             return _density_value(density, context, log_shift=log_shift) * float(source.jacobian(measure, x))
 
         mass, _ = quad(pdf, component.x0, component.x1, epsabs=0.0, epsrel=u_resolution, limit=200)

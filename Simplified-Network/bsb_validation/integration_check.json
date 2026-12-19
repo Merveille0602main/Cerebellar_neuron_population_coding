@@ -1,0 +1,143 @@
+{
+  "cross_process": {
+    "script": "check_restart.py",
+    "platform": "WSL CPU double precision",
+    "interpreter_hash_seeds": [
+      1001,
+      3977
+    ],
+    "states": 1085,
+    "checkpoint_bytes": 5337446,
+    "tick": 200,
+    "tested_steps_after_resume": 400,
+    "identical_continuation_and_state_arrays": 1099
+  },
+  "clamp": {
+    "soma_mV": {
+      "max_abs": 5.471179065352771e-13,
+      "rms": 9.459772563107066e-14,
+      "original_ticks": [
+        157,
+        320
+      ],
+      "observed_ticks": [
+        157,
+        320
+      ],
+      "identical_decisions_m20": true
+    },
+    "all_final_mV": {
+      "max_abs": 1.4210854715202004e-14,
+      "rms": 3.552713678800501e-15
+    },
+    "all_final_Ca_mM": {
+      "max_abs": 9.75781955236954e-19,
+      "rms": 2.5850607384745726e-19
+    }
+  },
+  "network": {
+    "granule_cell": {
+      "max_abs": 1.3962164757685969e-12,
+      "rms": 1.7398590515387513e-13,
+      "original_ticks": [
+        84,
+        227,
+        388
+      ],
+      "observed_ticks": [
+        84,
+        227,
+        388
+      ],
+      "identical_decisions_m20": true
+    },
+    "golgi_cell": {
+      "max_abs": 1.7639223415244487e-12,
+      "rms": 8.571440317867784e-14,
+      "original_ticks": [
+        311
+      ],
+      "observed_ticks": [
+        311
+      ],
+      "identical_decisions_m20": true
+    }
+  },
+  "extended_network": {
+    "granule_cell": {
+      "max_abs": 1.3962164757685969e-12,
+      "rms": 1.7361236076324828e-13,
+      "original_ticks": [
+        84,
+        227,
+        388
+      ],
+      "observed_ticks": [
+        84,
+        227,
+        388
+      ],
+      "identical_decisions_m20": true
+    },
+    "golgi_cell": {
+      "max_abs": 2.8492763703980017e-12,
+      "rms": 1.4090427712425954e-13,
+      "original_ticks": [
+        311
+      ],
+      "observed_ticks": [
+        311
+      ],
+      "identical_decisions_m20": true
+    }
+  },
+  "extended_clamp": {
+    "soma_mV": {
+      "max_abs": 2.5927704427886056e-11,
+      "rms": 2.120095692875461e-12,
+      "original_ticks": [
+        157,
+        320
+      ],
+      "observed_ticks": [
+        157,
+        320
+      ],
+      "identical_decisions_m20": true
+    },
+    "all_final_mV": {
+      "max_abs": 3.694822225952521e-13,
+      "rms": 1.6923936228538708e-13
+    },
+    "all_final_Ca_mM": {
+      "max_abs": 1.4365678785432934e-18,
+      "rms": 4.87076351810175e-19
+    }
+  },
+  "before_grid_fix": {
+    "granule_cell": {
+      "max_abs": 0.1808709154234478,
+      "rms": 0.07892930475960776,
+      "original_ticks": [
+        84,
+        227,
+        388
+      ],
+      "observed_ticks": [
+        84,
+        227,
+        388
+      ]
+    },
+    "golgi_cell": {
+      "max_abs": 15.007484437133314,
+      "rms": 0.7675575145798648,
+      "original_ticks": [
+        311
+      ],
+      "observed_ticks": [
+        312
+      ]
+    }
+  }
+}

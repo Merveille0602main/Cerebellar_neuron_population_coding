@@ -34,8 +34,12 @@ metric) needs to invalidate the entry. A bounded LRU keeps memory
 under control in long-running notebooks.
 """
 
+import dataclasses
 from collections import OrderedDict
 from typing import Callable, Hashable
+
+import brainunit as u
+import numpy as np
 
 from braincell.morph.morphology import Morphology
 from ._common import LayoutBranch2D
@@ -125,22 +129,37 @@ def _metric_key(morpho: Morphology) -> Hashable:
     enough to make two morphologies with identical topology share a
     cache entry, while any edit (length change, new branch, ...)
     produces a different key automatically.
-    """
-    import brainunit as u
 
+    The per-segment arrays are rounded and hashed as raw bytes rather
+    than as tuples of Python floats: this runs on every cache *hit*,
+    and a per-element ``round(float(x), 6)`` genexpr made the key cost
+    more than the lookup saved on large morphologies.
+
+    For the same reason the branch positions come from
+    :func:`enumerate` over ``morpho.branches`` and the parent position
+    from a name→position map built in the same pass, instead of reading
+    :attr:`MorphoBranch.index`. That property rebuilds the morphology's
+    whole node→index dict on *every* access, which made the key
+    quadratic in branch count — 0.26 s per ``plot2d`` call at 1600
+    branches, paid even when the layout was already cached. Branch
+    names are unique within a morphology, so the map is a faithful
+    stand-in for the index lookup.
+    """
+    branch_views = morpho.branches
+    positions = {branch_view.name: position for position, branch_view in enumerate(branch_views)}
     rows: list[tuple] = []
-    for branch_view in morpho.branches:
+    for position, branch_view in enumerate(branch_views):
         branch = branch_view.branch
-        lengths = tuple(round(float(length), 6) for length in branch.lengths.to_decimal(u.um))
-        radii_proximal = tuple(round(float(r), 6) for r in branch.radii_proximal.to_decimal(u.um))
-        radii_distal = tuple(round(float(r), 6) for r in branch.radii_distal.to_decimal(u.um))
+        lengths = _rounded_bytes(branch.lengths.to_decimal(u.um))
+        radii_proximal = _rounded_bytes(branch.radii_proximal.to_decimal(u.um))
+        radii_distal = _rounded_bytes(branch.radii_distal.to_decimal(u.um))
         parent = branch_view.parent
-        parent_index = None if parent is None else parent.index
+        parent_index = None if parent is None else positions[parent.name]
         parent_x = branch_view.parent_x
         child_x = branch_view.child_x
         rows.append(
             (
-                branch_view.index,
+                position,
                 branch_view.name,
                 branch_view.type,
                 parent_index,
@@ -154,6 +173,11 @@ def _metric_key(morpho: Morphology) -> Hashable:
     return ("morpho", tuple(rows))
 
 
+def _rounded_bytes(values) -> bytes:
+    """Return a hashable byte snapshot of *values* rounded to 6 decimals."""
+    return np.round(np.asarray(values, dtype=float), 6).tobytes()
+
+
 def _layout_config_key(layout_config: LayoutConfig) -> Hashable:
     """Return a hashable key for a :class:`LayoutConfig`.
 
@@ -162,8 +186,6 @@ def _layout_config_key(layout_config: LayoutConfig) -> Hashable:
     key without needing :func:`dataclasses.astuple` (which would break
     if anyone added a field containing a mutable default).
     """
-    import dataclasses
-
     return tuple((field.name, getattr(layout_config, field.name)) for field in dataclasses.fields(layout_config))
 
 

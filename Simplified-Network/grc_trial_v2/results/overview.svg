@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="695" viewBox="0 0 1300 695">
+<title>五种颗粒细胞降阶方案的逐组验收结果</title>
+<rect width="1300" height="695" fill="#fff"/>
+<g font-family="Arial, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<text x="43" y="55" font-size="32" text-anchor="start" font-weight="700" fill="#142F43">颗粒细胞降阶后，哪些输入仍能保持放电和传导时序？</text>
+<text x="44" y="93" font-size="18" text-anchor="start" font-weight="400" fill="#516678">对照为 calibrated_v1 的 64 房室 GrC。每格上行显示通过数与总数，下行显示轴突事件最大格点时差。</text>
+<rect x="167" y="120" width="278" height="37" rx="5" fill="#EDF2F6"/>
+<text x="306" y="145" font-size="19" text-anchor="middle" font-weight="600" fill="#142F43">开发刺激</text>
+<text x="234" y="184" font-size="17" text-anchor="middle" font-weight="400" fill="#516678">25 μs</text>
+<text x="377" y="184" font-size="17" text-anchor="middle" font-weight="400" fill="#516678">12.5 μs</text>
+<rect x="453" y="120" width="278" height="37" rx="5" fill="#EDF2F6"/>
+<text x="592" y="145" font-size="19" text-anchor="middle" font-weight="600" fill="#142F43">新刺激与长阶跃</text>
+<text x="520" y="184" font-size="17" text-anchor="middle" font-weight="400" fill="#516678">25 μs</text>
+<text x="663" y="184" font-size="17" text-anchor="middle" font-weight="400" fill="#516678">12.5 μs</text>
+<rect x="739" y="120" width="278" height="37" rx="5" fill="#EDF2F6"/>
+<text x="878" y="145" font-size="19" text-anchor="middle" font-weight="600" fill="#142F43">存档输入回放</text>
+<text x="806" y="184" font-size="17" text-anchor="middle" font-weight="400" fill="#516678">25 μs</text>
+<text x="949" y="184" font-size="17" text-anchor="middle" font-weight="400" fill="#516678">12.5 μs</text>
+<text x="99" y="167" font-size="18" text-anchor="middle" font-weight="600" fill="#142F43">房室数</text>
+<text x="1145" y="148" font-size="18" text-anchor="middle" font-weight="600" fill="#142F43">总通过数</text>
+<text x="1145" y="181" font-size="16" text-anchor="middle" font-weight="400" fill="#516678">两档步长合计</text>
+<text x="100" y="239" font-size="24" text-anchor="middle" font-weight="600" fill="#142F43">53</text>
+<rect x="167" y="200" width="135" height="65" rx="5" fill="#DEF3ED"/>
+<text x="234" y="228" font-size="20" text-anchor="middle" font-weight="650" fill="#116455">25 / 25</text>
+<text x="234" y="252" font-size="16" text-anchor="middle" font-weight="400" fill="#116455">50 μs</text>
+<rect x="310" y="200" width="135" height="65" rx="5" fill="#DEF3ED"/>
+<text x="377" y="228" font-size="20" text-anchor="middle" font-weight="650" fill="#116455">25 / 25</text>
+<text x="377" y="252" font-size="16" text-anchor="middle" font-weight="400" fill="#116455">37.5 μs</text>
+<rect x="453" y="200" width="135" height="65" rx="5" fill="#FCE8D9"/>
+<text x="520" y="228" font-size="20" text-anchor="middle" font-weight="650" fill="#913B13">51 / 60</text>
+<text x="520" y="252" font-size="16" text-anchor="middle" font-weight="400" fill="#913B13">525 μs</text>
+<rect x="596" y="200" width="135" height="65" rx="5" fill="#FCE8D9"/>
+<text x="663" y="228" font-size="20" text-anchor="middle" font-weight="650" fill="#913B13">54 / 60</text>
+<text x="663" y="252" font-size="16" text-anchor="middle" font-weight="400" fill="#913B13">500 μs</text>
+<rect x="739" y="200" width="135" height="65" rx="5" fill="#FCE8D9"/>
+<text x="806" y="228" font-size="20" text-anchor="middle" font-weight="650" fill="#913B13">145 / 150</text>
+<text x="806" y="252" font-size="16" text-anchor="middle" font-weight="400" fill="#913B13">100 μs *</text>
+<rect x="882" y="200" width="135" height="65" rx="5" fill="#FCE8D9"/>
+<text x="949" y="228" font-size="20" text-anchor="middle" font-weight="650" fill="#913B13">146 / 150</text>
+<text x="949" y="252" font-size="16" text-anchor="middle" font-weight="400" fill="#913B13">362.5 μs</text>
+<text x="1145" y="229" font-size="22" text-anchor="middle" font-weight="650" fill="#142F43">446 / 470</text>
+<text x="1145" y="253" font-size="17" text-anchor="middle" font-weight="600" fill="#913B13">未通过</text>
+<text x="100" y="312" font-size="24" text-anchor="middle" font-weight="600" fill="#142F43">58</text>
+<rect x="167" y="273" width="135" height="65" rx="5" fill="#DEF3ED"/>
+<text x="234" y="301" font-size="20" text-anchor="middle" font-weight="650" fill="#116455">25 / 25</text>
+<text x="234" y="325" font-size="16" text-anchor="middle" font-weight="400" fill="#116455">25 μs</text>
+<rect x="310" y="273" width="135" height="65" rx="5" fill="#DEF3ED"/>
+<text x="377" y="301" font-size="20" text-anchor="middle" font-weight="650" fill="#116455">25 / 25</text>
+<text x="377" y="325" font-size="16" text-anchor="middle" font-weight="400" fill="#116455">12.5 μs</text>
+<rect x="453" y="273" width="135" height="65" rx="5" fill="#FCE8D9"/>
+<text x="520" y="301" font-size="20" text-anchor="middle" font-weight="650" fill="#913B13">59 / 60</text>
+<text x="520" y="325" font-size="16" text-anchor="middle" font-weight="400" fill="#913B13">125 μs</text>
+<rect x="596" y="273" width="135" height="65" rx="5" fill="#FCE8D9"/>
+<text x="663" y="301" font-size="20" text-anchor="middle" font-weight="650" fill="#913B13">59 / 60</text>
+<text x="663" y="325" font-size="16" text-anchor="middle" font-weight="400" fill="#913B13">125 μs</text>
+<rect x="739" y="273" width="135" height="65" rx="5" fill="#DEF3ED"/>
+<text x="806" y="301" font-size="20" text-anchor="middle" font-weight="650" fill="#116455">150 / 150</text>
+<text x="806" y="325" font-size="16" text-anchor="middle" font-weight="400" fill="#116455">50 μs</text>
+<rect x="882" y="273" width="135" height="65" rx="5" fill="#FCE8D9"/>
+<text x="949" y="301" font-size="20" text-anchor="middle" font-weight="650" fill="#913B13">149 / 150</text>
+<text x="949" y="325" font-size="16" text-anchor="middle" font-weight="400" fill="#913B13">75 μs</text>
+<text x="1145" y="302" font-size="22" text-anchor="middle" font-weight="650" fill="#142F43">467 / 470</text>
+<text x="1145" y="326" font-size="17" text-anchor="middle" font-weight="600" fill="#913B13">未通过</text>
+<text x="100" y="385" font-size="24" text-anchor="middle" font-weight="600" fill="#142F43">60</text>
+<rect x="167" y="346" width="135" height="65" rx="5" fill="#DEF3ED"/>
+<text x="234" y="374" font-size="20" text-anchor="middle" font-weight="650" fill="#116455">25 / 25</text>
+<text x="234" y="398" font-size="16" text-anchor="middle" font-weight="400" fill="#116455">25 μs</text>
+<rect x="310" y="346" width="135" height="65" rx="5" fill="#DEF3ED"/>
+<text x="377" y="374" font-size="20" text-anchor="middle" font-weight="650" fill="#116455">25 / 25</text>
+<text x="377" y="398" font-size="16" text-anchor="middle" font-weight="400" fill="#116455">12.5 μs</text>
+<rect x="453" y="346" width="135" height="65" rx="5" fill="#FCE8D9"/>
+<text x="520" y="374" font-size="20" text-anchor="middle" font-weight="650" fill="#913B13">59 / 60</text>
+<text x="520" y="398" font-size="16" text-anchor="middle" font-weight="400" fill="#913B13">75 μs</text>
+<rect x="596" y="346" width="135" height="65" rx="5" fill="#FCE8D9"/>
+<text x="663" y="374" font-size="20" text-anchor="middle" font-weight="650" fill="#913B13">59 / 60</text>
+<text x="663" y="398" font-size="16" text-anchor="middle" font-weight="400" fill="#913B13">62.5 μs</text>
+<rect x="739" y="346" width="135" height="65" rx="5" fill="#DEF3ED"/>
+<text x="806" y="374" font-size="20" text-anchor="middle" font-weight="650" fill="#116455">150 / 150</text>
+<text x="806" y="398" font-size="16" text-anchor="middle" font-weight="400" fill="#116455">25 μs</text>
+<rect x="882" y="346" width="135" height="65" rx="5" fill="#DEF3ED"/>
+<text x="949" y="374" font-size="20" text-anchor="middle" font-weight="650" fill="#116455">150 / 150</text>
+<text x="949" y="398" font-size="16" text-anchor="middle" font-weight="400" fill="#116455">50 μs</text>
+<text x="1145" y="375" font-size="22" text-anchor="middle" font-weight="650" fill="#142F43">468 / 470</text>
+<text x="1145" y="399" font-size="17" text-anchor="middle" font-weight="600" fill="#913B13">未通过</text>
+<text x="100" y="458" font-size="24" text-anchor="middle" font-weight="600" fill="#142F43">61</text>
+<rect x="167" y="419" width="135" height="65" rx="5" fill="#DEF3ED"/>
+<text x="234" y="447" font-size="20" text-anchor="middle" font-weight="650" fill="#116455">25 / 25</text>
+<text x="234" y="471" font-size="16" text-anchor="middle" font-weight="400" fill="#116455">25 μs</text>
+<rect x="310" y="419" width="135" height="65" rx="5" fill="#DEF3ED"/>
+<text x="377" y="447" font-size="20" text-anchor="middle" font-weight="650" fill="#116455">25 / 25</text>
+<text x="377" y="471" font-size="16" text-anchor="middle" font-weight="400" fill="#116455">12.5 μs</text>
+<rect x="453" y="419" width="135" height="65" rx="5" fill="#DEF3ED"/>
+<text x="520" y="447" font-size="20" text-anchor="middle" font-weight="650" fill="#116455">60 / 60</text>
+<text x="520" y="471" font-size="16" text-anchor="middle" font-weight="400" fill="#116455">50 μs</text>
+<rect x="596" y="419" width="135" height="65" rx="5" fill="#DEF3ED"/>
+<text x="663" y="447" font-size="20" text-anchor="middle" font-weight="650" fill="#116455">60 / 60</text>
+<text x="663" y="471" font-size="16" text-anchor="middle" font-weight="400" fill="#116455">25 μs</text>
+<rect x="739" y="419" width="135" height="65" rx="5" fill="#DEF3ED"/>
+<text x="806" y="447" font-size="20" text-anchor="middle" font-weight="650" fill="#116455">150 / 150</text>
+<text x="806" y="471" font-size="16" text-anchor="middle" font-weight="400" fill="#116455">25 μs</text>
+<rect x="882" y="419" width="135" height="65" rx="5" fill="#DEF3ED"/>
+<text x="949" y="447" font-size="20" text-anchor="middle" font-weight="650" fill="#116455">150 / 150</text>
+<text x="949" y="471" font-size="16" text-anchor="middle" font-weight="400" fill="#116455">12.5 μs</text>
+<text x="1145" y="448" font-size="22" text-anchor="middle" font-weight="650" fill="#142F43">470 / 470</text>
+<text x="1145" y="472" font-size="17" text-anchor="middle" font-weight="600" fill="#116455">全部通过</text>
+<text x="100" y="531" font-size="24" text-anchor="middle" font-weight="600" fill="#142F43">63</text>
+<rect x="167" y="492" width="135" height="65" rx="5" fill="#DEF3ED"/>
+<text x="234" y="520" font-size="20" text-anchor="middle" font-weight="650" fill="#116455">25 / 25</text>
+<text x="234" y="544" font-size="16" text-anchor="middle" font-weight="400" fill="#116455">25 μs</text>
+<rect x="310" y="492" width="135" height="65" rx="5" fill="#DEF3ED"/>
+<text x="377" y="520" font-size="20" text-anchor="middle" font-weight="650" fill="#116455">25 / 25</text>
+<text x="377" y="544" font-size="16" text-anchor="middle" font-weight="400" fill="#116455">12.5 μs</text>
+<rect x="453" y="492" width="135" height="65" rx="5" fill="#DEF3ED"/>
+<text x="520" y="520" font-size="20" text-anchor="middle" font-weight="650" fill="#116455">60 / 60</text>
+<text x="520" y="544" font-size="16" text-anchor="middle" font-weight="400" fill="#116455">25 μs</text>
+<rect x="596" y="492" width="135" height="65" rx="5" fill="#DEF3ED"/>
+<text x="663" y="520" font-size="20" text-anchor="middle" font-weight="650" fill="#116455">60 / 60</text>
+<text x="663" y="544" font-size="16" text-anchor="middle" font-weight="400" fill="#116455">12.5 μs</text>
+<rect x="739" y="492" width="135" height="65" rx="5" fill="#DEF3ED"/>
+<text x="806" y="520" font-size="20" text-anchor="middle" font-weight="650" fill="#116455">150 / 150</text>
+<text x="806" y="544" font-size="16" text-anchor="middle" font-weight="400" fill="#116455">25 μs</text>
+<rect x="882" y="492" width="135" height="65" rx="5" fill="#DEF3ED"/>
+<text x="949" y="520" font-size="20" text-anchor="middle" font-weight="650" fill="#116455">150 / 150</text>
+<text x="949" y="544" font-size="16" text-anchor="middle" font-weight="400" fill="#116455">12.5 μs</text>
+<text x="1145" y="521" font-size="22" text-anchor="middle" font-weight="650" fill="#142F43">470 / 470</text>
+<text x="1145" y="545" font-size="17" text-anchor="middle" font-weight="600" fill="#116455">全部通过</text>
+<text x="44" y="598" font-size="17" text-anchor="start" font-weight="400" fill="#516678">绿色表示全部通过。橙色表示至少一项超限。轴突到达时差上限为 50 μs，另核对脉冲数、波形、静默电压与四爪钙积分。</text>
+<text x="44" y="631" font-size="17" text-anchor="start" font-weight="400" fill="#516678">* 该组存在多发事件。时差只在事件数相同的序列上计算。存档输入来自 15 个 GrC 的 10 次记录，均做短窗开放环重放。</text>
+<text x="44" y="664" font-size="17" text-anchor="start" font-weight="400" fill="#516678">60 室和 61 室属于首轮结果后的追加比较，沿用既有刺激。以上结果限于单细胞对照。</text>
+</g></svg>

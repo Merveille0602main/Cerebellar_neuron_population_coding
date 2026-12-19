@@ -1,0 +1,247 @@
+{
+  "weights": [
+    1215,
+    1417,
+    1995,
+    2506,
+    3098,
+    3452,
+    3346,
+    2938,
+    2440,
+    1726,
+    955,
+    427,
+    132,
+    33
+  ],
+  "count": 25680,
+  "split_sha256": "809a6a0818202bd14457186b63247dea6fe485abcfc63f3d238ac69c26210e1b",
+  "site_order": [
+    "soma",
+    "aa63",
+    "pf10",
+    "pf30",
+    "pf50",
+    "pf70",
+    "pf90",
+    "pf110",
+    "pf130",
+    "pf150",
+    "pf170",
+    "pf190",
+    "pf210",
+    "pf230",
+    "pf250"
+  ],
+  "scope": "Standardized by the number of original sending GrCs ending at each k. Same unweighted test conditions at every endpoint. No independent sampling or live population rate is implied. The real-ID rows use the 15 replay GrCs and only detectors with a real GoC contact. Invalid cases cannot pass and are excluded only from valid totals. The perturbation window is [200,230) ms.",
+  "grids": {
+    "0.025": {
+      "overlap_train_mismatches": 0,
+      "overlap_control_and_pf13_trains": 7050,
+      "standardized_by_grc": {
+        "dev": {
+          "invalid": 0.020404984423676012,
+          "soma_same": 0.959190031152648,
+          "output_same": 0.959190031152648,
+          "both_same": 0.959190031152648
+        },
+        "challenge": {
+          "invalid": 0.006089044652128764,
+          "soma_same": 0.8539589823468328,
+          "output_same": 0.8539797507788162,
+          "both_same": 0.845909916926272
+        },
+        "archive": {
+          "invalid": 0.0017004153686396677,
+          "soma_same": 0.9489935098650052,
+          "output_same": 0.9489935098650052,
+          "both_same": 0.9489935098650052
+        },
+        "all": {
+          "invalid": 0.004810764234108835,
+          "soma_same": 0.9258141114867104,
+          "output_same": 0.9258194140650892,
+          "both_same": 0.9237590309538013
+        }
+      },
+      "archive_by_real_id": {
+        "n": 150,
+        "invalid_cases": [],
+        "soma_same": 140,
+        "outputs_same": 140,
+        "both_same": 140,
+        "window_same": 146,
+        "valid_total_ref": 563,
+        "valid_total_test": 599,
+        "exact_input_vectors": {
+          "total": 4,
+          "stimulus": 6
+        },
+        "changed": [
+          "arc01_3764",
+          "arc04_3074",
+          "arc04_17285",
+          "arc05_3114",
+          "arc07_3074",
+          "arc07_3764",
+          "arc08_3192",
+          "arc09_3083",
+          "arc09_3114",
+          "arc09_3851"
+        ],
+        "rate_summary": {
+          "total": {
+            "duration_ms": 300.0,
+            "valid_pairs": 150,
+            "reference": {
+              "spikes": 563,
+              "mean_hz": 12.511111111111111,
+              "descriptive_sd_hz": 5.603394033205055
+            },
+            "test": {
+              "spikes": 599,
+              "mean_hz": 13.31111111111111,
+              "descriptive_sd_hz": 8.814942420489382
+            },
+            "mae_hz": 0.8,
+            "absolute_error_spikes": 36,
+            "worst_case": "arc07_3074",
+            "worst_signed_spikes": 27,
+            "same_count": 140,
+            "within_one_spike": 149,
+            "one_spike_in_hz": 3.3333333333333335,
+            "note": "Descriptive SD over valid cell-trial pairs, ddof=0. Repeated cells and trials are not independent samples."
+          },
+          "stimulus": {
+            "duration_ms": 30.0,
+            "valid_pairs": 150,
+            "reference": {
+              "spikes": 516,
+              "mean_hz": 114.66666666666667,
+              "descriptive_sd_hz": 53.12180273603227
+            },
+            "test": {
+              "spikes": 522,
+              "mean_hz": 116.0,
+              "descriptive_sd_hz": 52.02848222813118
+            },
+            "mae_hz": 1.3333333333333333,
+            "absolute_error_spikes": 6,
+            "worst_case": "arc07_3074",
+            "worst_signed_spikes": 3,
+            "same_count": 146,
+            "within_one_spike": 149,
+            "one_spike_in_hz": 33.333333333333336,
+            "note": "Descriptive SD over valid cell-trial pairs, ddof=0. Repeated cells and trials are not independent samples."
+          }
+        }
+      }
+    },
+    "0.0125": {
+      "overlap_train_mismatches": 0,
+      "overlap_control_and_pf13_trains": 7050,
+      "standardized_by_grc": {
+        "dev": {
+          "invalid": 0.035062305295950155,
+          "soma_same": 0.9552866043613707,
+          "output_same": 0.9287616822429906,
+          "both_same": 0.9287616822429906
+        },
+        "challenge": {
+          "invalid": 0.0057736240913811,
+          "soma_same": 0.8328043873312565,
+          "output_same": 0.8402329958463136,
+          "both_same": 0.8328043873312565
+        },
+        "archive": {
+          "invalid": 0.003155244029075805,
+          "soma_same": 0.9481588785046728,
+          "output_same": 0.9481588785046728,
+          "both_same": 0.9481588785046728
+        },
+        "all": {
+          "invalid": 0.007218134818055279,
+          "soma_same": 0.9194649367004706,
+          "output_same": 0.9185398024789554,
+          "both_same": 0.916643136475111
+        }
+      },
+      "archive_by_real_id": {
+        "n": 150,
+        "invalid_cases": [
+          "arc07_3074"
+        ],
+        "soma_same": 139,
+        "outputs_same": 139,
+        "both_same": 139,
+        "window_same": 144,
+        "valid_total_ref": 567,
+        "valid_total_test": 577,
+        "exact_input_vectors": {
+          "total": 4,
+          "stimulus": 5
+        },
+        "changed": [
+          "arc01_3764",
+          "arc04_3074",
+          "arc04_4075",
+          "arc04_17285",
+          "arc05_3114",
+          "arc07_3074",
+          "arc07_3764",
+          "arc08_3192",
+          "arc09_3083",
+          "arc09_3114",
+          "arc09_4075"
+        ],
+        "rate_summary": {
+          "total": {
+            "duration_ms": 300.0,
+            "valid_pairs": 149,
+            "reference": {
+              "spikes": 567,
+              "mean_hz": 12.684563758389263,
+              "descriptive_sd_hz": 5.6054444125103915
+            },
+            "test": {
+              "spikes": 577,
+              "mean_hz": 12.9082774049217,
+              "descriptive_sd_hz": 5.600263531191721
+            },
+            "mae_hz": 0.2237136465324385,
+            "absolute_error_spikes": 10,
+            "worst_case": "arc01_3764",
+            "worst_signed_spikes": 1,
+            "same_count": 139,
+            "within_one_spike": 149,
+            "one_spike_in_hz": 3.3333333333333335,
+            "note": "Descriptive SD over valid cell-trial pairs, ddof=0. Repeated cells and trials are not independent samples."
+          },
+          "stimulus": {
+            "duration_ms": 30.0,
+            "valid_pairs": 149,
+            "reference": {
+              "spikes": 521,
+              "mean_hz": 116.55480984340043,
+              "descriptive_sd_hz": 53.179891277612306
+            },
+            "test": {
+              "spikes": 526,
+              "mean_hz": 117.67337807606263,
+              "descriptive_sd_hz": 52.46454674229976
+            },
+            "mae_hz": 1.1185682326621924,
+            "absolute_error_spikes": 5,
+            "worst_case": "arc02_4075",
+            "worst_signed_spikes": 1,
+            "same_count": 144,
+            "within_one_spike": 149,
+            "one_spike_in_hz": 33.333333333333336,
+            "note": "Descriptive SD over valid cell-trial pairs, ddof=0. Repeated cells and trials are not independent samples."
+          }
+        }
+      }
+    }
+  }
+}

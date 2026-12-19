@@ -41,6 +41,12 @@ from braincell.io._testing import (  # noqa: F401
     VALID_SWC_FIXTURES,
 )
 
+# Re-exported for the same reason: the deep chain pins tree walks as iterative
+# in both packages, and braincell/morph/_testing.py owns it because the tree it
+# builds is a morph object with no visualization content.
+from braincell.morph._testing import make_deep_chain_tree  # noqa: F401
+from braincell.morph._testing import make_soma_dend_tree as _make_soma_dend_tree
+
 
 def make_node_tree() -> Morphology:
     """A single-branch soma with explicit 3D points.
@@ -81,6 +87,21 @@ def make_length_only_tree(*, child_name: str = "dend") -> Morphology:
     tree = Morphology.from_root(soma, name="soma")
     tree.attach(parent="soma", child_branch=dend, child_name=child_name, parent_x=1.0)
     return tree
+
+
+def make_soma_dend_tree() -> Morphology:
+    """A soma plus one 100 um tapering *basal* dendrite, length-only.
+
+    The tree the cell-topology tests draw, and a pinned call of
+    :func:`braincell.morph._testing.make_soma_dend_tree`. Deliberately
+    distinct from :func:`make_length_only_tree`: one dendrite segment
+    instead of two, and ``basal_dendrite`` instead of ``apical_dendrite``.
+    The single long segment is what keeps the CV count small enough to
+    assert coverage fractions by hand, and the tapering radii give the
+    frustum renderer something to narrow. The zero-argument name is kept
+    because that is how every call site reads.
+    """
+    return _make_soma_dend_tree(dend_length=100.0)
 
 
 def make_four_type_tree() -> Morphology:
@@ -223,48 +244,6 @@ def make_fan_root_partition_tree() -> Morphology:
         child_name="right_far",
         parent_x=1.0,
     )
-    return tree
-
-
-def make_deep_chain_tree(n_branches: int = 1200) -> Morphology:
-    """An unbranched chain of ``n_branches`` branches hanging off a soma.
-
-    Reconstructions of long, thin neurites routinely produce chains far
-    deeper than CPython's default recursion limit, so this fixture exists
-    to pin the tree walks in :mod:`braincell.vis` as iterative. The
-    default depth is comfortably past the ~400-branch point where the
-    old recursive walks raised ``RecursionError``, while staying small
-    enough to lay out in well under a second.
-
-    Parameters
-    ----------
-    n_branches : int
-        Total branch count, soma included. Must be at least 1.
-
-    Returns
-    -------
-    Morphology
-        A chain ``soma -> seg_0 -> seg_1 -> ...``, every dendrite branch
-        carrying two 15 µm / 10 µm segments.
-    """
-    if n_branches < 1:
-        raise ValueError(f"n_branches must be >= 1, got {n_branches!r}.")
-    soma = Branch.from_lengths(
-        lengths=[20.0] * u.um,
-        radii=[10.0, 10.0] * u.um,
-        type="soma",
-    )
-    tree = Morphology.from_root(soma, name="soma")
-    parent = "soma"
-    for index in range(n_branches - 1):
-        child = Branch.from_lengths(
-            lengths=[15.0, 10.0] * u.um,
-            radii=[2.0, 1.5, 1.0] * u.um,
-            type="apical_dendrite",
-        )
-        name = f"seg_{index}"
-        tree.attach(parent=parent, child_branch=child, child_name=name, parent_x=1.0)
-        parent = name
     return tree
 
 

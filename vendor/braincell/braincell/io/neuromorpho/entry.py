@@ -64,24 +64,15 @@ def _resolve_client(
     client: NeuroMorphoClient | None,
     cache_dir: str | Path | None,
 ) -> tuple[NeuroMorphoClient, Path]:
-    if cache_dir is None:
-        cache_root = default_cache_dir()
-    else:
-        cache_root = Path(cache_dir).expanduser()
-
+    cache_root = default_cache_dir() if cache_dir is None else Path(cache_dir).expanduser()
     if client is None:
-        client = NeuroMorphoClient(cache_dir=cache_root)
-        return client, cache_root
-
-    if client.cache is None:
-        # Caller passed an existing client without a cache. Honour the
-        # explicit cache_dir argument by attaching one without mutating
-        # state the caller might rely on elsewhere — we just remember
-        # the root locally.
-        return client, cache_root
-    if cache_dir is not None:
-        return client, cache_root
-    return client, client.cache.root
+        return NeuroMorphoClient(cache_dir=cache_root), cache_root
+    # An explicit cache_dir always wins. Otherwise defer to the cache the
+    # caller's client already carries, without mutating state they may rely
+    # on elsewhere — we just remember the root locally.
+    if cache_dir is None and client.cache is not None:
+        return client, client.cache.root
+    return client, cache_root
 
 
 def fetch_neuromorpho(
@@ -167,7 +158,9 @@ def load_neuromorpho(
     :meth:`Morphology.from_swc` using ``mode="neuromorpho"``.
 
     Already-cached neurons are not re-downloaded; pass ``overwrite=True``
-    to force a refresh.
+    to force a refresh. A cache hit issues **no** HTTP request at all and
+    leaves ``metadata.json`` untouched — the standardized SWC is read
+    straight off disk.
 
     Parameters
     ----------
@@ -220,8 +213,21 @@ def load_neuromorpho(
     """
 
     from braincell.morph.morphology import Morphology
+    from .cache import NeuroMorphoCache
 
     resolved_client, cache_root = _resolve_client(client, cache_dir)
+
+    # Honour the "already-cached neurons are not re-downloaded" promise on the
+    # *request* side, not just the write side. ``download()`` issues
+    # ``get_neuron()`` and ``get_measurement()`` before ``_download_file``
+    # ever checks ``path.exists()``, and then rewrites metadata.json — two
+    # requests against a rate-limited public API plus a write, per call, for
+    # a neuron already sitting on disk.
+    if not overwrite:
+        cache = NeuroMorphoCache(cache_root)
+        if cache.status(neuron_id).standard_exists:
+            return cache.load(neuron_id, mode=mode, return_report=return_report)
+
     record = resolved_client.download(
         neuron_id,
         output_dir=cache_root,

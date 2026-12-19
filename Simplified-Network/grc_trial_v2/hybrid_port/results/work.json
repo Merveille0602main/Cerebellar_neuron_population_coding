@@ -1,0 +1,138 @@
+{
+  "note": "Only the per-step decisions are counted. The denominator of avoided PF kinetics is all 50 PF dynamic sites per folded cell per step. Readout and estimation still cost time. Protocol-bank averages use the original terminal-contact frequencies, except archives with actual cell IDs. No network speedup follows from this count. State ranges span joint batches at the given stop, not independent bank estimates. I6 is algebraic and recorded as an absolute value.",
+  "bounds": [
+    {
+      "bank": "archive",
+      "dt": 0.0125,
+      "combined": [
+        "archive"
+      ],
+      "n": 2100,
+      "min_concentration": 1.4110458272194866e-19,
+      "min_gate": 2.981274008118246e-27,
+      "max_gate": 0.9962469500748479,
+      "max_abs_I6": 0.3399311130510436,
+      "min_Ci": 1.688066770954965e-05
+    },
+    {
+      "bank": "challenge",
+      "dt": 0.0125,
+      "combined": [
+        "challenge",
+        "dev",
+        "novel"
+      ],
+      "n": 2212,
+      "min_concentration": 1.4110458272194866e-19,
+      "min_gate": 2.926418512609866e-27,
+      "max_gate": 0.9963507525655939,
+      "max_abs_I6": 0.3428173345626895,
+      "min_Ci": 1.688066770954965e-05
+    },
+    {
+      "bank": "challenge",
+      "dt": 0.025,
+      "combined": [
+        "challenge",
+        "dev",
+        "novel"
+      ],
+      "n": 2212,
+      "min_concentration": 1.9955372808019648e-18,
+      "min_gate": 8.86943185007102e-27,
+      "max_gate": 0.9963293966424498,
+      "max_abs_I6": 0.34373322039132537,
+      "min_Ci": 1.6914985458501085e-05
+    },
+    {
+      "bank": "dev",
+      "dt": 0.0125,
+      "combined": [
+        "challenge",
+        "dev",
+        "novel"
+      ],
+      "n": 2212,
+      "min_concentration": 1.4110458272194866e-19,
+      "min_gate": 2.9411621145762804e-27,
+      "max_gate": 0.9962664194927212,
+      "max_abs_I6": 0.33897626554947946,
+      "min_Ci": 1.688066770954965e-05
+    },
+    {
+      "bank": "dev",
+      "dt": 0.025,
+      "combined": [
+        "challenge",
+        "dev",
+        "novel"
+      ],
+      "n": 2212,
+      "min_concentration": 1.9955372808019648e-18,
+      "min_gate": 8.86943185007102e-27,
+      "max_gate": 0.9962319181706414,
+      "max_abs_I6": 0.3421897664296535,
+      "min_Ci": 1.6914985458501085e-05
+    },
+    {
+      "bank": "long",
+      "dt": 0.025,
+      "combined": [
+        "long"
+      ],
+      "n": 266,
+      "min_concentration": 1.9955372808019648e-18,
+      "min_gate": 8.921880238042271e-27,
+      "max_gate": 0.9961364352393755,
+      "max_abs_I6": 0.34472329972709326,
+      "min_Ci": 1.1472257940656166e-05
+    },
+    {
+      "bank": "novel",
+      "dt": 0.0125,
+      "combined": [
+        "challenge",
+        "dev",
+        "novel"
+      ],
+      "n": 2212,
+      "min_concentration": 1.4110458272194866e-19,
+      "min_gate": 2.926418512609866e-27,
+      "max_gate": 0.9963507525655939,
+      "max_abs_I6": 0.3428173345626895,
+      "min_Ci": 1.688066770954965e-05
+    },
+    {
+      "bank": "novel",
+      "dt": 0.025,
+      "combined": [
+        "challenge",
+        "dev",
+        "novel"
+      ],
+      "n": 2212,
+      "min_concentration": 1.9955372808019648e-18,
+      "min_gate": 8.86943185007102e-27,
+      "max_gate": 0.9963293966424498,
+      "max_abs_I6": 0.34373322039132537,
+      "min_Ci": 1.6914985458501085e-05
+    }
+  ],
+  "last_contact_counts": [
+    1215,
+    1417,
+    1995,
+    2506,
+    3098,
+    3452,
+    3346,
+    2938,
+    2440,
+    1726,
+    955,
+    427,
+    132,
+    33
+  ],
+  "n_no_output": 2935
+}

@@ -1,0 +1,209 @@
+{
+  "bsb": {
+    "name": "bsb",
+    "fit": {
+      "n": 3423,
+      "intercept": -15.722381787846516,
+      "glomerulus_to_granule": 8.774173400214707,
+      "golgi_to_granule": -1.5610796604928794,
+      "R2": 0.9709573595147971
+    },
+    "all_cells": {
+      "n": 28615,
+      "intercept": -0.8191071999561963,
+      "glomerulus_to_granule": 5.990654701079602,
+      "golgi_to_granule": -0.5543717314436004,
+      "R2": 0.9112820453828756
+    },
+    "source": [
+      {
+        "id": "results_sensory_burst_16172284097089670601430045",
+        "sha256": "7c10080d35571f593f487baf80238378f30bdbc4ea91909356e0d0f6430b5be6"
+      },
+      {
+        "id": "results_sensory_burst_16172314206388741466835377",
+        "sha256": "2cc708daebfe615e6844c70f9011dbb6b6f5e4e12d297eb269a8fa3c0cdf8234"
+      },
+      {
+        "id": "results_sensory_burst_161723178905859796348189994",
+        "sha256": "bf25b17e1ebac62f20e458c8c25512b5314086a284d54bb540471ca1a51950bf"
+      },
+      {
+        "id": "results_sensory_burst_16172328134628376880242703",
+        "sha256": "cbf33ff2e6022d06cc896eaccdcf00f7a83380bc19978ab5f5023390437b5a7f"
+      },
+      {
+        "id": "results_sensory_burst_16172339171794305358244802",
+        "sha256": "f666ec059187059a0d9bf97eed9ccff5b28d97594d39aa75fa422144e870ab80"
+      },
+      {
+        "id": "results_sensory_burst_16172339575231095295067723",
+        "sha256": "2485e41d74a558dfff79b32d0c6eef3fd19babed888a6a3a310850ad9deacac3"
+      },
+      {
+        "id": "results_sensory_burst_16172339795256045428997281",
+        "sha256": "2e3a09147aecb06075fa627644d6b77a0e4468b737667412e1da75894c3d7c4a"
+      },
+      {
+        "id": "results_sensory_burst_16172340515055249447515007",
+        "sha256": "0964c84644219267f2f8a8038f6018af9d8cce087044420cb2f0eba9cbdbf910"
+      },
+      {
+        "id": "results_sensory_burst_16172340671341998715643088",
+        "sha256": "4d5b65e7ffca3b8b4ad1eb35fdc867215647963e9e85edcf588645dd59432dd4"
+      },
+      {
+        "id": "results_sensory_burst_16172343757937844277015242",
+        "sha256": "8198ed36166d260db04f12e81ebe881dfc08ea9d25ebd91a38651aef3d1c883e"
+      }
+    ],
+    "window_ms_inclusive": [
+      6000,
+      6040
+    ],
+    "prefilter_input_max": [
+      20.8,
+      23.2
+    ],
+    "response_range_hz": [
+      0.0,
+      132.5
+    ],
+    "plane_range_hz": [
+      -51.939429911281316,
+      166.7804249366194
+    ],
+    "cell_counts": [
+      2361,
+      892,
+      164,
+      6
+    ],
+    "checks": "Raw cell means, contact-wise accumulation, independent OLS, archived results and IDs agree."
+  },
+  "calibrated": {
+    "name": "calibrated",
+    "fit": {
+      "n": 3423,
+      "intercept": -12.699751507752865,
+      "glomerulus_to_granule": 8.437451756967956,
+      "golgi_to_granule": -1.5958412011446068,
+      "R2": 0.9656127900457898
+    },
+    "all_cells": {
+      "n": 28615,
+      "intercept": -0.9133443234909056,
+      "glomerulus_to_granule": 5.9923519024233975,
+      "golgi_to_granule": -0.5549580562616582,
+      "R2": 0.9175014304847788
+    },
+    "source": [
+      {
+        "seed": 318,
+        "mf_hash": "f08f4b54ec5365af6749d59dcc146d3829d27fc6f8035bab5ad31ccb965b5d3f",
+        "blocks_sha256": [
+          "eb8ed2694c0d864eafceafed3a564534acfd7bffe7488548ddfbdba5841b4682",
+          "cdb23e0f245a34e1a65dae5ad12049687bd9038a0a6f23c8928138d1ed9af967"
+        ]
+      },
+      {
+        "seed": 319,
+        "mf_hash": "6c417d9d997b9894378cdfffcd10a6a86c6096b385d917683f55d5facf560478",
+        "blocks_sha256": [
+          "57c9ce98606822a2f6470a493fac511513d24b2d0244a578750ce78ae2e031de",
+          "b9a9313405b8721a957f13df828cdc6367aaddeb707d78f8d418c03f2a6fd35c"
+        ]
+      },
+      {
+        "seed": 321,
+        "mf_hash": "cedf30b0e8ff09f89a86b568cb953080f600d1a6db1ab83a7c665330b05714d0",
+        "blocks_sha256": [
+          "8c1407a5e3b1b4b691e4786b17579e33fda70cec322a13ee4184b8a9359262f9",
+          "dbb54c2e30ef8a1271e12fd3887f6b087bd70c62af02db4d9d44ea79a09d7c4a"
+        ]
+      },
+      {
+        "seed": 322,
+        "mf_hash": "c0a74f775b6168c4a9d17fe959a91be7bd2dadb59d03525150cc73557817d8e9",
+        "blocks_sha256": [
+          "668d4623da6e08de75c5b3ff5146d2d979b89bb06c364c6b70d5b864501d4429",
+          "9a2d21d1929ef0a7150c9b7e5e960334c78a284cba9ec92debcb04c255f9f83e"
+        ]
+      },
+      {
+        "seed": 323,
+        "mf_hash": "2e254a957617c67d4a8cc12e94698c8d5655ece77e0bd46be6b511b24beab65d",
+        "blocks_sha256": [
+          "193bad84399ed620ce30e854e9b990b94a94d8f97ce67bc92d9a0afa3f734802",
+          "81ff0f73ed31c9f8c0bb549c640dc0dd5820fd75442a142268e14e58d2c0d712"
+        ]
+      },
+      {
+        "seed": 324,
+        "mf_hash": "5f13be675de67d533b723ea2ce5ca4839e822b6d3c2ef3782d3d0b14e05464bf",
+        "blocks_sha256": [
+          "ad86f757218b48e0bed703509b6cc7be7a657860903fb8a7fc7872d9943701d9",
+          "825934c38cf09b7e6fbd3b5fe199fdd37d0b974393e96b11f433e655d18bd9cf"
+        ]
+      },
+      {
+        "seed": 325,
+        "mf_hash": "6b0a0530e38415250e1d5cd947da6e5c1938e4f9dc9a2eb256dd19d59be41896",
+        "blocks_sha256": [
+          "2bd2f8344b8858f62607102eee1910f45a9f663e10bc213db309a88616a9fe6a",
+          "c1ece58a0388586ff6c50b056d747f7b383b8a60767a7522b076967f44f01166"
+        ]
+      },
+      {
+        "seed": 326,
+        "mf_hash": "8d9535a84b1c6b0ceefc9287a0360112dd26df610290e69b167f99c0fca45a52",
+        "blocks_sha256": [
+          "57d9135b565d7192c5334603de2294a82175bc404484879553064c01232d534f",
+          "cc39c772f69f94244ebd7568759d9d6c3727dfdd53daf578ca2af7133c6c415c"
+        ]
+      },
+      {
+        "seed": 327,
+        "mf_hash": "0210e1cd4d99e39ebf9444bff1285a0aa89702720a023894961445741604d4ed",
+        "blocks_sha256": [
+          "d35305c0a44160c289a840d6a406e1c18055276e7de9083ebe31318fdaeb770d",
+          "cc9c081dcd914f5e5e0cc68556745598f5f25ea1e0a5215d1bcdb435c8e89735"
+        ]
+      },
+      {
+        "seed": 328,
+        "mf_hash": "1a0e98d3c47a987f4a5a49fef4d75c2e142acebe5167e73328058d7436b6831a",
+        "blocks_sha256": [
+          "bcfcbec4df6658082b57955268d9c842b9a169cad46565848d91b31eff2a43c6",
+          "3a01f7d846aafb87819926e979bc72f1a78bd7a7731f9ee41e410acc72a4859a"
+        ]
+      }
+    ],
+    "window_ms_inclusive": [
+      6000,
+      6040
+    ],
+    "prefilter_input_max": [
+      21.1,
+      22.8
+    ],
+    "response_range_hz": [
+      0.0,
+      135.0
+    ],
+    "plane_range_hz": [
+      -49.0849308938499,
+      165.33048056427103
+    ],
+    "cell_counts": [
+      2361,
+      892,
+      164,
+      6
+    ],
+    "checks": "Raw cell means, contact-wise accumulation, independent OLS, archived results and IDs agree."
+  },
+  "authors_script_sha256": "309257113c52091531146475481b81213589074bac1973ddd93cc617354e2372",
+  "script": "https://github.com/Helveg/deschepper-etal-2022-source/blob/897eb74e942ce64a90b67090cae0da7e467978f8/plots/pop_responses.py",
+  "same_background_across_models": false
+}

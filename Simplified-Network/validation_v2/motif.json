@@ -1,0 +1,88 @@
+{
+  "neither": {
+    "rows": 509,
+    "ids": {
+      "mossy_fibers": [
+        196,
+        221,
+        222,
+        230
+      ],
+      "glomerulus": [
+        1935,
+        2647,
+        2727,
+        2916
+      ],
+      "granule_cell": [
+        3109
+      ],
+      "golgi_cell": [
+        2,
+        25
+      ]
+    },
+    "peaks_nS": {
+      "glomerulus_to_granule_ampa": 0.5788918733596802,
+      "glomerulus_to_granule_nmda": 0.5291798710823059,
+      "glomerulus_to_golgi_ampa": 0.0,
+      "glomerulus_to_golgi_nmda": 0.0,
+      "ascending_axon_to_golgi_ampa": 0.0,
+      "ascending_axon_to_golgi_nmda": 0.0,
+      "parallel_fiber_to_golgi_ampa": 0.0,
+      "golgi_to_granule_gaba": 0.21446681022644043,
+      "golgi_to_golgi_gaba": 0.6201950311660767
+    },
+    "events": {
+      "ascending_axon_to_golgi": 3,
+      "parallel_fiber_to_golgi": 3,
+      "golgi_to_granule": 4,
+      "golgi_to_golgi": 40
+    }
+  },
+  "intact": {
+    "rows": 509,
+    "ids": {
+      "mossy_fibers": [
+        196,
+        221,
+        222,
+        230
+      ],
+      "glomerulus": [
+        1935,
+        2647,
+        2727,
+        2916
+      ],
+      "granule_cell": [
+        3109
+      ],
+      "golgi_cell": [
+        2,
+        25
+      ]
+    },
+    "peaks_nS": {
+      "glomerulus_to_granule_ampa": 0.5788918733596802,
+      "glomerulus_to_granule_nmda": 0.5291798710823059,
+      "glomerulus_to_golgi_ampa": 0.5780813097953796,
+      "glomerulus_to_golgi_nmda": 0.529081404209137,
+      "ascending_axon_to_golgi_ampa": 0.5403072834014893,
+      "ascending_axon_to_golgi_nmda": 0.407732218503952,
+      "parallel_fiber_to_golgi_ampa": 0.5399248003959656,
+      "golgi_to_granule_gaba": 0.21446681022644043,
+      "golgi_to_golgi_gaba": 0.6201950311660767
+    },
+    "events": {
+      "ascending_axon_to_golgi": 3,
+      "parallel_fiber_to_golgi": 3,
+      "golgi_to_granule": 4,
+      "golgi_to_golgi": 40
+    }
+  },
+  "braincell": "0.2.0+reproduction.1",
+  "jax": "0.12.1",
+  "device": "cpu",
+  "mode": "Forced soma pulses. Chemical motif only, no gap. Smoke test, not physiology."
+}

@@ -31,3 +31,9 @@
 - [主实验精简事件包](evidence/paired/manifest.json)保留整数时间步和细胞索引。索引需通过同一文件中的细胞编号数组映射回原图。
 - [仓库审计与限制](../docs/AUDIT.md)说明恢复间隔的右删失、数据边界和测试范围。
 - 研究脚本中带日期的云端路径对应原批次。[仓库入口](../run.py)提供本地复核和新配对启动方式。
+
+## 实测 MF 模板驱动的全尺度追踪输入
+
+[操作指南](PURSUIT_SIMULATION.md) · [输入与来源](data/stimuli/pursuit_20/README.md)
+
+新增 load_mf_stimulus.py 和 run_pursuit.py 直接使用 full-v2 全尺度接线及 calibrated_v1 机制：117 MF、2336 小球、28615 GrC、70 GoC。刺激是实测平均放电率模板驱动的独立泊松模拟脉冲，支持两方向各50次重复。此追踪协议不添加原感觉协议的初始化器或四MF突发设备；上游主程序及核心机制文件保持原样。旧小子网已移除。

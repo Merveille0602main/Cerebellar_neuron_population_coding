@@ -1,0 +1,3 @@
+﻿condition_id,condition_code,target_speed_deg_s,direction,source_file,h5_pattern,target_onset_source_s,target_onset_ms,input_stop_exclusive_ms
+C20_ipsi,0,20,ipsi,../herzfeld_lisberger_2026.h5,/mossy_fiber/mossy_fiber_{NNN}/pursuit_20/ipsi/firing_rate,0,100,1100
+C20_contra,1,20,contra,../herzfeld_lisberger_2026.h5,/mossy_fiber/mossy_fiber_{NNN}/pursuit_20/contra/firing_rate,0,100,1100

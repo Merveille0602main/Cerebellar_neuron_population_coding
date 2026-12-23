@@ -1,0 +1,177 @@
+{
+  "generation": {
+    "status": "passed",
+    "simulation_files": 100,
+    "mf_channels": 117,
+    "distinct_random_stream_states": 11700,
+    "regenerated_files_byte_identical": 100,
+    "dt_ms": 0.025,
+    "time_axis_samples": 1101,
+    "generation_intervals": 1100,
+    "source_sha256": "ecfceca51b29d96830972e10d4987c345951e2c79828a5ee78fb4faf9d1b16c3",
+    "network_reference": {
+      "repository": "https://github.com/Merveille0602main/Cerebellar_neuron_population_coding",
+      "git_revision": "9b9d1e44e2333c6135e9dc5b66721599606fc678",
+      "spec_relative_to_repository": "Simplified-Network/data/full-v2/spec",
+      "population_counts": {
+        "mossy_fibers": 117,
+        "glomerulus": 2336,
+        "granule_cell": 28615,
+        "golgi_cell": 70
+      },
+      "spec_files_sha256": {
+        "manifest.json": "f2b0e06f2cbfed2f6d7d2103663a79e9222656614084f74a715cc329b8dcba79",
+        "connectivity/ascending_axon_to_golgi.npz": "bb35fd79ca6392139857c4edffbd076edc3ea62d12800cce138f7a7a2fd9b677",
+        "connectivity/gap_goc.npz": "47b3bf6ed2e9ccabea8df8886050bfd6298349f4f504eb839f724032b757b3e7",
+        "connectivity/glomerulus_to_golgi.npz": "27bc8e8d9d17b91c89b08e8a740c99a6e87bbf751eacfa5bddf656e0314cbc57",
+        "connectivity/glomerulus_to_granule.npz": "04f7085f2d375b49896f451190a8d656532b8ecd58bcf8f4d3578581a094008a",
+        "connectivity/golgi_to_golgi.npz": "8fef275b03a2c5bc98f7627c9a5f238d6bd875524969ef0810dea5c88458586b",
+        "connectivity/golgi_to_granule.npz": "5094471c13c194bf0b112b772c1b3165639ea805e5075797c2d241c2f6ecdd77",
+        "connectivity/mossy_to_glomerulus.npz": "f0cba352e54dc9e22fcbb1db57469fa6040bc082e382ff752b6fc027f5f96073",
+        "connectivity/parallel_fiber_to_golgi.npz": "34f3af5c2c41e4b5d7287fd0b2f79a4c0528db16d6eb5c2020860bb71f5e4b8f",
+        "populations/glomerulus.npz": "c75f9cea85f82515622893d763e6aee26330fe69fef43ebffb95ee849dad5ff8",
+        "populations/golgi_cell.npz": "739412487af8da3d9db8ce3a904d60eab10d989f7e7b7e345d8ed677af23684d",
+        "populations/granule_cell.npz": "889649967672d108865b4ce8b57e92765a8cbb745653a970e5a599e9cbf09dca",
+        "populations/mossy_fibers.npz": "94d4344eb7f651e123f36d0f030d508835f37b5f4b09ba6be7198b5f54d34fa3"
+      },
+      "local_reference_sha256": {
+        "mf_to_glomerulus.csv": "2a7382eeff1ac42cc0716cc7b314c55c8f88377a16b269934b5634c859922b0f",
+        "mossy_fibers.npz": "94d4344eb7f651e123f36d0f030d508835f37b5f4b09ba6be7198b5f54d34fa3"
+      },
+      "description": "Original MF source order and full-v2 MF-to-glomerulus pairs; no old subnet is required."
+    },
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "h5py": "3.16.0",
+    "hdf5": "2.0.0",
+    "conditions": [
+      {
+        "condition_id": "C20_ipsi",
+        "expected_per_repeat": 4108.3681427550655,
+        "total_events": 205408,
+        "mean_per_repeat": 4108.16,
+        "mean_minus_expected": -0.20814275506563717,
+        "rmse_over_channels": 0.7539685221607152,
+        "empty_channels_over_50": 455,
+        "extra_in_1ms": 5354,
+        "extra_in_dt": 134,
+        "at_last_input_step": 3,
+        "reuse_pair_checks": 1900,
+        "both_empty": 191,
+        "glomerulus_rows_expected": 4171816
+      },
+      {
+        "condition_id": "C20_contra",
+        "expected_per_repeat": 4188.766438847641,
+        "total_events": 209035,
+        "mean_per_repeat": 4180.7,
+        "mean_minus_expected": -8.06643884764162,
+        "rmse_over_channels": 0.9254168029643519,
+        "empty_channels_over_50": 446,
+        "extra_in_1ms": 5241,
+        "extra_in_dt": 142,
+        "at_last_input_step": 2,
+        "reuse_pair_checks": 1900,
+        "both_empty": 79,
+        "glomerulus_rows_expected": 4289392
+      }
+    ],
+    "model_dynamics_executed_by_this_verifier": false,
+    "missing_value_policy": "Raise with original path and index; no imputation, cropping, or interpolation.",
+    "seed_rule": "PCG64(SeedSequence([20261224,condition_code,repeat_id,model_mf_id]))",
+    "mapping_rule": "PCG64(20261223); floor(n/86) full cycles, remainder choice(replace=True), then permutation",
+    "code_sha256": {
+      "generate.py": "d699050073c742cd62942f3714d80e9e0e41e66ac13126296ae0e166f18f0fac",
+      "mf_io.py": "9e7eb874b61157d7b5d32bf6b6ee6c1283fb2593ad9b0a7051578631d95f1e2c",
+      "verify.py": "7143cb2077ca411073c6621d4bcc4fa59619eb6d067d70a9a0e6522fbbed6822",
+      "figures.py": "d35401e7dfa1ccc2eff5ac42d40ff7dd355b623b0f6261414ec2d9a716ce6b57",
+      "refresh_network_reference.py": "5c920409b89905fd80ea76f67717c5d5829830df233fe4ec3d1734d25d9317a9"
+    }
+  },
+  "network_build_executed": true,
+  "full_duration_executed": false,
+  "dynamic_short_test_status": "completed",
+  "regression_tests_passed": 9,
+  "upstream_verify_passed": true,
+  "model_validation": {
+    "upstream_core_unchanged": true,
+    "network_spec": "Simplified-Network/data/full-v2/spec",
+    "network_manifest_sha256": "f2b0e06f2cbfed2f6d7d2103663a79e9222656614084f74a715cc329b8dcba79",
+    "population_counts": {
+      "mossy_fibers": 117,
+      "glomerulus": 2336,
+      "granule_cell": 28615,
+      "golgi_cell": 70
+    },
+    "routes": 623575,
+    "mf_event_rows": 4179,
+    "glomerulus_event_rows": 86564,
+    "simulation_id": "C20_contra_R001",
+    "duration_ms": 0.05,
+    "dt_ms": 0.025,
+    "steps": 2,
+    "voltage_shapes": {
+      "grc": [
+        2,
+        28615
+      ],
+      "goc": [
+        2,
+        70
+      ]
+    },
+    "cell_spike_counts": {
+      "granule_cell": 0,
+      "golgi_cell": 0
+    },
+    "original_mf_events_in_processed_source_steps": 0,
+    "earliest_saved_mf_event_ms": 0.46724386036073995,
+    "input_fully_covered": false,
+    "full_duration_executed": false,
+    "all_100_dynamics_executed": false,
+    "runtime": {
+      "source": "repository_vendor",
+      "version": "0.2.0+reproduction.1",
+      "module": "/home/yixinliu/gitcode/Cerebellar_neuron_population_coding/vendor/braincell/braincell/__init__.py",
+      "runtime_python_sha256": "b420734aeef7c08546d7bab85d8d2850bcda2f6fd252a3a614277f8df667d07d"
+    },
+    "regression": {
+      "test_mf_stimulus": {
+        "passed": 3,
+        "log": "test_mf_stimulus.log"
+      },
+      "test_pursuit": {
+        "passed": 6,
+        "log": "test_pursuit.log"
+      }
+    },
+    "note": "Source table/bin equality and 0.05ms short dynamics tested; no saved MF event enters this short window. No complete per-release trace.",
+    "extra_1ms_attempt": "Stopped at WSL RAM limit with source-sharing optimization; excluded from delivered default runner.",
+    "model_scope": "CPU native recorder; no equivalent-source sharing enabled",
+    "final_wrapper_change_note": "Dynamics kernel unchanged after short test; streaming min/max verified on saved all-cell arrays; finite calcium guard added."
+  },
+  "resource_limited_attempt": {
+    "simulation_id": "C20_contra_R001",
+    "status": "stopped_resource_limit",
+    "output": "/home/yixinliu/gitcode/Cerebellar_neuron_population_coding/Simplified-Network/runs/fullscale_pursuit_validation/short_1ms",
+    "duration_ms": 1.0,
+    "dt_ms": 0.025,
+    "dynamics_run": true,
+    "completed_steps": 0,
+    "total_steps": 40,
+    "event_mode": "upstream_binned",
+    "note": "Same compiled scan and delivery buffers continue between chunks.",
+    "dynamics_completed": false,
+    "reason": "CPU sharing/compiled scan test approached WSL15GiB RAM and used2.4GiB swap; explicitly terminated by project validation."
+  },
+  "delivery_entry_sha256": {
+    "PURSUIT_SIMULATION.md": "ef6ac280903c0d34b108ccdebeddf6071cd57f6ca2d6a6253da53261439ccd92",
+    "load_mf_stimulus.py": "cd502ce90ff3a039e0df8fccf2babad917a0b35ee091ebf2e76e3da808a4c6f0",
+    "run_pursuit.py": "2efef8088c6204955de368fc6567361dca578836533b6df7fe5a26b335bfcb7d",
+    "pursuit_runtime.py": "51219e4881b1b5a9933e9460efd1736229b943b33bd1cb14d37971c2efa2a324",
+    "audit_mf_delivery.py": "4f48bd3f752060b638e443496e49f5e1c83e105cb7eaf1bddb482d1a981980a3",
+    "collect_pursuit_validation.py": "4370d19480f451fa308db7c2e5a07766a61ecb95c15d8f9732c749442cab64a3",
+    "test_mf_stimulus.py": "d98379598781951626cd08e692168672ebed917376a73c5d22588bdc34fe7ec6",
+    "test_pursuit.py": "f341c2e9dc9cf79d7d699198fd16467c87ebbb1ea352efd19d6006dea72bcd9c"
+  }
+}

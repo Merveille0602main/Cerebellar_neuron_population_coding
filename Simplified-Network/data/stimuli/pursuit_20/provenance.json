@@ -1,0 +1,40 @@
+{
+  "repository": "https://github.com/Merveille0602main/Cerebellar_neuron_population_coding",
+  "git_revision": "9b9d1e44e2333c6135e9dc5b66721599606fc678",
+  "spec_relative_to_repository": "Simplified-Network/data/full-v2/spec",
+  "population_counts": {
+    "mossy_fibers": 117,
+    "glomerulus": 2336,
+    "granule_cell": 28615,
+    "golgi_cell": 70
+  },
+  "spec_files_sha256": {
+    "manifest.json": "f2b0e06f2cbfed2f6d7d2103663a79e9222656614084f74a715cc329b8dcba79",
+    "connectivity/ascending_axon_to_golgi.npz": "bb35fd79ca6392139857c4edffbd076edc3ea62d12800cce138f7a7a2fd9b677",
+    "connectivity/gap_goc.npz": "47b3bf6ed2e9ccabea8df8886050bfd6298349f4f504eb839f724032b757b3e7",
+    "connectivity/glomerulus_to_golgi.npz": "27bc8e8d9d17b91c89b08e8a740c99a6e87bbf751eacfa5bddf656e0314cbc57",
+    "connectivity/glomerulus_to_granule.npz": "04f7085f2d375b49896f451190a8d656532b8ecd58bcf8f4d3578581a094008a",
+    "connectivity/golgi_to_golgi.npz": "8fef275b03a2c5bc98f7627c9a5f238d6bd875524969ef0810dea5c88458586b",
+    "connectivity/golgi_to_granule.npz": "5094471c13c194bf0b112b772c1b3165639ea805e5075797c2d241c2f6ecdd77",
+    "connectivity/mossy_to_glomerulus.npz": "f0cba352e54dc9e22fcbb1db57469fa6040bc082e382ff752b6fc027f5f96073",
+    "connectivity/parallel_fiber_to_golgi.npz": "34f3af5c2c41e4b5d7287fd0b2f79a4c0528db16d6eb5c2020860bb71f5e4b8f",
+    "populations/glomerulus.npz": "c75f9cea85f82515622893d763e6aee26330fe69fef43ebffb95ee849dad5ff8",
+    "populations/golgi_cell.npz": "739412487af8da3d9db8ce3a904d60eab10d989f7e7b7e345d8ed677af23684d",
+    "populations/granule_cell.npz": "889649967672d108865b4ce8b57e92765a8cbb745653a970e5a599e9cbf09dca",
+    "populations/mossy_fibers.npz": "94d4344eb7f651e123f36d0f030d508835f37b5f4b09ba6be7198b5f54d34fa3"
+  },
+  "local_reference_sha256": {
+    "mf_to_glomerulus.csv": "2a7382eeff1ac42cc0716cc7b314c55c8f88377a16b269934b5634c859922b0f",
+    "mossy_fibers.npz": "94d4344eb7f651e123f36d0f030d508835f37b5f4b09ba6be7198b5f54d34fa3"
+  },
+  "description": "Original MF source order and full-v2 MF-to-glomerulus pairs; no old subnet is required.",
+  "author_data": {
+    "doi": "10.17605/OSF.IO/XWMAH",
+    "url": "https://osf.io/xwmah/",
+    "file": "herzfeld_lisberger_2026.h5",
+    "version": 2,
+    "bytes": 200037510,
+    "sha256": "ecfceca51b29d96830972e10d4987c345951e2c79828a5ee78fb4faf9d1b16c3",
+    "description": "Measured trial-mean monkey MF firing rates with per-unit mean eye position, velocity and num_trials. Original H5 not bundled here."
+  }
+}
